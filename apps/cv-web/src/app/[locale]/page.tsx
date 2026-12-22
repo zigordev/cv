@@ -12,6 +12,7 @@ import {
 } from '@zigordev/ui';
 import { getLocale } from 'next-intl/server';
 import { homeOf } from '../../i18n/locales.ts';
+import { pdfName, pdfPathOf } from '../../print/file.ts';
 import { type Cv, readCv, readSearch } from './cv.ts';
 import { CvSearch } from './cv-search.client.tsx';
 import styles from './page.module.css';
@@ -36,7 +37,9 @@ export function jsonLdOf(data: unknown): string {
 
 export default async function Home() {
   const cv = await readCv();
-  const search = await readSearch(cv, homeOf(await getLocale()));
+  const locale = await getLocale();
+  const search = await readSearch(cv, homeOf(locale));
+  const pdf = pdfPathOf(locale);
   return (
     <>
       <script
@@ -52,6 +55,11 @@ export default async function Home() {
         title={cv.hero.title}
         description={cv.hero.lede}
         search={<CvSearch {...search} />}
+        actions={
+          <LinkButton href={pdf} download={pdfName} startIcon={<Icon name="download" />}>
+            {cv.download}
+          </LinkButton>
+        }
       />
       <PageSection id="experience" className={styles.section} title={cv.experience.title}>
         <Timeline>
@@ -152,6 +160,15 @@ export default async function Home() {
       <PageSection id="contact" className={styles.section} title={cv.contact.title}>
         <p className={styles.intro}>{cv.contact.text}</p>
         <div className={styles.actions}>
+          <LinkButton
+            href={pdf}
+            download={pdfName}
+            variant="outline"
+            tone="neutral"
+            startIcon={<Icon name="download" />}
+          >
+            {cv.download}
+          </LinkButton>
           {cv.contact.profiles.map((profile) => (
             <LinkButton
               key={profile.href}

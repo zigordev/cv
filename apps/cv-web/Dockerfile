@@ -2,6 +2,7 @@
 
 FROM node:26.15.1-alpine3.24 AS build
 ENV NEXT_TELEMETRY_DISABLED=1
+RUN apk add --no-cache chromium
 WORKDIR /repo
 COPY package.json ./
 RUN npm install --global --no-fund --no-audit --no-update-notifier "$(node -p "require('./package.json').packageManager.split('+')[0]")"
@@ -12,6 +13,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts \
     && pnpm --filter "cv-web^..." --if-present run build \
     && pnpm --filter cv-web deploy /build \
     && (cd /build && node --run build) \
+    && (cd /build && CHROMIUM_PATH=/usr/bin/chromium node --run pdf) \
     && rm -rf /build/.next/cache \
     && pnpm --filter cv-web deploy --prod /out
 
@@ -24,6 +26,7 @@ COPY --from=build /out/package.json /out/next.config.ts ./
 COPY --from=build /out/node_modules ./node_modules
 COPY --from=build /out/public ./public
 COPY --from=build /build/.next ./.next
+COPY --from=build /build/pdf ./pdf
 USER node
 EXPOSE 3000
 CMD ["node", "--import", "@zigordev/otel/register", "node_modules/next/dist/bin/next", "start"]

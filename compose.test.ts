@@ -143,6 +143,16 @@ describe('the web image', () => {
     expect(dockerfile).toContain('    && (cd /build && node --run build) \\\n');
     expect(dockerfile).not.toMatch(/pnpm[^\n]*--dir \/build/);
   });
+
+  it("prints the PDF there with Alpine's own Chromium, which fails the build on a broken rule, and carries it", () => {
+    expect(dockerfile).toMatch(
+      /^FROM \S+ AS build\nENV [^\n]+\nRUN apk add --no-cache chromium\n/m
+    );
+    expect(dockerfile).toContain(
+      '    && (cd /build && CHROMIUM_PATH=/usr/bin/chromium node --run pdf) \\\n'
+    );
+    expect(dockerfile).toContain('COPY --from=build /build/pdf ./pdf');
+  });
 });
 
 describe('the product', () => {

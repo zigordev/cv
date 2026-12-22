@@ -1,5 +1,10 @@
+import { readFile } from 'node:fs/promises';
 import { type Browser, chromium, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { readPdf } from '../print/read.ts';
+import { cvIn } from '../src/print/document.ts';
+import { pdfName } from '../src/print/file.ts';
+import { brokenRules } from '../src/print/rules.ts';
 import { textsIn } from '../test/texts.ts';
 
 declare global {
@@ -136,5 +141,26 @@ describe('the journey', () => {
       expect.soft(speed.inp, `INP of ${path} in ms`).toBeLessThanOrEqual(budget.inp);
     }
     expect(Object.keys(speeds)).toEqual(['/', '/es', '/eu']);
+  });
+
+  it('downloads the CV from the hero in Basque: the PDF the image printed, which keeps every rule', async () => {
+    const context = await (browser as Browser).newContext({ locale: 'eu' });
+    const page = await context.newPage();
+    try {
+      await page.goto(new URL('/eu', site).href);
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page
+          .getByRole('link', { name: eu('cv.download') })
+          .first()
+          .click(),
+      ]);
+      expect(download.suggestedFilename()).toBe(pdfName);
+      expect(download.url()).toBe(new URL('/eu/zigor-lopez-cv.pdf', site).href);
+      const pdf = await readPdf(await readFile(await download.path()));
+      expect(brokenRules(pdf, cvIn('eu'), 'eu')).toEqual([]);
+    } finally {
+      await context.close();
+    }
   });
 });

@@ -8,6 +8,7 @@ catalog:
   "@commitlint/cli": 21.3.0
   "@fontsource-variable/jetbrains-mono": 5.3.1
   "@fontsource-variable/mona-sans": 5.3.1
+  "@fontsource/mona-sans": 5.3.1
   "@grpc/grpc-js": 1.14.7
   "@inlang/cli": 3.9.1
   "@inlang/plugin-next-intl": 2.4.11
@@ -39,6 +40,7 @@ catalog:
   markdownlint-cli2: 0.25.0
   next: 16.5.3
   next-intl: 4.17.4
+  pdfjs-dist: 6.5.438
   playwright: 1.66.1
   react: 19.3.1
   react-dom: 19.3.1

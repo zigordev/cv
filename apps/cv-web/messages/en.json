@@ -12,6 +12,7 @@
   },
   "cv": {
     "name": "Zigor López",
+    "download": "Download CV",
     "nav": {
       "label": "Main",
       "experience": "Experience",
@@ -24,6 +25,7 @@
       "title": "Simplicity leaves room for appreciation",
       "lede": "Full-stack product engineer with a backend centre of gravity. Nine years building products for regulated industries: banking, insurance, e-mobility and digital identity."
     },
+    "summaryTitle": "Summary",
     "summary": "Full-stack product engineer with a backend centre of gravity. Nine years building products for regulated industries — banking, insurance, e-mobility and digital identity — first in Java and Spring, now in Node and NestJS, along with the front ends that sit on them.",
     "experience": {
       "title": "Experience",

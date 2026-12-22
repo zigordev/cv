@@ -11,6 +11,8 @@ describe('the CV', () => {
     const cv = await readCv();
     expect(cv.name).toBe(t('cv.name'));
     expect(cv.jobTitle).toBe('Product engineer');
+    expect(cv.download).toBe(t('cv.download'));
+    expect(cv.summaryTitle).toBe(t('cv.summaryTitle'));
     expect(cv.hero).toEqual({
       label: t('cv.hero.label'),
       title: t('cv.hero.title'),

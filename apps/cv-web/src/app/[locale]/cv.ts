@@ -49,6 +49,7 @@ export interface Profile {
 export interface Cv {
   readonly name: string;
   readonly jobTitle: string;
+  readonly download: string;
   readonly nav: {
     readonly label: string;
     readonly experience: string;
@@ -57,6 +58,7 @@ export interface Cv {
     readonly contact: string;
   };
   readonly hero: { readonly label: string; readonly title: string; readonly lede: string };
+  readonly summaryTitle: string;
   readonly summary: string;
   readonly experience: { readonly title: string; readonly jobs: readonly Job[] };
   readonly projects: {
@@ -112,6 +114,10 @@ export const profiles: readonly Profile[] = [
   { label: 'GitHub', href: 'https://github.com/zigordev' },
 ];
 
+export const site = 'https://cv.zigordev.com';
+
+export type CvTranslator = Awaited<ReturnType<typeof getTranslations<'cv'>>>;
+
 export function itemsOf(list: string): string[] {
   return list
     .split(',')
@@ -120,10 +126,14 @@ export function itemsOf(list: string): string[] {
 }
 
 export async function readCv(): Promise<Cv> {
-  const t = await getTranslations('cv');
+  return cvOf(await getTranslations('cv'));
+}
+
+export function cvOf(t: CvTranslator): Cv {
   return {
     name: t('name'),
     jobTitle: 'Product engineer',
+    download: t('download'),
     nav: {
       label: t('nav.label'),
       experience: t('nav.experience'),
@@ -132,6 +142,7 @@ export async function readCv(): Promise<Cv> {
       contact: t('nav.contact'),
     },
     hero: { label: t('hero.label'), title: t('hero.title'), lede: t('hero.lede') },
+    summaryTitle: t('summaryTitle'),
     summary: t('summary'),
     experience: {
       title: t('experience.title'),

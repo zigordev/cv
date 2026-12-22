@@ -12,6 +12,7 @@
   },
   "cv": {
     "name": "Zigor López",
+    "download": "Deskargatu CVa",
     "nav": {
       "label": "Nagusia",
       "experience": "Esperientzia",
@@ -24,6 +25,7 @@
       "title": "Sinpletasunak balioespenari lekua uzten dio",
       "lede": "Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen: banka, aseguruak, e-mugikortasuna eta identitate digitala."
     },
+    "summaryTitle": "Laburpena",
     "summary": "Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen — banka, aseguruak, e-mugikortasuna eta identitate digitala —, lehenik Java eta Springekin, orain Node eta NestJSekin, haien gainean dauden interfazeekin batera.",
     "experience": {
       "title": "Esperientzia",
