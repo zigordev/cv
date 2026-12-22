@@ -3,12 +3,17 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { profiles } from '../cv.ts';
 import styles from '../layout.module.css';
+import { pageMetadata } from '../page-metadata.ts';
 import contact from './contact.module.css';
 import { ContactForm } from './contact-form.client.tsx';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('contact');
-  return { title: t('metaTitle'), description: t('metaDescription') };
+  return pageMetadata({
+    path: '/contact',
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  });
 }
 
 export default async function ContactPage() {

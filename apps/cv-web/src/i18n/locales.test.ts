@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultLocale, homeOf, isLocale } from './locales.ts';
+import { defaultLocale, homeOf, isLocale, pathIn } from './locales.ts';
 
 describe('isLocale', () => {
   it('knows English, Spanish and Basque, by their short tags, and nothing else', () => {
@@ -23,5 +23,19 @@ describe('homeOf', () => {
     expect(homeOf('en')).toBe('/');
     expect(homeOf('es')).toBe('/es');
     expect(homeOf('eu')).toBe('/eu');
+  });
+});
+
+describe('pathIn', () => {
+  it('puts the language before the path, except in English', () => {
+    expect(pathIn('en', '/contact')).toBe('/contact');
+    expect(pathIn('es', '/contact')).toBe('/es/contact');
+    expect(pathIn('eu', '/projects/cv')).toBe('/eu/projects/cv');
+  });
+
+  it('gives the home page of each language for the bare address', () => {
+    expect(pathIn('en', '/')).toBe('/');
+    expect(pathIn('es', '/')).toBe('/es');
+    expect(pathIn('eu', '/')).toBe('/eu');
   });
 });

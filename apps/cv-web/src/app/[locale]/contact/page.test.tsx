@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { testLocale } from '../../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../../test/texts.ts';
-import { locales } from '../../../i18n/locales.ts';
+import { locales, pathIn } from '../../../i18n/locales.ts';
 import { messagesOf } from '../../../i18n/messages.ts';
 import ContactPage, { generateMetadata } from './page.tsx';
 
@@ -36,9 +36,11 @@ describe('the contact page', () => {
       expect(html).toContain(`<h2 id="elsewhere">${asHtml(t('contact.elsewhere'))}</h2>`);
       expect(html).toContain('<h3><a href="https://github.com/zigordev">GitHub</a></h3>');
       expect(html).toContain('github.com/zigordev</div>');
-      expect(await generateMetadata()).toEqual({
+      expect(await generateMetadata()).toMatchObject({
         title: t('contact.metaTitle'),
         description: t('contact.metaDescription'),
+        alternates: { canonical: pathIn(locale, '/contact') },
+        openGraph: { type: 'website', url: pathIn(locale, '/contact') },
       });
     }
   });

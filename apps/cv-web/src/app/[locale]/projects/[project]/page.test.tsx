@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { testLocale } from '../../../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../../../test/texts.ts';
-import { homeOf, type Locale, locales } from '../../../../i18n/locales.ts';
+import { homeOf, type Locale, locales, pathIn } from '../../../../i18n/locales.ts';
 import { messagesOf } from '../../../../i18n/messages.ts';
 import { caseStudyIds, readCaseStudy } from './case-studies.ts';
 import CaseStudyPage, { generateMetadata } from './page.tsx';
@@ -130,9 +130,11 @@ describe('a case study', () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const t = textsIn(locale);
-      expect(await generateMetadata(propsOf(locale, 'design-system'))).toEqual({
+      expect(await generateMetadata(propsOf(locale, 'design-system'))).toMatchObject({
         title: t('caseStudy.metaTitle', { title: t('cv.projects.designSystem.title') }),
         description: t('cv.projects.designSystem.description'),
+        alternates: { canonical: pathIn(locale, '/projects/design-system') },
+        openGraph: { type: 'website', url: pathIn(locale, '/projects/design-system') },
       });
     }
   });

@@ -13,3 +13,7 @@ export function isLocale(value: unknown): value is Locale {
 export function homeOf(locale: Locale): string {
   return locale === defaultLocale ? '/' : `/${locale}`;
 }
+
+export function pathIn(locale: Locale, path: string): string {
+  return path === '/' ? homeOf(locale) : `${locale === defaultLocale ? '' : `/${locale}`}${path}`;
+}

@@ -23,6 +23,7 @@ import { readPdf } from '../print/read.ts';
 import { cvIn } from '../src/print/document.ts';
 import { pdfFileOf, pdfName } from '../src/print/file.ts';
 import { brokenRules } from '../src/print/rules.ts';
+import { pngOf, pngSignature } from '../test/png.ts';
 import { textsIn } from '../test/texts.ts';
 
 declare global {
@@ -277,17 +278,15 @@ describe('the logo', () => {
             href: link.getAttribute('href') ?? '',
           })
         ),
-        picture: document.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '',
       }));
       expect(head.icons.map(({ rel, type, sizes }) => `${rel} ${type} ${sizes}`)).toEqual([
         'icon image/x-icon 48x48',
         'icon image/svg+xml any',
         'apple-touch-icon image/png 180x180',
       ]);
-      expect(head.picture.startsWith(`${base}/opengraph-image.png?`)).toBe(true);
       const files = [
         ...head.icons.map(({ href, type }) => [href, type ?? ''] as const),
-        [head.picture, 'image/png'] as const,
+        ['/opengraph-image.png', 'image/png'] as const,
         ['/logo/email.png', 'image/png'] as const,
       ];
       for (const [href, type] of files) {
@@ -300,6 +299,80 @@ describe('the logo', () => {
     } finally {
       await context.close();
     }
+  });
+});
+
+const shared = visits
+  .filter((visit) => visit.status === 200)
+  .flatMap((visit) => locales.map((locale) => ({ ...visit, locale })));
+
+const openGraphLocales = { en: 'en_GB', es: 'es_ES', eu: 'eu_ES' } as const;
+
+describe('the share preview', () => {
+  it.each(shared)(
+    'of $path in $locale names its own address and draws its own 1200 × 630 picture',
+    async ({ path, locale }) => {
+      const context = await watchedContext({ locale, colorScheme: 'light' });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}${addressIn(locale, path)}`, { waitUntil: 'domcontentloaded' });
+
+        const tags = await page.evaluate(() => {
+          const named = (selector: string) =>
+            [...document.querySelectorAll(selector)].map(
+              (tag) => tag.getAttribute('content') ?? tag.getAttribute('href') ?? ''
+            );
+          return {
+            canonical: named('link[rel="canonical"]'),
+            url: named('meta[property="og:url"]'),
+            locale: named('meta[property="og:locale"]'),
+            images: named('meta[property="og:image"]'),
+            card: named('meta[name="twitter:card"]'),
+          };
+        });
+        const address = new URL(addressIn(locale, path), base).href;
+        expect(tags.canonical.map((href) => new URL(href).href)).toEqual([address]);
+        expect(tags.url.map((href) => new URL(href).href)).toEqual([address]);
+        expect(tags.locale).toEqual([openGraphLocales[locale]]);
+        expect(tags.card).toEqual(['summary_large_image']);
+        const own = `${base}/${locale}${path === '/' ? '' : path}/opengraph-image/share?`;
+        expect(tags.images.map((image) => image.startsWith(own))).toEqual([true]);
+        const response = await fetch(tags.images[0] ?? '');
+        expect(response.status).toBe(200);
+        expect(response.headers.get('content-type')).toBe('image/png');
+        const png = await pngOf(response);
+        expect(png.signature).toEqual(pngSignature);
+        expect([png.width, png.height]).toEqual([1200, 630]);
+        expect(png.bytes).toBeLessThan(600 * 1024);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
+describe('the sitemap', () => {
+  it('lists every page in every language, each answering by itself, and robots.txt points to it', async () => {
+    const sitemap = await fetch(`${base}/sitemap.xml`);
+    expect(sitemap.status).toBe(200);
+    expect(sitemap.headers.get('content-type')).toBe('application/xml');
+    const xml = await sitemap.text();
+    const addresses = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1] ?? '');
+
+    expect(addresses).toHaveLength(shared.length);
+    for (const address of addresses) {
+      const response = await fetch(address, { redirect: 'manual' });
+      expect(`${address} ${response.status}`).toBe(`${address} 200`);
+    }
+    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="eu" href="${base}/eu/contact" />`);
+    expect(xml).toContain(
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${base}/contact" />`
+    );
+    const robots = await fetch(`${base}/robots.txt`);
+    expect(robots.status).toBe(200);
+    const rules = await robots.text();
+    expect(rules).toContain('Disallow: /api/');
+    expect(rules).toContain(`Sitemap: ${base}/sitemap.xml`);
   });
 });
 

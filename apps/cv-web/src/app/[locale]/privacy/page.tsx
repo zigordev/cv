@@ -4,12 +4,17 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Link } from '../../../lib/link.ts';
 import styles from '../layout.module.css';
+import { pageMetadata } from '../page-metadata.ts';
 
 export const authority = 'https://www.aepd.es';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('privacy');
-  return { title: t('metaTitle'), description: t('metaDescription') };
+  return pageMetadata({
+    path: '/privacy',
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+  });
 }
 
 function toContact(chunks: ReactNode) {

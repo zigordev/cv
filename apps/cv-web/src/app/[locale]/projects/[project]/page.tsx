@@ -17,6 +17,7 @@ import { Fragment, type ReactNode } from 'react';
 import { homeOf, isLocale } from '../../../../i18n/locales.ts';
 import { Link } from '../../../../lib/link.ts';
 import styles from '../../layout.module.css';
+import { pageMetadata } from '../../page-metadata.ts';
 import { readCaseStudy } from './case-studies.ts';
 import study from './case-study.module.css';
 
@@ -45,10 +46,11 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
     notFound();
   }
   const t = await getTranslations('caseStudy');
-  return {
+  return pageMetadata({
+    path: `/projects/${caseStudy.project.id}`,
     title: t('metaTitle', { title: caseStudy.project.title }),
     description: caseStudy.project.description,
-  };
+  });
 }
 
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {

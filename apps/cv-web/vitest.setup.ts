@@ -5,17 +5,21 @@ vi.mock('next-intl/server', async () => {
   const { createFormatter, createTranslator } = await import('next-intl');
   const { messagesOf } = await import('./src/i18n/messages.ts');
   const { timeZone } = await import('./src/i18n/locales.ts');
-  const translator = (namespace?: string) =>
+  type Locale = typeof testLocale.current;
+  const translator = (locale: Locale, namespace?: string) =>
     createTranslator({
-      locale: testLocale.current,
-      messages: messagesOf(testLocale.current),
+      locale,
+      messages: messagesOf(locale),
       timeZone,
       ...(namespace === undefined ? {} : { namespace }),
     } as Parameters<typeof createTranslator>[0]);
   return {
     getLocale: async () => testLocale.current,
     getMessages: async () => messagesOf(testLocale.current),
-    getTranslations: async (namespace?: string) => translator(namespace),
+    getTranslations: async (options?: string | { locale: Locale; namespace?: string }) =>
+      typeof options === 'object'
+        ? translator(options.locale, options.namespace)
+        : translator(testLocale.current, options),
     getFormatter: async () => createFormatter({ locale: testLocale.current, timeZone }),
     getRequestConfig: <T>(make: T) => make,
   };

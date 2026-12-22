@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { testLocale } from '../../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../../test/texts.ts';
-import { locales } from '../../../i18n/locales.ts';
+import { locales, pathIn } from '../../../i18n/locales.ts';
 import { messagesOf } from '../../../i18n/messages.ts';
 import PrivacyPage, { authority, generateMetadata } from './page.tsx';
 
@@ -74,9 +74,11 @@ describe('the privacy page', () => {
       const contact = `href="${locale === 'en' ? '' : `/${locale}`}/contact"`;
       expect(html.split(contact).length - 1).toBe(2);
       expect(html).toContain(`<a href="${authority}">aepd.es</a>`);
-      expect(await generateMetadata()).toEqual({
+      expect(await generateMetadata()).toMatchObject({
         title: t('privacy.metaTitle'),
         description: t('privacy.metaDescription'),
+        alternates: { canonical: pathIn(locale, '/privacy') },
+        openGraph: { type: 'website', url: pathIn(locale, '/privacy') },
       });
     }
   });

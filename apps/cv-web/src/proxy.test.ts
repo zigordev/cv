@@ -80,7 +80,7 @@ describe('the proxy', () => {
     expect(config.matcher[0]).not.toHaveProperty('missing');
   });
 
-  it('leaves out the API, the static files, the logo, the photo and the health route', () => {
+  it('leaves out the API, the static files, the logo, the share images, the photo and the health route', () => {
     const source = config.matcher[0]?.source ?? '';
     const covered = (path: string) => new RegExp(`^${source}$`).test(path);
 
@@ -100,6 +100,18 @@ describe('the proxy', () => {
       '/logo/email.png',
     ]) {
       expect(covered(logo), logo).toBe(false);
+    }
+    for (const machine of [
+      '/sitemap.xml',
+      '/robots.txt',
+      '/en/opengraph-image/share',
+      '/es/contact/opengraph-image/share',
+      '/eu/projects/design-system/opengraph-image/share',
+    ]) {
+      expect(covered(machine), machine).toBe(false);
+    }
+    for (const page of ['/contact', '/es/privacy', '/eu/projects/cv', '/sitemap']) {
+      expect(covered(page), page).toBe(true);
     }
   });
 });

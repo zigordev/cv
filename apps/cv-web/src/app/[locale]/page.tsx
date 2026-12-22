@@ -10,13 +10,15 @@ import {
   Timeline,
   TimelineItem,
 } from '@zigordev/ui';
-import { getLocale } from 'next-intl/server';
+import type { Metadata } from 'next';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { homeOf } from '../../i18n/locales.ts';
 import { Link } from '../../lib/link.ts';
 import { pdfName, pdfPathOf } from '../../print/file.ts';
 import { type Cv, readCv, readSearch } from './cv.ts';
 import { CvSearch } from './cv-search.client.tsx';
 import styles from './page.module.css';
+import { pageMetadata } from './page-metadata.ts';
 
 export function profileOf(cv: Cv) {
   return {
@@ -34,6 +36,16 @@ export function profileOf(cv: Cv) {
 
 export function jsonLdOf(data: unknown): string {
   return JSON.stringify(data).replaceAll('<', '\\u003c');
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('app');
+  return pageMetadata({
+    path: '/',
+    title: t('title'),
+    description: t('description'),
+    type: 'profile',
+  });
 }
 
 export default async function Home() {
