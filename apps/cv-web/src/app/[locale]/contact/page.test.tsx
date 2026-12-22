@@ -1,0 +1,61 @@
+import { NextIntlClientProvider } from 'next-intl';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { testLocale } from '../../../../test/locale.ts';
+import { asHtml, textsIn } from '../../../../test/texts.ts';
+import { locales } from '../../../i18n/locales.ts';
+import { messagesOf } from '../../../i18n/messages.ts';
+import ContactPage, { generateMetadata } from './page.tsx';
+
+async function contactPageIn(locale: (typeof locales)[number]): Promise<string> {
+  testLocale.current = locale;
+  return renderToStaticMarkup(
+    <NextIntlClientProvider locale={locale} messages={messagesOf(locale)} timeZone="UTC">
+      {await ContactPage()}
+    </NextIntlClientProvider>
+  );
+}
+
+describe('the contact page', () => {
+  it('names itself, then holds the form, its notice and the profiles, in every language', async () => {
+    for (const locale of locales) {
+      const t = textsIn(locale);
+      const html = await contactPageIn(locale);
+
+      expect(html).toContain(
+        `<h1 class="ds-page-header__title">${asHtml(t('cv.contact.title'))}</h1>`
+      );
+      expect(html).toContain(asHtml(t('cv.contact.text')));
+      expect(html).toMatch(/<form [^>]*novalidate=""/i);
+      expect(html).toContain(asHtml(t('contact.send')));
+      expect(html).toContain(asHtml(t('contact.notice')));
+      expect(html).toContain(asHtml(t('contact.object')));
+      expect(html).toContain(
+        `href="${locale === 'en' ? '' : `/${locale}`}/privacy">${asHtml(t('contact.privacy'))}</a>`
+      );
+      expect(html).toContain(`<h2 id="elsewhere">${asHtml(t('contact.elsewhere'))}</h2>`);
+      expect(html).toContain('<h3><a href="https://github.com/zigordev">GitHub</a></h3>');
+      expect(html).toContain('github.com/zigordev</div>');
+      expect(await generateMetadata()).toEqual({
+        title: t('contact.metaTitle'),
+        description: t('contact.metaDescription'),
+      });
+    }
+  });
+
+  it('asks for the name, the address and the message, and hides the trap from people', async () => {
+    const t = textsIn('en');
+    const html = await contactPageIn('en');
+
+    expect(html).toMatch(/<input [^>]*autocomplete="name"/i);
+    expect(html).toMatch(/<input [^>]*type="email"/);
+    expect(html).toContain(asHtml(t('contact.emailHint')));
+    expect(html).toMatch(/<textarea [^>]*rows="6"/);
+    expect(html).toMatch(
+      new RegExp(
+        `<div class="[^"]+" aria-hidden="true"><label>${asHtml(t('contact.website'))}<input type="text" tabindex="-1" autoComplete="off" name="website"`,
+        'i'
+      )
+    );
+  });
+});

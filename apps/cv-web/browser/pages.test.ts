@@ -41,6 +41,8 @@ interface Visit {
 
 const visits: readonly Visit[] = [
   { path: '/', status: 200 },
+  { path: '/contact', status: 200 },
+  { path: '/privacy', status: 200 },
   { path: '/no-such-page', status: 404 },
 ];
 

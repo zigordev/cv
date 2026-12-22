@@ -50,6 +50,7 @@ export interface Cv {
   readonly name: string;
   readonly jobTitle: string;
   readonly download: string;
+  readonly send: string;
   readonly nav: {
     readonly label: string;
     readonly experience: string;
@@ -134,6 +135,7 @@ export function cvOf(t: CvTranslator): Cv {
     name: t('name'),
     jobTitle: 'Product engineer',
     download: t('download'),
+    send: t('send'),
     nav: {
       label: t('nav.label'),
       experience: t('nav.experience'),

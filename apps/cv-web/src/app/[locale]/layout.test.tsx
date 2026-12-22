@@ -46,8 +46,9 @@ describe('the root layout', () => {
       `<a class="ds-skip-link" href="#main">${asHtml(t('app.skipToContent'))}</a>`
     );
     expect(html).toMatch(
-      /<main id="main" tabindex="-1" class="ds-app-shell__main"><div class="[^"]+">page<\/div><\/main>/
+      /<main id="main" tabindex="-1" class="ds-app-shell__main"><div class="[^"]+">page<footer class="[^"]+"><a href="\/privacy">[^<]+<\/a><\/footer><\/div><\/main>/
     );
+    expect(html).toContain(`<a href="/privacy">${asHtml(t('app.privacy'))}</a></footer>`);
     expect(html).not.toContain('aria-keyshortcuts');
     expect(html).not.toContain('role="dialog"');
     expect(await generateMetadata()).toEqual({
@@ -115,7 +116,7 @@ describe('the root layout', () => {
     vi.stubEnv('RUM_URL', '/rum');
     vi.stubEnv('OTEL_RESOURCE_ATTRIBUTES', 'deployment.environment.name=local');
     expect(await layout('page')).toMatch(
-      /<main id="main" tabindex="-1" class="ds-app-shell__main"><div class="[^"]+">page<\/div><\/main>/
+      /<main id="main" tabindex="-1" class="ds-app-shell__main"><div class="[^"]+">page<footer class="[^"]+"><a href="\/privacy">[^<]+<\/a><\/footer><\/div><\/main>/
     );
   });
 
@@ -133,6 +134,9 @@ describe('the root layout', () => {
       expect(html).toContain(`>${asHtml(t('app.skipToContent'))}</a>`);
       expect(html).toMatch(new RegExp(`href="/${locale}"><span `));
       expect(html).toContain(`<a href="/${locale}#projects" class="ds-header-nav__link">`);
+      expect(html).toContain(
+        `<a href="/${locale}/privacy">${asHtml(t('app.privacy'))}</a></footer>`
+      );
       expect(html).toContain(`>${asHtml(t('search.button'))}</span></button>`);
       expect(await generateMetadata()).toEqual({
         title: t('app.title'),

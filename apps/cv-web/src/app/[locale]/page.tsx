@@ -12,6 +12,7 @@ import {
 } from '@zigordev/ui';
 import { getLocale } from 'next-intl/server';
 import { homeOf } from '../../i18n/locales.ts';
+import { Link } from '../../lib/link.ts';
 import { pdfName, pdfPathOf } from '../../print/file.ts';
 import { type Cv, readCv, readSearch } from './cv.ts';
 import { CvSearch } from './cv-search.client.tsx';
@@ -56,9 +57,19 @@ export default async function Home() {
         description={cv.hero.lede}
         search={<CvSearch {...search} />}
         actions={
-          <LinkButton href={pdf} download={pdfName} startIcon={<Icon name="download" />}>
-            {cv.download}
-          </LinkButton>
+          <>
+            <LinkButton href={pdf} download={pdfName} startIcon={<Icon name="download" />}>
+              {cv.download}
+            </LinkButton>
+            <LinkButton
+              render={<Link href="/contact" />}
+              variant="outline"
+              tone="neutral"
+              startIcon={<Icon name="mail" />}
+            >
+              {cv.send}
+            </LinkButton>
+          </>
         }
       />
       <PageSection id="experience" className={styles.section} title={cv.experience.title}>
@@ -160,6 +171,9 @@ export default async function Home() {
       <PageSection id="contact" className={styles.section} title={cv.contact.title}>
         <p className={styles.intro}>{cv.contact.text}</p>
         <div className={styles.actions}>
+          <LinkButton render={<Link href="/contact" />} startIcon={<Icon name="mail" />}>
+            {cv.send}
+          </LinkButton>
           <LinkButton
             href={pdf}
             download={pdfName}

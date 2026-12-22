@@ -1,8 +1,10 @@
+import { NextIntlClientProvider } from 'next-intl';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { testLocale } from '../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../test/texts.ts';
 import { locales } from '../../i18n/locales.ts';
+import { messagesOf } from '../../i18n/messages.ts';
 import { pdfPathOf } from '../../print/file.ts';
 import { readCv } from './cv.ts';
 import Home, { jsonLdOf, profileOf } from './page.tsx';
@@ -12,10 +14,19 @@ vi.mock('next/navigation', async (importOriginal) => ({
   useRouter: () => ({}),
 }));
 
+async function home(): Promise<string> {
+  const locale = testLocale.current;
+  return renderToStaticMarkup(
+    <NextIntlClientProvider locale={locale} messages={messagesOf(locale)} timeZone="UTC">
+      {await Home()}
+    </NextIntlClientProvider>
+  );
+}
+
 describe('the home page', () => {
   it('opens with the hero and its search, then every part of the CV with an address to jump to', async () => {
     const t = textsIn('en');
-    const html = renderToStaticMarkup(await Home());
+    const html = await home();
     expect(html).toContain(`<p class="ds-hero__label">${asHtml(t('cv.hero.label'))}</p>`);
     expect(html).toContain(`<h1 class="ds-hero__title">${asHtml(t('cv.hero.title'))}</h1>`);
     expect(html).toContain(asHtml(t('cv.hero.lede')));
@@ -42,7 +53,7 @@ describe('the home page', () => {
 
   it('ends with Contact, its text and the profiles', async () => {
     const t = textsIn('en');
-    const html = renderToStaticMarkup(await Home());
+    const html = await home();
     const contact = html.slice(html.indexOf('id="contact"'));
     expect(contact).toContain(`>${asHtml(t('cv.contact.title'))}</h2>`);
     expect(contact).toContain(asHtml(t('cv.contact.text')));
@@ -58,7 +69,7 @@ describe('the home page', () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const label = asHtml(textsIn(locale)('cv.download'));
-      const html = renderToStaticMarkup(await Home());
+      const html = await home();
       const link = `<a href="${pdfPathOf(locale)}" download="zigor-lopez-cv.pdf" class="ds-button"`;
       const solid = html.indexOf(
         `<div class="ds-hero__actions">${link} data-variant="solid" data-tone="accent"`
@@ -73,11 +84,33 @@ describe('the home page', () => {
     }
   });
 
+  it('offers to send a message: quiet in the hero after the PDF, solid in Contact before it', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const label = asHtml(textsIn(locale)('cv.send'));
+      const contact = locale === 'en' ? '/contact' : `/${locale}/contact`;
+      const html = await home();
+      const quiet = html.indexOf(
+        `<a class="ds-button" data-variant="outline" data-tone="neutral" data-size="md" href="${contact}">`
+      );
+      const solid = html.indexOf(
+        `<a class="ds-button" data-variant="solid" data-tone="accent" data-size="md" href="${contact}">`
+      );
+      expect(quiet).toBeGreaterThan(html.indexOf('<div class="ds-hero__actions">'));
+      expect(quiet).toBeGreaterThan(html.indexOf(`href="${pdfPathOf(locale)}"`));
+      expect(quiet).toBeLessThan(html.indexOf('id="experience"'));
+      expect(solid).toBeGreaterThan(html.indexOf('id="contact"'));
+      expect(solid).toBeLessThan(html.lastIndexOf(`href="${pdfPathOf(locale)}"`));
+      expect(html.split('lucide-mail').length - 1).toBe(2);
+      expect(html.split(`${label}</a>`).length - 1).toBe(2);
+    }
+  });
+
   it('says it all in Spanish and in Basque', async () => {
     for (const locale of ['es', 'eu'] as const) {
       testLocale.current = locale;
       const t = textsIn(locale);
-      const html = renderToStaticMarkup(await Home());
+      const html = await home();
       expect(html).toContain(asHtml(t('cv.hero.title')));
       expect(html).toContain(asHtml(t('cv.experience.wise.point1')));
       expect(html).toContain(asHtml(t('cv.skills.backend.note')));
@@ -89,7 +122,7 @@ describe('the profile markup', () => {
   it('names the person, the work and the profiles, with no contact detail and no photo', async () => {
     const t = textsIn('en');
     const cv = await readCv();
-    const html = renderToStaticMarkup(await Home());
+    const html = await home();
     const markup = html.match(/^<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
     expect(JSON.parse(markup ?? 'null')).toEqual({
       '@context': 'https://schema.org',
