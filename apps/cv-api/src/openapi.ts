@@ -10,6 +10,7 @@ export async function renderOpenapi(): Promise<string> {
   const config = readConfig({
     OTEL_SERVICE_NAME: 'cv-api',
     DATABASE_URL: 'postgresql://openapi@127.0.0.1:1/openapi',
+    CONTACT_INBOX: 'openapi@example.com',
   });
   const app = await buildApp({
     config,

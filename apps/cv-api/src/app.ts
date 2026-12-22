@@ -3,6 +3,7 @@ import { startEvents } from '@zigordev/events';
 import { startFlags } from '@zigordev/flags';
 import type { Logger } from '@zigordev/otel';
 import { type Config, kafkaOf } from './config.ts';
+import { contactMessages } from './features/contact-messages/routes.ts';
 import {
   type NotificationTopics,
   notificationOutcomes,
@@ -36,9 +37,9 @@ export async function buildApp(options: AppOptions) {
   const flags = await startFlags({ app: service, file: config.FLAGS_FILE });
   addHealthComponent(app, flags.health);
   app.addHook('onClose', () => flags.stop());
+  const topics = options.notifications?.topics ?? notificationTopicsOf(service);
   const kafka = kafkaOf(config);
   if (kafka !== undefined) {
-    const topics = options.notifications?.topics ?? notificationTopicsOf(service);
     const relayInterval = options.notifications?.relayInterval;
     const events = startEvents({
       connection: kafka,
@@ -51,6 +52,13 @@ export async function buildApp(options: AppOptions) {
     addHealthComponent(app, events.topics);
     app.addHook('onClose', () => events.stop());
   }
+  await app.register(contactMessages, {
+    prefix: '/api/v1/contact-messages',
+    db,
+    service,
+    requestsTopic: topics.requests,
+    inbox: config.CONTACT_INBOX,
+  });
   await app.ready();
   return app;
 }

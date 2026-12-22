@@ -24,6 +24,7 @@ catalog:
   "@zigordev/api": 1.100.3
   "@zigordev/config": 1.100.3
   "@zigordev/dev": 1.100.3
+  "@zigordev/email": 1.100.3
   "@zigordev/events": 1.100.3
   "@zigordev/flags": 1.100.3
   "@zigordev/notifications-events": 1.6.0
@@ -44,6 +45,7 @@ catalog:
   playwright: 1.66.1
   react: 19.3.1
   react-dom: 19.3.1
+  react-email: 6.11.21
   sharp: 0.35.6
   typescript: 7.1.2
   vitest: 5.1.2

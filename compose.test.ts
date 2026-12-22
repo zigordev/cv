@@ -404,6 +404,12 @@ describe('cv-api and the broker', () => {
     expect(development.KAFKA_PASSWORD).toBe('local-only-cv-api');
     expect(production.services[api]?.environment?.KAFKA_PASSWORD).toBe('');
   });
+
+  it("sends the contact form's messages to a made-up inbox on the laptop, and to the owner's in production", () => {
+    expect(laptop.services[api]?.environment?.CONTACT_INBOX).toBe('contact@example.com');
+    expect(development.CONTACT_INBOX).toBe('contact@example.com');
+    expect(production.services[api]?.environment?.CONTACT_INBOX).toBe('');
+  });
 });
 
 describe('cv-web and browser monitoring', () => {
@@ -419,6 +425,7 @@ describe('the secrets of production', () => {
     const example = parseEnv(readFileSync(`${folder}.env.production.example`, 'utf8'));
 
     expect(Object.keys(example).sort()).toEqual([
+      'CONTACT_INBOX',
       'CV_API_DATABASE_PASSWORD',
       'KAFKA_PASSWORD',
       'POSTGRES_PASSWORD',

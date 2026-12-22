@@ -29,13 +29,14 @@ The photo comes from the server, at `/photo`. The deploy copies the owner's file
 
 ## The API
 
-The API has no route of its own yet. At `/api/v1/docs` it shows its OpenAPI pages, which list none. Any other address under `/api` answers 404, as a problem in the platform's format: `type`, `title`, `status`, `detail`, `instance`, and a stable `code` with its `params`. The contact form brings its first route.
+The API has one route, `POST /api/v1/contact-messages`, which the contact page will call. It takes a name, an email address, a message and the page's language, answers 202 at once, and emails the message to the owner, with the visitor's address as the one the owner's answer goes to. A field that breaks its rule answers 400, which names each one. A visitor may send five messages an hour, and the sixth answers 429, with `Retry-After` saying when to try again. At `/api/v1/docs` the OpenAPI pages describe the route. Any other address under `/api` answers 404, as a problem in the platform's format: `type`, `title`, `status`, `detail`, `instance`, and a stable `code` with its `params`.
 
 ## Critical paths
 
-The home page in its three languages, its search, the PDF and the health route are the critical paths.
+The home page in its three languages, its search, the PDF, the contact form's route and the health route are the critical paths.
 
 - The API's start, health route and stop are tested on a real PostgreSQL, and as a process of its own.
+- The contact form's route is tested on a real PostgreSQL: the email it saves for the notifications service, the hidden field, every field's rule, the limit of five an hour, and logs that never hold a visitor's words.
 - The web app's routes are tested on their own and as the built server.
 - The browser tests click through the language selector, the search and the bottom bar in Chromium, as a person would. Then the page check opens every page in English, Spanish and Basque, in light and in dark, with axe and the content security policy, and draws the top bar at every width from 320 to 1440 px in each language, failing on any overlap.
 - The PDF keeps its rules in every language: every build of the image prints it with Alpine's Chromium and reads it back with pdf.js, and a broken rule fails the build. The page check prints it again, serves it, reads it back, and downloads it with the hero's button.

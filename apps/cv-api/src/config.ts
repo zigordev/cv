@@ -45,6 +45,7 @@ const schema = z
   .object({
     ...service,
     ...kafka,
+    CONTACT_INBOX: z.email().max(254),
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
     HOST: z.string().min(1).default('0.0.0.0'),
     FLAGS_FILE: flagsSettings.FLAGS_FILE.default(
