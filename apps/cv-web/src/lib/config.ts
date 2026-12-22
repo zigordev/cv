@@ -7,6 +7,7 @@ const schema = z.object({
   OTEL_SERVICE_VERSION: z.string().min(1).optional(),
   APP_URL: z.url({ protocol: /^https?$/ }),
   API_URL: z.url(),
+  PHOTO_FILE: z.string().min(1).optional(),
   RUM_URL: z
     .string()
     .regex(/^\/(?!\/)/, "must be a path on the app's own address, such as /rum")

@@ -73,37 +73,60 @@ afterAll(async () => {
   await browser?.close();
 });
 
+const eu = textsIn('eu');
+
+function startingWith(text: string): RegExp {
+  return new RegExp(`^${text.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+}
+
+async function chooseLanguage(
+  page: Page,
+  t: typeof en,
+  current: string,
+  next: string,
+  path: string
+): Promise<void> {
+  await page.getByRole('button', { name: `${t('language.label')} ${current}` }).click();
+  const menu = page.getByRole('menu', { name: t('language.label') });
+  await menu.waitFor();
+  await menu.getByRole('menuitem', { name: next }).click();
+  await page.waitForURL(new URL(path, site).href);
+  await page.reload();
+}
+
 describe('the journey', () => {
-  it('opens the start page, turns it Spanish, and each page keeps within the speed budget', async () => {
-    const context = await (browser as Browser).newContext({ locale: 'en' });
+  it('opens the CV, finds a word and jumps to it, turns the page Spanish and Basque, within the speed budget', async () => {
+    const context = await (browser as Browser).newContext({
+      locale: 'en',
+      viewport: { width: 1280, height: 800 },
+    });
     await context.addInitScript(watchSpeed);
     const page = await context.newPage();
     const speeds: Record<string, Speed> = {};
     try {
       await page.goto(new URL('/', site).href);
-      await page.getByRole('heading', { level: 1, name: en('home.title') }).waitFor();
+      await page.getByRole('heading', { level: 1, name: en('cv.hero.title') }).waitFor();
+      await page.getByRole('combobox', { name: en('search.label') }).click();
+      await page.keyboard.type('kafka');
       await page
-        .getByRole('button', { name: `${en('language.label')} ${en('language.en')}` })
+        .getByRole('option', { name: startingWith(en('cv.projects.notifications.title')) })
         .click();
-      const menu = page.getByRole('menu', { name: en('language.label') });
-      await menu.waitFor();
+      await page.waitForURL(new URL('/#projects-notifications', site).href);
+      await page.waitForFunction(() => document.activeElement?.id === 'projects-notifications');
       speeds['/'] = await speedOf(page);
-
-      await menu.getByRole('menuitem', { name: en('language.es') }).click();
-      await page.waitForURL(new URL('/es', site).href);
-      await page.reload();
-      await page
-        .getByRole('button', { name: `${es('language.label')} ${es('language.es')}` })
-        .waitFor();
-      await page.getByText(es('home.soon')).waitFor();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await chooseLanguage(page, en, en('language.en'), en('language.es'), '/es');
+      await page.getByRole('heading', { level: 1, name: es('cv.hero.title') }).waitFor();
       speeds['/es'] = await speedOf(page);
+      await chooseLanguage(page, es, es('language.es'), es('language.eu'), '/eu');
+      await page.getByRole('heading', { level: 1, name: eu('cv.hero.title') }).waitFor();
+      speeds['/eu'] = await speedOf(page);
     } catch (error) {
       process.stdout.write(`${page.url()} showed:\n${await page.locator('body').ariaSnapshot()}\n`);
       throw error;
     } finally {
       await context.close();
     }
-
     for (const [path, speed] of Object.entries(speeds)) {
       process.stdout.write(
         `${path}: LCP ${Math.round(speed.lcp)} ms, CLS ${speed.cls.toFixed(3)}, INP ${Math.round(speed.inp)} ms\n`
@@ -112,6 +135,6 @@ describe('the journey', () => {
       expect.soft(speed.cls, `CLS of ${path}`).toBeLessThanOrEqual(budget.cls);
       expect.soft(speed.inp, `INP of ${path} in ms`).toBeLessThanOrEqual(budget.inp);
     }
-    expect(Object.keys(speeds)).toEqual(['/', '/es']);
+    expect(Object.keys(speeds)).toEqual(['/', '/es', '/eu']);
   });
 });

@@ -70,6 +70,7 @@ describe('the proxy', () => {
       [
         '<http://cv.localhost/page>; rel="alternate"; hreflang="en"',
         '<http://cv.localhost/es/page>; rel="alternate"; hreflang="es"',
+        '<http://cv.localhost/eu/page>; rel="alternate"; hreflang="eu"',
         '<http://cv.localhost/page>; rel="alternate"; hreflang="x-default"',
       ].join(', ')
     );
@@ -79,7 +80,7 @@ describe('the proxy', () => {
     expect(config.matcher[0]).not.toHaveProperty('missing');
   });
 
-  it('leaves out the API, the static files, the logo and the health route', () => {
+  it('leaves out the API, the static files, the logo, the photo and the health route', () => {
     const source = config.matcher[0]?.source ?? '';
     const covered = (path: string) => new RegExp(`^${source}$`).test(path);
 
@@ -89,6 +90,8 @@ describe('the proxy', () => {
     expect(covered('/api/v1/anything')).toBe(false);
     expect(covered('/_next/static/chunks/a.js')).toBe(false);
     expect(covered('/health')).toBe(false);
+    expect(covered('/photo')).toBe(false);
+    expect(covered('/photographs')).toBe(true);
     for (const logo of [
       '/favicon.ico',
       '/icon.svg',

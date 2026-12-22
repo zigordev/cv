@@ -1,19 +1,20 @@
-.logo {
-  flex: none;
-}
-
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ds-space-6);
   inline-size: 100%;
-  max-inline-size: var(--ds-size-container-sm);
+  max-inline-size: var(--ds-size-container-lg);
   margin-inline: auto;
-  padding-block: var(--ds-space-8);
   padding-inline: var(--ds-space-4);
 }
 
-.page p {
+.narrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  max-inline-size: var(--ds-size-container-sm);
+  margin-inline: auto;
+  padding-block: var(--ds-space-8);
+}
+
+.narrow p {
   margin: 0;
 }
 
@@ -22,4 +23,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ds-space-2);
+}
+
+@media (width >= 37.5rem) {
+  .page {
+    padding-inline: var(--ds-space-10);
+  }
 }

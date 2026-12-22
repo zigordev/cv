@@ -1,10 +1,11 @@
 import en from '../../messages/en.json' with { type: 'json' };
 import es from '../../messages/es.json' with { type: 'json' };
+import eu from '../../messages/eu.json' with { type: 'json' };
 import type { Locale } from './locales.ts';
 
 export type Messages = typeof en;
 
-const byLocale = { en, es } satisfies Record<Locale, Messages>;
+const byLocale = { en, es, eu } satisfies Record<Locale, Messages>;
 
 export function messagesOf(locale: Locale): Messages {
   return byLocale[locale];

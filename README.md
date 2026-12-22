@@ -1,6 +1,6 @@
 # cv
 
-The CV on the zigordev platform: an API with its own PostgreSQL and a web app, with no phone app. It was made on 2026-12-22 as a copy of toolkit's product template at v1.98.0, and its next pull request took out the template's sample, as [record 0002](docs/adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. So for now the web app shows one start page in English and Spanish, and the API answers only its health route. The CV's own pages arrive step by step, and it is not deployed yet.
+The CV on the zigordev platform: an API with its own PostgreSQL and a web app, with no phone app. It was made on 2026-12-22 as a copy of toolkit's product template at v1.98.0, and its next pull request took out the template's sample, as [record 0002](docs/adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. So the web app shows the CV on one home page in English, Spanish and Basque, and the API answers only its health route. The case studies, the contact form and the PDF arrive step by step, and the CV is not deployed yet.
 
 ## What it is
 
@@ -9,7 +9,7 @@ A product on the platform is an API and a web app that is one of its clients. Th
 | Path                       | What it holds                                                                                                                                                                                                                                            |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `apps/cv-api`              | The API: a Fastify service on `@zigordev/api`, with no route of its own yet, that reads its emails' outcomes from the notifications service over Kafka. Its flags in `flags.json`, its migrations in `drizzle/`, its `openapi.json` and its `Dockerfile` |
-| `apps/cv-web`              | The web app: a Next.js app with the start page, its texts in `messages/en.json` and `messages/es.json`, its inlang project in `project.inlang/`, and the `Dockerfile` of it                                                                              |
+| `apps/cv-web`              | The web app: a Next.js app with the CV's home page, its texts in `messages/en.json`, `messages/es.json` and `messages/eu.json`, its inlang project in `project.inlang/`, and the `Dockerfile` of it                                                      |
 | `compose.yaml`             | The whole product as it runs everywhere: both apps, the API's migrate job and the product's PostgreSQL, each with its limits and health check                                                                                                            |
 | `compose.local.yaml`       | What differs on the laptop: the images are built here, and the address is `cv.localhost`                                                                                                                                                                 |
 | `compose.production.yaml`  | What differs in production: the address, and that the deploy runs the migrate job itself                                                                                                                                                                 |
@@ -33,7 +33,7 @@ It is the owner's CV on the web, as a product of the platform: its pages, a PDF 
 | Fastify 5                        | Serves the API's routes                                                                                                                     |
 | Next.js 16                       | Builds the web app, and renders its page on the server at each request                                                                      |
 | React 19                         | The web app's pages                                                                                                                         |
-| next-intl                        | Picks each request's language, and gives each page its texts in English or Spanish                                                          |
+| next-intl                        | Picks each request's language, and gives each page its texts in English, Spanish or Basque                                                  |
 | `@zigordev/ui`                   | Every part of the pages, from the design system, in light and in dark                                                                       |
 | Playwright and axe               | Open every page in Chromium and check it for accessibility and for its content security policy, and walk the journey against the containers |
 | `@zigordev/rum`                  | Browser monitoring with Grafana Faro, once `RUM_URL` is set                                                                                 |
@@ -66,7 +66,8 @@ The script has two halves. `zigordev-stack up` starts the shared services and wa
 
 | Address                           | Answers                                                                               |
 | --------------------------------- | ------------------------------------------------------------------------------------- |
-| `http://cv.localhost`             | The start page                                                                        |
+| `http://cv.localhost`             | The CV's home page                                                                    |
+| `http://cv.localhost/photo`       | The photo beside the name: on the laptop, a neutral stand-in                          |
 | `http://cv.localhost/api/v1/docs` | The API's OpenAPI pages, at the same address as the page. They list no route yet      |
 | `http://cv.localhost/health`      | The web app's health: `ok` while the API is up, and `degraded` while it is down       |
 | `http://grafana.localhost`        | Grafana. The dashboard named App, in the folder zigordev, lists `cv-api` and `cv-web` |
@@ -119,22 +120,23 @@ The API's dev process sends to the agent's port on this Mac, `127.0.0.1:4318`. T
 
 ## The settings
 
-| Variable                                            | Read by          | What it holds                                                                        | When it is not set                              |
-| --------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| `OTEL_SERVICE_NAME`                                 | Both             | The app's one name                                                                   | The app does not start                          |
-| `OTEL_SERVICE_VERSION`                              | Both             | The version that runs, shown in its logs, traces and metrics                         | It is left out                                  |
-| `LOG_LEVEL`                                         | Both             | `debug`, `info`, `warn` or `error`                                                   | `info`                                          |
-| `PORT`                                              | Both             | The port the app listens on                                                          | 3000                                            |
-| `HOST`                                              | The API          | The address it listens on                                                            | `0.0.0.0`, every one                            |
-| `DATABASE_URL`                                      | The API, the job | The address of the app's database, as its own role                                   | The app does not start                          |
-| `FLAGS_FILE`                                        | The API          | The path of its flags file                                                           | Its own `flags.json`, beside its `package.json` |
-| `KAFKA_BROKERS`, `KAFKA_USERNAME`, `KAFKA_PASSWORD` | The API          | The broker as `host:port`, and the API's Kafka user and password. All three, or none | Kafka is off: no relay and no consumer          |
-| `DATABASE_ADMIN_URL`                                | The job          | The superuser's address, to make the app's role and database                         | The job only migrates                           |
-| `API_URL`                                           | The web          | Where the web app's server reaches the API, for its health route                     | The app does not start                          |
-| `APP_URL`                                           | The web          | The address people open the web app at, such as `http://cv.localhost`                | The app does not start                          |
-| `RUM_URL`                                           | The web          | The path on the product's own address where browser monitoring sends, such as `/rum` | Browser monitoring is off                       |
-| `OTEL_EXPORTER_OTLP_ENDPOINT`                       | OpenTelemetry    | Where the telemetry goes. The compose file names the agent                           | `http://localhost:4318`                         |
-| `OTEL_RESOURCE_ATTRIBUTES`                          | OpenTelemetry    | The environment the app runs in, as `local` or `production`                          | It is left out                                  |
+| Variable                                            | Read by          | What it holds                                                                              | When it is not set                              |
+| --------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `OTEL_SERVICE_NAME`                                 | Both             | The app's one name                                                                         | The app does not start                          |
+| `OTEL_SERVICE_VERSION`                              | Both             | The version that runs, shown in its logs, traces and metrics                               | It is left out                                  |
+| `LOG_LEVEL`                                         | Both             | `debug`, `info`, `warn` or `error`                                                         | `info`                                          |
+| `PORT`                                              | Both             | The port the app listens on                                                                | 3000                                            |
+| `HOST`                                              | The API          | The address it listens on                                                                  | `0.0.0.0`, every one                            |
+| `DATABASE_URL`                                      | The API, the job | The address of the app's database, as its own role                                         | The app does not start                          |
+| `FLAGS_FILE`                                        | The API          | The path of its flags file                                                                 | Its own `flags.json`, beside its `package.json` |
+| `KAFKA_BROKERS`, `KAFKA_USERNAME`, `KAFKA_PASSWORD` | The API          | The broker as `host:port`, and the API's Kafka user and password. All three, or none       | Kafka is off: no relay and no consumer          |
+| `DATABASE_ADMIN_URL`                                | The job          | The superuser's address, to make the app's role and database                               | The job only migrates                           |
+| `API_URL`                                           | The web          | Where the web app's server reaches the API, for its health route                           | The app does not start                          |
+| `APP_URL`                                           | The web          | The address people open the web app at, such as `http://cv.localhost`                      | The app does not start                          |
+| `RUM_URL`                                           | The web          | The path on the product's own address where browser monitoring sends, such as `/rum`       | Browser monitoring is off                       |
+| `PHOTO_FILE`                                        | The web          | The path of the owner's photo on the server, a 192 × 192 WebP that the deploy copies there | A neutral stand-in shows                        |
+| `OTEL_EXPORTER_OTLP_ENDPOINT`                       | OpenTelemetry    | Where the telemetry goes. The compose file names the agent                                 | `http://localhost:4318`                         |
+| `OTEL_RESOURCE_ATTRIBUTES`                          | OpenTelemetry    | The environment the app runs in, as `local` or `production`                                | It is left out                                  |
 
 The compose files set every one of them that a container needs. An app reads nothing but environment variables.
 
@@ -207,19 +209,19 @@ None of the three exists for `cv-api` yet, on the laptop or in production. Until
 
 `src/plugins/notifications.test.ts` checks the consumer: the topic and the group it reads, and the log line of each outcome. `src/plugins/emails.test.ts` checks the request's id and the recipient. `src/plugins/notifications.db.test.ts` runs the path on a real PostgreSQL and a real Kafka, which the API tests' global setup starts, on topics of its own: the API names `kafka` and `topics` up on `/health`, and an `email.sent` saved in the outbox reaches the consumer's log within seconds.
 
-## The texts in English and Spanish
+## The texts in English, Spanish and Basque
 
-Every text of the web app exists in English and in Spanish, in `apps/cv-web/messages/en.json` and `messages/es.json`, under the same names. [Web apps](https://github.com/zigordev/toolkit/blob/main/docs/handbook/web-apps.md) explains the whole of it: how a page reads its texts, how a request picks its language, and the check.
+Every text of the web app exists in English, in Spanish and in Basque, in `apps/cv-web/messages/en.json`, `messages/es.json` and `messages/eu.json`, under the same names. The Basque texts are a first draft, which the owner corrects in Fink before the CV goes live, as [record 0003](docs/adr/0003-the-cv-speaks-basque-too.md) says. [Web apps](https://github.com/zigordev/toolkit/blob/main/docs/handbook/web-apps.md) explains the whole of it: how a page reads its texts, how a request picks its language, and the check.
 
-- **The language:** the address says it, as [record 0089](https://github.com/zigordev/toolkit/blob/main/docs/adr/0089-every-web-app-puts-its-language-in-the-address.md) decides. English has no prefix, `/`, and Spanish starts with `/es`. The language selector in the top bar of every page links to the same page in each language. Nothing follows the browser's language, and no cookie keeps it.
-- **The texts in a page:** `getTranslations('home')` in a server component, `useTranslations('failure')` in a component that runs in the browser. The names are typed from `en.json`, so `pnpm check` fails on a page that asks for a name with no text.
+- **The language:** the address says it, as [record 0089](https://github.com/zigordev/toolkit/blob/main/docs/adr/0089-every-web-app-puts-its-language-in-the-address.md) decides. English has no prefix, `/`, Spanish starts with `/es` and Basque with `/eu`. The language selector in the top bar of every page links to the same page in each language. Nothing follows the browser's language, and no cookie keeps it.
+- **The texts in a page:** `getTranslations('cv')` in a server component, `useTranslations('failure')` in a component that runs in the browser. The names are typed from `en.json`, so `pnpm check` fails on a page that asks for a name with no text. The CV's own texts sit under `cv`, and `apps/cv-web/src/app/[locale]/cv.ts` reads each one by its full name, so `inlang check` sees every one in use. A list of skills is one text, its items split at commas.
 - **The check:** `pnpm exec zigordev check texts` runs `inlang check` on `apps/cv-web/project.inlang`, and fails on a text missing or empty in one language, short of a variable, or used by no code.
 
 ## The logo
 
 The CV shows a logo made from one shape, as [Logos](https://github.com/zigordev/toolkit/blob/main/docs/handbook/logos.md) says. For now `logo/mark.svg` still holds the template's sample, a rounded square with a round hole, drawn only for the template itself. The CV draws its own shape before it goes live, and the sample goes then.
 
-Run the command from this folder after a change to the shape or to the CV's colours in `@zigordev/tokens`, and commit what it writes:
+`logo/logo.json` names the product, `cv`, so the tile takes the colours of the CV's main button from `@zigordev/tokens`, the same ink that the page wears through `data-product="cv"` on its root. Run the command from this folder after a change to the shape or to the CV's colours in `@zigordev/tokens`, and commit what it writes:
 
 ```bash
 pnpm exec zigordev logo
@@ -227,19 +229,19 @@ pnpm exec zigordev logo
 
 It makes the five files of the web app again and records them in `logo/made.json`.
 
-- **The web app.** Next.js finds the tab icons, the home-screen icon and the shared-link picture in `src/app`, and names them in the head of every page. The top bar shows the tab icon before the product's name. A shared link's picture needs a full address, so the web app reads its own address from `APP_URL`, and does not start without it. The proxy leaves every logo file out, so none of them carries a content security policy. The image copies `public/`, where `logo/email.png` waits for the emails, which do not show it yet.
+- **The web app.** Next.js finds the tab icons, the home-screen icon and the shared-link picture in `src/app`, and names them in the head of every page. The top bar shows the owner's photo before the name instead, from `/photo`, which the proxy also leaves out. A shared link's picture needs a full address, so the web app reads its own address from `APP_URL`, and does not start without it. The proxy leaves every logo file out, so none of them carries a content security policy. The image copies `public/`, where `logo/email.png` waits for the emails, which do not show it yet.
 
 ## The pages and their security
 
 Every page wears the design system, `@zigordev/ui`, and follows the device's light or dark setting. The language layout, `src/app/[locale]/layout.tsx`, draws the design system's app shell: a skip link, a top bar with the logo, the product's name and the language selector, and one `<main>`. The CV has one page for now, so the shell has no main places. The top bar has no search, as [record 0079](https://github.com/zigordev/toolkit/blob/main/docs/adr/0079-the-template-has-no-command-palette.md) says. The language selector opens the app's languages, each named in its own language. [Web apps](https://github.com/zigordev/toolkit/blob/main/docs/handbook/web-apps.md) explains each part.
 
-`apps/cv-web/src/proxy.ts` gives every page a content security policy with a fresh nonce: only scripts and styles that carry it run, from the page's own address, and nothing may show the page in a frame. So every page is rendered per request. The app has its own 404 page and error page, in both languages, because those of Next.js set inline styles.
+`apps/cv-web/src/proxy.ts` gives every page a content security policy with a fresh nonce: only scripts and styles that carry it run, from the page's own address, and nothing may show the page in a frame. So every page is rendered per request. The app has its own 404 page and error page, in each language, because those of Next.js set inline styles.
 
-`pnpm test:browser`, from the root, runs the web app's browser tests and then its page check, in Chromium. The browser tests render the language selector and browser monitoring, click as a person would, and cover every module named `*.client.tsx`, which `pnpm check` leaves out of its coverage, against the same floor of 90%. The page check starts the web app from its build with a stand-in for the API, and opens every page: in English and Spanish, in light and in dark. It fails on any finding of axe, on anything the policy blocks and on any error in the browser. The pipeline's Browser job runs both on every pull request. Run `pnpm build` first.
+`pnpm test:browser`, from the root, runs the web app's browser tests and then its page check, in Chromium. The browser tests render the language selector, the search, the bottom bar and browser monitoring, click as a person would, and cover every module named `*.client.tsx`, which `pnpm check` leaves out of its coverage, against the same floor of 90%. The page check starts the web app from its build with a stand-in for the API, and opens every page: in English, Spanish and Basque, in light and in dark. It fails on any finding of axe, on anything the policy blocks and on any error in the browser. It also reads the photo and the profile markup, and draws the top bar at every width from 320 to 1440 px in each language, failing on any overlap. The pipeline's Browser job runs both on every pull request. Run `pnpm build` first.
 
-`pnpm test:journeys` runs the journey, `apps/cv-web/journeys/start.test.ts`, in Chromium, against the CV's own containers behind the ingress at `http://cv.localhost`, so start them first with `pnpm local:up`. It opens the start page, opens the language selector, turns the page Spanish and loads it again. It proves the wiring that every product keeps: the ingress, the web app in its container and the language in the address. It does not test each page, which the page check does. On the way it measures LCP, INP and CLS on each page it loads, prints them, and fails above the thresholds that web.dev calls good: 2.5 seconds, 200 milliseconds and 0.1. The CV's own journeys come with its pages, as [record 0076](https://github.com/zigordev/toolkit/blob/main/docs/adr/0076-the-template-tests-its-web-app-with-one-journey-and-a-speed-check.md) says. The pipeline's Journeys job runs it on every pull request. Chromium has to be installed once: `pnpm exec playwright install chromium`.
+`pnpm test:journeys` runs the journey, `apps/cv-web/journeys/start.test.ts`, in Chromium, against the CV's own containers behind the ingress at `http://cv.localhost`, so start them first with `pnpm local:up`. It opens the home page, searches a word and jumps to the part that holds it, then turns the page Spanish and then Basque through the language selector, loading each again. It proves the wiring that every product keeps: the ingress, the web app in its container and the language in the address. It does not test each page, which the page check does. On the way it measures LCP, INP and CLS on each page it loads, prints them, and fails above the thresholds that web.dev calls good: 2.5 seconds, 200 milliseconds and 0.1. The CV's own journeys come with its pages, as [record 0076](https://github.com/zigordev/toolkit/blob/main/docs/adr/0076-the-template-tests-its-web-app-with-one-journey-and-a-speed-check.md) says. The pipeline's Journeys job runs it on every pull request. Chromium has to be installed once: `pnpm exec playwright install chromium`.
 
-Browser monitoring starts on every page once `RUM_URL` names a path on the product's own address. The compose files set it to `/rum`, which platform's shared services route to Alloy's Faro receiver on every address, the laptop's from `@zigordev/stack` 1.11.0 on. [`@zigordev/rum`](https://github.com/zigordev/toolkit/blob/main/packages/rum/README.md) runs Grafana Faro and keeps every query, user and console line in the browser. The CV tracks no interaction of its own yet: `apps/cv-web/src/lib/interactions.ts` lists none.
+Browser monitoring starts on every page once `RUM_URL` names a path on the product's own address. The compose files set it to `/rum`, which platform's shared services route to Alloy's Faro receiver on every address, the laptop's from `@zigordev/stack` 1.11.0 on. [`@zigordev/rum`](https://github.com/zigordev/toolkit/blob/main/packages/rum/README.md) runs Grafana Faro and keeps every query, user and console line in the browser. The CV tracks one interaction of its own, listed in `apps/cv-web/src/lib/interactions.ts`: `search.result_chosen`, when a visitor picks a search result, with the kind of part it leads to as `kind`. It never sends the words typed.
 
 A test of the web app never writes out a text: it reads it from the messages with `textsIn` from `apps/cv-web/test/texts.ts`, so a translator who changes a text in Fink breaks no test.
 

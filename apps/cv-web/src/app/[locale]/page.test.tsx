@@ -1,24 +1,94 @@
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { testLocale } from '../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../test/texts.ts';
-import Home from './page.tsx';
+import { readCv } from './cv.ts';
+import Home, { jsonLdOf, profileOf } from './page.tsx';
+
+vi.mock('next/navigation', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
+  useRouter: () => ({}),
+}));
 
 describe('the home page', () => {
-  it('names the CV and says its pages are on the way', async () => {
+  it('opens with the hero and its search, then every part of the CV with an address to jump to', async () => {
+    const t = textsIn('en');
     const html = renderToStaticMarkup(await Home());
-
-    const en = textsIn('en');
-    expect(html).toContain(`<h1 class="ds-page-header__title">${asHtml(en('home.title'))}</h1>`);
-    expect(html).toContain(asHtml(en('home.soon')));
-    expect(html).not.toContain('<a ');
+    expect(html).toContain(`<p class="ds-hero__label">${asHtml(t('cv.hero.label'))}</p>`);
+    expect(html).toContain(`<h1 class="ds-hero__title">${asHtml(t('cv.hero.title'))}</h1>`);
+    expect(html).toContain(asHtml(t('cv.hero.lede')));
+    expect(html).toContain(`aria-label="${asHtml(t('search.label'))}"`);
+    expect(html).toContain(`placeholder="${asHtml(t('search.placeholder'))}"`);
+    for (const part of ['experience', 'projects', 'skills', 'more', 'education', 'languages']) {
+      expect(html).toContain(`id="${part}"`);
+    }
+    for (const entry of [
+      'experience-dehn',
+      'experience-dominion',
+      'projects-design-system',
+      'skills-front-end',
+      'education-computer-science',
+    ]) {
+      expect(html).toContain(`id="${entry}" tabindex="-1"`);
+    }
+    expect(html).toContain(asHtml(t('cv.experience.dehn.point3')));
+    expect(html).toContain(asHtml(t('cv.projects.cv.description')));
+    expect(html).toContain('Fastify · Kafka · PostgreSQL · pg-boss');
+    expect(html).toContain(asHtml(t('cv.languages.basque.level')));
+    expect(html).not.toContain('/photo');
   });
 
-  it('says it in Spanish when Spanish is chosen', async () => {
-    testLocale.current = 'es';
-
+  it('ends with Contact, its text and the profiles', async () => {
+    const t = textsIn('en');
     const html = renderToStaticMarkup(await Home());
+    const contact = html.slice(html.indexOf('id="contact"'));
+    expect(contact).toContain(`>${asHtml(t('cv.contact.title'))}</h2>`);
+    expect(contact).toContain(asHtml(t('cv.contact.text')));
+    expect(contact).toMatch(/<a [^>]*href="https:\/\/github.com\/zigordev"[^>]*>GitHub/);
+    expect(contact).toMatch(
+      /GitHub<span class="ds-button__icon" aria-hidden="true"><svg [^>]*class="lucide lucide-arrow-up-right /
+    );
+    expect(contact).not.toContain('>arrow-up-right<');
+    expect(contact).toMatch(/<\/section>$/);
+  });
 
-    expect(html).toContain(asHtml(textsIn('es')('home.soon')));
+  it('says it all in Spanish and in Basque', async () => {
+    for (const locale of ['es', 'eu'] as const) {
+      testLocale.current = locale;
+      const t = textsIn(locale);
+      const html = renderToStaticMarkup(await Home());
+      expect(html).toContain(asHtml(t('cv.hero.title')));
+      expect(html).toContain(asHtml(t('cv.experience.wise.point1')));
+      expect(html).toContain(asHtml(t('cv.skills.backend.note')));
+    }
+  });
+});
+
+describe('the profile markup', () => {
+  it('names the person, the work and the profiles, with no contact detail and no photo', async () => {
+    const t = textsIn('en');
+    const cv = await readCv();
+    const html = renderToStaticMarkup(await Home());
+    const markup = html.match(/^<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
+    expect(JSON.parse(markup ?? 'null')).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: t('cv.name'),
+        jobTitle: 'Product engineer',
+        description: t('cv.summary'),
+        sameAs: ['https://github.com/zigordev'],
+      },
+    });
+    expect(profileOf(cv).mainEntity).not.toHaveProperty('image');
+    expect(profileOf(cv).mainEntity).not.toHaveProperty('email');
+  });
+
+  it('escapes every < so a text can never close the script', () => {
+    expect(jsonLdOf({ name: '</script><script>' })).toBe(
+      '{"name":"\\u003c/script>\\u003cscript>"}'
+    );
+    expect(JSON.parse(jsonLdOf({ name: '</script>' }))).toEqual({ name: '</script>' });
   });
 });

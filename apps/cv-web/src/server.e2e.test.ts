@@ -177,7 +177,7 @@ describe('the web app as a process', () => {
     const health = await fetch(`${server.base}/health`);
 
     expect(page.status).toBe(200);
-    expect(await page.text()).toContain(asHtml(textsIn('en')('home.soon')));
+    expect(await page.text()).toContain(asHtml(textsIn('en')('cv.hero.title')));
     expect(health.status).toBe(200);
     expect(await health.json()).toEqual({
       status: 'ok',
