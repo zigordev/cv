@@ -41,17 +41,22 @@ catalog:
   markdownlint-cli2: 0.25.0
   next: 16.5.3
   next-intl: 4.17.4
+  openapi-fetch: 0.17.0
+  openapi-typescript: 7.13.0
   pdfjs-dist: 6.5.438
   playwright: 1.66.1
   react: 19.3.1
   react-dom: 19.3.1
   react-email: 6.11.21
+  react-hook-form: 7.94.0
   sharp: 0.35.6
   typescript: 7.1.2
   vitest: 5.1.2
   zod: 4.6.7
 
 catalogs:
+  openapi-typescript:
+    typescript: 5.9.3
   shipped:
     pg: 8.23.1
 

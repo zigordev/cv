@@ -14,7 +14,7 @@
   padding-block: var(--ds-space-8);
 }
 
-.narrow p {
+.narrow > p {
   margin: 0;
 }
 
@@ -23,6 +23,19 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ds-space-2);
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--ds-space-6);
+  border-block-start: var(--ds-border-width-hairline) solid var(--ds-color-border-subtle);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-fg-muted);
+}
+
+.footer a {
+  color: inherit;
 }
 
 @media (width >= 37.5rem) {

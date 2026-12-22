@@ -1,0 +1,46 @@
+.form,
+.sent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-4);
+}
+
+.sent:focus {
+  outline: none;
+}
+
+.trap {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-fg-muted);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice a {
+  color: inherit;
+}
+
+.elsewhere {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-3);
+}
+
+.elsewhere h2 {
+  margin: 0;
+  font-size: var(--ds-font-size-xl);
+}

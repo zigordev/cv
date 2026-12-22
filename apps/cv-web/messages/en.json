@@ -2,7 +2,8 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Nine years building products for banking, insurance, e-mobility and digital identity.",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "privacy": "Privacy"
   },
   "language": {
     "label": "Language",
@@ -13,6 +14,7 @@
   "cv": {
     "name": "Zigor López",
     "download": "Download CV",
+    "send": "Send a message",
     "nav": {
       "label": "Main",
       "experience": "Experience",
@@ -151,6 +153,66 @@
       "text": "I reply within a day, and I am happy to talk even when I am not looking — platform work, developer tooling, and teams stuck on their build pipeline are always interesting."
     }
   },
+  "contact": {
+    "metaTitle": "Contact — Zigor López",
+    "metaDescription": "Send Zigor López a message.",
+    "name": "Your name",
+    "email": "Your email",
+    "emailHint": "Only to reply to you.",
+    "message": "Message",
+    "website": "Leave this empty",
+    "send": "Send message",
+    "fix": "{count, plural, one {Check the field marked below.} other {Check the # fields marked below.}}",
+    "failed": "Your message did not go. Try again in a moment.",
+    "limited": "You have sent several messages in the last hour. Try again in an hour.",
+    "sentTitle": "Message sent",
+    "sentText": "Thanks — your message is on its way. I reply within a day.",
+    "back": "Back to the CV",
+    "notice": "I use your name, email and message only to reply to you, as my legitimate interest. This site deletes its copy after 30 days, and my inbox keeps our conversation until a year after its last message. To see, correct or delete your data, write to me through this form.",
+    "object": "You can object to this use of your data at any time, through this form too.",
+    "privacy": "How your message is handled",
+    "elsewhere": "Elsewhere"
+  },
+  "privacy": {
+    "metaTitle": "Privacy — Zigor López",
+    "metaDescription": "What this site does with your data, and what you can ask of me.",
+    "title": "Privacy",
+    "lede": "What this site does with your data, and what you can ask of me.",
+    "whoTitle": "Who is responsible",
+    "whoText": "I am Zigor López, a product engineer in Bilbao, Spain, and this site is my CV. I am responsible for the data it handles. To reach me about it, use the <link>contact form</link>.",
+    "formTitle": "When you write to me",
+    "formData": "The contact form sends me your name, your email address, your message and the language of the page. I use them only to read your message and to reply.",
+    "formBasis": "The legal basis is my legitimate interest in answering whoever writes to me, under article 6(1)(f) of the GDPR. I weighed it against your interests: you chose to write, I use your data for nothing else, and each copy is deleted on the dates below.",
+    "formRequired": "You do not have to give me your data, but without your name, address and message I cannot reply.",
+    "formLimit": "To stop floods of messages, the site counts the messages from your internet address for one hour, in its memory only.",
+    "visitTitle": "When you visit",
+    "visitCloudflare": "Cloudflare carries every visit to this site, and so sees your internet address, to deliver the pages and to protect the site from attacks.",
+    "visitMeasure": "The pages measure how they work in your browser: which page you open, how fast it loads, your type of device and browser, the buttons you use, and any error. A random visit number is kept in the open tab and is gone when you close it. No cookie is set, and nothing that identifies you is sent.",
+    "visitBasis": "I use these measurements only to keep the site fast and working, as my legitimate interest. They stay mine, and Grafana keeps them for 14 days.",
+    "processorsTitle": "Who handles it for me",
+    "processorsText": "These companies handle the data only on my behalf, under their data processing terms:",
+    "processorCloudflare": "Cloudflare, which carries the site's traffic.",
+    "processorAws": "Amazon Web Services, whose servers in Ireland run the site and send me your message as an email.",
+    "processorGoogle": "Google, whose Gmail is where I read and answer your message.",
+    "processorGrafana": "Grafana Labs, which stores the site's measurements in Ireland.",
+    "abroadTitle": "Data outside the EU",
+    "abroadText": "Cloudflare, Amazon, Google and Grafana Labs are US companies, and Gmail may keep your message outside the EU. All four take part in the EU-US Data Privacy Framework, which the European Commission found to give adequate protection on 10 July 2023.",
+    "keepTitle": "How long each copy stays",
+    "keepDatabase": "The site's database: until it hands your message on, usually in under a second.",
+    "keepQueue": "The queue between the site's services: about a week, at most two.",
+    "keepSender": "The service that sends the email: 30 days. After that, nothing of your message or your address is left in it.",
+    "keepBackups": "The backups of those services: up to 30 more days.",
+    "keepInbox": "My inbox: until a year after the last message of our conversation.",
+    "keepAddress": "Your internet address, for the limit on messages: one hour, in memory.",
+    "keepMeasure": "The measurements: 14 days.",
+    "rightsTitle": "Your rights",
+    "rightsText": "You can ask to see the data I hold about you, to correct it, to delete it, or to limit its use, by writing to me through the <link>contact form</link>. It is free, and I reply within a month.",
+    "rightsObject": "You can object at any time to my use of your data for these purposes.",
+    "rightsComplaint": "If you think I handle your data wrongly, you can complain to Spain's data protection authority, the AEPD, at <link>aepd.es</link>.",
+    "noDecisionsTitle": "No automated decisions",
+    "noDecisionsText": "Nothing on this site decides anything about you on its own, and no profile of you is made.",
+    "updated": "Last updated on 22 December 2026."
+  },
   "search": {
     "label": "Search the CV",
     "placeholder": "Search my work",
@@ -169,5 +231,11 @@
     "title": "Something went wrong",
     "text": "The page could not load. Try again in a moment.",
     "retry": "Try again"
+  },
+  "fields": {
+    "required": "Fill this in.",
+    "email": "Enter an email address, such as ane@example.com.",
+    "tooLong": "Use at most {max} characters.",
+    "invalid": "Check this value."
   }
 }

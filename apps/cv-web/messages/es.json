@@ -2,7 +2,8 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Nueve años construyendo productos para banca, seguros, e-movilidad e identidad digital.",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "privacy": "Privacidad"
   },
   "language": {
     "label": "Idioma",
@@ -13,6 +14,7 @@
   "cv": {
     "name": "Zigor López",
     "download": "Descargar CV",
+    "send": "Enviar un mensaje",
     "nav": {
       "label": "Principal",
       "experience": "Experiencia",
@@ -151,6 +153,66 @@
       "text": "Respondo en un día y me gusta hablar incluso cuando no estoy buscando — el trabajo de plataforma, las herramientas para desarrolladores y los equipos atascados en su pipeline siempre son interesantes."
     }
   },
+  "contact": {
+    "metaTitle": "Contacto — Zigor López",
+    "metaDescription": "Envía un mensaje a Zigor López.",
+    "name": "Tu nombre",
+    "email": "Tu email",
+    "emailHint": "Solo para responderte.",
+    "message": "Mensaje",
+    "website": "Deja esto vacío",
+    "send": "Enviar mensaje",
+    "fix": "{count, plural, one {Revisa el campo marcado abajo.} other {Revisa los # campos marcados abajo.}}",
+    "failed": "Tu mensaje no se ha enviado. Inténtalo de nuevo en un momento.",
+    "limited": "Has enviado varios mensajes en la última hora. Inténtalo de nuevo dentro de una hora.",
+    "sentTitle": "Mensaje enviado",
+    "sentText": "Gracias — tu mensaje va en camino. Respondo en un día.",
+    "back": "Volver al CV",
+    "notice": "Uso tu nombre, tu email y tu mensaje solo para responderte, por mi interés legítimo. Este sitio borra su copia a los 30 días, y mi buzón guarda nuestra conversación hasta un año después de su último mensaje. Para ver, corregir o borrar tus datos, escríbeme con este formulario.",
+    "object": "Puedes oponerte a este uso de tus datos en cualquier momento, también con este formulario.",
+    "privacy": "Cómo se trata tu mensaje",
+    "elsewhere": "En otros sitios"
+  },
+  "privacy": {
+    "metaTitle": "Privacidad — Zigor López",
+    "metaDescription": "Qué hace este sitio con tus datos y qué puedes pedirme.",
+    "title": "Privacidad",
+    "lede": "Qué hace este sitio con tus datos y qué puedes pedirme.",
+    "whoTitle": "Quién es el responsable",
+    "whoText": "Soy Zigor López, product engineer en Bilbao, y este sitio es mi CV. Soy el responsable de los datos que trata. Para escribirme sobre ellos, usa el <link>formulario de contacto</link>.",
+    "formTitle": "Cuando me escribes",
+    "formData": "El formulario de contacto me envía tu nombre, tu dirección de correo, tu mensaje y el idioma de la página. Los uso solo para leer tu mensaje y responderte.",
+    "formBasis": "La base legal es mi interés legítimo en responder a quien me escribe, según el artículo 6.1.f del RGPD. Lo he sopesado con tus intereses: decidiste escribir, no uso tus datos para nada más, y cada copia se borra en los plazos de abajo.",
+    "formRequired": "No tienes obligación de darme tus datos, pero sin tu nombre, tu dirección y tu mensaje no puedo responderte.",
+    "formLimit": "Para frenar avalanchas de mensajes, el sitio cuenta los mensajes que llegan desde tu dirección de internet durante una hora, solo en su memoria.",
+    "visitTitle": "Cuando visitas el sitio",
+    "visitCloudflare": "Cloudflare transporta cada visita a este sitio, y por eso ve tu dirección de internet, para entregar las páginas y proteger el sitio de ataques.",
+    "visitMeasure": "Las páginas miden cómo funcionan en tu navegador: qué página abres, cuánto tarda en cargar, tu tipo de dispositivo y de navegador, los botones que usas y cualquier error. Un número de visita al azar se guarda en la pestaña abierta y desaparece al cerrarla. No se instala ninguna cookie y no se envía nada que te identifique.",
+    "visitBasis": "Uso estas mediciones solo para que el sitio siga rápido y funcionando, por mi interés legítimo. Son solo mías, y Grafana las guarda 14 días.",
+    "processorsTitle": "Quién los trata por mí",
+    "processorsText": "Estas empresas tratan los datos solo por encargo mío, según sus condiciones de tratamiento de datos:",
+    "processorCloudflare": "Cloudflare, que transporta el tráfico del sitio.",
+    "processorAws": "Amazon Web Services, cuyos servidores en Irlanda hacen funcionar el sitio y me envían tu mensaje como un email.",
+    "processorGoogle": "Google, cuyo Gmail es donde leo y respondo tu mensaje.",
+    "processorGrafana": "Grafana Labs, que guarda las mediciones del sitio en Irlanda.",
+    "abroadTitle": "Datos fuera de la UE",
+    "abroadText": "Cloudflare, Amazon, Google y Grafana Labs son empresas de Estados Unidos, y Gmail puede guardar tu mensaje fuera de la UE. Las cuatro participan en el Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea consideró adecuado el 10 de julio de 2023.",
+    "keepTitle": "Cuánto dura cada copia",
+    "keepDatabase": "La base de datos del sitio: hasta que entrega tu mensaje, normalmente en menos de un segundo.",
+    "keepQueue": "La cola entre los servicios del sitio: alrededor de una semana, dos como mucho.",
+    "keepSender": "El servicio que envía el email: 30 días. Después no queda en él nada de tu mensaje ni de tu dirección.",
+    "keepBackups": "Las copias de seguridad de esos servicios: hasta 30 días más.",
+    "keepInbox": "Mi buzón: hasta un año después del último mensaje de nuestra conversación.",
+    "keepAddress": "Tu dirección de internet, para el límite de mensajes: una hora, en memoria.",
+    "keepMeasure": "Las mediciones: 14 días.",
+    "rightsTitle": "Tus derechos",
+    "rightsText": "Puedes pedirme ver los datos que tengo sobre ti, corregirlos, borrarlos o limitar su uso, escribiéndome con el <link>formulario de contacto</link>. Es gratis y respondo en un mes.",
+    "rightsObject": "Puedes oponerte en cualquier momento a que use tus datos para estos fines.",
+    "rightsComplaint": "Si crees que trato tus datos de forma indebida, puedes reclamar ante la Agencia Española de Protección de Datos, en <link>aepd.es</link>.",
+    "noDecisionsTitle": "Sin decisiones automáticas",
+    "noDecisionsText": "Nada en este sitio decide nada sobre ti por sí solo, y no se hace ningún perfil tuyo.",
+    "updated": "Última actualización: 22 de diciembre de 2026."
+  },
   "search": {
     "label": "Buscar en el CV",
     "placeholder": "Busca en mi trabajo",
@@ -169,5 +231,11 @@
     "title": "Algo ha fallado",
     "text": "La página no se ha podido cargar. Vuelve a intentarlo en un momento.",
     "retry": "Volver a intentarlo"
+  },
+  "fields": {
+    "required": "Rellena este campo.",
+    "email": "Escribe una dirección de correo, como ane@example.com.",
+    "tooLong": "Usa como mucho {max} caracteres.",
+    "invalid": "Revisa este valor."
   }
 }

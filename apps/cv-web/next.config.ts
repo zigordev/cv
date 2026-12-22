@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   experimental: { agentUpgrade: false },
   htmlLimitedBots: /.*/,
   logging: { browserToTerminal: false },
+  transpilePackages: ['cv-api-client'],
 };
 
 export default createNextIntlPlugin('./src/i18n/request.ts')(nextConfig);

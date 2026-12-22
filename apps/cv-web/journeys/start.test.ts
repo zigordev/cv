@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { type Browser, chromium, type Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -159,6 +160,45 @@ describe('the journey', () => {
       expect(download.url()).toBe(new URL('/eu/zigor-lopez-cv.pdf', site).href);
       const pdf = await readPdf(await readFile(await download.path()));
       expect(brokenRules(pdf, cvIn('eu'), 'eu')).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  it('leads from the Spanish CV to the contact page, and sends a message that the API takes', async () => {
+    const context = await (browser as Browser).newContext({ locale: 'es' });
+    await context.setExtraHTTPHeaders({
+      'cf-connecting-ip': `2001:db8::${randomInt(0x10000).toString(16)}`,
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(new URL('/es', site).href);
+      await page
+        .getByRole('link', { name: es('cv.send') })
+        .first()
+        .click();
+      await page.waitForURL(new URL('/es/contact', site).href);
+      const trap = await page
+        .locator('[aria-hidden="true"]', { has: page.locator('input[name="website"]') })
+        .boundingBox();
+      expect(trap?.width).toBeLessThanOrEqual(1);
+      expect(trap?.height).toBeLessThanOrEqual(1);
+      await page.getByLabel(es('contact.name'), { exact: true }).fill('Ane Etxeberria');
+      await page.getByLabel(es('contact.email'), { exact: true }).fill('ane@example.org');
+      await page
+        .getByLabel(es('contact.message'), { exact: true })
+        .fill('Kaixo! Este mensaje lo envía la prueba del recorrido.');
+      const [answer] = await Promise.all([
+        page.waitForResponse(
+          (response) => new URL(response.url()).pathname === '/api/v1/contact-messages'
+        ),
+        page.getByRole('button', { name: es('contact.send') }).click(),
+      ]);
+      expect(answer.status()).toBe(202);
+      await page.getByRole('status').getByText(es('contact.sentTitle')).waitFor();
+    } catch (error) {
+      process.stdout.write(`${page.url()} showed:\n${await page.locator('body').ariaSnapshot()}\n`);
+      throw error;
     } finally {
       await context.close();
     }

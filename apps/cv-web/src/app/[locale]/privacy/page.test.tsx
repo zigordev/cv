@@ -1,0 +1,83 @@
+import { NextIntlClientProvider } from 'next-intl';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import { testLocale } from '../../../../test/locale.ts';
+import { asHtml, textsIn } from '../../../../test/texts.ts';
+import { locales } from '../../../i18n/locales.ts';
+import { messagesOf } from '../../../i18n/messages.ts';
+import PrivacyPage, { authority, generateMetadata } from './page.tsx';
+
+const titles = [
+  'whoTitle',
+  'formTitle',
+  'visitTitle',
+  'processorsTitle',
+  'abroadTitle',
+  'keepTitle',
+  'rightsTitle',
+  'noDecisionsTitle',
+] as const;
+
+const paragraphs = [
+  'formData',
+  'formBasis',
+  'formRequired',
+  'formLimit',
+  'visitCloudflare',
+  'visitMeasure',
+  'visitBasis',
+  'processorsText',
+  'abroadText',
+  'noDecisionsText',
+  'updated',
+] as const;
+
+const items = [
+  'processorCloudflare',
+  'processorAws',
+  'processorGoogle',
+  'processorGrafana',
+  'keepDatabase',
+  'keepQueue',
+  'keepSender',
+  'keepBackups',
+  'keepInbox',
+  'keepAddress',
+  'keepMeasure',
+] as const;
+
+describe('the privacy page', () => {
+  it('says who handles which data, why, with whom, where, for how long, and what a visitor may ask', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const t = textsIn(locale);
+
+      const html = renderToStaticMarkup(
+        <NextIntlClientProvider locale={locale} messages={messagesOf(locale)} timeZone="UTC">
+          {await PrivacyPage()}
+        </NextIntlClientProvider>
+      );
+
+      expect(html).toContain(
+        `<h1 class="ds-page-header__title">${asHtml(t('privacy.title'))}</h1>`
+      );
+      for (const title of titles) {
+        expect(html).toContain(`<h2>${asHtml(t(`privacy.${title}`))}</h2>`);
+      }
+      for (const paragraph of paragraphs) {
+        expect(html).toContain(`<p>${asHtml(t(`privacy.${paragraph}`))}</p>`);
+      }
+      for (const item of items) {
+        expect(html).toContain(`<li>${asHtml(t(`privacy.${item}`))}</li>`);
+      }
+      expect(html).toContain(`<p><strong>${asHtml(t('privacy.rightsObject'))}</strong></p>`);
+      const contact = `href="${locale === 'en' ? '' : `/${locale}`}/contact"`;
+      expect(html.split(contact).length - 1).toBe(2);
+      expect(html).toContain(`<a href="${authority}">aepd.es</a>`);
+      expect(await generateMetadata()).toEqual({
+        title: t('privacy.metaTitle'),
+        description: t('privacy.metaDescription'),
+      });
+    }
+  });
+});

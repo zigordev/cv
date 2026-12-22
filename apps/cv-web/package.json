@@ -25,10 +25,12 @@
     "@zigordev/otel": "catalog:",
     "@zigordev/rum": "catalog:",
     "@zigordev/ui": "catalog:",
+    "cv-api-client": "workspace:*",
     "next": "catalog:",
     "next-intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "react-hook-form": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

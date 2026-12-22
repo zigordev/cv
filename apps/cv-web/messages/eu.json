@@ -2,7 +2,8 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Bederatzi urte banka, aseguru, e-mugikortasun eta identitate digitalerako produktuak eraikitzen.",
-    "skipToContent": "Joan edukira"
+    "skipToContent": "Joan edukira",
+    "privacy": "Pribatutasuna"
   },
   "language": {
     "label": "Hizkuntza",
@@ -13,6 +14,7 @@
   "cv": {
     "name": "Zigor López",
     "download": "Deskargatu CVa",
+    "send": "Bidali mezu bat",
     "nav": {
       "label": "Nagusia",
       "experience": "Esperientzia",
@@ -151,6 +153,66 @@
       "text": "Egun bateko epean erantzuten dut, eta gustura hitz egiten dut lan bila ez nabilenean ere — plataforma-lana, garatzaileentzako tresnak eta beren pipelinean trabatuta dauden taldeak beti dira interesgarriak."
     }
   },
+  "contact": {
+    "metaTitle": "Harremana — Zigor López",
+    "metaDescription": "Bidali mezu bat Zigor Lópezi.",
+    "name": "Zure izena",
+    "email": "Zure posta elektronikoa",
+    "emailHint": "Zuri erantzuteko bakarrik.",
+    "message": "Mezua",
+    "website": "Utzi hau hutsik",
+    "send": "Bidali mezua",
+    "fix": "{count, plural, one {Egiaztatu behean markatutako eremua.} other {Egiaztatu behean markatutako # eremuak.}}",
+    "failed": "Zure mezua ez da bidali. Saiatu berriro une batean.",
+    "limited": "Hainbat mezu bidali dituzu azken orduan. Saiatu berriro ordubete barru.",
+    "sentTitle": "Mezua bidali da",
+    "sentText": "Eskerrik asko — zure mezua bidean da. Egun batean erantzuten dut.",
+    "back": "Itzuli CVra",
+    "notice": "Zure izena, posta elektronikoa eta mezua zuri erantzuteko bakarrik erabiltzen ditut, nire interes legitimoagatik. Gune honek 30 egunen buruan ezabatzen du bere kopia, eta nire postontziak gure elkarrizketa gordetzen du azken mezutik urtebete igaro arte. Zure datuak ikusteko, zuzentzeko edo ezabatzeko, idatzi iezadazu formulario honen bidez.",
+    "object": "Zure datuen erabilera horren aurka egin dezakezu edozein unetan, formulario honen bidez ere bai.",
+    "privacy": "Nola tratatzen den zure mezua",
+    "elsewhere": "Beste leku batzuetan"
+  },
+  "privacy": {
+    "metaTitle": "Pribatutasuna — Zigor López",
+    "metaDescription": "Zer egiten duen gune honek zure datuekin, eta zer eska diezadakezun.",
+    "title": "Pribatutasuna",
+    "lede": "Zer egiten duen gune honek zure datuekin, eta zer eska diezadakezun.",
+    "whoTitle": "Nor da arduraduna",
+    "whoText": "Zigor López naiz, product engineer Bilbon, eta gune hau nire CVa da. Ni naiz gune honek tratatzen dituen datuen arduraduna. Horiei buruz idazteko, erabili <link>harremanetarako formularioa</link>.",
+    "formTitle": "Idazten didazunean",
+    "formData": "Harremanetarako formularioak zure izena, zure helbide elektronikoa, zure mezua eta orriaren hizkuntza bidaltzen dizkit. Zure mezua irakurtzeko eta erantzuteko bakarrik erabiltzen ditut.",
+    "formBasis": "Oinarri juridikoa idazten didanari erantzuteko dudan interes legitimoa da, DBEOren 6.1.f artikuluaren arabera. Zure interesekin haztatu dut: zuk erabaki zenuen idaztea, ez ditut zure datuak beste ezertarako erabiltzen, eta kopia bakoitza beheko epeetan ezabatzen da.",
+    "formRequired": "Ez zaude behartuta zure datuak ematera, baina zure izena, helbidea eta mezua gabe ezin dizut erantzun.",
+    "formLimit": "Mezu-uholdeak eragozteko, guneak zure interneteko helbidetik datozen mezuak zenbatzen ditu ordubetez, bere memorian bakarrik.",
+    "visitTitle": "Gunea bisitatzen duzunean",
+    "visitCloudflare": "Cloudflarek gune honetarako bisita guztiak garraiatzen ditu, eta, beraz, zure interneteko helbidea ikusten du, orriak entregatzeko eta gunea erasoetatik babesteko.",
+    "visitMeasure": "Orriek neurtzen dute nola dabiltzan zure nabigatzailean: zer orri irekitzen duzun, zenbat behar duen kargatzeko, zure gailu eta nabigatzaile mota, erabiltzen dituzun botoiak eta edozein errore. Ausazko bisita-zenbaki bat gordetzen da fitxa irekian, eta desagertu egiten da fitxa ixtean. Ez da cookierik jartzen, eta ez da zu identifikatzen zaituen ezer bidaltzen.",
+    "visitBasis": "Neurketa hauek gunea azkar eta ondo ibil dadin bakarrik erabiltzen ditut, nire interes legitimoagatik. Nireak dira bakarrik, eta Grafanak 14 egunez gordetzen ditu.",
+    "processorsTitle": "Nork tratatzen dituen nire izenean",
+    "processorsText": "Enpresa hauek nire enkarguz bakarrik tratatzen dituzte datuak, beren datu-tratamenduko baldintzen arabera:",
+    "processorCloudflare": "Cloudflare, gunearen trafikoa garraiatzen duena.",
+    "processorAws": "Amazon Web Services, zeinaren Irlandako zerbitzariek gunea martxan jartzen duten eta zure mezua posta elektroniko gisa bidaltzen didaten.",
+    "processorGoogle": "Google, zeinaren Gmailen irakurtzen eta erantzuten dudan zure mezua.",
+    "processorGrafana": "Grafana Labs, gunearen neurketak Irlandan gordetzen dituena.",
+    "abroadTitle": "Datuak EBtik kanpo",
+    "abroadText": "Cloudflare, Amazon, Google eta Grafana Labs Estatu Batuetako enpresak dira, eta Gmailek zure mezua EBtik kanpo gorde dezake. Laurak daude EB-AEB Datuen Pribatutasun Esparruan, eta Europako Batzordeak 2023ko uztailaren 10ean erabaki zuen esparru horrek babes egokia ematen duela.",
+    "keepTitle": "Zenbat irauten duen kopia bakoitzak",
+    "keepDatabase": "Gunearen datu-basea: zure mezua aurrera bidali arte, normalean segundo bat baino gutxiagoan.",
+    "keepQueue": "Gunearen zerbitzuen arteko ilara: astebete inguru, bi gehienez.",
+    "keepSender": "Posta bidaltzen duen zerbitzua: 30 egun. Ondoren, ez da bertan geratzen ez zure mezutik ez zure helbidetik ezer.",
+    "keepBackups": "Zerbitzu horien babeskopiak: 30 egun gehiago, gehienez.",
+    "keepInbox": "Nire postontzia: gure elkarrizketaren azken mezutik urtebete igaro arte.",
+    "keepAddress": "Zure interneteko helbidea, mezuen mugarako: ordubete, memorian.",
+    "keepMeasure": "Neurketak: 14 egun.",
+    "rightsTitle": "Zure eskubideak",
+    "rightsText": "Zutaz ditudan datuak ikustea, zuzentzea, ezabatzea edo haien erabilera mugatzea eska diezadakezu, <link>harremanetarako formularioaren</link> bidez idatzita. Doakoa da, eta hilabete barru erantzuten dut.",
+    "rightsObject": "Edozein unetan egin dezakezu zure datuak helburu horietarako erabiltzearen aurka.",
+    "rightsComplaint": "Zure datuak behar ez bezala tratatzen ditudala uste baduzu, Datuak Babesteko Espainiako Agentziari erreklamazioa egin diezaiokezu, <link>aepd.es</link> helbidean.",
+    "noDecisionsTitle": "Erabaki automatikorik ez",
+    "noDecisionsText": "Gune honetan ezerk ez du zuri buruzko ezer berez erabakitzen, eta ez da zure profilik egiten.",
+    "updated": "Azken eguneratzea: 2026ko abenduaren 22a."
+  },
   "search": {
     "label": "Bilatu CVan",
     "placeholder": "Bilatu nire lanean",
@@ -169,5 +231,11 @@
     "title": "Zerbait gaizki atera da",
     "text": "Ezin izan da orria kargatu. Saiatu berriro une batean.",
     "retry": "Saiatu berriro"
+  },
+  "fields": {
+    "required": "Bete hau.",
+    "email": "Idatzi helbide elektroniko bat, adibidez ane@example.com.",
+    "tooLong": "Erabili gehienez {max} karaktere.",
+    "invalid": "Egiaztatu balio hau."
   }
 }
