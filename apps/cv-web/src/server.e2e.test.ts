@@ -1,8 +1,13 @@
 import { type ChildProcess, spawn } from 'node:child_process';
+import { lookup } from 'node:dns/promises';
 import { existsSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { createRequire } from 'node:module';
-import { type AddressInfo, createServer as createTcpServer } from 'node:net';
+import {
+  type AddressInfo,
+  createServer as createTcpServer,
+  type Server as TcpServer,
+} from 'node:net';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -66,12 +71,32 @@ afterEach(async () => {
   ]);
 });
 
+function listenOn(server: TcpServer, port: number, host: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    server.once('error', () => resolve(false));
+    server.listen(port, host, () => resolve(true));
+  });
+}
+
 async function freePort(): Promise<number> {
-  const probe = createTcpServer();
-  await new Promise<void>((resolve) => probe.listen(0, 'localhost', resolve));
-  const { port } = probe.address() as AddressInfo;
-  await new Promise((resolve) => probe.close(resolve));
-  return port;
+  const found = await lookup('localhost', { all: true });
+  const [first = 'localhost', ...others] = [...new Set(found.map((entry) => entry.address))];
+  for (let tries = 0; tries < 100; tries += 1) {
+    const probe = createTcpServer();
+    await listenOn(probe, 0, first);
+    const { port } = probe.address() as AddressInfo;
+    const checks = others.map((host) => ({ host, server: createTcpServer() }));
+    const free = await Promise.all(checks.map(({ host, server }) => listenOn(server, port, host)));
+    await Promise.all(
+      [probe, ...checks.map(({ server }) => server)].map(
+        (server) => new Promise((resolve) => server.close(resolve))
+      )
+    );
+    if (free.every(Boolean)) {
+      return port;
+    }
+  }
+  throw new Error('no port was free on every address of localhost');
 }
 
 async function until(condition: () => boolean | Promise<boolean>, seconds: number): Promise<void> {
