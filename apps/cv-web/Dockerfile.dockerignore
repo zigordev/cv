@@ -12,3 +12,4 @@ docs
 **/.DS_Store
 **/*.tsbuildinfo
 **/next-env.d.ts
+apps/cv-web/pdf

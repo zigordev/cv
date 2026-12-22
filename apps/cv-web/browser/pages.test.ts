@@ -1,5 +1,6 @@
 import { type ChildProcess, spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { createServer, type Server, type ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
 import { type AddressInfo, createServer as createTcpServer } from 'node:net';
@@ -13,6 +14,10 @@ import {
   chromium,
 } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { readPdf } from '../print/read.ts';
+import { cvIn } from '../src/print/document.ts';
+import { pdfFileOf, pdfName } from '../src/print/file.ts';
+import { brokenRules } from '../src/print/rules.ts';
 import { textsIn } from '../test/texts.ts';
 
 declare global {
@@ -93,6 +98,9 @@ async function ready(seconds: number): Promise<void> {
 beforeAll(async () => {
   if (!existsSync(join(folder, '.next', 'BUILD_ID'))) {
     throw new Error('run pnpm build first');
+  }
+  if (!locales.every((locale) => existsSync(pdfFileOf(folder, locale)))) {
+    throw new Error('run pnpm --dir apps/cv-web pdf first');
   }
   api = standInApi();
   await new Promise<void>((resolve) => api.listen(0, '127.0.0.1', resolve));
@@ -418,6 +426,48 @@ describe('the photo', () => {
       await context.close();
     }
   });
+});
+
+describe('the PDF', () => {
+  it.each(locales)(
+    'is served in %s as the file the build printed, which keeps every rule',
+    async (locale) => {
+      const response = await fetch(`${base}${addressIn(locale, '/zigor-lopez-cv.pdf')}`);
+      expect(`${response.status} ${response.headers.get('content-type')}`).toBe(
+        '200 application/pdf'
+      );
+      const served = new Uint8Array(await response.arrayBuffer());
+      expect(Buffer.from(served).equals(await readFile(pdfFileOf(folder, locale)))).toBe(true);
+      expect(brokenRules(await readPdf(served), cvIn(locale), locale)).toEqual([]);
+    }
+  );
+
+  it.each(locales)(
+    'downloads from the button in the hero in %s, under the policy',
+    async (locale) => {
+      const context = await watchedContext({ locale });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}${addressIn(locale, '/')}`);
+        const buttons = page.getByRole('link', { name: textsIn(locale)('cv.download') });
+        expect(await buttons.count()).toBe(2);
+        const [download] = await Promise.all([
+          page.waitForEvent('download'),
+          buttons.first().click(),
+        ]);
+        expect(download.suggestedFilename()).toBe(pdfName);
+        expect(download.url()).toBe(`${base}${addressIn(locale, '/zigor-lopez-cv.pdf')}`);
+        expect(
+          Buffer.from(await readFile(await download.path())).equals(
+            await readFile(pdfFileOf(folder, locale))
+          )
+        ).toBe(true);
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
 });
 
 describe('the look', () => {

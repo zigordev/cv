@@ -2,6 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { testLocale } from '../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../test/texts.ts';
+import { locales } from '../../i18n/locales.ts';
+import { pdfPathOf } from '../../print/file.ts';
 import { readCv } from './cv.ts';
 import Home, { jsonLdOf, profileOf } from './page.tsx';
 
@@ -50,6 +52,25 @@ describe('the home page', () => {
     );
     expect(contact).not.toContain('>arrow-up-right<');
     expect(contact).toMatch(/<\/section>$/);
+  });
+
+  it('offers the PDF in its language: solid in the hero, quiet in Contact before the profiles', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const label = asHtml(textsIn(locale)('cv.download'));
+      const html = renderToStaticMarkup(await Home());
+      const link = `<a href="${pdfPathOf(locale)}" download="zigor-lopez-cv.pdf" class="ds-button"`;
+      const solid = html.indexOf(
+        `<div class="ds-hero__actions">${link} data-variant="solid" data-tone="accent"`
+      );
+      const quiet = html.indexOf(`${link} data-variant="outline" data-tone="neutral"`);
+      expect(solid).toBeGreaterThan(0);
+      expect(solid).toBeLessThan(html.indexOf('id="experience"'));
+      expect(quiet).toBeGreaterThan(html.indexOf('id="contact"'));
+      expect(quiet).toBeLessThan(html.indexOf('href="https://github.com/zigordev"'));
+      expect(html.split('lucide-download').length - 1).toBe(2);
+      expect(html.split(`${label}</a>`).length - 1).toBe(2);
+    }
   });
 
   it('says it all in Spanish and in Basque', async () => {
