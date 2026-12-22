@@ -152,6 +152,113 @@
       "text": "I reply within a day, and I am happy to talk even when I am not looking — platform work, developer tooling, and teams stuck on their build pipeline are always interesting."
     }
   },
+  "caseStudy": {
+    "label": "Case study · {kind}",
+    "metaTitle": "{title} — Zigor López",
+    "breadcrumbs": "Breadcrumbs",
+    "role": "Role",
+    "when": "When",
+    "stack": "Stack",
+    "code": "Code",
+    "problem": "The problem",
+    "did": "What I did",
+    "how": "How it works",
+    "outcome": "The outcome",
+    "next": "Next project",
+    "platform": {
+      "role": "Sole engineer",
+      "when": "Since November 2026",
+      "figure1": {
+        "label": "AWS, for every product",
+        "value": "≈ $37 a month"
+      },
+      "figure2": {
+        "label": "Back after the server was rebuilt, 9 December 2026",
+        "value": "7 min 25 s"
+      },
+      "figure3": {
+        "label": "Drills passed on 11 December 2026",
+        "value": "4 of 4"
+      },
+      "problem": "I wanted to run my own products the way a good company would: changed only through code, watched, backed up, and cheap enough to keep for years. Most hosting is either a black box or a bill that grows with every service.",
+      "did1": "One server at AWS, with no open inbound port. Visitors reach it through a Cloudflare tunnel.",
+      "did2": "Every change to AWS, Cloudflare, GitHub and Grafana is OpenTofu code, and waits for my approval before it applies.",
+      "did3": "Metrics, logs and traces in Grafana Cloud, with alerts that ring my phone.",
+      "did4": "Database dumps every hour to S3, locked for 30 days, with a restore test every month.",
+      "did5": "Shared packages, public on npm as @zigordev/*, and a product template, so every product starts from the same base.",
+      "how": "A merge to main builds a product’s images, signs them and deploys them. The new version starts beside the old one, and stays only when its health check and a check from outside both pass. Otherwise the deploy rolls it back by itself. The products talk to each other over Kafka, which runs on the same server.",
+      "outcome": "On 11 December 2026 I ran four drills on the live system: a phone alert, a rollback, a secret rotation and a restore from backup. All four passed. When the server was last rebuilt from nothing, on 9 December 2026, the products were back after 7 minutes 25 seconds. The notifications service and the playground run on it, and this CV will too."
+    },
+    "notifications": {
+      "role": "Sole engineer",
+      "when": "Since November 2026",
+      "figure1": {
+        "label": "Answers to a probe during the rollback drill",
+        "value": "1,097 of 1,097"
+      },
+      "figure2": {
+        "label": "To roll back by itself after a failed check",
+        "value": "51 s"
+      },
+      "figure3": {
+        "label": "From merge to production, median of 20 deploys",
+        "value": "4 min 26 s"
+      },
+      "problem": "Every product needs to send email, and some send push notifications to phones. If each one holds its own mail credentials, retries and limits, the same hard parts get built again and again, and no one place shows every message.",
+      "did1": "One service that delivers the email and the push notifications of every product: email through Amazon SES, push through Firebase Cloud Messaging.",
+      "did2": "Products ask over Kafka, from an outbox written in the same transaction as their own change, so a request is never lost, and a request that arrives twice is sent once.",
+      "did3": "Every request gets an answer, sent or failed, so a product always knows what happened to its message.",
+      "did4": "The text of every email and push is deleted after 30 days. The trail of each attempt stays.",
+      "how": "The service reads each product’s requests as its own Kafka user, and stores the message and its delivery job in PostgreSQL in one transaction. A worker sends it, and tries again after a growing pause when the provider is busy. The outcome is written in the same transaction as the message’s new status. A product may send only from the addresses it is allowed.",
+      "outcome": "It has run in production since November 2026, and the playground sends its email through it. In the rollback drill of 11 December 2026, a deploy that failed its outside check rolled itself back in 51 seconds, while a probe that asked the service once a second got an answer every time. This CV’s contact form is its newest sender."
+    },
+    "designSystem": {
+      "role": "Sole engineer",
+      "when": "Since November 2026",
+      "figure1": {
+        "label": "Components",
+        "value": "69"
+      },
+      "figure2": {
+        "label": "Looks each one is tested in",
+        "value": "8"
+      },
+      "figure3": {
+        "label": "Browser tests on every change, each checked with axe",
+        "value": "2,720"
+      },
+      "problem": "Several products and one person. Without one shared set of parts, every product would draw its own buttons, forms and pages, each a little different, and accessibility would be checked once and then forgotten.",
+      "did1": "Colours, type and spacing as design tokens, built with Terrazzo: a colour set for each product, each in light and dark.",
+      "did2": "Components on Base UI, published on npm as @zigordev/ui, which every product and the product template use.",
+      "did3": "A story for every state of every component, run as a test in a real browser in every look, with axe checking accessibility.",
+      "did4": "Parts for whole pages, such as the app shell, the top bar, the search bar and the timeline of this CV.",
+      "how": "Each product names itself on the page, and the tokens give it its own colours, in light and in dark. A change to the design system runs every story in Chromium in eight looks: the template’s colours and those of three products, each light and dark. A story that breaks, or that axe finds a fault in, stops the change.",
+      "outcome": "Every page of this CV is built from it. New parts arrive one at a time, each in its own pull request with its stories, and every product gets them with its next update."
+    },
+    "cv": {
+      "role": "Sole engineer",
+      "when": "Since December 2026",
+      "figure1": {
+        "label": "From the template to running on my laptop",
+        "value": "14 min 19 s"
+      },
+      "figure2": {
+        "label": "Languages, each with its own PDF",
+        "value": "3"
+      },
+      "figure3": {
+        "label": "Code covered by tests",
+        "value": "99%"
+      },
+      "problem": "My old CV was one long page about tools I no longer use. I wanted one that shows today’s work, reads well in English, Spanish and Basque, and is itself an example of how I build products.",
+      "did1": "The site, made from the platform’s product template: a Next.js web app and a Fastify API on PostgreSQL.",
+      "did2": "The whole CV on one page, with a search of its words as you type, and a case study for each project.",
+      "did3": "A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need.",
+      "did4": "A contact form whose messages reach me as email through the notifications service, with no table that keeps them.",
+      "how": "The texts live in one file per language, and translators correct them in Fink. Every change opens every page in Chromium, in three languages and both colour schemes, checks each with axe, and walks a visitor’s journey: search, change the language, read a case study, download the PDF and send a message.",
+      "outcome": "Made from the template in 14 minutes 19 seconds on 22 December 2026, it has been built in small public pull requests since. It goes live at cv.zigordev.com once its texts are final."
+    }
+  },
   "contact": {
     "metaTitle": "Contact — Zigor López",
     "metaDescription": "Send Zigor López a message.",

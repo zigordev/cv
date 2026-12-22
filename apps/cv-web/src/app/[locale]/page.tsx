@@ -112,7 +112,11 @@ export default async function Home() {
             >
               <Card
                 label={project.kind}
-                title={<h3 className={styles.cardHeading}>{project.title}</h3>}
+                title={
+                  <h3 className={styles.cardHeading}>
+                    <Link href={`/projects/${project.id}`}>{project.title}</Link>
+                  </h3>
+                }
                 end={<Pill tone={project.live ? 'success' : 'info'}>{project.status}</Pill>}
               >
                 <p className={styles.cardText}>{project.description}</p>
