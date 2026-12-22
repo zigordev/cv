@@ -43,7 +43,12 @@ const visits: readonly Visit[] = [
   { path: '/', status: 200 },
   { path: '/contact', status: 200 },
   { path: '/privacy', status: 200 },
+  { path: '/projects/platform', status: 200 },
+  { path: '/projects/notifications', status: 200 },
+  { path: '/projects/design-system', status: 200 },
+  { path: '/projects/cv', status: 200 },
   { path: '/no-such-page', status: 404 },
+  { path: '/projects/no-such-project', status: 404 },
 ];
 
 const locales = ['en', 'es', 'eu'] as const;

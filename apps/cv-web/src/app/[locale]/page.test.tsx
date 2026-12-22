@@ -51,6 +51,20 @@ describe('the home page', () => {
     expect(html).not.toContain('/photo');
   });
 
+  it('links the title of every project to its case study, in the language of the page', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const cv = await readCv();
+      const html = await home();
+      const prefix = locale === 'en' ? '' : `/${locale}`;
+      for (const project of cv.projects.items) {
+        expect(html).toContain(
+          `<a href="${prefix}/projects/${project.id}">${asHtml(project.title)}</a></h3>`
+        );
+      }
+    }
+  });
+
   it('ends with Contact, its text and the profiles', async () => {
     const t = textsIn('en');
     const html = await home();

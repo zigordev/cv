@@ -203,4 +203,37 @@ describe('the journey', () => {
       await context.close();
     }
   });
+
+  it('opens a case study from its project, goes round them all by the next one, and back to the projects', async () => {
+    const context = await (browser as Browser).newContext({ locale: 'en' });
+    const page = await context.newPage();
+    const studies = [
+      { path: '/projects/platform', title: en('cv.projects.platform.title') },
+      { path: '/projects/notifications', title: en('cv.projects.notifications.title') },
+      { path: '/projects/design-system', title: en('cv.projects.designSystem.title') },
+      { path: '/projects/cv', title: en('cv.projects.cv.title') },
+    ];
+    try {
+      await page.goto(new URL('/', site).href);
+      await page.getByRole('link', { name: en('cv.projects.platform.title'), exact: true }).click();
+      for (const [index, study] of studies.entries()) {
+        const next = studies[(index + 1) % studies.length] ?? study;
+        await page.waitForURL(new URL(study.path, site).href);
+        await page.getByRole('heading', { level: 1, name: study.title }).waitFor();
+        await page.getByRole('link', { name: next.title, exact: true }).click();
+      }
+      await page.waitForURL(new URL('/projects/platform', site).href);
+      await page
+        .getByRole('navigation', { name: en('caseStudy.breadcrumbs') })
+        .getByRole('link', { name: en('cv.projects.title') })
+        .click();
+      await page.waitForURL(new URL('/#projects', site).href);
+      await page.getByRole('heading', { level: 2, name: en('cv.projects.title') }).waitFor();
+    } catch (error) {
+      process.stdout.write(`${page.url()} showed:\n${await page.locator('body').ariaSnapshot()}\n`);
+      throw error;
+    } finally {
+      await context.close();
+    }
+  });
 });

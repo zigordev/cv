@@ -152,6 +152,113 @@
       "text": "Respondo en un día y me gusta hablar incluso cuando no estoy buscando — el trabajo de plataforma, las herramientas para desarrolladores y los equipos atascados en su pipeline siempre son interesantes."
     }
   },
+  "caseStudy": {
+    "label": "Caso de estudio · {kind}",
+    "metaTitle": "{title} — Zigor López",
+    "breadcrumbs": "Migas de pan",
+    "role": "Rol",
+    "when": "Cuándo",
+    "stack": "Stack",
+    "code": "Código",
+    "problem": "El problema",
+    "did": "Qué hice",
+    "how": "Cómo funciona",
+    "outcome": "El resultado",
+    "next": "Siguiente proyecto",
+    "platform": {
+      "role": "Único ingeniero",
+      "when": "Desde noviembre de 2026",
+      "figure1": {
+        "label": "AWS, para todos los productos",
+        "value": "≈ 37 $ al mes"
+      },
+      "figure2": {
+        "label": "Vuelta tras reconstruir el servidor, 9 de diciembre de 2026",
+        "value": "7 min 25 s"
+      },
+      "figure3": {
+        "label": "Simulacros superados el 11 de diciembre de 2026",
+        "value": "4 de 4"
+      },
+      "problem": "Quería ejecutar mis propios productos como lo haría una buena empresa: cambiados solo mediante código, vigilados, con copias de seguridad y lo bastante baratos como para mantenerlos durante años. Casi todo el hosting es o una caja negra o una factura que crece con cada servicio.",
+      "did1": "Un servidor en AWS sin ningún puerto de entrada abierto. Las visitas llegan por un túnel de Cloudflare.",
+      "did2": "Cada cambio en AWS, Cloudflare, GitHub y Grafana es código de OpenTofu, y espera mi aprobación antes de aplicarse.",
+      "did3": "Métricas, logs y trazas en Grafana Cloud, con alertas que suenan en mi móvil.",
+      "did4": "Copias de la base de datos cada hora en S3, bloqueadas durante 30 días, con una prueba de restauración cada mes.",
+      "did5": "Paquetes compartidos, públicos en npm como @zigordev/*, y una plantilla de producto, para que todos los productos partan de la misma base.",
+      "how": "Un merge a main construye las imágenes de un producto, las firma y las despliega. La versión nueva arranca junto a la antigua y solo se queda si pasan su comprobación de salud y una comprobación desde fuera. Si no, el despliegue la revierte por sí solo. Los productos se hablan por Kafka, que corre en el mismo servidor.",
+      "outcome": "El 11 de diciembre de 2026 hice cuatro simulacros en el sistema real: una alerta al móvil, una vuelta atrás, una rotación de secretos y una restauración desde copia. Los cuatro salieron bien. La última vez que el servidor se reconstruyó desde cero, el 9 de diciembre de 2026, los productos volvieron en 7 minutos y 25 segundos. Sobre ella funcionan el servicio de notificaciones y el playground, y pronto también este CV."
+    },
+    "notifications": {
+      "role": "Único ingeniero",
+      "when": "Desde noviembre de 2026",
+      "figure1": {
+        "label": "Respuestas a una sonda durante el simulacro de vuelta atrás",
+        "value": "1.097 de 1.097"
+      },
+      "figure2": {
+        "label": "Para volver atrás por sí solo tras fallar una comprobación",
+        "value": "51 s"
+      },
+      "figure3": {
+        "label": "Del merge a producción, mediana de 20 despliegues",
+        "value": "4 min 26 s"
+      },
+      "problem": "Todos los productos necesitan enviar emails, y algunos envían notificaciones push a móviles. Si cada uno guarda sus credenciales de correo, sus reintentos y sus límites, las mismas partes difíciles se construyen una y otra vez, y ningún sitio muestra todos los mensajes.",
+      "did1": "Un servicio que entrega los emails y las notificaciones push de todos los productos: el email por Amazon SES y el push por Firebase Cloud Messaging.",
+      "did2": "Los productos piden por Kafka, desde un outbox escrito en la misma transacción que su propio cambio, así que ninguna petición se pierde, y una petición que llega dos veces se envía una sola vez.",
+      "did3": "Cada petición recibe una respuesta, enviado o fallido, así que un producto siempre sabe qué pasó con su mensaje.",
+      "did4": "El texto de cada email y de cada push se borra a los 30 días. El registro de cada intento se queda.",
+      "how": "El servicio lee las peticiones de cada producto con su propio usuario de Kafka, y guarda el mensaje y su tarea de entrega en PostgreSQL en una sola transacción. Un worker lo envía, y lo reintenta tras una pausa cada vez mayor cuando el proveedor está ocupado. El resultado se escribe en la misma transacción que el nuevo estado del mensaje. Un producto solo puede enviar desde las direcciones que tiene permitidas.",
+      "outcome": "Funciona en producción desde noviembre de 2026, y el playground envía su correo a través de él. En el simulacro de vuelta atrás del 11 de diciembre de 2026, un despliegue que falló su comprobación desde fuera se revirtió solo en 51 segundos, mientras una sonda que preguntaba al servicio una vez por segundo recibía respuesta cada vez. El formulario de contacto de este CV es su emisor más reciente."
+    },
+    "designSystem": {
+      "role": "Único ingeniero",
+      "when": "Desde noviembre de 2026",
+      "figure1": {
+        "label": "Componentes",
+        "value": "69"
+      },
+      "figure2": {
+        "label": "Aspectos en los que se prueba cada uno",
+        "value": "8"
+      },
+      "figure3": {
+        "label": "Pruebas en el navegador en cada cambio, cada una revisada con axe",
+        "value": "2.720"
+      },
+      "problem": "Varios productos y una sola persona. Sin un conjunto de piezas compartido, cada producto dibujaría sus propios botones, formularios y páginas, cada uno un poco distinto, y la accesibilidad se revisaría una vez y luego se olvidaría.",
+      "did1": "Colores, tipografía y espaciado como design tokens, generados con Terrazzo: un juego de colores para cada producto, cada uno en claro y en oscuro.",
+      "did2": "Componentes sobre Base UI, publicados en npm como @zigordev/ui, que usan todos los productos y la plantilla de producto.",
+      "did3": "Una story para cada estado de cada componente, ejecutada como prueba en un navegador real en cada aspecto, con axe revisando la accesibilidad.",
+      "did4": "Piezas para páginas enteras, como el marco de la app, la barra superior, la barra de búsqueda y la línea de tiempo de este CV.",
+      "how": "Cada producto se nombra en la página, y los tokens le dan sus propios colores, en claro y en oscuro. Un cambio en el design system ejecuta todas las stories en Chromium en ocho aspectos: los colores de la plantilla y los de tres productos, cada uno en claro y en oscuro. Una story que se rompe, o en la que axe encuentra un fallo, para el cambio.",
+      "outcome": "Todas las páginas de este CV están hechas con él. Las piezas nuevas llegan de una en una, cada una en su propia pull request con sus stories, y cada producto las recibe con su siguiente actualización."
+    },
+    "cv": {
+      "role": "Único ingeniero",
+      "when": "Desde diciembre de 2026",
+      "figure1": {
+        "label": "De la plantilla a funcionar en mi portátil",
+        "value": "14 min 19 s"
+      },
+      "figure2": {
+        "label": "Idiomas, cada uno con su PDF",
+        "value": "3"
+      },
+      "figure3": {
+        "label": "Código cubierto por pruebas",
+        "value": "99 %"
+      },
+      "problem": "Mi antiguo CV era una página larga sobre herramientas que ya no uso. Quería uno que mostrara el trabajo de hoy, se leyera bien en inglés, en español y en euskera, y fuera en sí mismo un ejemplo de cómo construyo productos.",
+      "did1": "El sitio, hecho a partir de la plantilla de producto de la plataforma: una web en Next.js y una API en Fastify sobre PostgreSQL.",
+      "did2": "Todo el CV en una página, con una búsqueda de sus palabras mientras escribes, y un caso de estudio para cada proyecto.",
+      "did3": "Un PDF en cada idioma, impreso con los mismos textos en cada build y revisado con las reglas que necesitan los lectores de CV.",
+      "did4": "Un formulario de contacto cuyos mensajes me llegan como email a través del servicio de notificaciones, sin ninguna tabla que los guarde.",
+      "how": "Los textos viven en un archivo por idioma, y los traductores los corrigen en Fink. Cada cambio abre todas las páginas en Chromium, en tres idiomas y en los dos esquemas de color, las revisa con axe y recorre el camino de una visita: buscar, cambiar de idioma, leer un caso de estudio, descargar el PDF y enviar un mensaje.",
+      "outcome": "Hecho a partir de la plantilla en 14 minutos y 19 segundos el 22 de diciembre de 2026, se ha ido construyendo desde entonces en pull requests pequeñas y públicas. Se publicará en cv.zigordev.com cuando sus textos sean definitivos."
+    }
+  },
   "contact": {
     "metaTitle": "Contacto — Zigor López",
     "metaDescription": "Envía un mensaje a Zigor López.",

@@ -152,6 +152,113 @@
       "text": "Egun bateko epean erantzuten dut, eta gustura hitz egiten dut lan bila ez nabilenean ere — plataforma-lana, garatzaileentzako tresnak eta beren pipelinean trabatuta dauden taldeak beti dira interesgarriak."
     }
   },
+  "caseStudy": {
+    "label": "Kasu-azterketa · {kind}",
+    "metaTitle": "{title} — Zigor López",
+    "breadcrumbs": "Nabigazio-bidea",
+    "role": "Rola",
+    "when": "Noiz",
+    "stack": "Stack",
+    "code": "Kodea",
+    "problem": "Arazoa",
+    "did": "Zer egin nuen",
+    "how": "Nola dabilen",
+    "outcome": "Emaitza",
+    "next": "Hurrengo proiektua",
+    "platform": {
+      "role": "Ingeniari bakarra",
+      "when": "2026ko azarotik",
+      "figure1": {
+        "label": "AWS, produktu guztietarako",
+        "value": "≈ 37 $ hilean"
+      },
+      "figure2": {
+        "label": "Zerbitzaria berreraiki ondoren berriro martxan, 2026ko abenduaren 9an",
+        "value": "7 min 25 s"
+      },
+      "figure3": {
+        "label": "2026ko abenduaren 11n gainditutako simulakroak",
+        "value": "4tik 4"
+      },
+      "problem": "Nire produktuak enpresa on batek egingo lukeen moduan exekutatu nahi nituen: kodearen bidez soilik aldatuak, zainduak, babeskopiekin, eta urte askoan mantentzeko bezain merkeak. Hosting gehiena kutxa beltz bat da, edo zerbitzu bakoitzarekin hazten den faktura bat.",
+      "did1": "Zerbitzari bat AWSn, sarrerako atakarik ireki gabe. Bisitariak Cloudflareren tunel baten bidez iristen dira.",
+      "did2": "AWSn, Cloudflaren, GitHuben eta Grafanan egiten den aldaketa oro OpenTofu kodea da, eta nire onespenaren zain geratzen da aplikatu aurretik.",
+      "did3": "Metrikak, logak eta aztarnak Grafana Cloud-en, nire telefonoan jotzen duten alertekin.",
+      "did4": "Datu-basearen kopiak orduro S3ra, 30 egunez blokeatuta, eta leheneratze-proba bat hilero.",
+      "did5": "Pakete partekatuak, npm-n publikoak @zigordev/* gisa, eta produktu-txantiloi bat, produktu guztiak oinarri beretik abia daitezen.",
+      "how": "main-era egindako merge batek produktu baten irudiak eraikitzen ditu, sinatu egiten ditu eta hedatu egiten ditu. Bertsio berria zaharraren ondoan abiatzen da, eta bere osasun-egiaztapena eta kanpoko egiaztapen bat gainditzen baditu bakarrik geratzen da. Bestela, hedapenak berak itzultzen du atzera. Produktuek Kafka bidez hitz egiten dute elkarrekin, eta Kafka zerbitzari berean dabil.",
+      "outcome": "2026ko abenduaren 11n lau simulakro egin nituen sistema errealean: telefonorako alerta bat, atzera egite bat, sekretu baten errotazioa eta babeskopia batetik leheneratzea. Laurak ondo atera ziren. Zerbitzaria hutsetik berreraiki zen azken aldian, 2026ko abenduaren 9an, produktuak 7 minutu eta 25 segundoan itzuli ziren. Jakinarazpen-zerbitzua eta playground-a haren gainean dabiltza, eta laster CV hau ere bai."
+    },
+    "notifications": {
+      "role": "Ingeniari bakarra",
+      "when": "2026ko azarotik",
+      "figure1": {
+        "label": "Zunda bati emandako erantzunak atzera egiteko simulakroan",
+        "value": "1.097tik 1.097"
+      },
+      "figure2": {
+        "label": "Egiaztapen batek huts egin ondoren bere kabuz atzera egiteko",
+        "value": "51 s"
+      },
+      "figure3": {
+        "label": "Merge-tik produkziora, 20 hedapenen mediana",
+        "value": "4 min 26 s"
+      },
+      "problem": "Produktu guztiek posta elektronikoa bidali behar dute, eta batzuek push jakinarazpenak telefonoetara. Bakoitzak bere posta-kredentzialak, berrsaiakerak eta mugak gordetzen baditu, zati zail berberak behin eta berriz eraikitzen dira, eta ez dago mezu guztiak erakusten dituen leku bakar bat.",
+      "did1": "Produktu guztien posta elektronikoa eta push jakinarazpenak entregatzen dituen zerbitzu bakarra: posta Amazon SES bidez, eta push-a Firebase Cloud Messaging bidez.",
+      "did2": "Produktuek Kafka bidez eskatzen dute, beren aldaketaren transakzio berean idatzitako outbox batetik; beraz, eskaerarik ez da galtzen, eta bi aldiz iristen den eskaera bat behin bakarrik bidaltzen da.",
+      "did3": "Eskaera bakoitzak erantzun bat jasotzen du, bidalia edo huts egina, eta horrela produktu batek beti daki zer gertatu zen bere mezuarekin.",
+      "did4": "Posta eta push bakoitzaren testua 30 egunen buruan ezabatzen da. Saiakera bakoitzaren arrastoa geratzen da.",
+      "how": "Zerbitzuak produktu bakoitzaren eskaerak bere Kafka-erabiltzailearekin irakurtzen ditu, eta mezua eta haren entrega-lana PostgreSQLn gordetzen ditu transakzio bakar batean. Langile batek bidaltzen du, eta hornitzailea lanpetuta dagoenean berriro saiatzen da, gero eta pausa luzeagoarekin. Emaitza mezuaren egoera berriaren transakzio berean idazten da. Produktu batek baimenduta dituen helbideetatik soilik bidal dezake.",
+      "outcome": "2026ko azarotik dabil produkzioan, eta playground-ak bere posta haren bidez bidaltzen du. 2026ko abenduaren 11ko atzera egiteko simulakroan, kanpoko egiaztapena gainditu ez zuen hedapen bat bere kabuz itzuli zen atzera 51 segundotan, eta zerbitzuari segundoro galdetzen zion zunda batek erantzuna jaso zuen aldi oro. CV honen harremanetarako formularioa da haren igorle berriena."
+    },
+    "designSystem": {
+      "role": "Ingeniari bakarra",
+      "when": "2026ko azarotik",
+      "figure1": {
+        "label": "Osagaiak",
+        "value": "69"
+      },
+      "figure2": {
+        "label": "Bakoitza probatzen den itxurak",
+        "value": "8"
+      },
+      "figure3": {
+        "label": "Nabigatzaileko probak aldaketa bakoitzean, bakoitza axe-rekin egiaztatua",
+        "value": "2.720"
+      },
+      "problem": "Hainbat produktu eta pertsona bakarra. Zati partekatuen multzo bakar bat gabe, produktu bakoitzak bere botoiak, formularioak eta orriak marraztuko lituzke, bakoitza apur bat desberdina, eta irisgarritasuna behin egiaztatu eta gero ahaztu egingo litzateke.",
+      "did1": "Koloreak, letrak eta tarteak diseinu-token gisa, Terrazzorekin eraikiak: kolore-multzo bat produktu bakoitzeko, bakoitza argian eta ilunean.",
+      "did2": "Base UI-ren gaineko osagaiak, npm-n @zigordev/ui gisa argitaratuak, produktu guztiek eta produktu-txantiloiak erabiltzen dituztenak.",
+      "did3": "Osagai bakoitzaren egoera bakoitzerako istorio bat, nabigatzaile erreal batean proba gisa exekutatua itxura bakoitzean, eta axe-k irisgarritasuna egiaztatzen du.",
+      "did4": "Orri osoetarako zatiak, hala nola aplikazioaren markoa, goiko barra, bilaketa-barra eta CV honen denbora-lerroa.",
+      "how": "Produktu bakoitzak bere izena ematen dio orriari, eta tokenek bere koloreak ematen dizkiote, argian eta ilunean. Diseinu-sistemako aldaketa batek istorio guztiak exekutatzen ditu Chromiumen zortzi itxuratan: txantiloiaren koloreak eta beste hiru produkturenak, bakoitza argian eta ilunean. Hausten den istorio batek, edo axe-k akats bat aurkitzen dion batek, aldaketa geldiarazten du.",
+      "outcome": "CV honen orri guztiak harekin eginak daude. Zati berriak banan-banan iristen dira, bakoitza bere pull requestean eta bere istorioekin, eta produktu bakoitzak hurrengo eguneratzearekin jasotzen ditu."
+    },
+    "cv": {
+      "role": "Ingeniari bakarra",
+      "when": "2026ko abendutik",
+      "figure1": {
+        "label": "Txantiloitik nire ordenagailu eramangarrian martxan egotera",
+        "value": "14 min 19 s"
+      },
+      "figure2": {
+        "label": "Hizkuntzak, bakoitza bere PDFarekin",
+        "value": "3"
+      },
+      "figure3": {
+        "label": "Probek estalitako kodea",
+        "value": "% 99"
+      },
+      "problem": "Nire CV zaharra jada erabiltzen ez ditudan tresnei buruzko orri luze bat zen. Gaurko lana erakutsiko zuen bat nahi nuen, ingelesez, gaztelaniaz eta euskaraz ondo irakurtzen dena, eta berez nik produktuak nola eraikitzen ditudan erakusten duen adibide bat.",
+      "did1": "Gunea, plataformaren produktu-txantiloitik egina: Next.js-ko web aplikazio bat eta PostgreSQL gaineko Fastify API bat.",
+      "did2": "CV osoa orri bakarrean, idatzi ahala bere hitzak bilatzen dituen bilaketa batekin, eta kasu-azterketa bat proiektu bakoitzeko.",
+      "did3": "PDF bat hizkuntza bakoitzean, eraikitze bakoitzean testu beretatik inprimatua, eta CV-irakurleek behar dituzten arauen arabera egiaztatua.",
+      "did4": "Harremanetarako formulario bat, zeinaren mezuak posta elektroniko gisa iristen zaizkidan jakinarazpen-zerbitzuaren bidez, haiek gordetzen dituen taularik gabe.",
+      "how": "Testuak hizkuntza bakoitzeko fitxategi batean bizi dira, eta itzultzaileek Fink-en zuzentzen dituzte. Aldaketa bakoitzak orri guztiak irekitzen ditu Chromiumen, hiru hizkuntzatan eta bi kolore-eskemetan, bakoitza axe-rekin egiaztatzen du, eta bisitari baten ibilbidea egiten du: bilatu, hizkuntza aldatu, kasu-azterketa bat irakurri, PDFa deskargatu eta mezu bat bidali.",
+      "outcome": "2026ko abenduaren 22an txantiloitik 14 minutu eta 19 segundotan egina, harrezkero pull request txiki eta publikoetan eraiki da. cv.zigordev.com helbidean argitaratuko da bere testuak behin betikoak direnean."
+    }
+  },
   "contact": {
     "metaTitle": "Harremana — Zigor López",
     "metaDescription": "Bidali mezu bat Zigor Lópezi.",
