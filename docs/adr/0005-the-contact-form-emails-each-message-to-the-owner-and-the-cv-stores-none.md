@@ -1,6 +1,6 @@
 # 0005. The contact form emails each message to the owner, and the CV stores none
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-22
 - Supersedes: none
 
