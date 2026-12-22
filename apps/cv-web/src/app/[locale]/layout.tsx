@@ -82,12 +82,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             }
             nav={<BottomBar label={cv.nav.label} places={places} search={search} />}
           >
-            <div className={styles.page}>
-              {children}
-              <footer className={styles.footer}>
-                <Link href="/privacy">{app('privacy')}</Link>
-              </footer>
-            </div>
+            <div className={styles.page}>{children}</div>
           </AppShell>
         </NextIntlClientProvider>
       </body>
