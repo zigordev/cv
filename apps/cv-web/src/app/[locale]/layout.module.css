@@ -1,0 +1,25 @@
+.logo {
+  flex: none;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-6);
+  inline-size: 100%;
+  max-inline-size: var(--ds-size-container-sm);
+  margin-inline: auto;
+  padding-block: var(--ds-space-8);
+  padding-inline: var(--ds-space-4);
+}
+
+.page p {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2);
+}

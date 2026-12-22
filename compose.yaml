@@ -1,0 +1,138 @@
+name: cv
+
+services:
+  cv-api:
+    image: ghcr.io/zigordev/cv-api:${VERSION:-local}
+    restart: unless-stopped
+    user: "1000:1000"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    mem_limit: 256m
+    cpus: 1
+    environment:
+      PORT: "3000"
+      OTEL_SERVICE_NAME: cv-api
+      OTEL_SERVICE_VERSION: ${VERSION:-local}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://alloy:4318
+      DATABASE_URL: postgresql://cv_api:${CV_API_DATABASE_PASSWORD:-}@cv-postgres:5432/cv_api
+      API_KEYS: ${CV_API_KEYS:-}
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_USERNAME: cv-api
+      KAFKA_PASSWORD: ${KAFKA_PASSWORD:-}
+    depends_on:
+      cv-api-migrate:
+        condition: service_completed_successfully
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,size=1m
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          "test ! -e /tmp/drain && wget -q -T 4 -O /dev/null http://127.0.0.1:3000/health",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 2s
+    labels:
+      traefik.enable: "true"
+      traefik.http.services.cv-api.loadbalancer.server.port: "3000"
+      docker-rollout.pre-stop-hook: "touch /tmp/drain && sleep 35"
+    networks: [zigordev, cv]
+
+  cv-api-migrate:
+    image: ghcr.io/zigordev/cv-api:${VERSION:-local}
+    command: [node, src/migrate.ts]
+    user: "1000:1000"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: "no"
+    mem_limit: 128m
+    cpus: 1
+    environment:
+      OTEL_SERVICE_NAME: cv-api-migrate
+      OTEL_SERVICE_VERSION: ${VERSION:-local}
+      DATABASE_URL: postgresql://cv_api:${CV_API_DATABASE_PASSWORD:-}@cv-postgres:5432/cv_api
+      DATABASE_ADMIN_URL: postgresql://postgres:${POSTGRES_PASSWORD:-}@cv-postgres:5432/postgres
+    labels:
+      com.zigordev.job: migrate
+    depends_on:
+      cv-postgres:
+        condition: service_healthy
+    networks: [zigordev, cv]
+
+  cv-postgres:
+    image: postgres:18.7-alpine3.24@sha256:35e905948140421ac0f2eb620a4c387d3d9de12d20e6654f14917dbd2851e0df
+    restart: unless-stopped
+    init: true
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    mem_limit: 256m
+    cpus: 1
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - cv-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD, pg_isready, --username=postgres, --dbname=postgres]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+      start_interval: 1s
+    labels:
+      com.zigordev.backup: postgres
+    networks: [cv]
+
+  cv-web:
+    image: ghcr.io/zigordev/cv-web:${VERSION:-local}
+    restart: unless-stopped
+    user: "1000:1000"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 30s
+    mem_limit: 384m
+    cpus: 1
+    environment:
+      PORT: "3000"
+      OTEL_SERVICE_NAME: cv-web
+      OTEL_SERVICE_VERSION: ${VERSION:-local}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://alloy:4318
+      APP_URL: https://cv.zigordev.com
+      API_URL: http://cv-api:3000
+      RUM_URL: /rum
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,size=1m
+      - /app/.next/cache:uid=1000,gid=1000,size=64m
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          "test ! -e /tmp/drain && wget -q -T 4 -O /dev/null http://127.0.0.1:3000/health",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 2s
+    labels:
+      traefik.enable: "true"
+      traefik.http.services.cv-web.loadbalancer.server.port: "3000"
+      docker-rollout.pre-stop-hook: "touch /tmp/drain && sleep 35"
+    networks: [zigordev]
+
+networks:
+  zigordev:
+    external: true
+  cv: {}
+
+volumes:
+  cv-postgres-data: {}

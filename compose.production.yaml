@@ -1,0 +1,13 @@
+services:
+  cv-api:
+    depends_on: !reset []
+    environment:
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=production
+    labels:
+      traefik.http.routers.cv-api.rule: Host(`cv.zigordev.com`) && PathPrefix(`/api`)
+
+  cv-web:
+    environment:
+      OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=production
+    labels:
+      traefik.http.routers.cv-web.rule: Host(`cv.zigordev.com`)

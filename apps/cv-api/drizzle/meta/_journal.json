@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795445554364,
+      "tag": "0000_create_notes",
+      "breakpoints": false
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795446512340,
+      "tag": "0001_add_notes_created_at_index",
+      "breakpoints": false
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795616389656,
+      "tag": "0002_add_sign_in_tables",
+      "breakpoints": false
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795636254264,
+      "tag": "0003_add_events_tables",
+      "breakpoints": false
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795693488150,
+      "tag": "0004_add_notes_owner",
+      "breakpoints": false
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796636456078,
+      "tag": "0005_add_devices",
+      "breakpoints": false
+    }
+  ]
+}
