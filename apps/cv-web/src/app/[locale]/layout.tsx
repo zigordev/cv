@@ -53,7 +53,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   ];
   const config = getConfig();
   return (
-    <html lang={locale} data-mode="system">
+    <html lang={locale} data-product="cv" data-mode="system">
       <body>
         <NextIntlClientProvider locale={locale} messages={messages} timeZone={timeZone}>
           {config.RUM_URL === undefined ? null : (

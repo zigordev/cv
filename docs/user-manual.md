@@ -1,6 +1,6 @@
 # What a user can do with Cv
 
-This page describes every part of Cv as the people who use it see it, screen by screen and flow by flow. Its users are visitors: the CV holds no accounts, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. Every page exists in English, Spanish and Basque, and follows the device's light or dark setting. The Basque texts are a first draft that the owner corrects before the CV goes live, as [record 0003](adr/0003-the-cv-speaks-basque-too.md) says.
+This page describes every part of Cv as the people who use it see it, screen by screen and flow by flow. Its users are visitors: the CV holds no accounts, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. Every page exists in English, Spanish and Basque, and follows the device's light or dark setting, in the CV's own colours: its accent is ink, near-black on the light page and near-white on the dark one. Its tab icon sits on a tile of the same dark ink. The Basque texts are a first draft that the owner corrects before the CV goes live, as [record 0003](adr/0003-the-cv-speaks-basque-too.md) says.
 
 The home page holds the whole CV. The case studies, the contact form and the PDF arrive later, each in a pull request of its own, and each adds its buttons to the home page.
 

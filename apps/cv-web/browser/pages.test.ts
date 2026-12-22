@@ -420,6 +420,44 @@ describe('the photo', () => {
   });
 });
 
+describe('the look', () => {
+  it.each(schemes)(
+    'wears the colours of the CV, not those of the template, in %s',
+    async (scheme) => {
+      const context = await watchedContext({ locale: 'en', colorScheme: scheme });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+        const look = await page.evaluate(() => {
+          const root = document.documentElement;
+          const accent = () => {
+            const probe = document.createElement('span');
+            probe.style.setProperty('color', 'var(--ds-color-accent-solid)');
+            document.body.append(probe);
+            const colour = getComputedStyle(probe).color;
+            probe.remove();
+            return colour;
+          };
+          const product = root.getAttribute('data-product');
+          const latest = document.querySelector('.ds-timeline__item');
+          const ring = latest ? getComputedStyle(latest, '::before').backgroundColor : '';
+          const cv = accent();
+          root.removeAttribute('data-product');
+          const template = accent();
+          if (product !== null) root.setAttribute('data-product', product);
+          return { product, ring, cv, template };
+        });
+        expect(look.product).toBe('cv');
+        expect(look.ring).toBe(look.cv);
+        expect(look.cv).not.toBe(look.template);
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
 describe('the profile markup', () => {
   it.each(locales)(
     'names the person and the work in %s, with no photo and no contact detail',

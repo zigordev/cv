@@ -221,7 +221,7 @@ Every text of the web app exists in English, in Spanish and in Basque, in `apps/
 
 The CV shows a logo made from one shape, as [Logos](https://github.com/zigordev/toolkit/blob/main/docs/handbook/logos.md) says. For now `logo/mark.svg` still holds the template's sample, a rounded square with a round hole, drawn only for the template itself. The CV draws its own shape before it goes live, and the sample goes then.
 
-Run the command from this folder after a change to the shape or to the CV's colours in `@zigordev/tokens`, and commit what it writes:
+`logo/logo.json` names the product, `cv`, so the tile takes the colours of the CV's main button from `@zigordev/tokens`, the same ink that the page wears through `data-product="cv"` on its root. Run the command from this folder after a change to the shape or to the CV's colours in `@zigordev/tokens`, and commit what it writes:
 
 ```bash
 pnpm exec zigordev logo

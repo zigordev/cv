@@ -40,7 +40,7 @@ describe('the root layout', () => {
     const t = textsIn('en');
     const html = await layout('page');
     expect(html).toMatch(
-      /^<html lang="en" data-mode="system"><head><link rel="preload" as="image" href="\/photo"\/><\/head><body><div class="ds-app-shell">/
+      /^<html lang="en" data-product="cv" data-mode="system"><head><link rel="preload" as="image" href="\/photo"\/><\/head><body><div class="ds-app-shell">/
     );
     expect(html).toContain(
       `<a class="ds-skip-link" href="#main">${asHtml(t('app.skipToContent'))}</a>`
@@ -124,7 +124,9 @@ describe('the root layout', () => {
       testLocale.current = locale;
       const t = textsIn(locale);
       const html = await layout('página');
-      expect(html).toMatch(new RegExp(`^<html lang="${locale}" data-mode="system">`));
+      expect(html).toMatch(
+        new RegExp(`^<html lang="${locale}" data-product="cv" data-mode="system">`)
+      );
       expect(html).toContain(
         `class="ds-language-selector__current" lang="${locale}">${asHtml(t(`language.${locale}`))}</span>`
       );
