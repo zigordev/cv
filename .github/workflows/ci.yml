@@ -19,6 +19,7 @@ jobs:
     with:
       product-folder: .
       browser: true
+      journeys: true
     permissions:
       contents: read
       security-events: write
