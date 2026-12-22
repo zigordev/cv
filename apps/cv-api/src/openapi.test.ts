@@ -9,9 +9,14 @@ describe('the committed OpenAPI file', () => {
     expect(committed).toEqual(JSON.parse(await renderOpenapi()));
   });
 
-  it('describes no endpoint yet, until the contact form brings the first', async () => {
-    const document = JSON.parse(await renderOpenapi()) as { paths?: Record<string, unknown> };
+  it("describes one endpoint, the contact form's, which needs no credentials", async () => {
+    const document = JSON.parse(await renderOpenapi()) as {
+      paths: Record<string, Record<string, { operationId: string; security: unknown[] }>>;
+    };
 
-    expect(document.paths ?? {}).toEqual({});
+    expect(Object.keys(document.paths)).toEqual(['/api/v1/contact-messages']);
+    expect(document.paths['/api/v1/contact-messages']).toEqual({
+      post: expect.objectContaining({ operationId: 'sendContactMessage', security: [] }),
+    });
   });
 });

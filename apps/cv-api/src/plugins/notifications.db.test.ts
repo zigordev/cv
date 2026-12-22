@@ -41,6 +41,7 @@ const server = useApp(() =>
     config: readConfig({
       OTEL_SERVICE_NAME: 'cv-api',
       DATABASE_URL: database.url,
+      CONTACT_INBOX: 'owner@example.com',
       KAFKA_BROKERS: kafka.brokers.join(','),
       KAFKA_USERNAME: kafka.username,
       KAFKA_PASSWORD: kafka.password,

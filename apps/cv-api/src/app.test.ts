@@ -11,6 +11,7 @@ beforeEach(async () => {
   const config = readConfig({
     OTEL_SERVICE_NAME: 'cv-api',
     DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/nothing',
+    CONTACT_INBOX: 'owner@example.com',
   });
   const logger = createLogger({
     service: config.OTEL_SERVICE_NAME,

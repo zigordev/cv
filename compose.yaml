@@ -21,6 +21,7 @@ services:
       KAFKA_BROKERS: kafka:9092
       KAFKA_USERNAME: cv-api
       KAFKA_PASSWORD: ${KAFKA_PASSWORD:-}
+      CONTACT_INBOX: ${CONTACT_INBOX:-}
     depends_on:
       cv-api-migrate:
         condition: service_completed_successfully

@@ -6,18 +6,18 @@ The CV on the zigordev platform: an API with its own PostgreSQL and a web app, w
 
 A product on the platform is an API and a web app that is one of its clients. The CV starts as the smallest product of that shape, wired with the shared packages that toolkit publishes on npm as `@zigordev/*`.
 
-| Path                       | What it holds                                                                                                                                                                                                                                                                                   |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/cv-api`              | The API: a Fastify service on `@zigordev/api`, with no route of its own yet, that reads its emails' outcomes from the notifications service over Kafka. Its flags in `flags.json`, its migrations in `drizzle/`, its `openapi.json` and its `Dockerfile`                                        |
-| `apps/cv-web`              | The web app: a Next.js app with the CV's home page, its texts in `messages/en.json`, `messages/es.json` and `messages/eu.json`, its inlang project in `project.inlang/`, the PDF's print page and rules in `src/print/`, the script that prints the PDF in `print/`, and the `Dockerfile` of it |
-| `compose.yaml`             | The whole product as it runs everywhere: both apps, the API's migrate job and the product's PostgreSQL, each with its limits and health check                                                                                                                                                   |
-| `compose.local.yaml`       | What differs on the laptop: the images are built here, and the address is `cv.localhost`                                                                                                                                                                                                        |
-| `compose.production.yaml`  | What differs in production: the address, and that the deploy runs the migrate job itself                                                                                                                                                                                                        |
-| `compose.test.ts`          | The test that holds the three compose files and the two Dockerfiles to the container rules                                                                                                                                                                                                      |
-| `package.json`             | The scripts `local:up`, `local:down`, `local:reset`, `check:contract` and `test:journeys`                                                                                                                                                                                                       |
-| `.env.production.example`  | The names of the secrets that production needs. Only the names: the values live in AWS Parameter Store                                                                                                                                                                                          |
-| `.github/workflows/ci.yml` | The product's caller: the pipeline on every pull request, then Publish on every merge to `main`. The Deploy job comes once `platform` has the deploy target `cv`                                                                                                                                |
-| `docs/`                    | How to start it on a clean laptop, how it reaches production, what a user can do, and the decisions about this repo                                                                                                                                                                             |
+| Path                       | What it holds                                                                                                                                                                                                                                                                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/cv-api`              | The API: a Fastify service on `@zigordev/api` with one route of its own, the contact form's, which emails the owner through the notifications service over Kafka and reads each email's outcome. Its flags in `flags.json`, its migrations in `drizzle/`, its `openapi.json`, the contact form's email in `src/generated/` and its `Dockerfile` |
+| `apps/cv-web`              | The web app: a Next.js app with the CV's home page, its texts in `messages/en.json`, `messages/es.json` and `messages/eu.json`, its inlang project in `project.inlang/`, the PDF's print page and rules in `src/print/`, the script that prints the PDF in `print/`, and the `Dockerfile` of it                                                 |
+| `compose.yaml`             | The whole product as it runs everywhere: both apps, the API's migrate job and the product's PostgreSQL, each with its limits and health check                                                                                                                                                                                                   |
+| `compose.local.yaml`       | What differs on the laptop: the images are built here, and the address is `cv.localhost`                                                                                                                                                                                                                                                        |
+| `compose.production.yaml`  | What differs in production: the address, and that the deploy runs the migrate job itself                                                                                                                                                                                                                                                        |
+| `compose.test.ts`          | The test that holds the three compose files and the two Dockerfiles to the container rules                                                                                                                                                                                                                                                      |
+| `package.json`             | The scripts `local:up`, `local:down`, `local:reset`, `check:contract` and `test:journeys`                                                                                                                                                                                                                                                       |
+| `.env.production.example`  | The names of the secrets that production needs. Only the names: the values live in AWS Parameter Store                                                                                                                                                                                                                                          |
+| `.github/workflows/ci.yml` | The product's caller: the pipeline on every pull request, then Publish on every merge to `main`. The Deploy job comes once `platform` has the deploy target `cv`                                                                                                                                                                                |
+| `docs/`                    | How to start it on a clean laptop, how it reaches production, what a user can do, and the decisions about this repo                                                                                                                                                                                                                             |
 
 Its product name is `cv`, so its apps are `cv-api` and `cv-web`. Every app has one name, in its folder, its package, its compose service, its image and its telemetry.
 
@@ -27,31 +27,32 @@ It is the owner's CV on the web, as a product of the platform: its pages, a PDF 
 
 ## What it is built with
 
-| Tool                             | What it does here                                                                                                                           |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node.js 26                       | Runs both apps. The API's TypeScript files run directly, with no build step                                                                 |
-| Fastify 5                        | Serves the API's routes                                                                                                                     |
-| Next.js 16                       | Builds the web app, and renders its page on the server at each request                                                                      |
-| React 19                         | The web app's pages                                                                                                                         |
-| next-intl                        | Picks each request's language, and gives each page its texts in English, Spanish or Basque                                                  |
-| `@zigordev/ui`                   | Every part of the pages, from the design system, in light and in dark                                                                       |
-| Playwright and axe               | Open every page in Chromium and check it for accessibility and for its content security policy, and walk the journey against the containers |
-| Chromium                         | Prints the PDF: Playwright's on the laptop and in the pipeline, Alpine's own `chromium` package in the image's build                        |
-| pdf.js                           | Reads the PDF back, as `pdfjs-dist`, so that its rules are checked in the file itself                                                       |
-| `@fontsource/mona-sans`          | The fixed weights of Mona Sans, which the PDF embeds, because Chromium prints the variable font as Type 3 fonts                             |
-| `@zigordev/rum`                  | Browser monitoring with Grafana Faro, once `RUM_URL` is set                                                                                 |
-| The inlang CLI                   | Checks the texts inside `pnpm check`, through the `texts` rule of `zigordev check`                                                          |
-| `@zigordev/config`               | Reads each app's settings from the environment once, and stops the app when one is wrong                                                    |
-| `@zigordev/otel`                 | Each app's traces, metrics and log lines, and the answer of its health route                                                                |
-| `@zigordev/api`                  | The API's base: the error format, the OpenAPI pages, the database and the stop                                                              |
-| PostgreSQL 18                    | The product's database, in a container of its own on a network of its own                                                                   |
-| Drizzle                          | The API's queries, and with drizzle-kit the SQL of each migration                                                                           |
-| `@zigordev/test`                 | A real PostgreSQL for the API's tests, with one migrated copy per test file, and a real Kafka                                               |
-| `@zigordev/events`               | Keeps the API's email requests in its own database until Kafka takes them, and reads what became of each                                    |
-| `@zigordev/notifications-events` | The request and outcome events of the notifications service, and the names of their topics                                                  |
-| Docker Compose                   | Runs the product as one project of two containers, on the network of the shared services                                                    |
-| The Node.js image                | The official image on Alpine Linux, at the same Node.js version as `mise.toml`. Both images are built on                                    |
-| Vitest 5                         | Tests each app's routes and pages, each app once as a real process, and the compose files                                                   |
+| Tool                              | What it does here                                                                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Node.js 26                        | Runs both apps. The API's TypeScript files run directly, with no build step                                                                 |
+| Fastify 5                         | Serves the API's routes                                                                                                                     |
+| Next.js 16                        | Builds the web app, and renders its page on the server at each request                                                                      |
+| React 19                          | The web app's pages                                                                                                                         |
+| next-intl                         | Picks each request's language, and gives each page its texts in English, Spanish or Basque                                                  |
+| `@zigordev/ui`                    | Every part of the pages, from the design system, in light and in dark                                                                       |
+| Playwright and axe                | Open every page in Chromium and check it for accessibility and for its content security policy, and walk the journey against the containers |
+| Chromium                          | Prints the PDF: Playwright's on the laptop and in the pipeline, Alpine's own `chromium` package in the image's build                        |
+| pdf.js                            | Reads the PDF back, as `pdfjs-dist`, so that its rules are checked in the file itself                                                       |
+| `@fontsource/mona-sans`           | The fixed weights of Mona Sans, which the PDF embeds, because Chromium prints the variable font as Type 3 fonts                             |
+| `@zigordev/rum`                   | Browser monitoring with Grafana Faro, once `RUM_URL` is set                                                                                 |
+| The inlang CLI                    | Checks the texts inside `pnpm check`, through the `texts` rule of `zigordev check`                                                          |
+| `@zigordev/config`                | Reads each app's settings from the environment once, and stops the app when one is wrong                                                    |
+| `@zigordev/otel`                  | Each app's traces, metrics and log lines, and the answer of its health route                                                                |
+| `@zigordev/api`                   | The API's base: the error format, the OpenAPI pages, the database and the stop                                                              |
+| PostgreSQL 18                     | The product's database, in a container of its own on a network of its own                                                                   |
+| Drizzle                           | The API's queries, and with drizzle-kit the SQL of each migration                                                                           |
+| `@zigordev/test`                  | A real PostgreSQL for the API's tests, with one migrated copy per test file, and a real Kafka                                               |
+| `@zigordev/events`                | Keeps the API's email requests in its own database until Kafka takes them, and reads what became of each                                    |
+| `@zigordev/notifications-events`  | The request and outcome events of the notifications service, and the names of their topics                                                  |
+| `@zigordev/email` and React Email | The contact form's email: rendered with React Email when the code changes, saved in `src/generated/`, and filled in at each send            |
+| Docker Compose                    | Runs the product as one project of two containers, on the network of the shared services                                                    |
+| The Node.js image                 | The official image on Alpine Linux, at the same Node.js version as `mise.toml`. Both images are built on                                    |
+| Vitest 5                          | Tests each app's routes and pages, each app once as a real process, and the compose files                                                   |
 
 ## Quick start
 
@@ -72,7 +73,7 @@ The script has two halves. `zigordev-stack up` starts the shared services and wa
 | `http://cv.localhost`                    | The CV's home page                                                                                |
 | `http://cv.localhost/photo`              | The photo beside the name: on the laptop, a neutral stand-in                                      |
 | `http://cv.localhost/zigor-lopez-cv.pdf` | The CV as a PDF in English. `/es/zigor-lopez-cv.pdf` and `/eu/zigor-lopez-cv.pdf` hold the others |
-| `http://cv.localhost/api/v1/docs`        | The API's OpenAPI pages, at the same address as the page. They list no route yet                  |
+| `http://cv.localhost/api/v1/docs`        | The API's OpenAPI pages, at the same address as the page. They list the contact form's route      |
 | `http://cv.localhost/health`             | The web app's health: `ok` while the API is up, and `degraded` while it is down                   |
 | `http://grafana.localhost`               | Grafana. The dashboard named App, in the folder zigordev, lists `cv-api` and `cv-web`             |
 
@@ -134,6 +135,7 @@ The API's dev process sends to the agent's port on this Mac, `127.0.0.1:4318`. T
 | `DATABASE_URL`                                      | The API, the job | The address of the app's database, as its own role                                         | The app does not start                          |
 | `FLAGS_FILE`                                        | The API          | The path of its flags file                                                                 | Its own `flags.json`, beside its `package.json` |
 | `KAFKA_BROKERS`, `KAFKA_USERNAME`, `KAFKA_PASSWORD` | The API          | The broker as `host:port`, and the API's Kafka user and password. All three, or none       | Kafka is off: no relay and no consumer          |
+| `CONTACT_INBOX`                                     | The API          | The address that gets the contact form's messages: the owner's in production               | The app does not start                          |
 | `DATABASE_ADMIN_URL`                                | The job          | The superuser's address, to make the app's role and database                               | The job only migrates                           |
 | `API_URL`                                           | The web          | Where the web app's server reaches the API, for its health route                           | The app does not start                          |
 | `APP_URL`                                           | The web          | The address people open the web app at, such as `http://cv.localhost`                      | The app does not start                          |
@@ -146,9 +148,39 @@ The compose files set every one of them that a container needs. An app reads not
 
 ## The API
 
-The API has no route of its own yet. It answers its health route at `/health`, inside the product's network, and shows its OpenAPI pages at `/api/v1/docs`, with the document at `/api/v1/openapi.json`. Both list no endpoint. Any other address under `/api` answers 404, as a problem in the platform's format. The contact form brings its first route.
+The API has one route of its own, `POST /api/v1/contact-messages`, which [the contact form](#the-contact-form) below describes. It answers its health route at `/health`, inside the product's network, and shows its OpenAPI pages at `/api/v1/docs`, with the document at `/api/v1/openapi.json`. Any other address under `/api` answers 404, as a problem in the platform's format.
 
-The template's examples went in the pull request after the copy, as [record 0002](docs/adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says: the greeting, the notes, live updates, sign-in with its account pages, API keys and the routes for phones. The API's typed client went with them, because there is no route to type. It comes back from the template when the web app first calls the API.
+The template's examples went in the pull request after the copy, as [record 0002](docs/adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says: the greeting, the notes, live updates, sign-in with its account pages, API keys and the routes for phones. The API's typed client went with them, because there was no route to type. It comes back from the template with the contact page, the web app's first call to the API.
+
+### The contact form
+
+`POST /api/v1/contact-messages` takes a visitor's message and emails it to the owner. It needs no credentials, because the CV holds no accounts.
+
+| Field      | What it holds                                            | Rules                                                                                                  |
+| ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `name`     | The visitor's name                                       | 1 to 200 characters once trimmed, with no control character, so that it can name the email's reply-to  |
+| `email`    | The visitor's address, where the owner's answer goes     | An email address of at most 254 characters                                                             |
+| `message`  | What the visitor wrote                                   | 1 to 5,000 characters once trimmed. Line breaks and tabs stay, and no other control character is taken |
+| `language` | The language of the page the visitor wrote from          | `en`, `es` or `eu`                                                                                     |
+| `website`  | A hidden field that people never see, and that bots fill | Optional, at most 200 characters                                                                       |
+
+- The answer is 202 with the request's id, `requestId`, before the email leaves. A field that breaks its rule answers 400, which names each one, and so does a field the route does not know.
+- Each visitor may send five messages an hour. The sixth answers 429 `request.rate_limited`, with `Retry-After`. The API counts in its own memory, by the visitor's address from Cloudflare's header `CF-Connecting-IP`, holds an address for an hour at most, and forgets them all when it restarts. The limit comes on top of the API's 300 calls a minute for every client.
+- A filled `website` answers 202 as if the message went, and sends nothing.
+- The email goes to `CONTACT_INBOX`, from `no-reply@zigordev.com`, the notifications service's sender for `cv-api`. Its reply-to is the visitor, so the owner answers from their own inbox. The text and the HTML hold the name, the address, the message and the page's language, and the HTML escapes every one of them.
+- The subject is "New message from your CV (`<reference>`)", where the reference is the start of the request's id. It names no visitor, because the notifications service keeps a subject after it deletes the bodies and the reply-to, 30 days after the email ends. And it differs for every message, so the inbox never joins two visitors' messages in one conversation.
+- The API keeps nothing of a message. Its row in `events_outbox` goes as soon as Kafka takes it.
+
+The email is a React Email component on the parts of `@zigordev/email`, in `src/features/contact-messages/email.ts`. `pnpm --dir apps/cv-api run emails` renders it into `src/generated/emails.ts`, which is committed, and a test fails while the two differ. Each send fills the saved copy with `fillEmail`, so React Email runs only when the email changes, never in the running API.
+
+| Log event                 | Level | Fields                  | Written when                                                |
+| ------------------------- | ----- | ----------------------- | ----------------------------------------------------------- |
+| `email.requested`         | info  | `requestId`, `template` | A message waits in the outbox for the notifications service |
+| `contact.message_trapped` | info  | `requestId`             | The hidden field was filled, and nothing went               |
+
+No line holds the visitor's name, address or words. When the outbox refuses a message, `request.failed` names the database's error code alone, because the database driver's own error repeats every value it was given. The metric `cv.contact.messages` counts the messages by `outcome`: `queued` or `trapped`.
+
+`src/features/contact-messages/routes.db.test.ts` tests the route on a real PostgreSQL: the email it saves, the escaping, the reference, the hidden field, every field's rule, the limit, and the logs, also when the outbox fails.
 
 ### The database
 
@@ -171,7 +203,7 @@ The first writes the SQL of a schema change into `drizzle/`, which is read and c
 
 The API never sends mail itself. It hands each email to the notifications service as a request event over Kafka, and reads what became of it, as [record 0042](https://github.com/zigordev/toolkit/blob/main/docs/adr/0042-notifications-takes-requests-and-gives-outcomes-over-kafka.md) says. Kafka is reached only through [`@zigordev/events`](https://github.com/zigordev/toolkit/blob/main/packages/events/README.md), and the events themselves come from [`@zigordev/notifications-events`](https://github.com/zigordev/notifications/blob/main/packages/notifications-events/README.md), which the notifications repo publishes.
 
-Nothing sends an email yet. Sign-in sent the template's emails, and it went with [record 0002](docs/adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md). The CV keeps the way for the contact form's email, the first to use it:
+The contact form's email is the only one. Sign-in sent the template's emails, and it went with [record 0002](docs/adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md).
 
 ```mermaid
 flowchart LR
@@ -183,12 +215,12 @@ flowchart LR
   outcomes --> consumer["The API's consumer logs email.sent or email.failed"]
 ```
 
-1. The contact form's pull request adds the sender. It saves each email as an `email.requested` event in the table `events_outbox`, in the API's own database. `src/plugins/emails.ts` already names each request and its recipient.
+1. The contact form's route saves each email as an `email.requested` event in the table `events_outbox`, in the API's own database, under an id from `src/plugins/emails.ts`.
 2. The relay of `@zigordev/events` sends the saved events to the topic `notifications.requests.cv-api` within a second. While Kafka is down they wait in the table.
 3. The notifications service delivers the email, from `no-reply@zigordev.com`, the first sender of `cv-api` in its `producers.json`. On this Mac the email lands in Mailpit, at `http://mail.localhost`.
 4. The service answers on `notifications.outcomes.cv-api`, and the API's consumer, in the group `cv-api.notification-outcomes`, logs the answer.
 
-A request's id comes from a key that the sender gives each email: it is the SHA-256 of the app's name and the key, written as a UUID of version 8. The notifications service accepts an id once, so a retry never sends twice.
+A request's id comes from a key that the sender gives each email: it is the SHA-256 of the app's name and the key, written as a UUID of version 8. The notifications service accepts an id once, so a retry never sends twice. The contact form draws a random key for each message.
 
 | Log event      | Level | Fields                                        | Written when                                           |
 | -------------- | ----- | --------------------------------------------- | ------------------------------------------------------ |
@@ -201,13 +233,13 @@ Kafka is optional. The three `KAFKA_` settings come all together or not at all. 
 
 ### What the broker and the service need first
 
-| What                                                                                                                           | Where                                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The two topics of `cv-api` with their dead-letter topics, and the rule that lets the notifications service set a request aside | Not yet. `platform`, in `KAFKA_SETUP`, so on every broker, production's included: the service reads the request topic of every app in its `producers.json`, and one missing topic stops it reading any of them |
-| The Kafka user `cv-api`, and the rules that let it write its requests and read its outcomes                                    | Not yet. `platform`, in `KAFKA_SETUP_LAPTOP`, so on the laptop only, with the password `local-only-cv-api`                                                                                                     |
-| The entry of `cv-api` in `apps/notifications-api/producers.json`                                                               | Not yet. `notifications`, after the topics, which `platform` makes first                                                                                                                                       |
+| What                                                                                                                           | Where                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| The two topics of `cv-api` with their dead-letter topics, and the rule that lets the notifications service set a request aside | `platform`'s `KAFKA_SETUP`, on every broker, since [platform#163](https://github.com/zigordev/platform/pull/163) on 2026-12-22 |
+| The Kafka user `cv-api`, and the rules that let it write its requests and read its outcomes                                    | The same pull request. Its password is `/cv/KAFKA_PASSWORD` in production, and `local-only-cv-api` on the laptop               |
+| The entry of `cv-api` in `apps/notifications-api/producers.json`                                                               | `notifications`, since [notifications#78](https://github.com/zigordev/notifications/pull/78) on 2026-12-22                     |
 
-None of the three exists for `cv-api` yet, on the laptop or in production. Until they do, the API answers `degraded` on `/health`, with `kafka` down, because the broker knows no user `cv-api`. The pages work. In production the password lives once, at `/cv/KAFKA_PASSWORD` in Parameter Store: the API reads it as `KAFKA_PASSWORD`, a name in its `.env.production.example` without the app's name in front, and the shared services read the same parameter to make its Kafka user, as `platform`'s record 0028 says.
+All three work in production since 2026-12-22. On the laptop, the broker learns them when the shared services start from `@zigordev/stack` 1.17.0 or later, and the CV's catalog still names 1.16.0. The laptop's notifications service reads `cv-api`'s requests once the stack runs its image of commit 90cf594 or later, and 1.17.0 still runs one from 2026-12-10. Until both arrive, the API answers `degraded` on `/health` there, with `kafka` down, and a contact message waits in `events_outbox`. The pages work. In production the password lives once, at `/cv/KAFKA_PASSWORD` in Parameter Store: the API reads it as `KAFKA_PASSWORD`, a name in its `.env.production.example` without the app's name in front, and the shared services read the same parameter to make its Kafka user, as `platform`'s record 0028 says.
 
 `pnpm dev api` reaches the broker at `localhost:9094`, the port that the shared services publish for apps outside a container, with the settings in `apps/cv-api/.env.development`.
 
@@ -392,8 +424,8 @@ The pipeline runs the same script on every pull request, in a job named Contract
 
 ## What is left for later
 
-- **The CV itself:** its own pages, its own logo shape, the Kafka user and topics of `cv-api`, and the deploy target, each in a pull request of its own.
-- **What a failed email changes:** the API logs `email.failed`, and nothing more. The contact form decides what a visitor is told.
+- **The CV itself:** its own pages, its own logo shape and the deploy target, each in a pull request of its own.
+- **What a failed email changes:** the API logs `email.failed`, and nothing more. The contact form answers before the email leaves, so a visitor never hears of a failure.
 - **The logo in the emails:** the web app serves `/logo/email.png`, and the email layout of `@zigordev/email` does not show it yet.
 
 ## Known limits

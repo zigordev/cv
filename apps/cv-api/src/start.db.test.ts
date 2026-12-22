@@ -37,6 +37,7 @@ async function startOne(env: Record<string, string> = {}): Promise<Server> {
     env: {
       OTEL_SERVICE_NAME: 'cv-api',
       DATABASE_URL: database.url,
+      CONTACT_INBOX: 'owner@example.com',
       PORT: String(await freePort()),
       HOST: '127.0.0.1',
       ...env,
@@ -94,6 +95,7 @@ describe('start', () => {
       env: {
         OTEL_SERVICE_NAME: 'cv-api',
         DATABASE_URL: database.url,
+        CONTACT_INBOX: 'owner@example.com',
         OTEL_SERVICE_VERSION: '1f3a9c2',
         LOG_LEVEL: 'debug',
         PORT: String(await freePort()),

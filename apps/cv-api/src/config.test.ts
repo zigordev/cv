@@ -7,6 +7,7 @@ import { kafkaOf, readConfig, readMigrateConfig } from './config.ts';
 
 const development = parseEnv(readFileSync(new URL('../.env.development', import.meta.url), 'utf8'));
 const database = 'postgresql://cv_api@127.0.0.1:5436/cv_api';
+const inbox = 'owner@example.com';
 
 function issues(read: () => unknown): string[] {
   try {
@@ -18,28 +19,49 @@ function issues(read: () => unknown): string[] {
 }
 
 describe('readConfig', () => {
-  it('needs the name of the service and the database, and fills in the rest', () => {
-    expect(readConfig({ OTEL_SERVICE_NAME: 'cv-api', DATABASE_URL: database })).toEqual({
+  it("needs the name of the service, the database and the owner's inbox, and fills in the rest", () => {
+    expect(
+      readConfig({ OTEL_SERVICE_NAME: 'cv-api', DATABASE_URL: database, CONTACT_INBOX: inbox })
+    ).toEqual({
       PORT: 3000,
       HOST: '0.0.0.0',
       LOG_LEVEL: 'info',
       OTEL_SERVICE_NAME: 'cv-api',
       DATABASE_URL: database,
+      CONTACT_INBOX: inbox,
       FLAGS_FILE: fileURLToPath(new URL('../flags.json', import.meta.url)),
     });
   });
 
-  it('refuses to start without a name, without a database, or with a port that is none', () => {
+  it('refuses to start without a name, a database or an inbox, or with a port that is none', () => {
     expect(issues(() => readConfig({ PORT: '70000' }))).toEqual([
       'OTEL_SERVICE_NAME',
       'DATABASE_URL',
+      'CONTACT_INBOX',
       'PORT',
     ]);
   });
 
+  it('refuses an inbox that is no email address, or one longer than an address can be', () => {
+    const named = { OTEL_SERVICE_NAME: 'cv-api', DATABASE_URL: database };
+    expect(issues(() => readConfig({ ...named, CONTACT_INBOX: 'owner' }))).toEqual([
+      'CONTACT_INBOX',
+    ]);
+    expect(issues(() => readConfig({ ...named, CONTACT_INBOX: '' }))).toEqual(['CONTACT_INBOX']);
+    expect(
+      issues(() => readConfig({ ...named, CONTACT_INBOX: `${'a'.repeat(243)}@example.com` }))
+    ).toEqual(['CONTACT_INBOX']);
+  });
+
   it('refuses a database address that is not PostgreSQL', () => {
     expect(
-      issues(() => readConfig({ OTEL_SERVICE_NAME: 'cv-api', DATABASE_URL: 'mysql://db/x' }))
+      issues(() =>
+        readConfig({
+          OTEL_SERVICE_NAME: 'cv-api',
+          DATABASE_URL: 'mysql://db/x',
+          CONTACT_INBOX: inbox,
+        })
+      )
     ).toEqual(['DATABASE_URL']);
   });
 
@@ -49,7 +71,7 @@ describe('readConfig', () => {
   });
 });
 
-const base = { OTEL_SERVICE_NAME: 'cv-api', DATABASE_URL: database };
+const base = { OTEL_SERVICE_NAME: 'cv-api', DATABASE_URL: database, CONTACT_INBOX: inbox };
 const kafka = {
   KAFKA_BROKERS: 'kafka:9092',
   KAFKA_USERNAME: 'cv-api',
@@ -117,6 +139,7 @@ describe('the settings of pnpm dev', () => {
       DATABASE_URL: expect.stringMatching(
         /^postgresql:\/\/cv_api:[^@]+@127\.0\.0\.1:5436\/cv_api$/
       ),
+      CONTACT_INBOX: 'contact@example.com',
     });
   });
 

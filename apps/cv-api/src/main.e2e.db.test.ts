@@ -71,6 +71,7 @@ async function run(env: Record<string, string>, paths: readonly string[]): Promi
       OTEL_EXPORTER_OTLP_PROTOCOL: 'http/json',
       OTEL_METRIC_EXPORT_INTERVAL: '600000',
       DATABASE_URL: database.url,
+      CONTACT_INBOX: 'owner@example.com',
       ...env,
     },
     stdio: ['ignore', 'pipe', 'pipe'],

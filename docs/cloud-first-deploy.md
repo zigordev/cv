@@ -27,22 +27,22 @@ On the host, the deploy reads `compose.yaml`, `compose.production.yaml` and `.en
 
 None of these is in this repo, and each one waits for the owner.
 
-| What                                                                                                                                                                                | Who                                                         |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                              | The platform session, with the owner's approval of the plan |
-| The deploy target `cv` in `platform/infra/products.json`, which brings its command, its role, the environment `production` and the address                                          | The platform session, with the owner's approval of the plan |
-| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                    | A pull request here                                         |
-| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                    | The owner, in the repo's settings                           |
-| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD` and `/cv/KAFKA_PASSWORD` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
-| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                               | The platform session, with the owner's approval of the plan |
-| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                         | A session in `notifications`                                |
-| Both image packages made public, after the first publish, if GitHub created them as private                                                                                         | The owner, in each package's settings                       |
+| What                                                                                                                                                                                                     | Who                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                                                   | The platform session, with the owner's approval of the plan |
+| The deploy target `cv` in `platform/infra/products.json`, which brings its command, its role, the environment `production` and the address                                                               | The platform session, with the owner's approval of the plan |
+| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                                         | A pull request here                                         |
+| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                                         | The owner, in the repo's settings                           |
+| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD`, `/cv/KAFKA_PASSWORD` and `/cv/CONTACT_INBOX` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
+| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                                                    | The platform session, with the owner's approval of the plan |
+| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                                              | A session in `notifications`                                |
+| Both image packages made public, after the first publish, if GitHub created them as private                                                                                                              | The owner, in each package's settings                       |
 
 The CV holds no accounts, so it has no sign-in secret and no API keys, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says.
 
 ## The values in Parameter Store
 
-The host reads each name of `.env.production.example` from Parameter Store under `/cv/<NAME>`, and refuses to deploy while one is missing. The owner stores them with the profile `platform-ops`. Each command below makes the value without showing it, and a secret is never typed by hand.
+The host reads each name of `.env.production.example` from Parameter Store under `/cv/<NAME>`, and refuses to deploy while one is missing. The owner stores them with the profile `platform-ops`. Each password below is made by its command without being shown, and never typed by hand.
 
 The two passwords are 64 hexadecimal characters, which stay valid inside a database address:
 
@@ -61,6 +61,14 @@ The Kafka password signs the API in to the broker as `cv-api`. The shared servic
 ```bash
 aws ssm put-parameter --profile platform-ops --region eu-west-1 --type SecureString --name /cv/KAFKA_PASSWORD --value "$(openssl rand -base64 48 | tr -d '/+=' | cut -c1-48)"
 ```
+
+The contact form's inbox is the address that gets the form's messages. It is no secret, but it is personal data, so it lives here and never in git. The command asks for the address, so that it stays out of the shell's history:
+
+```bash
+read -r "inbox?The address for the contact form's messages: " && aws ssm put-parameter --profile platform-ops --region eu-west-1 --type SecureString --name /cv/CONTACT_INBOX --value "$inbox"
+```
+
+A plus address, such as `name+cv@gmail.com`, reaches the same Gmail inbox, and lets a filter label the CV's messages by their recipient. The subject, "New message from your CV", works for a filter too.
 
 A changed secret reaches the apps with the next deploy.
 

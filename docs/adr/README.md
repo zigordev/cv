@@ -8,9 +8,10 @@ The decisions that shape the whole platform are not here. They are recorded once
 
 To add one, use the `write-decision-record` skill, or copy [its template](../../.claude/skills/write-decision-record/template.md) to `NNNN-short-title.md` with the next free number, and add a row here in the same pull request.
 
-| #                                                                             | Decision                                                      | Date       | Status                              |
-| ----------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------- | ----------------------------------- |
-| [0001](0001-the-cv-starts-from-the-templates-api-and-web-app.md)              | The CV starts from the template's API and web app             | 2026-12-22 | accepted, partly superseded by 0002 |
-| [0002](0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md)   | The CV holds no accounts, and none of the template's examples | 2026-12-22 | accepted                            |
-| [0003](0003-the-cv-speaks-basque-too.md)                                      | The CV speaks Basque too                                      | 2026-12-22 | accepted                            |
-| [0004](0004-the-cv-prints-its-pdf-from-its-texts-while-the-image-is-built.md) | The CV prints its PDF from its texts while the image is built | 2026-12-22 | accepted                            |
+| #                                                                                        | Decision                                                                  | Date       | Status                              |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------- | ----------------------------------- |
+| [0001](0001-the-cv-starts-from-the-templates-api-and-web-app.md)                         | The CV starts from the template's API and web app                         | 2026-12-22 | accepted, partly superseded by 0002 |
+| [0002](0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md)              | The CV holds no accounts, and none of the template's examples             | 2026-12-22 | accepted                            |
+| [0003](0003-the-cv-speaks-basque-too.md)                                                 | The CV speaks Basque too                                                  | 2026-12-22 | accepted                            |
+| [0004](0004-the-cv-prints-its-pdf-from-its-texts-while-the-image-is-built.md)            | The CV prints its PDF from its texts while the image is built             | 2026-12-22 | accepted                            |
+| [0005](0005-the-contact-form-emails-each-message-to-the-owner-and-the-cv-stores-none.md) | The contact form emails each message to the owner, and the CV stores none | 2026-12-22 | proposed                            |
