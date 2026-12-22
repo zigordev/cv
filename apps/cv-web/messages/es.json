@@ -1,17 +1,162 @@
 {
   "app": {
-    "name": "Cv",
-    "home": "Cv, la página de inicio",
+    "title": "Zigor López — Product engineer",
+    "description": "Nueve años construyendo productos para banca, seguros, e-movilidad e identidad digital.",
     "skipToContent": "Saltar al contenido"
   },
   "language": {
     "label": "Idioma",
     "en": "English",
-    "es": "Español"
+    "es": "Español",
+    "eu": "Euskara"
   },
-  "home": {
-    "title": "Cv",
-    "soon": "Las páginas del CV llegan aquí paso a paso."
+  "cv": {
+    "name": "Zigor López",
+    "nav": {
+      "label": "Principal",
+      "experience": "Experiencia",
+      "projects": "Proyectos",
+      "skills": "Habilidades",
+      "contact": "Contacto"
+    },
+    "hero": {
+      "label": "Product engineer · Bilbao, España",
+      "title": "La simplicidad deja espacio para la apreciación",
+      "lede": "Product engineer full stack con el peso en el backend. Nueve años construyendo productos para sectores regulados: banca, seguros, e-movilidad e identidad digital."
+    },
+    "summary": "Product engineer full stack con el peso en el backend. Nueve años construyendo productos para sectores regulados — banca, seguros, e-movilidad e identidad digital — primero en Java y Spring, ahora en Node y NestJS, junto con las interfaces que se apoyan en ellos.",
+    "experience": {
+      "title": "Experiencia",
+      "dehn": {
+        "role": "Ingeniero de Software",
+        "place": "En remoto",
+        "dates": "Sep 2022 — Actualidad",
+        "summary": "Migración de una plataforma heredada a una arquitectura de microservicios, tanto en los servicios como en las interfaces que los consumen.",
+        "point1": "Sustitución de una plataforma heredada en Spring y Angular por microservicios en NestJS, ya publicada y funcionando en producción.",
+        "point2": "Responsable de la vertical completa en las piezas migradas — los servicios en NestJS y las interfaces en Vue construidas sobre ellos — y no de un solo lado de la interfaz.",
+        "point3": "La reescritura eliminó una cantidad importante de deuda técnica acumulada y mejoró el rendimiento de la plataforma."
+      },
+      "wise": {
+        "role": "Ingeniero de Software",
+        "place": "En remoto",
+        "dates": "Dic 2021 — Ago 2022",
+        "summary": "Desarrollo de un proveedor de identidad distribuido basado en blockchain.",
+        "point1": "Servicios en Java para un proveedor de identidad distribuido, integrados con una aplicación en la blockchain de Solana."
+      },
+      "everis": {
+        "role": "Ingeniero de Software",
+        "place": "Bilbao, España",
+        "dates": "Abr 2021 — Nov 2021",
+        "summary": "Desarrollo y despliegue de producto de open banking."
+      },
+      "entelgy": {
+        "role": "Ingeniero de Software",
+        "place": "Bilbao, España",
+        "dates": "Nov 2019 — Mar 2021",
+        "summary": "Desarrollo backend en Spring bajo una arquitectura de microservicios, para el sector de la e-movilidad.",
+        "point1": "Servicios en Spring para la plataforma que controla la infraestructura de recarga de vehículos eléctricos."
+      },
+      "dominion": {
+        "role": "Desarrollador full stack",
+        "place": "Bilbao, España",
+        "dates": "May 2017 — Oct 2019",
+        "summary": "Desarrollo full stack de Alert, un producto RegTech para el sector de banca y seguros.",
+        "point1": "Desarrollo de KYC, reporting regulatorio y scoring de riesgo para una plataforma de cumplimiento usada por bancos y aseguradoras.",
+        "point2": "Trabajo sobre todo el stack — un monolito en Spring Boot y la interfaz en React montada sobre él."
+      }
+    },
+    "projects": {
+      "title": "Proyectos",
+      "lede": "Lo que construyo en mi tiempo libre: una pequeña plataforma y los productos que funcionan sobre ella. Cada uno tiene su caso de estudio.",
+      "platform": {
+        "kind": "Plataforma",
+        "title": "La plataforma zigordev",
+        "status": "En producción",
+        "description": "Un servidor en AWS ejecuta todos los productos que construyo, con despliegues, copias de seguridad, monitorización y alertas al móvil escritos como código."
+      },
+      "notifications": {
+        "kind": "Servicio compartido",
+        "title": "Notificaciones",
+        "status": "En producción",
+        "description": "Envía los emails y las notificaciones al móvil de todos los productos. Los productos lo piden por Kafka y cada petición recibe respuesta."
+      },
+      "designSystem": {
+        "kind": "Design system",
+        "title": "El design system",
+        "status": "En producción",
+        "description": "Los componentes, colores y tipografía que comparten todos los productos, probados en el navegador en claro y oscuro, con los colores de cada producto."
+      },
+      "cv": {
+        "kind": "Producto",
+        "title": "Este CV",
+        "status": "En desarrollo",
+        "description": "Este sitio, hecho con la plantilla de producto: en inglés, en español y en euskera, en claro y oscuro, y con un PDF generado en cada versión."
+      }
+    },
+    "skills": {
+      "title": "Habilidades",
+      "languages": {
+        "name": "Lenguajes",
+        "note": "Primero los del día a día, después los que manejo lo suficiente.",
+        "items": "TypeScript, JavaScript, Rust, Java, SQL"
+      },
+      "frontEnd": {
+        "name": "Front-end de producto",
+        "note": "Accesible, rápido y sin fanatismo de frameworks.",
+        "items": "React, Next.js, Three.js, Design systems, Accesibilidad, Vue, Angular"
+      },
+      "backend": {
+        "name": "Backend y datos",
+        "note": "Arquitectura aburrida, elegida con cuidado.",
+        "items": "NestJS, Node.js, Spring Boot, PostgreSQL, Kafka"
+      },
+      "platform": {
+        "name": "Plataforma y práctica",
+        "note": "Cómo el trabajo llega a producción.",
+        "items": "Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Seguridad de la cadena de suministro"
+      }
+    },
+    "education": {
+      "title": "Formación",
+      "mathematics": {
+        "degree": "Grado en Matemáticas",
+        "school": "UNED",
+        "dates": "2026 — Actualidad"
+      },
+      "computerScience": {
+        "degree": "Grado en Ingeniería Informática",
+        "school": "Universidad del País Vasco",
+        "dates": "2013 — 2017"
+      }
+    },
+    "languages": {
+      "title": "Idiomas",
+      "spanish": {
+        "name": "Español",
+        "level": "Nativo"
+      },
+      "basque": {
+        "name": "Euskera",
+        "level": "Nativo"
+      },
+      "english": {
+        "name": "Inglés",
+        "level": "Fluido"
+      }
+    },
+    "contact": {
+      "title": "Contacto",
+      "text": "Respondo en un día y me gusta hablar incluso cuando no estoy buscando — el trabajo de plataforma, las herramientas para desarrolladores y los equipos atascados en su pipeline siempre son interesantes."
+    }
+  },
+  "search": {
+    "label": "Buscar en el CV",
+    "placeholder": "Busca en mi trabajo",
+    "shortPlaceholder": "Buscar",
+    "empty": "Nada de este CV coincide.",
+    "button": "Buscar",
+    "close": "Cerrar",
+    "goTo": "Ir a"
   },
   "notFound": {
     "title": "Esta página no existe",

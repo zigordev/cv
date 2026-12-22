@@ -12,3 +12,4 @@ To add one, use the `write-decision-record` skill, or copy [its template](../../
 | --------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------- | ----------------------------------- |
 | [0001](0001-the-cv-starts-from-the-templates-api-and-web-app.md)            | The CV starts from the template's API and web app             | 2026-12-22 | accepted, partly superseded by 0002 |
 | [0002](0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) | The CV holds no accounts, and none of the template's examples | 2026-12-22 | accepted                            |
+| [0003](0003-the-cv-speaks-basque-too.md)                                    | The CV speaks Basque too                                      | 2026-12-22 | accepted                            |

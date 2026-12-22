@@ -1,0 +1,171 @@
+{
+  "app": {
+    "title": "Zigor López — Product engineer",
+    "description": "Bederatzi urte banka, aseguru, e-mugikortasun eta identitate digitalerako produktuak eraikitzen.",
+    "skipToContent": "Joan edukira"
+  },
+  "language": {
+    "label": "Hizkuntza",
+    "en": "English",
+    "es": "Español",
+    "eu": "Euskara"
+  },
+  "cv": {
+    "name": "Zigor López",
+    "nav": {
+      "label": "Nagusia",
+      "experience": "Esperientzia",
+      "projects": "Proiektuak",
+      "skills": "Gaitasunak",
+      "contact": "Harremana"
+    },
+    "hero": {
+      "label": "Product engineer · Bilbo, Espainia",
+      "title": "Sinpletasunak balioespenari lekua uzten dio",
+      "lede": "Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen: banka, aseguruak, e-mugikortasuna eta identitate digitala."
+    },
+    "summary": "Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen — banka, aseguruak, e-mugikortasuna eta identitate digitala —, lehenik Java eta Springekin, orain Node eta NestJSekin, haien gainean dauden interfazeekin batera.",
+    "experience": {
+      "title": "Esperientzia",
+      "dehn": {
+        "role": "Software ingeniaria",
+        "place": "Urrunetik",
+        "dates": "2022ko iraila — gaur egun",
+        "summary": "Ondare-plataforma bat mikrozerbitzuen arkitekturara migratzen, bai zerbitzuetan bai haiek erabiltzen dituzten interfazeetan.",
+        "point1": "Spring eta Angularreko ondare-plataforma bat NestJS mikrozerbitzuekin ordezkatu nuen; argitaratuta dago eta produkzioan dabil.",
+        "point2": "Migratutako zatietan bertikal osoaren ardura izan nuen — NestJS zerbitzuak eta haien gainean eraikitako Vue interfazeak —, interfaze baten alde bakarrarena beharrean.",
+        "point3": "Berridazketak metatutako zor tekniko handia kendu zuen, eta plataformaren errendimendua hobetu zuen."
+      },
+      "wise": {
+        "role": "Software ingeniaria",
+        "place": "Urrunetik",
+        "dates": "2021eko abendua — 2022ko abuztua",
+        "summary": "Blockchainean oinarritutako identitate-hornitzaile banatu bat eraikitzen.",
+        "point1": "Java zerbitzuak identitate-hornitzaile banatu baterako, Solana blockchaineko aplikazio batekin integratuta."
+      },
+      "everis": {
+        "role": "Software ingeniaria",
+        "place": "Bilbo, Espainia",
+        "dates": "2021eko apirila — 2021eko azaroa",
+        "summary": "Open banking produktuen garapena eta hedapena."
+      },
+      "entelgy": {
+        "role": "Software ingeniaria",
+        "place": "Bilbo, Espainia",
+        "dates": "2019ko azaroa — 2021eko martxoa",
+        "summary": "Backend garapena Springen, mikrozerbitzuen arkitektura batean, e-mugikortasunaren sektorerako.",
+        "point1": "Spring zerbitzuak ibilgailu elektrikoak kargatzeko azpiegitura kontrolatzen duen plataformarako."
+      },
+      "dominion": {
+        "role": "Full-stack garatzailea",
+        "place": "Bilbo, Espainia",
+        "dates": "2017ko maiatza — 2019ko urria",
+        "summary": "Alert-en full stack garapena, banka eta aseguruen sektorerako RegTech produktu bat.",
+        "point1": "KYCa, erregulazio-txostenak eta arrisku-puntuazioa eraiki nituen, bankuek eta aseguru-etxeek erabiltzen duten betetze-plataforma baterako.",
+        "point2": "Stack osoan lan egin nuen — Spring Boot monolito bat eta haren gaineko React interfazea."
+      }
+    },
+    "projects": {
+      "title": "Proiektuak",
+      "lede": "Nire denbora librean eraikitzen dudana: plataforma txiki bat eta haren gainean dabiltzan produktuak. Bakoitzak bere kasu-azterketa du.",
+      "platform": {
+        "kind": "Plataforma",
+        "title": "zigordev plataforma",
+        "status": "Produkzioan",
+        "description": "AWSko zerbitzari batek nik eraikitzen ditudan produktu guztiak exekutatzen ditu, eta hedapenak, babeskopiak, monitorizazioa eta telefonorako alertak kode gisa idatzita daude."
+      },
+      "notifications": {
+        "kind": "Zerbitzu partekatua",
+        "title": "Jakinarazpenak",
+        "status": "Produkzioan",
+        "description": "Produktu guztien posta elektronikoko eta telefonoko jakinarazpenak bidaltzen ditu. Produktuek Kafka bidez eskatzen dute, eta eskaera bakoitzak erantzun bat jasotzen du."
+      },
+      "designSystem": {
+        "kind": "Diseinu-sistema",
+        "title": "Diseinu-sistema",
+        "status": "Produkzioan",
+        "description": "Produktu guztiek partekatzen dituzten osagaiak, koloreak eta letrak, nabigatzailean probatuak argian eta ilunean, produktu bakoitzaren koloreekin."
+      },
+      "cv": {
+        "kind": "Produktua",
+        "title": "CV hau",
+        "status": "Garapenean",
+        "description": "Gune hau, produktu-txantiloitik egina: ingelesez, gaztelaniaz eta euskaraz, argian eta ilunean, eta bertsio bakoitzarekin eraikitako PDF bat."
+      }
+    },
+    "skills": {
+      "title": "Gaitasunak",
+      "languages": {
+        "name": "Lengoaiak",
+        "note": "Lehenik egunerokoak, gero erabilgarri izateko adina menderatzen ditudanak.",
+        "items": "TypeScript, JavaScript, Rust, Java, SQL"
+      },
+      "frontEnd": {
+        "name": "Produktuaren front-enda",
+        "note": "Irisgarria, azkarra, frameworkekiko fanatismorik gabe.",
+        "items": "React, Next.js, Three.js, Diseinu-sistemak, Irisgarritasuna, Vue, Angular"
+      },
+      "backend": {
+        "name": "Backenda eta datuak",
+        "note": "Arkitektura aspergarria, arretaz aukeratua.",
+        "items": "NestJS, Node.js, Spring Boot, PostgreSQL, Kafka"
+      },
+      "platform": {
+        "name": "Plataforma eta praktika",
+        "note": "Lana produkziora nola iristen den.",
+        "items": "Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Hornikuntza-katearen segurtasuna"
+      }
+    },
+    "education": {
+      "title": "Prestakuntza",
+      "mathematics": {
+        "degree": "Matematikako gradua",
+        "school": "UNED",
+        "dates": "2026 — gaur egun"
+      },
+      "computerScience": {
+        "degree": "Informatika Ingeniaritzako gradua",
+        "school": "Euskal Herriko Unibertsitatea",
+        "dates": "2013 — 2017"
+      }
+    },
+    "languages": {
+      "title": "Hizkuntzak",
+      "spanish": {
+        "name": "Gaztelania",
+        "level": "Ama-hizkuntza"
+      },
+      "basque": {
+        "name": "Euskara",
+        "level": "Ama-hizkuntza"
+      },
+      "english": {
+        "name": "Ingelesa",
+        "level": "Jariotasunez"
+      }
+    },
+    "contact": {
+      "title": "Harremana",
+      "text": "Egun bateko epean erantzuten dut, eta gustura hitz egiten dut lan bila ez nabilenean ere — plataforma-lana, garatzaileentzako tresnak eta beren pipelinean trabatuta dauden taldeak beti dira interesgarriak."
+    }
+  },
+  "search": {
+    "label": "Bilatu CVan",
+    "placeholder": "Bilatu nire lanean",
+    "shortPlaceholder": "Bilatu",
+    "button": "Bilatu",
+    "close": "Itxi",
+    "empty": "CV honetan ez dago bat datorren ezer.",
+    "goTo": "Atalak"
+  },
+  "notFound": {
+    "title": "Orri hau ez dago",
+    "text": "Helbidea okerra izan daiteke, edo orria lekuz aldatu da.",
+    "home": "Joan hasierako orrira"
+  },
+  "failure": {
+    "title": "Zerbait gaizki atera da",
+    "text": "Ezin izan da orria kargatu. Saiatu berriro une batean.",
+    "retry": "Saiatu berriro"
+  }
+}

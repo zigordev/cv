@@ -34,7 +34,7 @@ const visits: readonly Visit[] = [
   { path: '/no-such-page', status: 404 },
 ];
 
-const locales = ['en', 'es'] as const;
+const locales = ['en', 'es', 'eu'] as const;
 
 function addressIn(locale: (typeof locales)[number], path: string): string {
   if (locale === 'en') {
@@ -172,6 +172,9 @@ describe('every page', () => {
             `<${base}${addressIn('es', path)}>; rel="alternate"; hreflang="es"`
           );
           expect(response?.headers().link).toContain(
+            `<${base}${addressIn('eu', path)}>; rel="alternate"; hreflang="eu"`
+          );
+          expect(response?.headers().link).toContain(
             `<${base}${path}>; rel="alternate"; hreflang="x-default"`
           );
         }
@@ -219,18 +222,12 @@ describe('the policy', () => {
 });
 
 describe('the logo', () => {
-  it('shows in the top bar, is named in the head, and every file of it is served', async () => {
+  it('is named in the head, and every file of it is served', async () => {
     const context = await watchedContext({ locale: 'en', colorScheme: 'light' });
     const page = await context.newPage();
     try {
       await page.goto(`${base}/`, { waitUntil: 'networkidle' });
 
-      const t = textsIn('en');
-      const logo = page.getByRole('link', { name: t('app.home') }).locator('img');
-      expect(
-        await logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)
-      ).toBe(true);
-      expect(await logo.getAttribute('alt')).toBe('');
       const head = await page.evaluate(() => ({
         icons: [...document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map(
           (link) => ({
@@ -320,7 +317,7 @@ describe('the language selector', () => {
       const selector = page.getByRole('button', {
         name: `${es('language.label')} ${es('language.es')}`,
       });
-      const home = page.getByRole('link', { name: es('app.home') });
+      const home = page.getByRole('link', { name: es('cv.name') });
       const own = await selector.boundingBox();
       const start = await home.boundingBox();
       if (own === null || start === null) {
@@ -395,4 +392,133 @@ describe('browser monitoring', () => {
       await context.close();
     }
   });
+});
+
+describe('the photo', () => {
+  it('sits before the name at 32 px, which a screen reader skips, and the server sends it', async () => {
+    const context = await watchedContext({ locale: 'en', colorScheme: 'dark' });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+      const t = textsIn('en');
+      const home = page.getByRole('link', { name: t('cv.name'), exact: true });
+      const photo = home.locator('img');
+      expect(
+        await photo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)
+      ).toBe(true);
+      expect(await photo.getAttribute('alt')).toBe('');
+      const box = await home.locator('.ds-avatar').boundingBox();
+      expect([box?.width, box?.height]).toEqual([32, 32]);
+      const response = await fetch(`${base}/photo`);
+      expect(`${response.status} ${response.headers.get('content-type')}`).toBe(
+        '200 image/svg+xml'
+      );
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
+describe('the profile markup', () => {
+  it.each(locales)(
+    'names the person and the work in %s, with no photo and no contact detail',
+    async (locale) => {
+      const context = await watchedContext({ locale, colorScheme: 'light' });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}${addressIn(locale, '/')}`, { waitUntil: 'networkidle' });
+        const t = textsIn(locale);
+        expect(await page.title()).toBe(t('app.title'));
+        expect(await page.getAttribute('meta[name="description"]', 'content')).toBe(
+          t('app.description')
+        );
+        const markup = JSON.parse(
+          (await page.locator('script[type="application/ld+json"]').textContent()) ?? 'null'
+        );
+        expect(markup).toEqual({
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          mainEntity: {
+            '@type': 'Person',
+            name: t('cv.name'),
+            jobTitle: 'Product engineer',
+            description: t('cv.summary'),
+            sameAs: ['https://github.com/zigordev'],
+          },
+        });
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
+describe('the top bar', () => {
+  it.each(locales)(
+    'keeps its parts apart and inside the window at every width from 320 to 1440 px, in %s',
+    async (locale) => {
+      const context = await watchedContext({
+        locale,
+        colorScheme: 'light',
+        viewport: { width: 1440, height: 800 },
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}${addressIn(locale, '/')}`, { waitUntil: 'networkidle' });
+        const faults: string[] = [];
+        const linksAt: Record<number, number> = {};
+        for (let width = 320; width <= 1440; width += 1) {
+          await page.setViewportSize({ width, height: 800 });
+          const found = await page.evaluate((width) => {
+            const parts = [
+              ...document.querySelectorAll(
+                '.ds-top-bar__start a, .ds-header-nav__link, .ds-language-selector__trigger'
+              ),
+            ]
+              .map((part) => ({
+                name: part.textContent?.trim() || part.className,
+                box: part.getBoundingClientRect(),
+              }))
+              .filter(({ box }) => box.width > 0 && box.height > 0);
+            const links = [...document.querySelectorAll('.ds-header-nav__link')].filter(
+              (link) => link.getBoundingClientRect().width > 0
+            ).length;
+            for (const [index, { name, box }] of parts.entries()) {
+              if (box.left < -0.5 || box.right > width + 0.5) {
+                return { links, fault: `${name} leaves the window` };
+              }
+              for (const other of parts.slice(index + 1)) {
+                const apart =
+                  box.right <= other.box.left + 0.5 ||
+                  other.box.right <= box.left + 0.5 ||
+                  box.bottom <= other.box.top + 0.5 ||
+                  other.box.bottom <= box.top + 0.5;
+                if (!apart) {
+                  return { links, fault: `${name} overlaps ${other.name}` };
+                }
+              }
+            }
+            const bar = document.querySelector('.ds-top-bar');
+            if (bar !== null && bar.scrollWidth > bar.clientWidth) {
+              return { links, fault: 'the bar scrolls sideways' };
+            }
+            return { links, fault: '' };
+          }, width);
+          if (found.fault !== '') {
+            faults.push(`${width} px: ${found.fault}`);
+          }
+          if (width === 899 || width === 900) {
+            linksAt[width] = found.links;
+          }
+        }
+        expect(faults).toEqual([]);
+        expect(linksAt).toEqual({ 899: 0, 900: 4 });
+      } finally {
+        await context.close();
+      }
+    },
+    180_000
+  );
 });

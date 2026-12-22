@@ -24,7 +24,7 @@ function propsIn(locale: Locale) {
   return {
     locale,
     label: t('language.label'),
-    names: { en: t('language.en'), es: t('language.es') },
+    names: { en: t('language.en'), es: t('language.es'), eu: t('language.eu') },
   };
 }
 
@@ -69,6 +69,10 @@ describe('the language selector', () => {
     await expect.element(spanish).toHaveAttribute('hreflang', 'es');
     await expect.element(spanish).not.toHaveAttribute('aria-current');
     await expect.element(spanish.getByText(t('language.es'))).toHaveAttribute('lang', 'es');
+    const basque = menu.getByRole('menuitem', { name: t('language.eu') });
+    await expect.element(basque).toHaveAttribute('href', '/eu/page?q=1');
+    await expect.element(basque).toHaveAttribute('hreflang', 'eu');
+    await expect.element(basque.getByText(t('language.eu'))).toHaveAttribute('lang', 'eu');
 
     const links = followedLinks();
     await userEvent.click(spanish);

@@ -1,17 +1,162 @@
 {
   "app": {
-    "name": "Cv",
-    "home": "Cv, the start page",
+    "title": "Zigor López — Product engineer",
+    "description": "Nine years building products for banking, insurance, e-mobility and digital identity.",
     "skipToContent": "Skip to content"
   },
   "language": {
     "label": "Language",
     "en": "English",
-    "es": "Español"
+    "es": "Español",
+    "eu": "Euskara"
   },
-  "home": {
-    "title": "Cv",
-    "soon": "The CV's pages arrive here step by step."
+  "cv": {
+    "name": "Zigor López",
+    "nav": {
+      "label": "Main",
+      "experience": "Experience",
+      "projects": "Projects",
+      "skills": "Skills",
+      "contact": "Contact"
+    },
+    "hero": {
+      "label": "Product engineer · Bilbao, Spain",
+      "title": "Simplicity leaves room for appreciation",
+      "lede": "Full-stack product engineer with a backend centre of gravity. Nine years building products for regulated industries: banking, insurance, e-mobility and digital identity."
+    },
+    "summary": "Full-stack product engineer with a backend centre of gravity. Nine years building products for regulated industries — banking, insurance, e-mobility and digital identity — first in Java and Spring, now in Node and NestJS, along with the front ends that sit on them.",
+    "experience": {
+      "title": "Experience",
+      "dehn": {
+        "role": "Software Engineer",
+        "place": "Remote",
+        "dates": "Sep 2022 — Present",
+        "summary": "Migrating a legacy platform to a microservices architecture, across both the services and the front ends that consume them.",
+        "point1": "Replaced a legacy Spring and Angular platform with NestJS microservices, now released and running in production.",
+        "point2": "Owned the full vertical on the migrated pieces — the NestJS services and the Vue front ends built on them — rather than one side of an interface.",
+        "point3": "The rewrite removed a substantial amount of accumulated technical debt and improved the platform’s performance."
+      },
+      "wise": {
+        "role": "Software Engineer",
+        "place": "Remote",
+        "dates": "Dec 2021 — Aug 2022",
+        "summary": "Building a distributed, blockchain-based identity provider.",
+        "point1": "Java services for a distributed identity provider, integrating with an application on the Solana blockchain."
+      },
+      "everis": {
+        "role": "Software Engineer",
+        "place": "Bilbao, Spain",
+        "dates": "Apr 2021 — Nov 2021",
+        "summary": "Open banking product development and deployment."
+      },
+      "entelgy": {
+        "role": "Software Engineer",
+        "place": "Bilbao, Spain",
+        "dates": "Nov 2019 — Mar 2021",
+        "summary": "Backend development in Spring under a microservices architecture, for the e-mobility industry.",
+        "point1": "Spring services for the platform that controls electric-vehicle charging infrastructure."
+      },
+      "dominion": {
+        "role": "Full-stack Developer",
+        "place": "Bilbao, Spain",
+        "dates": "May 2017 — Oct 2019",
+        "summary": "Full-stack development of Alert, a RegTech product for the banking and insurance industry.",
+        "point1": "Built KYC, regulatory reporting and risk scoring for a compliance platform used by banks and insurers.",
+        "point2": "Worked across the whole stack — a Spring Boot monolith and the React front end on top of it."
+      }
+    },
+    "projects": {
+      "title": "Projects",
+      "lede": "What I build in my own time: a small platform and the products that run on it. Each one has a case study.",
+      "platform": {
+        "kind": "Platform",
+        "title": "The zigordev platform",
+        "status": "Live",
+        "description": "One server at AWS runs every product I build, with deploys, backups, monitoring and phone alerts written as code."
+      },
+      "notifications": {
+        "kind": "Shared service",
+        "title": "Notifications",
+        "status": "Live",
+        "description": "Sends the email and phone notifications of every product. Products ask over Kafka, and each request gets an answer."
+      },
+      "designSystem": {
+        "kind": "Design system",
+        "title": "The design system",
+        "status": "Live",
+        "description": "The components, colours and type that every product shares, tested in the browser in light and dark, in each product’s colours."
+      },
+      "cv": {
+        "kind": "Product",
+        "title": "This CV",
+        "status": "In development",
+        "description": "This site, made from the product template: English, Spanish and Basque, light and dark, and a PDF built with every release."
+      }
+    },
+    "skills": {
+      "title": "Skills",
+      "languages": {
+        "name": "Languages",
+        "note": "Daily first, then fluent enough to be useful.",
+        "items": "TypeScript, JavaScript, Rust, Java, SQL"
+      },
+      "frontEnd": {
+        "name": "Product front-end",
+        "note": "Accessible, fast, no framework religion.",
+        "items": "React, Next.js, Three.js, Design systems, Accessibility, Vue, Angular"
+      },
+      "backend": {
+        "name": "Backend & data",
+        "note": "Boring architecture, carefully chosen.",
+        "items": "NestJS, Node.js, Spring Boot, PostgreSQL, Kafka"
+      },
+      "platform": {
+        "name": "Platform & practice",
+        "note": "How the work reaches production.",
+        "items": "Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Supply-chain security"
+      }
+    },
+    "education": {
+      "title": "Education",
+      "mathematics": {
+        "degree": "B.Sc. Mathematics",
+        "school": "UNED",
+        "dates": "2026 — Present"
+      },
+      "computerScience": {
+        "degree": "B.Sc. Computer Science",
+        "school": "University of the Basque Country",
+        "dates": "2013 — 2017"
+      }
+    },
+    "languages": {
+      "title": "Languages",
+      "spanish": {
+        "name": "Spanish",
+        "level": "Native"
+      },
+      "basque": {
+        "name": "Basque",
+        "level": "Native"
+      },
+      "english": {
+        "name": "English",
+        "level": "Fluent"
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "text": "I reply within a day, and I am happy to talk even when I am not looking — platform work, developer tooling, and teams stuck on their build pipeline are always interesting."
+    }
+  },
+  "search": {
+    "label": "Search the CV",
+    "placeholder": "Search my work",
+    "shortPlaceholder": "Search",
+    "empty": "Nothing on this CV matches.",
+    "button": "Search",
+    "close": "Close",
+    "goTo": "Go to"
   },
   "notFound": {
     "title": "This page does not exist",
