@@ -13,7 +13,6 @@ catalog:
   "@inlang/plugin-next-intl": 2.4.11
   "@openfeature/server-sdk": 1.23.0
   "@opentelemetry/api": 1.10.0
-  "@tanstack/react-query": 5.108.9
   "@types/node": 26.6.12
   "@types/pg": 8.23.1
   "@types/react": 19.3.4
@@ -22,13 +21,10 @@ catalog:
   "@vitest/browser-playwright": 5.1.2
   "@vitest/coverage-v8": 5.1.2
   "@zigordev/api": 1.98.0
-  "@zigordev/auth": 1.98.0
   "@zigordev/config": 1.98.0
   "@zigordev/dev": 1.98.0
-  "@zigordev/email": 1.98.0
   "@zigordev/events": 1.98.0
   "@zigordev/flags": 1.98.0
-  "@zigordev/live": 1.98.0
   "@zigordev/notifications-events": 1.6.0
   "@zigordev/otel": 1.98.0
   "@zigordev/rum": 1.98.0
@@ -43,21 +39,15 @@ catalog:
   markdownlint-cli2: 0.25.0
   next: 16.5.3
   next-intl: 4.17.4
-  openapi-fetch: 0.17.0
-  openapi-react-query: 0.5.4
-  openapi-typescript: 7.13.0
   playwright: 1.66.1
   react: 19.3.1
   react-dom: 19.3.1
-  react-hook-form: 7.94.0
   sharp: 0.35.6
   typescript: 7.1.2
   vitest: 5.1.2
   zod: 4.6.7
 
 catalogs:
-  openapi-typescript:
-    typescript: 5.9.3
   shipped:
     pg: 8.23.1
 

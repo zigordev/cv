@@ -7,18 +7,16 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 interface Attribute {
   readonly key: string;
-  readonly value: { readonly stringValue?: string };
+  readonly value: { readonly stringValue?: string; readonly intValue?: number };
 }
 
 interface ExportedSpan {
   readonly name: string;
-  readonly traceId: string;
   readonly attributes: readonly Attribute[];
 }
 
 interface ExportedMetric {
   readonly name: string;
-  readonly sum?: { readonly dataPoints: readonly { readonly asDouble?: number }[] };
 }
 
 interface Run {
@@ -129,14 +127,12 @@ function metrics(): ExportedMetric[] {
 describe('the API as a process', () => {
   it('starts, answers with its version, and stops cleanly on a SIGTERM', async () => {
     const outcome = await run({ OTEL_SERVICE_NAME: 'cv-api', OTEL_SERVICE_VERSION: '1f3a9c2' }, [
-      '/api/v1/hello',
       '/health',
     ]);
 
     expect(outcome.stderr).toBe('');
     expect(outcome.code).toBe(0);
     expect(outcome.answers).toEqual([
-      { status: 200, body: { message: 'Hello from cv-api' } },
       {
         status: 200,
         body: {
@@ -149,9 +145,8 @@ describe('the API as a process', () => {
     ]);
   }, 30_000);
 
-  it('writes its life and its greeting as JSON lines, with the trace of the request', async () => {
+  it('writes its life as JSON lines, and sends no trace for its health route', async () => {
     const outcome = await run({ OTEL_SERVICE_NAME: 'cv-api', OTEL_SERVICE_VERSION: '1f3a9c2' }, [
-      '/api/v1/hello',
       '/health',
     ]);
 
@@ -160,26 +155,22 @@ describe('the API as a process', () => {
       expect(line).toMatchObject({ service: 'cv-api', release: '1f3a9c2', level: 'info' });
     }
     expect(written[0]?.message).toMatch(/^Server listening at http:/);
-    const events = written.filter((line) => line.event !== undefined);
-    expect(events.map((line) => line.event)).toEqual([
+    expect(written.filter((line) => line.event !== undefined).map((line) => line.event)).toEqual([
       'service.started',
-      'greeting.sent',
       'service.stopping',
     ]);
-    expect(events[1]?.traceId).toMatch(/^[0-9a-f]{32}$/);
-    expect(events[1]?.traceId).toBe(spans()[0]?.traceId);
+    expect(spans()).toEqual([]);
   }, 30_000);
 
-  it('sends one span per request, named by its route, and its numbers', async () => {
-    await run({ OTEL_SERVICE_NAME: 'cv-api' }, ['/api/v1/hello', '/health']);
+  it('names the span of a request it has no route for by its method alone, and counts its time', async () => {
+    const outcome = await run({ OTEL_SERVICE_NAME: 'cv-api' }, ['/api/v1/nothing', '/health']);
 
-    expect(spans().map((span) => span.name)).toEqual(['GET /api/v1/hello']);
+    expect(outcome.answers.map((answer) => answer.status)).toEqual([404, 200]);
+    expect(spans().map((span) => span.name)).toEqual(['GET']);
     expect(spans()[0]?.attributes).toContainEqual({
-      key: 'http.route',
-      value: { stringValue: '/api/v1/hello' },
+      key: 'http.response.status_code',
+      value: { intValue: 404 },
     });
-    const greetings = metrics().find((metric) => metric.name === 'cv.greetings');
-    expect(greetings?.sum?.dataPoints.map((point) => point.asDouble)).toEqual([1]);
     expect(metrics().map((metric) => metric.name)).toContain('http.server.request.duration');
   }, 30_000);
 

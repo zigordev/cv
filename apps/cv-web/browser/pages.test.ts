@@ -19,65 +19,19 @@ declare global {
   interface Window {
     blockedByPolicy: string[];
     ranWithoutNonce?: boolean;
-    titles: string[];
   }
 }
 
 const folder = fileURLToPath(new URL('..', import.meta.url));
 const next = createRequire(import.meta.url).resolve('next/dist/bin/next');
-const sessionCookie = 'cv.session_token';
-
-const session = {
-  user: {
-    id: '01938c2e-0000-7000-8000-000000000001',
-    email: 'ada@example.com',
-    name: 'Ada Lovelace',
-    emailVerified: true,
-    image: null,
-    createdAt: '2026-11-25T10:00:00.000Z',
-    updatedAt: '2026-11-25T10:00:00.000Z',
-  },
-  session: {
-    id: '01938c2e-0000-7000-8000-000000000002',
-    userId: '01938c2e-0000-7000-8000-000000000001',
-    expiresAt: '2026-12-02T10:00:00.000Z',
-    createdAt: '2026-11-25T10:00:00.000Z',
-    updatedAt: '2026-11-25T10:00:00.000Z',
-  },
-};
-
-const note = {
-  id: '01938c2e-0000-7000-8000-0000000000aa',
-  title: 'Buy milk',
-  body: 'Two litres',
-  status: 'open',
-  createdAt: '2026-11-26T10:00:00.000Z',
-  updatedAt: '2026-11-26T10:00:00.000Z',
-};
-
-const created = {
-  ...note,
-  id: '01938c2e-0000-7000-8000-0000000000bb',
-  title: 'Bake bread',
-  body: '',
-};
-
 interface Visit {
   readonly path: string;
-  readonly signedIn: boolean;
   readonly status: number;
 }
 
 const visits: readonly Visit[] = [
-  { path: '/', signedIn: false, status: 200 },
-  { path: '/sign-in', signedIn: false, status: 200 },
-  { path: '/sign-up', signedIn: false, status: 200 },
-  { path: '/two-factor', signedIn: false, status: 200 },
-  { path: '/account', signedIn: true, status: 200 },
-  { path: '/notes', signedIn: true, status: 200 },
-  { path: '/notes/new', signedIn: true, status: 200 },
-  { path: `/notes/${note.id}`, signedIn: true, status: 200 },
-  { path: '/no-such-page', signedIn: false, status: 404 },
+  { path: '/', status: 200 },
+  { path: '/no-such-page', status: 404 },
 ];
 
 const locales = ['en', 'es'] as const;
@@ -89,9 +43,6 @@ function addressIn(locale: (typeof locales)[number], path: string): string {
   return path === '/' ? `/${locale}` : `/${locale}${path}`;
 }
 const schemes = ['light', 'dark'] as const;
-
-const live = { holdOpen: false, streams: new Set<ServerResponse>() };
-let listed = [note];
 
 let api: Server;
 let app: ChildProcess;
@@ -107,39 +58,8 @@ function answer(response: ServerResponse, body: unknown, status = 200): void {
 function standInApi(): Server {
   return createServer((request, response) => {
     const path = new URL(request.url ?? '/', 'http://stand-in').pathname;
-    const signedIn = (request.headers.cookie ?? '').includes(`${sessionCookie}=`);
-    if (path === '/api/v1/hello') {
-      answer(response, { message: 'Hello from the stand-in' });
-    } else if (path === '/api/auth/get-session') {
-      answer(response, signedIn ? session : null);
-    } else if (path === '/api/auth/sign-out' && request.method === 'POST') {
-      response.setHeader('set-cookie', `${sessionCookie}=; Path=/; Max-Age=0; HttpOnly`);
-      answer(response, { success: true });
-    } else if (path === '/health') {
+    if (path === '/health') {
       answer(response, { status: 'ok' });
-    } else if (path === '/api/v1/notes' && request.method === 'POST') {
-      answer(response, created, 201);
-    } else if (path === '/api/v1/live') {
-      response.writeHead(200, {
-        'content-type': 'text/event-stream; charset=utf-8',
-        'cache-control': 'no-cache, no-transform',
-      });
-      response.write(': ready\n\n');
-      if (live.holdOpen && (request.headers.cookie ?? '').includes(`${sessionCookie}=live-check`)) {
-        live.streams.add(response);
-        response.on('close', () => live.streams.delete(response));
-      } else {
-        response.end();
-      }
-    } else if (path === '/api/v1/notes') {
-      answer(response, { items: listed });
-    } else if (path === '/api/v1/notes/counts') {
-      const open = listed.filter((item) => item.status === 'open').length;
-      answer(response, { open, done: listed.length - open });
-    } else if (path === `/api/v1/notes/${note.id}`) {
-      answer(response, note);
-    } else if (path === `/api/v1/notes/${created.id}`) {
-      answer(response, created);
     } else {
       response.writeHead(404);
       response.end();
@@ -228,11 +148,8 @@ const cases = visits.flatMap((visit) =>
 describe('every page', () => {
   it.each(cases)(
     '$path in $locale and $scheme has no axe finding and breaks no rule of the policy',
-    async ({ path, signedIn, status, locale, scheme }) => {
+    async ({ path, status, locale, scheme }) => {
       const context = await watchedContext({ locale, colorScheme: scheme });
-      if (signedIn) {
-        await context.addCookies([{ name: sessionCookie, value: 'stand-in', url: base }]);
-      }
       const page = await context.newPage();
       const errors: string[] = [];
       const ownStatus = `the server responded with a status of ${status}`;
@@ -349,195 +266,8 @@ describe('the logo', () => {
   });
 });
 
-describe('the main navigation', () => {
-  it('sits at the bottom of a phone, marks the current place and follows the person', async () => {
-    const context = await watchedContext({
-      locale: 'en',
-      colorScheme: 'dark',
-      viewport: { width: 390, height: 844 },
-    });
-    await context.addCookies([{ name: sessionCookie, value: 'stand-in', url: base }]);
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}/notes`, { waitUntil: 'networkidle' });
-
-      const t = textsIn('en');
-      const nav = page.getByRole('navigation', { name: t('nav.label') });
-      const box = await nav.boundingBox();
-      expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(844);
-      expect(
-        await nav.getByRole('link', { name: t('nav.notes') }).getAttribute('aria-current')
-      ).toBe('page');
-      await page.keyboard.press('Tab');
-      expect(await page.evaluate(() => document.activeElement?.textContent)).toBe(
-        t('app.skipToContent')
-      );
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations.map((violation) => violation.id)).toEqual([]);
-
-      await nav.getByRole('link', { name: t('nav.account') }).click();
-      await page.waitForURL(`${base}/account`);
-      await page.waitForFunction(
-        (name) =>
-          document.querySelector('[aria-current="page"] .ds-app-nav__label')?.textContent === name,
-        t('nav.account')
-      );
-      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-    } finally {
-      await context.close();
-    }
-  });
-});
-
-describe('the account menu', () => {
-  it('turns the page dark and keeps it, and signs out, under the policy', async () => {
-    const context = await watchedContext({ locale: 'en', colorScheme: 'light' });
-    await context.addCookies([{ name: sessionCookie, value: 'stand-in', url: base }]);
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}/account`, { waitUntil: 'networkidle' });
-
-      const t = textsIn('en');
-      const label = t('accountMenu.label', { name: session.user.name });
-      expect(await page.getAttribute('html', 'data-mode')).toBe('system');
-      await page.getByRole('button', { name: label }).click();
-      const menu = page.getByRole('menu', { name: label });
-      await menu.waitFor();
-      await page.waitForFunction(() => document.getAnimations().length === 0);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(
-        violations.map(
-          (violation) =>
-            `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`
-        )
-      ).toEqual([]);
-      expect(await menu.getByText(session.user.email).isVisible()).toBe(true);
-
-      await menu.getByRole('menuitemradio', { name: t('accountMenu.dark') }).click();
-      await page.waitForFunction(() => document.documentElement.dataset.mode === 'dark');
-      await expect
-        .poll(async () => (await context.cookies()).find((c) => c.name === 'cv.mode')?.value)
-        .toBe('dark');
-      await page.reload({ waitUntil: 'networkidle' });
-      expect(await page.getAttribute('html', 'data-mode')).toBe('dark');
-
-      await page.getByRole('button', { name: label }).click();
-      await menu.waitFor();
-      expect(await menu.getByRole('menuitemradio').allTextContents()).toEqual([
-        t('accountMenu.system'),
-        t('accountMenu.light'),
-        t('accountMenu.dark'),
-      ]);
-      await menu.getByRole('menuitem', { name: t('account.signOut') }).click();
-      await page.waitForURL(`${base}/`);
-      await page
-        .getByRole('button', { name: `${t('language.label')} ${t('language.en')}` })
-        .waitFor();
-      expect(await page.getByRole('button', { name: label }).count()).toBe(0);
-      expect((await context.cookies()).some((c) => c.name === sessionCookie)).toBe(false);
-      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-    } finally {
-      await context.close();
-    }
-  });
-});
-
-describe('the breadcrumbs', () => {
-  it('lead from a note back to the list, and shrink to the way back on a phone', async () => {
-    const context = await watchedContext({ locale: 'es', colorScheme: 'light' });
-    await context.addCookies([{ name: sessionCookie, value: 'stand-in', url: base }]);
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}/es/notes/${note.id}`, { waitUntil: 'networkidle' });
-
-      const t = textsIn('es');
-      const trail = page.getByRole('navigation', { name: t('nav.breadcrumbs') });
-      const current = trail.getByText(note.title);
-      const back = trail.getByRole('link', { name: t('nav.notes') });
-      expect(await current.getAttribute('aria-current')).toBe('page');
-      expect(await current.isVisible()).toBe(true);
-      expect(await back.getAttribute('href')).toBe('/es/notes');
-
-      await page.setViewportSize({ width: 390, height: 844 });
-      expect(await current.isVisible()).toBe(false);
-      expect(await back.isVisible()).toBe(true);
-      expect((await back.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(32);
-
-      await back.click();
-      await page.waitForURL(`${base}/es/notes`);
-      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-    } finally {
-      await context.close();
-    }
-  });
-});
-
-describe('the notes', () => {
-  it('make a new note through the form, through the API, under the policy', async () => {
-    const context = await watchedContext({ locale: 'en' });
-    await context.addCookies([{ name: sessionCookie, value: 'stand-in', url: base }]);
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}/notes/new`, { waitUntil: 'networkidle' });
-
-      const t = textsIn('en');
-      await page.getByRole('textbox', { name: t('notes.titleLabel') }).fill('Bake bread');
-      await page.getByRole('button', { name: t('notes.save') }).click();
-      await page.waitForURL(`${base}/notes/${created.id}`);
-
-      expect(await page.getByRole('heading', { level: 1 }).textContent()).toBe('Bake bread');
-      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-    } finally {
-      await context.close();
-    }
-  });
-});
-
-describe('the notes list', () => {
-  it('counts the notes in tiles, filters them through links, and opens a note from its card', async () => {
-    const context = await watchedContext({ locale: 'en', colorScheme: 'light' });
-    await context.addCookies([{ name: sessionCookie, value: 'stand-in', url: base }]);
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}/notes`, { waitUntil: 'networkidle' });
-
-      const t = textsIn('en');
-      expect(await page.getByRole('term').allTextContents()).toEqual([
-        t('notes.countAll'),
-        t('notes.countOpen'),
-        t('notes.countDone'),
-      ]);
-      expect(await page.getByRole('definition').allTextContents()).toEqual(['1', '1', '0']);
-      const filter = page.getByRole('group', { name: t('notes.filterLabel') });
-      expect(
-        await filter.getByRole('link', { name: t('notes.allNotes') }).getAttribute('aria-current')
-      ).toBe('page');
-      expect(await page.locator('.ds-card .ds-pill').textContent()).toBe(t('notes.open'));
-
-      await filter.getByRole('link', { name: t('notes.openNotes') }).click();
-      await page.waitForURL(`${base}/notes?status=open`);
-      await expect
-        .poll(() =>
-          filter.getByRole('link', { name: t('notes.openNotes') }).getAttribute('aria-current')
-        )
-        .toBe('page');
-
-      const label = await page.locator('.ds-card__label').boundingBox();
-      if (label === null) {
-        throw new Error('the card shows no label');
-      }
-      await page.mouse.click(label.x + label.width / 2, label.y + label.height / 2);
-      await page.waitForURL(`${base}/notes/${note.id}`);
-      expect(await page.getByRole('heading', { level: 1 }).textContent()).toBe(note.title);
-      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-    } finally {
-      await context.close();
-    }
-  });
-});
-
 describe('the language selector', () => {
-  it('turns the page Spanish for someone signed out, under the policy', async () => {
+  it('turns the page Spanish, under the policy', async () => {
     const context = await watchedContext({ locale: 'en', colorScheme: 'dark' });
     const page = await context.newPage();
     try {
@@ -576,37 +306,35 @@ describe('the language selector', () => {
     }
   });
 
-  it('sits in the top bar beside the account menu on a phone, as an icon, and turns the page English', async () => {
+  it('sits at the end of the top bar on a phone, as an icon, and turns the page English', async () => {
     const context = await watchedContext({
       locale: 'es',
       colorScheme: 'light',
       viewport: { width: 390, height: 844 },
     });
-    await context.addCookies([{ name: sessionCookie, value: 'stand-in', url: base }]);
     const page = await context.newPage();
     try {
-      await page.goto(`${base}/es/notes`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/es`, { waitUntil: 'networkidle' });
 
       const es = textsIn('es');
       const selector = page.getByRole('button', {
         name: `${es('language.label')} ${es('language.es')}`,
       });
-      const account = page.getByRole('button', {
-        name: es('accountMenu.label', { name: session.user.name }),
-      });
+      const home = page.getByRole('link', { name: es('app.home') });
       const own = await selector.boundingBox();
-      const beside = await account.boundingBox();
-      if (own === null || beside === null) {
-        throw new Error('the top bar lacks the selector or the account menu');
+      const start = await home.boundingBox();
+      if (own === null || start === null) {
+        throw new Error('the top bar lacks the selector or the link to the start page');
       }
-      expect(Math.abs(own.y + own.height / 2 - (beside.y + beside.height / 2))).toBeLessThan(1);
-      expect(own.x + own.width).toBeLessThanOrEqual(beside.x);
+      expect(Math.abs(own.y + own.height / 2 - (start.y + start.height / 2))).toBeLessThan(1);
+      expect(start.x + start.width).toBeLessThanOrEqual(own.x);
+      expect(own.x + own.width).toBeLessThanOrEqual(390);
       expect(await page.locator('.ds-language-selector__current').isVisible()).toBe(false);
 
       await selector.click();
       const menu = page.getByRole('menu', { name: es('language.label') });
       await menu.getByRole('menuitem', { name: es('language.en') }).click();
-      await page.waitForURL(`${base}/notes`);
+      await page.waitForURL(`${base}/`);
       expect(await page.getAttribute('html', 'lang')).toBe('en');
       const t = textsIn('en');
       await page
@@ -630,56 +358,13 @@ describe('the language in the address', () => {
       expect(page.url()).toBe(`${base}/`);
       expect(await page.getAttribute('html', 'lang')).toBe('en');
 
-      await page.goto(`${base}/en/sign-in`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/en`, { waitUntil: 'networkidle' });
 
-      expect(page.url()).toBe(`${base}/sign-in`);
+      expect(page.url()).toBe(`${base}/`);
       expect(await page.getAttribute('html', 'lang')).toBe('en');
       expect(await context.cookies()).toEqual([]);
       expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
     } finally {
-      await context.close();
-    }
-  });
-});
-
-describe('live updates', () => {
-  it('refresh the notes page when the API says a note changed, through the proxy, and keep its title', async () => {
-    live.holdOpen = true;
-    const context = await watchedContext({ locale: 'en' });
-    await context.addCookies([{ name: sessionCookie, value: 'live-check', url: base }]);
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}/notes`, { waitUntil: 'domcontentloaded' });
-      const deadline = Date.now() + 10_000;
-      while (live.streams.size === 0 && Date.now() < deadline) {
-        await page.waitForTimeout(50);
-      }
-      expect(live.streams.size).toBe(1);
-      await page.evaluate(() => {
-        window.titles = [document.title];
-        new MutationObserver(() => {
-          if (document.title !== window.titles.at(-1)) {
-            window.titles.push(document.title);
-          }
-        }).observe(document, { childList: true, subtree: true, characterData: true });
-      });
-
-      listed = [{ ...note, title: 'Buy oat milk' }];
-      const change = { channel: 'notes:u1', changes: [{ type: 'note.updated', id: note.id }] };
-      for (const stream of live.streams) {
-        stream.write(`event: change\ndata: ${JSON.stringify(change)}\n\n`);
-      }
-
-      await page.getByText('Buy oat milk').waitFor({ timeout: 10_000 });
-      await page.waitForTimeout(500);
-      expect(await page.evaluate(() => window.titles)).toEqual([textsIn('en')('app.name')]);
-      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-    } finally {
-      live.holdOpen = false;
-      listed = [note];
-      for (const stream of live.streams) {
-        stream.end();
-      }
       await context.close();
     }
   });

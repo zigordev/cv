@@ -27,18 +27,18 @@ On the host, the deploy reads `compose.yaml`, `compose.production.yaml` and `.en
 
 None of these is in this repo, and each one waits for the owner.
 
-| What                                                                                                                                                                                                   | Who                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                                                 | The platform session, with the owner's approval of the plan |
-| The deploy target `cv` in `platform/infra/products.json`, which brings its command, its role, the environment `production` and the address                                                             | The platform session, with the owner's approval of the plan |
-| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                                       | A pull request here                                         |
-| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                                       | The owner, in the repo's settings                           |
-| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD`, `/cv/CV_API_KEYS` and `/cv/KAFKA_PASSWORD` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
-| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                                                  | The platform session, with the owner's approval of the plan |
-| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                                            | A session in `notifications`                                |
-| Both image packages made public, after the first publish, if GitHub created them as private                                                                                                            | The owner, in each package's settings                       |
+| What                                                                                                                                                                                | Who                                                         |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                              | The platform session, with the owner's approval of the plan |
+| The deploy target `cv` in `platform/infra/products.json`, which brings its command, its role, the environment `production` and the address                                          | The platform session, with the owner's approval of the plan |
+| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                    | A pull request here                                         |
+| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                    | The owner, in the repo's settings                           |
+| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD` and `/cv/KAFKA_PASSWORD` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
+| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                               | The platform session, with the owner's approval of the plan |
+| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                         | A session in `notifications`                                |
+| Both image packages made public, after the first publish, if GitHub created them as private                                                                                         | The owner, in each package's settings                       |
 
-Sign-in stays off in production, as in the template, until the CV's pages need it. Turning it on adds `AUTH_SECRET` and `AUTH_URL` to the API, and a secret to this list.
+The CV holds no accounts, so it has no sign-in secret and no API keys, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says.
 
 ## The values in Parameter Store
 
@@ -55,12 +55,6 @@ aws ssm put-parameter --profile platform-ops --region eu-west-1 --type SecureStr
 ```
 
 Set both before the first deploy, and leave them: PostgreSQL keeps the first password it was started with.
-
-`CV_API_KEYS` is a JSON list of keys, and the API stops at its start when the value is not JSON. So jq writes the list into a file and checks it, and the AWS CLI reads the file, with no quoting by the shell in between. An empty list lets no caller in, while the pages and the greeting work:
-
-```bash
-jq -n '[]' > keys.json && jq -e 'type == "array"' keys.json && aws ssm put-parameter --profile platform-ops --region eu-west-1 --type SecureString --overwrite --name /cv/CV_API_KEYS --value file://keys.json && rm keys.json
-```
 
 The Kafka password signs the API in to the broker as `cv-api`. The shared services read the same parameter to make that user, so it is stored before the merge in `platform` that adds the user:
 

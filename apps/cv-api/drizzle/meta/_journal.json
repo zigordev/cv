@@ -43,6 +43,13 @@
       "when": 1796636456078,
       "tag": "0005_add_devices",
       "breakpoints": false
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797936077504,
+      "tag": "0006_drop_the_templates_examples_and_sign_in",
+      "breakpoints": false
     }
   ]
 }

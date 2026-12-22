@@ -9,107 +9,9 @@
     "en": "English",
     "es": "Español"
   },
-  "nav": {
-    "label": "Principal",
-    "home": "Inicio",
-    "notes": "Notas",
-    "account": "Cuenta",
-    "breadcrumbs": "Ruta de navegación"
-  },
-  "accountMenu": {
-    "label": "Tu cuenta, {name}",
-    "appearance": "Apariencia",
-    "system": "Sistema",
-    "light": "Claro",
-    "dark": "Oscuro",
-    "settings": "Ajustes de la cuenta"
-  },
   "home": {
     "title": "Cv",
-    "apiDown": "La API no contesta.",
-    "account": "Tu cuenta",
-    "notes": "Tus notas"
-  },
-  "problems": {
-    "wrongCredentials": "El correo o la contraseña no son correctos.",
-    "notVerified": "Confirma antes tu dirección de correo: el enlace está en tu bandeja de entrada.",
-    "wrongCode": "Ese código no ha funcionado.",
-    "tooMany": "Demasiados intentos. Espera un minuto y vuelve a intentarlo."
-  },
-  "signIn": {
-    "title": "Entrar",
-    "email": "Correo",
-    "password": "Contraseña",
-    "submit": "Entrar",
-    "google": "Continuar con Google",
-    "passkey": "Entrar con una llave de acceso",
-    "failed": "No se ha podido entrar. Vuelve a intentarlo.",
-    "googleFailed": "Entrar con Google no está disponible.",
-    "passkeyFailed": "La llave de acceso no te ha dejado entrar.",
-    "noAccount": "¿Aún no tienes cuenta?",
-    "signUp": "Crear una cuenta"
-  },
-  "signUp": {
-    "title": "Crear una cuenta",
-    "name": "Nombre",
-    "email": "Correo",
-    "password": "Contraseña",
-    "submit": "Crear la cuenta",
-    "sent": "Revisa tu bandeja de entrada: un enlace confirma tu dirección y te deja dentro.",
-    "failed": "No se ha podido crear la cuenta.",
-    "haveAccount": "¿Ya tienes cuenta?",
-    "signIn": "Entrar",
-    "passwordHint": "De {min} a {max} caracteres."
-  },
-  "twoFactor": {
-    "title": "Tu código de autenticación",
-    "code": "Los 6 dígitos de tu aplicación de autenticación, o un código de respaldo",
-    "trust": "Confiar en este dispositivo durante {days} días",
-    "submit": "Continuar",
-    "failed": "Ese código no ha funcionado."
-  },
-  "account": {
-    "title": "Tu cuenta",
-    "who": "{name}, {email}",
-    "passkeys": "Llaves de acceso",
-    "deviceName": "Nombre de este dispositivo",
-    "addPasskey": "Añadir una llave de acceso",
-    "passkeyAdded": "Llave de acceso añadida.",
-    "passkeyFailed": "No se ha añadido la llave de acceso.",
-    "twoFactor": "Doble factor",
-    "password": "Tu contraseña",
-    "turnOn": "Activar el doble factor",
-    "turnOnFailed": "No se ha podido activar el doble factor.",
-    "totpAddress": "Añade esta dirección a tu aplicación de autenticación:",
-    "backupCodes": "Guarda estos códigos de respaldo en un lugar seguro:",
-    "firstCode": "El primer código de la aplicación",
-    "confirm": "Confirmar",
-    "twoFactorOn": "El doble factor está activado.",
-    "leave": "Salir",
-    "signOut": "Cerrar la sesión",
-    "delete": "Borrar mi cuenta",
-    "deleteAsked": "Revisa tu bandeja de entrada: un enlace borra tu cuenta.",
-    "deleteFailed": "La petición ha fallado."
-  },
-  "push": {
-    "channel": "Notas",
-    "turnOn": "Activar las notificaciones",
-    "on": "Las notificaciones están activadas en este teléfono.",
-    "denied": "Las notificaciones están desactivadas en los ajustes de este teléfono.",
-    "unavailable": "Esta versión de la app no puede recibir notificaciones.",
-    "failed": "No se pudieron activar las notificaciones. Inténtalo de nuevo.",
-    "test": "Enviar una notificación de prueba",
-    "testSent": "Enviada. Llega a cada uno de tus teléfonos en unos segundos.",
-    "testWait": "Espera un minuto antes de la próxima prueba.",
-    "testNone": "Este teléfono ya no recibe notificaciones. Vuelve a activarlas.",
-    "testFailed": "No se pudo enviar la prueba. Inténtalo de nuevo."
-  },
-  "fields": {
-    "required": "Rellena este campo.",
-    "email": "Escribe una dirección de correo, como ada@example.com.",
-    "tooShort": "Usa al menos {min} caracteres.",
-    "tooLong": "Usa como mucho {max} caracteres.",
-    "invalid": "Revisa este valor."
+    "soon": "Las páginas del CV llegan aquí paso a paso."
   },
   "notFound": {
     "title": "Esta página no existe",
@@ -120,38 +22,5 @@
     "title": "Algo ha fallado",
     "text": "La página no se ha podido cargar. Vuelve a intentarlo en un momento.",
     "retry": "Volver a intentarlo"
-  },
-  "notes": {
-    "title": "Tus notas",
-    "new": "Nueva nota",
-    "searchLabel": "Buscar en los títulos",
-    "search": "Buscar",
-    "filterLabel": "Mostrar",
-    "allNotes": "Todas",
-    "openNotes": "Abiertas",
-    "doneNotes": "Hechas",
-    "countAll": "Todas las notas",
-    "countOpen": "Abiertas",
-    "countDone": "Hechas",
-    "open": "Abierta",
-    "done": "Hecha",
-    "markDone": "Hecha",
-    "emptyTitle": "Aún no tienes notas",
-    "emptyText": "Escribe la primera.",
-    "noMatch": "Ninguna nota coincide",
-    "noMatchText": "Prueba otra búsqueda o muestra todas las notas.",
-    "more": "Ver más",
-    "loadFailed": "Las notas no se han podido cargar. Vuelve a intentarlo en un momento.",
-    "newTitle": "Nueva nota",
-    "titleLabel": "Título",
-    "bodyLabel": "Texto",
-    "save": "Guardar la nota",
-    "saved": "Nota guardada.",
-    "saveFailed": "La nota no se ha guardado. Vuelve a intentarlo.",
-    "delete": "Borrar la nota",
-    "deleteQuestion": "¿Borrar esta nota para siempre?",
-    "deleteForGood": "Borrarla",
-    "keep": "Conservarla",
-    "deleteFailed": "La nota no se ha borrado. Vuelve a intentarlo."
   }
 }

@@ -6,6 +6,7 @@ import { type AddressInfo, createServer as createTcpServer } from 'node:net';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { asHtml, textsIn } from '../test/texts.ts';
 
 interface Attribute {
   readonly key: string;
@@ -20,14 +21,12 @@ interface ExportedSpan {
 }
 
 const serverKind = 2;
-const clientKind = 3;
 const folder = fileURLToPath(new URL('..', import.meta.url));
 const next = createRequire(import.meta.url).resolve('next/dist/bin/next');
 let api: Server;
 let receiver: Server;
 let child: ChildProcess | undefined;
 let bodies: { path: string; body: Record<string, unknown> }[];
-let calls: { path: string; traceparent: string | undefined }[];
 
 function listen(server: Server): Promise<void> {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -39,15 +38,9 @@ function address(server: Server): string {
 
 beforeEach(async () => {
   bodies = [];
-  calls = [];
-  api = createServer((request, response) => {
-    const traceparent = request.headers.traceparent;
-    calls.push({
-      path: request.url ?? '',
-      traceparent: typeof traceparent === 'string' ? traceparent : undefined,
-    });
+  api = createServer((_request, response) => {
     response.writeHead(200, { 'content-type': 'application/json' });
-    response.end(JSON.stringify({ message: 'Hello from the stand-in', status: 'ok' }));
+    response.end(JSON.stringify({ status: 'ok' }));
   });
   receiver = createServer((request, response) => {
     const chunks: Buffer[] = [];
@@ -173,7 +166,7 @@ function spans(): ExportedSpan[] {
 }
 
 describe('the web app as a process', () => {
-  it('shows what the API says, and answers its health route with its version', async () => {
+  it('shows its start page, and answers its health route with its version', async () => {
     const server = await start({
       OTEL_SERVICE_NAME: 'cv-web',
       OTEL_SERVICE_VERSION: '1f3a9c2',
@@ -184,7 +177,7 @@ describe('the web app as a process', () => {
     const health = await fetch(`${server.base}/health`);
 
     expect(page.status).toBe(200);
-    expect(await page.text()).toContain('Hello from the stand-in');
+    expect(await page.text()).toContain(asHtml(textsIn('en')('home.soon')));
     expect(health.status).toBe(200);
     expect(await health.json()).toEqual({
       status: 'ok',
@@ -194,20 +187,16 @@ describe('the web app as a process', () => {
     });
   }, 60_000);
 
-  it('carries the trace of a page into its call to the API', async () => {
+  it('traces a page by its route, and nothing of its health route', async () => {
     const server = await start({ OTEL_SERVICE_NAME: 'cv-web' });
     await ready(server);
 
     await (await fetch(`${server.base}/`)).text();
-    await until(() => spans().some((span) => span.kind === clientKind), 15);
+    await until(() => spans().some((span) => span.kind === serverKind), 15);
 
-    const page = spans().find((span) => span.kind === serverKind && span.name === 'GET /[locale]');
-    const [call, ...others] = spans().filter((span) => span.kind === clientKind);
-    const hello = calls.find((entry) => entry.path === '/api/v1/hello');
-    expect(page).toBeDefined();
-    expect(call?.traceId).toBe(page?.traceId);
-    expect(others).toEqual([]);
-    expect(hello?.traceparent).toContain(page?.traceId);
+    expect(
+      spans().filter((span) => span.kind === serverKind && span.name === 'GET /[locale]')
+    ).toHaveLength(1);
     expect(spans().filter((span) => span.name.includes('/health'))).toEqual([]);
   }, 60_000);
 

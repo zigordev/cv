@@ -1,11 +1,5 @@
-import { type ConsumerDefinition, type Database, defineConsumer } from '@zigordev/events';
-import {
-  isDeviceGone,
-  outcomeEvents,
-  outcomeTopicOf,
-  pushOutcomeEvents,
-  requestTopicOf,
-} from '@zigordev/notifications-events';
+import { type ConsumerDefinition, defineConsumer } from '@zigordev/events';
+import { outcomeEvents, outcomeTopicOf, requestTopicOf } from '@zigordev/notifications-events';
 import type { Logger } from '@zigordev/otel';
 
 export interface NotificationTopics {
@@ -22,21 +16,18 @@ export function notificationTopicsOf(app: string): NotificationTopics {
   };
 }
 
-export type ForgetDevice = (tx: Database, deviceId: string) => Promise<boolean>;
-
 export interface NotificationOutcomesOptions {
   readonly topics: NotificationTopics;
   readonly logger: Logger;
-  readonly forgetDevice: ForgetDevice;
 }
 
 export function notificationOutcomes(options: NotificationOutcomesOptions): ConsumerDefinition {
-  const { topics, logger, forgetDevice } = options;
+  const { topics, logger } = options;
   return defineConsumer({
     group: topics.outcomesGroup,
     topics: [topics.outcomes],
-    events: [...outcomeEvents, ...pushOutcomeEvents],
-    handle: async (event, { tx }) => {
+    events: [...outcomeEvents],
+    handle: async (event) => {
       switch (event.type) {
         case 'email.sent':
           logger.info({
@@ -54,24 +45,6 @@ export function notificationOutcomes(options: NotificationOutcomesOptions): Cons
             smtpCode: event.data.smtpCode,
           });
           return;
-        case 'push.sent':
-          logger.info({
-            event: 'push.sent',
-            requestId: event.data.requestId,
-            deviceId: event.data.deviceId,
-            attempts: event.data.attempts,
-          });
-          return;
-        case 'push.failed': {
-          const { requestId, deviceId, attempts, reason } = event.data;
-          if (!isDeviceGone(reason)) {
-            logger.warn({ event: 'push.failed', requestId, deviceId, attempts, reason });
-            return;
-          }
-          const forgotten = await forgetDevice(tx, deviceId);
-          logger.info({ event: 'push.failed', requestId, deviceId, attempts, reason, forgotten });
-          return;
-        }
       }
     },
   });

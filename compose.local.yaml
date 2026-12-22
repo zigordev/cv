@@ -6,8 +6,6 @@ services:
     environment:
       OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=local
       DATABASE_URL: postgresql://cv_api:local-only@cv-postgres:5432/cv_api
-      AUTH_SECRET: local-only-sign-in-secret-of-the-cv-api
-      AUTH_URL: http://cv.localhost
       KAFKA_PASSWORD: local-only-cv-api
     labels:
       traefik.http.routers.cv-api.rule: Host(`cv.localhost`) && PathPrefix(`/api`)

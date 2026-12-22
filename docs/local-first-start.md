@@ -36,7 +36,7 @@ This page takes a laptop with nothing installed to the CV running in containers,
 
    It ends when every container is healthy. Open <http://cv.localhost> for the page, and <http://grafana.localhost> for the logs, traces and metrics of both apps.
 
-   Sign-up does not work on the laptop yet. The shared services know no Kafka user `cv-api` and no topics of it, so the email that confirms an address never arrives, and sign-in needs a confirmed address. [The emails](../README.md#what-the-broker-and-the-service-need-first) say what is missing.
+   The API's health says `degraded`, with `kafka` down, because the shared services know no Kafka user `cv-api` yet. Nothing on the page depends on it. [The emails](../README.md#what-the-broker-and-the-service-need-first) say what is missing.
 
 4. Run the whole check, as the pipeline does. Docker has to run, because the API's tests start a real PostgreSQL and a real Kafka:
 
