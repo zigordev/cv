@@ -1,22 +1,20 @@
 # cv
 
-The CV on the zigordev platform: an API on its own PostgreSQL and a web app, with no phone app, made on 2026-12-22 from toolkit's product template at v1.98.0. For now it is the template's sample product under the CV's name: sign-in, notes pages and texts in English and Spanish, whose sign-in emails go to the notifications service over Kafka. The CV's own pages replace the sample step by step, and it is not deployed yet. Record 0001 in `docs/adr/` says why it starts this way. The core rules in `.claude/rules/core.md` apply here as everywhere.
+The CV on the zigordev platform: an API on its own PostgreSQL and a web app, with no phone app, made on 2026-12-22 from toolkit's product template at v1.98.0. The template's sample is gone: the web app shows one start page in English and Spanish, and the API answers only its health route. The CV's own pages arrive step by step, and it is not deployed yet. Records 0001 and 0002 in `docs/adr/` say why it starts this way. The core rules in `.claude/rules/core.md` apply here as everywhere.
 
 ## Where things live
 
-| Path                           | What it holds                                                                                                                                                                                       |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/cv-api`                  | The API on `@zigordev/api`: the greeting behind a flag, the notes and sign-in, its flags in `flags.json`, its migrations in `drizzle/`, its `openapi.json`, its image                               |
-| `apps/cv-web`                  | The web app on Next.js: the sign-in and notes pages on the design system, its texts in `messages/` with the inlang project, its page check in `browser/`, its journey in `journeys/`, and its image |
-| `packages/cv-api-client`       | The API's typed client, written from `openapi.json`                                                                                                                                                 |
-| `packages/cv-client-generator` | The one package that writes those types, on its own TypeScript 5.9.3                                                                                                                                |
-| `logo/`                        | The shape of the logo, `mark.svg`, still the template's sample, and the record of the files `zigordev logo` made from it                                                                            |
-| `compose.yaml`                 | The whole product as it runs everywhere. `compose.local.yaml` and `compose.production.yaml` hold only the differences                                                                               |
-| `compose.test.ts`              | The test that holds the compose files and the Dockerfiles to the container rules                                                                                                                    |
-| `.env.production.example`      | The names of production's secrets. The values live in Parameter Store under `/cv/<NAME>`                                                                                                            |
-| `.github/workflows/ci.yml`     | The caller of toolkit's pipeline and publish workflows, pinned to one commit of toolkit. The Deploy job comes once `platform` has the deploy target `cv`                                            |
-| `.claude/`                     | The shared rules, skills, hooks and permissions. `zigordev sync` writes them                                                                                                                        |
-| `docs/`                        | The standard docs and the decision records                                                                                                                                                          |
+| Path                       | What it holds                                                                                                                                                                          |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/cv-api`              | The API on `@zigordev/api`, with no route of its own yet: its flags in `flags.json`, its migrations in `drizzle/`, its `openapi.json`, the consumer of its emails' outcomes, its image |
+| `apps/cv-web`              | The web app on Next.js: the start page on the design system, its texts in `messages/` with the inlang project, its page check in `browser/`, its journey in `journeys/`, and its image |
+| `logo/`                    | The shape of the logo, `mark.svg`, still the template's sample, and the record of the files `zigordev logo` made from it                                                               |
+| `compose.yaml`             | The whole product as it runs everywhere. `compose.local.yaml` and `compose.production.yaml` hold only the differences                                                                  |
+| `compose.test.ts`          | The test that holds the compose files and the Dockerfiles to the container rules                                                                                                       |
+| `.env.production.example`  | The names of production's secrets. The values live in Parameter Store under `/cv/<NAME>`                                                                                               |
+| `.github/workflows/ci.yml` | The caller of toolkit's pipeline and publish workflows, pinned to one commit of toolkit. The Deploy job comes once `platform` has the deploy target `cv`                               |
+| `.claude/`                 | The shared rules, skills, hooks and permissions. `zigordev sync` writes them                                                                                                           |
+| `docs/`                    | The standard docs and the decision records                                                                                                                                             |
 
 ## Commands
 
@@ -27,20 +25,18 @@ The CV on the zigordev platform: an API on its own PostgreSQL and a web app, wit
 - `pnpm dev api` or `pnpm dev web` runs that one app on this Mac with hot reload, beside the containers.
 - `pnpm check:contract` builds both images and holds them, and the compose files, to the platform contract.
 - `pnpm build && pnpm test:browser` runs the web app's browser tests, which cover every `*.client.tsx` against the floor, and then the page check, which opens every page in Chromium in both languages and both colour schemes, with axe. The pipeline's Browser job runs both on every pull request.
-- `pnpm test:journeys` walks the web app's journey in Chromium against the containers that `pnpm local:up` starts: it signs in, writes a note and signs out, and fails a page above the speed budget. The pipeline's Journeys job runs it on every pull request.
+- `pnpm test:journeys` walks the web app's journey in Chromium against the containers that `pnpm local:up` starts: it opens the start page, turns it Spanish, and fails a page above the speed budget. The pipeline's Journeys job runs it on every pull request.
 - `pnpm --dir apps/cv-api run db:generate --name <change>` writes the SQL of a change to the API's schema. `run openapi` rewrites its `openapi.json`.
-- `pnpm --dir packages/cv-api-client run generate` writes the client's types from `openapi.json`.
 - `pnpm exec zigordev check` runs the rules a machine can check, and `pnpm exec zigordev sync` copies the shared files again.
 
 ## Rules of this repo
 
-- The CV has no phone app (record 0001). The API keeps its routes for phones, so that one can come later without a change to it.
+- The CV has no phone app (record 0001), and holds no accounts (record 0002): no sign-in, no API keys and no routes for phones.
 - The repo keeps the template's shape. A new slice of the template arrives as one pull request that copies it in, and a change that the template should have too goes to toolkit first.
 - Once the Deploy job exists, a merge to `main` deploys. A change that should not be live yet ships behind a flag with a removal date.
 - A new secret is a new line `NAME=` in `.env.production.example`, and its value is the owner's to store in Parameter Store before the merge that needs it.
 - The PostgreSQL of this product listens on `127.0.0.1:5436` on the laptop, beside the template's on 5433, the playground's on 5434 and notifications' on 5435.
 - The owner's photo never enters git or an image. The plan keeps it in a private S3 bucket, and the deploy copies it onto the server.
 - Browser monitoring sends from every page to `/rum`, which platform routes to Alloy's Faro receiver. A new interaction joins `apps/cv-web/src/lib/interactions.ts` in the pull request that records it.
-- A write that changes what a page shows sends its notice through `notifyChange` of `@zigordev/live`, inside the same transaction, as the notes repository does.
 - A text of the web app changes in `messages/en.json` and `messages/es.json` together. A commit that changes only files in `messages/` may come from Fink, the translators' editor, and keeps its translator as author.
 - A shared file is changed in toolkit, never here. `pnpm check` fails while a copy differs.

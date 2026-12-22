@@ -410,7 +410,6 @@ describe('the secrets of production', () => {
 
     expect(Object.keys(example).sort()).toEqual([
       'CV_API_DATABASE_PASSWORD',
-      'CV_API_KEYS',
       'KAFKA_PASSWORD',
       'POSTGRES_PASSWORD',
     ]);

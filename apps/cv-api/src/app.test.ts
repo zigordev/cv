@@ -1,6 +1,3 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import { createLogger } from '@zigordev/otel';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type App, buildApp } from './app.ts';
@@ -27,10 +24,6 @@ afterEach(async () => {
   vi.unstubAllEnvs();
 });
 
-function events(): unknown[] {
-  return lines.map((line) => (JSON.parse(line) as { event?: string }).event);
-}
-
 describe('GET /health', () => {
   it('answers 503 error, naming the database, while the database cannot be reached', async () => {
     vi.stubEnv('OTEL_SERVICE_VERSION', '1f3a9c2');
@@ -52,60 +45,17 @@ describe('GET /health', () => {
   });
 });
 
-describe('GET /api/v1/hello', () => {
-  it('answers 200 with a greeting, as JSON', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/v1/hello' });
-
-    expect(response.statusCode).toBe(200);
-    expect(response.headers['content-type']).toContain('application/json');
-    expect(response.json()).toEqual({ message: 'Hello from cv-api' });
-  });
-
-  it('writes the event greeting.sent, and no line per request', async () => {
-    await app.inject({ method: 'GET', url: '/api/v1/hello' });
-
-    expect(events()).toEqual(['greeting.sent']);
-  });
-  it('greets as a friend once the flag friendly-greeting is on', async () => {
-    const folder = mkdtempSync(join(tmpdir(), 'cv-api-flags-'));
-    const file = join(folder, 'flags.json');
-    const flags = JSON.parse(readFileSync(new URL('../flags.json', import.meta.url), 'utf8'));
-    flags.flags['friendly-greeting'].defaultVariant = 'on';
-    writeFileSync(file, JSON.stringify(flags));
-    await app.close();
-    app = await buildApp({
-      config: readConfig({
-        OTEL_SERVICE_NAME: 'cv-api',
-        DATABASE_URL: 'postgresql://nobody@127.0.0.1:1/nothing',
-        FLAGS_FILE: file,
-      }),
-      logger: createLogger({ service: 'cv-api', destination: { write: () => undefined } }),
-    });
-
-    const response = await app.inject({ method: 'GET', url: '/api/v1/hello' });
-
-    expect(response.json()).toEqual({ message: 'Hi there, from cv-api' });
-  });
-});
-
-describe('a path that no route matches', () => {
-  it('answers 404', async () => {
-    const response = await app.inject({ method: 'GET', url: '/api/v1/nothing' });
+describe("the template's examples, sign-in and phones, which the CV leaves out", () => {
+  it.each([
+    ['GET', '/api/v1/hello'],
+    ['GET', '/api/v1/notes'],
+    ['GET', '/api/v1/me'],
+    ['POST', '/api/v1/devices'],
+    ['POST', '/api/auth/sign-in/email'],
+    ['GET', '/api/v1/nothing'],
+  ] as const)('%s %s answers 404', async (method, url) => {
+    const response = await app.inject({ method, url });
 
     expect(response.statusCode).toBe(404);
-  });
-});
-
-describe('sign-in, while its settings are absent', () => {
-  it('serves no sign-in routes, and the account route answers 401', async () => {
-    const signIn = await app.inject({
-      method: 'POST',
-      url: '/api/auth/sign-in/email',
-      payload: {},
-    });
-    const me = await app.inject({ method: 'GET', url: '/api/v1/me' });
-
-    expect(signIn.statusCode).toBe(404);
-    expect(me.statusCode).toBe(401);
   });
 });

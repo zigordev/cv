@@ -12,8 +12,8 @@ function policyOf(headers: Headers, name: string): string {
 
 describe('the proxy', () => {
   it('gives each page a policy with a fresh nonce, and hands the same policy to Next.js', () => {
-    const first = proxy(new NextRequest('http://cv.localhost/sign-in'));
-    const second = proxy(new NextRequest('http://cv.localhost/sign-in'));
+    const first = proxy(new NextRequest('http://cv.localhost/'));
+    const second = proxy(new NextRequest('http://cv.localhost/'));
 
     const policy = policyOf(first.headers, 'content-security-policy');
     expect(policy).toMatch(/script-src 'self' 'nonce-[A-Za-z0-9+/=]+' 'strict-dynamic'/);
@@ -31,12 +31,10 @@ describe('the proxy', () => {
   });
 
   it('serves English at the address without a language, and leaves a Spanish address as it is', () => {
-    const english = proxy(new NextRequest('http://cv.localhost/notes?status=open'));
-    const spanish = proxy(new NextRequest('http://cv.localhost/es/notes'));
+    const english = proxy(new NextRequest('http://cv.localhost/page?q=1'));
+    const spanish = proxy(new NextRequest('http://cv.localhost/es/page'));
 
-    expect(english.headers.get('x-middleware-rewrite')).toBe(
-      'http://cv.localhost/en/notes?status=open'
-    );
+    expect(english.headers.get('x-middleware-rewrite')).toBe('http://cv.localhost/en/page?q=1');
     expect(english.headers.get('x-middleware-request-x-next-intl-locale')).toBe('en');
     expect(spanish.headers.get('x-middleware-rewrite')).toBeNull();
     expect(spanish.headers.get('x-middleware-request-x-next-intl-locale')).toBe('es');
@@ -46,10 +44,10 @@ describe('the proxy', () => {
   });
 
   it('sends an address with the English prefix to the one without, and keeps no cookie', () => {
-    const response = proxy(new NextRequest('http://cv.localhost/en/notes'));
+    const response = proxy(new NextRequest('http://cv.localhost/en/page'));
 
     expect(response.status).toBe(307);
-    expect(response.headers.get('location')).toBe('http://cv.localhost/notes');
+    expect(response.headers.get('location')).toBe('http://cv.localhost/page');
     expect(response.headers.get('set-cookie')).toBeNull();
   });
 
@@ -66,13 +64,13 @@ describe('the proxy', () => {
   });
 
   it('names the page in every language, with English as the default, for search engines', () => {
-    const response = proxy(new NextRequest('http://cv.localhost/es/notes'));
+    const response = proxy(new NextRequest('http://cv.localhost/es/page'));
 
     expect(response.headers.get('link')).toBe(
       [
-        '<http://cv.localhost/notes>; rel="alternate"; hreflang="en"',
-        '<http://cv.localhost/es/notes>; rel="alternate"; hreflang="es"',
-        '<http://cv.localhost/notes>; rel="alternate"; hreflang="x-default"',
+        '<http://cv.localhost/page>; rel="alternate"; hreflang="en"',
+        '<http://cv.localhost/es/page>; rel="alternate"; hreflang="es"',
+        '<http://cv.localhost/page>; rel="alternate"; hreflang="x-default"',
       ].join(', ')
     );
   });
@@ -86,9 +84,9 @@ describe('the proxy', () => {
     const covered = (path: string) => new RegExp(`^${source}$`).test(path);
 
     expect(covered('/')).toBe(true);
-    expect(covered('/sign-in')).toBe(true);
-    expect(covered('/notes/icon.svg-ideas')).toBe(true);
-    expect(covered('/api/auth/get-session')).toBe(false);
+    expect(covered('/page')).toBe(true);
+    expect(covered('/page/icon.svg-ideas')).toBe(true);
+    expect(covered('/api/v1/anything')).toBe(false);
     expect(covered('/_next/static/chunks/a.js')).toBe(false);
     expect(covered('/health')).toBe(false);
     for (const logo of [

@@ -9,26 +9,9 @@ describe('the committed OpenAPI file', () => {
     expect(committed).toEqual(JSON.parse(await renderOpenapi()));
   });
 
-  it('describes every endpoint, each with its operation id', async () => {
-    const document = JSON.parse(await renderOpenapi()) as {
-      paths: Record<string, Record<string, { operationId: string }>>;
-    };
-    const operations = Object.values(document.paths).flatMap((path) =>
-      Object.values(path).map((operation) => operation.operationId)
-    );
+  it('describes no endpoint yet, until the contact form brings the first', async () => {
+    const document = JSON.parse(await renderOpenapi()) as { paths?: Record<string, unknown> };
 
-    expect(operations.sort()).toEqual([
-      'countNotes',
-      'createNote',
-      'deleteNote',
-      'getHello',
-      'getMe',
-      'getNote',
-      'listNotes',
-      'registerDevice',
-      'removeDevice',
-      'sendTestPush',
-      'updateNote',
-    ]);
+    expect(document.paths ?? {}).toEqual({});
   });
 });

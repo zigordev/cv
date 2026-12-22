@@ -5,7 +5,6 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   htmlLimitedBots: /.*/,
-  transpilePackages: ['cv-api-client'],
   logging: { browserToTerminal: false },
 };
 

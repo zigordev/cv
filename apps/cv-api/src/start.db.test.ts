@@ -61,10 +61,10 @@ describe('start', () => {
     const server = await startOne();
     const base = `http://127.0.0.1:${server.config.PORT}`;
 
-    const hello = await fetch(`${base}/api/v1/hello`);
+    const docs = await fetch(`${base}/api/v1/openapi.json`);
     const health = await fetch(`${base}/health`);
 
-    expect(await hello.json()).toEqual({ message: 'Hello from cv-api' });
+    expect(await docs.json()).toMatchObject({ info: { title: 'Cv API' } });
     expect(health.status).toBe(200);
   });
 
