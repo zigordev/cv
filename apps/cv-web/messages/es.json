@@ -2,8 +2,7 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Nueve años construyendo productos para banca, seguros, e-movilidad e identidad digital.",
-    "skipToContent": "Saltar al contenido",
-    "privacy": "Privacidad"
+    "skipToContent": "Saltar al contenido"
   },
   "language": {
     "label": "Idioma",
