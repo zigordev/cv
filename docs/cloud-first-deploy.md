@@ -84,7 +84,7 @@ Ask's key comes from the Claude Console, at <https://platform.claude.com>, which
 read -rs "key?The Anthropic key for Ask: " && aws ssm put-parameter --profile platform-ops --region eu-west-1 --type SecureString --name /cv/ANTHROPIC_API_KEY --value "$key"
 ```
 
-The host refuses to deploy while the key is missing, like every name in `.env.production.example`. With the key in place, Ask still answers only while the flag `cv-ask` is on.
+The host refuses to deploy while the key is missing, like every name in `.env.production.example`. With the key in place, Ask answers from the first deploy, because the flag `cv-ask` is on.
 
 A changed secret reaches the apps with the next deploy.
 
@@ -99,5 +99,5 @@ A changed secret reaches the apps with the next deploy.
 | Change a secret                   | The owner sets the new value in Parameter Store. The next deploy reads it                                                                                                         |
 | See what Ask spends               | Grafana's counter `cv.ask.cost`, the table `ask_spending`, one row a month, or the usage of the workspace `cv` in the Claude Console                                              |
 | Stop Ask at once                  | Lower the spend limit of the workspace `cv` in the Claude Console, or disable its key there. Ask then answers that Claude could not answer, until the limit or the key comes back |
-| Switch Ask off                    | A pull request that sets the default of `cv-ask` in `apps/cv-api/flags.json` to `off`. The search and the contact form go on working                                              |
+| Switch Ask off                    | A pull request that sets the default of `cv-ask` to `off` in both apps' `flags.json`. The search then shows nothing of Ask, and it and the contact form go on working             |
 | Run a deploy again by hand        | Only with the owner's yes                                                                                                                                                         |
