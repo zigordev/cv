@@ -84,7 +84,7 @@ describe('start', () => {
       expect.objectContaining({
         event: 'question.settings',
         key: 'present',
-        model: 'claude-opus-5-6',
+        model: 'claude-sonnet-5-6',
         effort: 'low',
         budgetUsd: 12.5,
       })

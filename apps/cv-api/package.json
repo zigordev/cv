@@ -21,7 +21,8 @@
     "db:generate": "drizzle-kit generate",
     "migrate": "node --env-file=.env.development src/migrate.ts",
     "openapi": "node src/openapi.ts",
-    "emails": "node scripts/emails.ts"
+    "emails": "node scripts/emails.ts",
+    "ask-trial": "node scripts/ask-trial.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "catalog:",

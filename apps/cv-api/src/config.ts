@@ -27,9 +27,9 @@ function emptyAsMissing(value: unknown): unknown {
 
 const ask = {
   ANTHROPIC_API_KEY: z.preprocess(emptyAsMissing, z.string().min(1).optional()),
-  ASK_MODEL: z.string().min(1).default('claude-opus-5-6'),
+  ASK_MODEL: z.string().min(1).default('claude-sonnet-5-6'),
   ASK_EFFORT: z.enum(askEfforts).default('low'),
-  ASK_MONTHLY_BUDGET_USD: z.coerce.number().positive().max(1000).default(10),
+  ASK_MONTHLY_BUDGET_USD: z.coerce.number().positive().max(1000).default(5),
 };
 
 interface Settings {
