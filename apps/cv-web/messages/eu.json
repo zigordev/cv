@@ -187,7 +187,7 @@
       "did4": "Datu-basearen kopiak orduro S3ra, 30 egunez blokeatuta, eta leheneratze-proba bat hilero.",
       "did5": "Pakete partekatuak, npm-n publikoak @zigordev/* gisa, eta produktu-txantiloi bat, produktu guztiak oinarri beretik abia daitezen.",
       "how": "main-era egindako merge batek produktu baten irudiak eraikitzen ditu, sinatu egiten ditu eta hedatu egiten ditu. Bertsio berria zaharraren ondoan abiatzen da, eta bere osasun-egiaztapena eta kanpoko egiaztapen bat gainditzen baditu bakarrik geratzen da. Bestela, hedapenak berak itzultzen du atzera. Produktuek Kafka bidez hitz egiten dute elkarrekin, eta Kafka zerbitzari berean dabil.",
-      "outcome": "2026ko abenduaren 11n lau simulakro egin nituen sistema errealean: telefonorako alerta bat, atzera egite bat, sekretu baten errotazioa eta babeskopia batetik leheneratzea. Laurak ondo atera ziren. Zerbitzaria hutsetik berreraiki zen azken aldian, 2026ko abenduaren 9an, produktuak 7 minutu eta 25 segundoan itzuli ziren. Jakinarazpen-zerbitzua eta playground-a haren gainean dabiltza, eta laster CV hau ere bai."
+      "outcome": "2026ko abenduaren 11n lau simulakro egin nituen sistema errealean: telefonorako alerta bat, atzera egite bat, sekretu baten errotazioa eta babeskopia batetik leheneratzea. Laurak ondo atera ziren. Zerbitzaria hutsetik berreraiki zen azken aldian, 2026ko abenduaren 9an, produktuak 7 minutu eta 25 segundoan itzuli ziren. Jakinarazpen-zerbitzua haren gainean dabil, eta CV hau ere bai."
     },
     "notifications": {
       "role": "Ingeniari bakarra",
@@ -210,7 +210,7 @@
       "did3": "Eskaera bakoitzak erantzun bat jasotzen du, bidalia edo huts egina, eta horrela produktu batek beti daki zer gertatu zen bere mezuarekin.",
       "did4": "Posta eta push bakoitzaren testua 30 egunen buruan ezabatzen da. Saiakera bakoitzaren arrastoa geratzen da.",
       "how": "Zerbitzuak produktu bakoitzaren eskaerak bere Kafka-erabiltzailearekin irakurtzen ditu, eta mezua eta haren entrega-lana PostgreSQLn gordetzen ditu transakzio bakar batean. Langile batek bidaltzen du, eta hornitzailea lanpetuta dagoenean berriro saiatzen da, gero eta pausa luzeagoarekin. Emaitza mezuaren egoera berriaren transakzio berean idazten da. Produktu batek baimenduta dituen helbideetatik soilik bidal dezake.",
-      "outcome": "2026ko azarotik dabil produkzioan, eta playground-ak bere posta haren bidez bidaltzen du. 2026ko abenduaren 11ko atzera egiteko simulakroan, kanpoko egiaztapena gainditu ez zuen hedapen bat bere kabuz itzuli zen atzera 51 segundotan, eta zerbitzuari segundoro galdetzen zion zunda batek erantzuna jaso zuen aldi oro. CV honen harremanetarako formularioa da haren igorle berriena."
+      "outcome": "2026ko azarotik dabil produkzioan, eta CV honen harremanetarako formularioak bere posta haren bidez bidaltzen du. 2026ko abenduaren 11ko atzera egiteko simulakroan, kanpoko egiaztapena gainditu ez zuen hedapen bat bere kabuz itzuli zen atzera 51 segundotan, eta zerbitzuari segundoro galdetzen zion zunda batek erantzuna jaso zuen aldi oro."
     },
     "designSystem": {
       "role": "Ingeniari bakarra",
