@@ -49,3 +49,18 @@ jobs:
       packages: write
       id-token: write
       attestations: write
+
+  deploy:
+    name: Deploy
+    needs: [publish]
+    if: github.event_name == 'push'
+    uses: zigordev/toolkit/.github/workflows/deploy.yml@145e67bd6100cff967cc9ddf2267071a91fae3a0 # v1.98.0
+    with:
+      target: cv
+      health-url: https://cv.zigordev.com/health
+    secrets:
+      AWS_ACCOUNT_ID: ${{ secrets.AWS_ACCOUNT_ID }}
+    permissions:
+      contents: read
+      id-token: write
+      attestations: read

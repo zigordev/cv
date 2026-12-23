@@ -1,6 +1,6 @@
 # How the CV reaches production
 
-The CV is not deployed yet. Its pipeline checks every pull request and publishes both images on every merge to `main`. Once production has what this page lists, every green merge to `main` deploys it to <https://cv.zigordev.com>, with no manual step. This page says how, what production needs once, and how to look after it. The handbook page [Delivery](https://github.com/zigordev/toolkit/blob/main/docs/handbook/delivery.md) explains every step in depth.
+Every green merge to `main` deploys the CV to <https://cv.zigordev.com>, with no manual step: the pipeline checks every pull request, and each merge publishes both images and deploys them. This page says how, what production needs once, and how to look after it. The handbook page [Delivery](https://github.com/zigordev/toolkit/blob/main/docs/handbook/delivery.md) explains every step in depth.
 
 ## The path of a merge
 
@@ -8,16 +8,16 @@ The CV is not deployed yet. Its pipeline checks every pull request and publishes
 flowchart LR
   merge["Merge to main"] --> check["check: the pipeline"]
   check --> publish["Publish: both images, built and attested"]
-  publish --> deploy["Deploy, still to come: verified, then sent to the host"]
+  publish --> deploy["Deploy: verified, then sent to the host"]
   deploy --> host["The host runs the new version"]
   host --> outside["https://cv.zigordev.com/health names the commit"]
 ```
 
-| Job                   | What it does                                                                                                                                                           |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| check                 | toolkit's pipeline: `pnpm check`, the title, the dependencies, the code scan, the browser tests, the journey, and the contract on both built images                    |
-| Publish               | Builds `ghcr.io/zigordev/cv-api` and `ghcr.io/zigordev/cv-web` for arm64 under the commit, and records how each was built                                              |
-| Deploy, still to come | Verifies both records, asks the host through AWS Systems Manager to run the commit, waits for `version` to be the commit from outside, and rolls back when it never is |
+| Job     | What it does                                                                                                                                                           |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| check   | toolkit's pipeline: `pnpm check`, the title, the dependencies, the code scan, the browser tests, the journey, and the contract on both built images                    |
+| Publish | Builds `ghcr.io/zigordev/cv-api` and `ghcr.io/zigordev/cv-web` for arm64 under the commit, and records how each was built                                              |
+| Deploy  | Verifies both records, asks the host through AWS Systems Manager to run the commit, waits for `version` to be the commit from outside, and rolls back when it never is |
 
 The workflows are toolkit's, pinned to one commit of it in `.github/workflows/ci.yml`. Renovate proposes each new version of toolkit.
 
