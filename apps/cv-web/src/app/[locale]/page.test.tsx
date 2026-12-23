@@ -75,6 +75,10 @@ describe('the home page', () => {
     expect(contact).toMatch(
       /GitHub<span class="ds-button__icon" aria-hidden="true"><svg [^>]*class="lucide lucide-arrow-up-right /
     );
+    expect(contact).toMatch(
+      /<a [^>]*href="https:\/\/www.linkedin.com\/in\/zigor-l%C3%B3pez-san-pelayo-728660239"[^>]*>LinkedIn<span class="ds-button__icon" aria-hidden="true"><svg [^>]*class="lucide lucide-arrow-up-right /
+    );
+    expect(contact.indexOf('>GitHub<')).toBeLessThan(contact.indexOf('>LinkedIn<'));
     expect(contact).not.toContain('>arrow-up-right<');
     expect(contact).toMatch(/<\/section>$/);
   });
@@ -161,7 +165,10 @@ describe('the profile markup', () => {
         name: t('cv.name'),
         jobTitle: 'Product engineer',
         description: t('cv.summary'),
-        sameAs: ['https://github.com/zigordev'],
+        sameAs: [
+          'https://github.com/zigordev',
+          'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
+        ],
       },
     });
     expect(profileOf(cv).mainEntity).not.toHaveProperty('image');

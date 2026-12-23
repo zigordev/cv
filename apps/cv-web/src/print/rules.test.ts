@@ -115,10 +115,10 @@ describe('the rules of the PDF', () => {
   it('fail lines out of reading order, or missing', () => {
     const [name = '', label = '', contact = '', ...rest] = firstPage(cv, 'en');
     expect(brokenBy({ pages: [[name, contact, label, ...rest], secondPage(cv)] })).toEqual([
-      '"cv.zigordev.com · github.com/zigordev" comes too early, out of reading order',
+      '"cv.zigordev.com · github.com/zigordev · linkedin.com/in/zigor-lópez-san-pelayo-728660239" comes too early, out of reading order',
     ]);
     expect(brokenBy({ pages: [[name, label, ...rest], secondPage(cv)] })).toEqual([
-      'no line reads "cv.zigordev.com · github.com/zigordev"',
+      'no line reads "cv.zigordev.com · github.com/zigordev · linkedin.com/in/zigor-lópez-san-pelayo-728660239"',
     ]);
   });
 
@@ -168,6 +168,22 @@ describe('the rules of the PDF', () => {
     expect(brokenBy({ pages: withContact(' · +34 600 000 000') })).toContain(
       'a phone number shows'
     );
+  });
+
+  it('let a long number through in the address of a profile, and nowhere else', () => {
+    const profiled: Cv = {
+      ...cv,
+      contact: {
+        ...cv.contact,
+        profiles: [{ label: 'Profile', href: 'https://example.com/in/someone-123456789' }],
+      },
+    };
+    const pdf = cleanPdf(profiled, 'en');
+    expect(brokenRules(pdf, profiled, 'en')).toEqual([]);
+    const pages = pdf.pages.map((lines) =>
+      lines.map((line) => (line === profiled.summary ? `${line} 123456789` : line))
+    );
+    expect(brokenRules({ ...pdf, pages }, profiled, 'en')).toContain('a phone number shows');
   });
 
   it('fail joined letters and split words', () => {

@@ -709,7 +709,10 @@ describe('the profile markup', () => {
             name: t('cv.name'),
             jobTitle: 'Product engineer',
             description: t('cv.summary'),
-            sameAs: ['https://github.com/zigordev'],
+            sameAs: [
+              'https://github.com/zigordev',
+              'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
+            ],
           },
         });
         expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);

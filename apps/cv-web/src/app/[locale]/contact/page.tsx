@@ -1,7 +1,7 @@
 import { Card, Icon, PageHeader } from '@zigordev/ui';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { profiles } from '../cv.ts';
+import { profiles, writtenOut } from '../cv.ts';
 import styles from '../layout.module.css';
 import { pageMetadata } from '../page-metadata.ts';
 import contact from './contact.module.css';
@@ -35,7 +35,7 @@ export default async function ContactPage() {
             }
             end={<Icon name="arrow-up-right" />}
           >
-            {profile.href.replace(/^https:\/\//, '')}
+            {writtenOut(profile.href)}
           </Card>
         ))}
       </section>

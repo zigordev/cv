@@ -115,7 +115,12 @@ export interface SearchSetup {
 
 export const profiles: readonly Profile[] = [
   { label: 'GitHub', href: 'https://github.com/zigordev' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239' },
 ];
+
+export function writtenOut(href: string): string {
+  return decodeURI(href).replace(/^https:\/\/(?:www\.)?/, '');
+}
 
 export const site = 'https://cv.zigordev.com';
 

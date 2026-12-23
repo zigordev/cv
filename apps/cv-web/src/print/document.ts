@@ -1,5 +1,5 @@
 import { createTranslator } from 'next-intl';
-import { type Cv, cvOf, site } from '../app/[locale]/cv.ts';
+import { type Cv, cvOf, site, writtenOut } from '../app/[locale]/cv.ts';
 import { homeOf, type Locale, timeZone } from '../i18n/locales.ts';
 import { messagesOf } from '../i18n/messages.ts';
 
@@ -37,7 +37,7 @@ export function linksOf(cv: Cv, locale: Locale): PrintLink[] {
   const home = homeOf(locale);
   const address = home === '/' ? site : `${site}${home}`;
   return [address, ...cv.contact.profiles.map((profile) => profile.href)].map((href) => ({
-    label: href.replace(/^https:\/\//, ''),
+    label: writtenOut(href),
     href,
   }));
 }
