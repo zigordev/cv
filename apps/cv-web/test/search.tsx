@@ -2,17 +2,18 @@ import type { SearchSetup } from '../src/app/[locale]/cv.ts';
 import type { Locale } from '../src/i18n/locales.ts';
 import { textsIn } from './texts.ts';
 
-export function setupIn(locale: Locale): SearchSetup {
+export function setupIn(locale: Locale, askable = false): SearchSetup {
   const t = textsIn(locale);
   return {
     home: locale === 'en' ? '/' : `/${locale}`,
+    askable,
     texts: {
       label: t('search.label'),
-      placeholder: t('search.placeholder'),
-      shortPlaceholder: t('search.shortPlaceholder'),
+      placeholder: askable ? t('search.ask.placeholder') : t('search.placeholder'),
+      shortPlaceholder: askable ? t('search.ask.shortPlaceholder') : t('search.shortPlaceholder'),
       button: t('search.button'),
       close: t('search.close'),
-      empty: t('search.empty'),
+      empty: askable ? t('search.ask.empty') : t('search.empty'),
       goTo: t('search.goTo'),
     },
     entries: [

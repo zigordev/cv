@@ -1,5 +1,6 @@
 import type { IconName } from '@zigordev/ui';
 import { getTranslations } from 'next-intl/server';
+import { isAskOn } from '../../lib/flags.ts';
 
 export interface Job {
   readonly id: string;
@@ -105,6 +106,7 @@ export interface SearchTexts {
 
 export interface SearchSetup {
   readonly home: string;
+  readonly askable: boolean;
   readonly texts: SearchTexts;
   readonly entries: readonly SearchEntry[];
   readonly kinds: Readonly<Record<EntryKind, string>>;
@@ -344,15 +346,17 @@ export function searchEntriesOf(cv: Cv): SearchEntry[] {
 
 export async function readSearch(cv: Cv, home: string): Promise<SearchSetup> {
   const t = await getTranslations('search');
+  const askable = await isAskOn();
   return {
     home,
+    askable,
     texts: {
       label: t('label'),
-      placeholder: t('placeholder'),
-      shortPlaceholder: t('shortPlaceholder'),
+      placeholder: askable ? t('ask.placeholder') : t('placeholder'),
+      shortPlaceholder: askable ? t('ask.shortPlaceholder') : t('shortPlaceholder'),
       button: t('button'),
       close: t('close'),
-      empty: t('empty'),
+      empty: askable ? t('ask.empty') : t('empty'),
       goTo: t('goTo'),
     },
     entries: searchEntriesOf(cv),

@@ -38,6 +38,7 @@ beforeEach(async () => {
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   calls.recordInteraction.mockReset();
   calls.push.mockReset();
   window.history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -113,5 +114,39 @@ describe('the bottom bar', () => {
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
     expect(window.location.hash).toBe('');
     expect(calls.recordInteraction).not.toHaveBeenCalled();
+  });
+
+  it('asks in the sheet, keeps the answer there, and jumps to a part it cites', async () => {
+    const t = textsIn('en');
+    const answer = 'Kafka carries the emails of the notifications service.';
+    vi.stubGlobal('fetch', async () =>
+      Response.json({
+        outcome: 'answered',
+        answer,
+        sources: [
+          { label: t('cv.projects.notifications.title'), path: '/#projects-notifications' },
+        ],
+      })
+    );
+    await render(
+      <>
+        <BottomBar label={t('cv.nav.label')} places={placesIn('/')} search={setupIn('en', true)} />
+        <Targets />
+      </>
+    );
+
+    await userEvent.click(page.getByRole('button', { name: t('search.button') }));
+    const sheet = page.getByRole('dialog');
+    await userEvent.click(sheet.getByRole('option', { name: t('search.ask.tryKafka') }));
+
+    await expect.element(sheet.getByText(answer)).toBeVisible();
+    await userEvent.click(sheet.getByRole('link', { name: t('cv.projects.notifications.title') }));
+
+    await expect.element(sheet).not.toBeInTheDocument();
+    await expect.poll(() => document.activeElement?.id).toBe('projects-notifications');
+    expect(window.location.hash).toBe('#projects-notifications');
+    expect(calls.recordInteraction).toHaveBeenCalledWith('search.question_asked', {
+      outcome: 'answered',
+    });
   });
 });

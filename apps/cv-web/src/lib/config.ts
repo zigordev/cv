@@ -1,4 +1,6 @@
+import { join } from 'node:path';
 import { type Env, loadConfig } from '@zigordev/config';
+import { flagsSettings } from '@zigordev/flags';
 import * as z from 'zod';
 
 const schema = z.object({
@@ -8,6 +10,7 @@ const schema = z.object({
   APP_URL: z.url({ protocol: /^https?$/ }),
   API_URL: z.url(),
   PHOTO_FILE: z.string().min(1).optional(),
+  FLAGS_FILE: flagsSettings.FLAGS_FILE.default(() => join(process.cwd(), 'flags.json')),
   RUM_URL: z
     .string()
     .regex(/^\/(?!\/)/, "must be a path on the app's own address, such as /rum")

@@ -1,6 +1,6 @@
 import { type ChildProcess, spawn } from 'node:child_process';
 import { lookup } from 'node:dns/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer, type Server, type ServerResponse } from 'node:http';
 import { createRequire } from 'node:module';
@@ -9,6 +9,7 @@ import {
   createServer as createTcpServer,
   type Server as TcpServer,
 } from 'node:net';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
@@ -17,6 +18,7 @@ import {
   type BrowserContext,
   type BrowserContextOptions,
   chromium,
+  type Page,
 } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readPdf } from '../print/read.ts';
@@ -137,6 +139,10 @@ beforeAll(async () => {
   }
   api = standInApi();
   await new Promise<void>((resolve) => api.listen(0, '127.0.0.1', resolve));
+  const flags = JSON.parse(await readFile(join(folder, 'flags.json'), 'utf8'));
+  flags.flags['cv-ask'].defaultVariant = 'on';
+  const flagsFile = join(mkdtempSync(join(tmpdir(), 'cv-web-pages-')), 'flags.json');
+  writeFileSync(flagsFile, JSON.stringify(flags));
   const port = await freePort();
   base = `http://localhost:${port}`;
   app = spawn(process.execPath, [next, 'start', '-p', String(port), '-H', 'localhost'], {
@@ -150,6 +156,7 @@ beforeAll(async () => {
       APP_URL: base,
       API_URL: `http://127.0.0.1:${(api.address() as AddressInfo).port}`,
       RUM_URL: '/rum',
+      FLAGS_FILE: flagsFile,
       OTEL_RESOURCE_ATTRIBUTES: 'deployment.environment.name=test',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -230,6 +237,71 @@ describe('every page', () => {
               `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`
           )
         ).toEqual([]);
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+        expect(errors).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
+async function findingsIn(page: Page): Promise<string[]> {
+  const { violations } = await new AxeBuilder({ page }).include('.ds-search-bar__popup').analyze();
+  return violations.map(
+    (violation) =>
+      `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`
+  );
+}
+
+describe('Ask in the search', () => {
+  it.each(locales.flatMap((locale) => schemes.map((scheme) => ({ locale, scheme }))))(
+    'in $locale and $scheme offers its questions and shows its answer with no axe finding, and breaks no rule of the policy',
+    async ({ locale, scheme }) => {
+      const t = textsIn(locale);
+      const home = locale === 'en' ? '/' : `/${locale}`;
+      const answer = 'Kafka carries the emails of the notifications service.';
+      const context = await watchedContext({
+        locale,
+        colorScheme: scheme,
+        reducedMotion: 'reduce',
+      });
+      await context.route(`${base}/api/v1/questions`, (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            outcome: 'answered',
+            answer,
+            sources: [
+              {
+                label: t('cv.projects.notifications.title'),
+                path: `${home}#projects-notifications`,
+              },
+              { label: t('cv.nav.projects'), path: addressIn(locale, '/projects/notifications') },
+            ],
+          }),
+        })
+      );
+      const page = await context.newPage();
+      const errors: string[] = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error') {
+          errors.push(message.text());
+        }
+      });
+      page.on('pageerror', (error) => errors.push(error.message));
+
+      try {
+        await page.goto(`${base}${addressIn(locale, '/')}`, { waitUntil: 'networkidle' });
+        await page.getByRole('combobox', { name: t('search.label') }).click();
+        await page.getByRole('option', { name: t('search.ask.tryKafka') }).waitFor();
+        expect(await findingsIn(page)).toEqual([]);
+
+        await page.keyboard.type('kafka');
+        await page.keyboard.press('Enter');
+        await page.getByText(answer).waitFor();
+        expect(await findingsIn(page)).toEqual([]);
         expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
         expect(errors).toEqual([]);
       } finally {

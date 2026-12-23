@@ -1,4 +1,5 @@
 import { afterEach, vi } from 'vitest';
+import { testFlags } from './test/flags.ts';
 import { testLocale } from './test/locale.ts';
 
 vi.mock('next-intl/server', async () => {
@@ -30,6 +31,17 @@ vi.mock('next/server', async (importOriginal) => ({
   connection: async () => undefined,
 }));
 
+vi.mock('./src/lib/flags.ts', async () => {
+  const { testFlags: flags } = await import('./test/flags.ts');
+  return {
+    askFlag: 'cv-ask',
+    isAskOn: async () => flags.askOn,
+    webFlags: async () => ({}),
+    stopWebFlags: async () => undefined,
+  };
+});
+
 afterEach(() => {
   testLocale.current = 'en';
+  testFlags.askOn = false;
 });
