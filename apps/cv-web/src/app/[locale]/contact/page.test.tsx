@@ -36,6 +36,10 @@ describe('the contact page', () => {
       expect(html).toContain(`<h2 id="elsewhere">${asHtml(t('contact.elsewhere'))}</h2>`);
       expect(html).toContain('<h3><a href="https://github.com/zigordev">GitHub</a></h3>');
       expect(html).toContain('github.com/zigordev</div>');
+      expect(html).toContain(
+        '<h3><a href="https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239">LinkedIn</a></h3>'
+      );
+      expect(html).toContain('linkedin.com/in/zigor-lópez-san-pelayo-728660239</div>');
       expect(await generateMetadata()).toMatchObject({
         title: t('contact.metaTitle'),
         description: t('contact.metaDescription'),

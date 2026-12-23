@@ -3,7 +3,7 @@ import { testFlags } from '../../../test/flags.ts';
 import { testLocale } from '../../../test/locale.ts';
 import { textsIn } from '../../../test/texts.ts';
 import { locales } from '../../i18n/locales.ts';
-import { itemsOf, readCv, readSearch, searchEntriesOf } from './cv.ts';
+import { itemsOf, profiles, readCv, readSearch, searchEntriesOf, writtenOut } from './cv.ts';
 
 describe('the CV', () => {
   it.each(locales)('reads every part from the texts of %s', async (locale) => {
@@ -60,8 +60,28 @@ describe('the CV', () => {
     expect(cv.contact).toEqual({
       title: t('cv.contact.title'),
       text: t('cv.contact.text'),
-      profiles: [{ label: 'GitHub', href: 'https://github.com/zigordev' }],
+      profiles: [
+        { label: 'GitHub', href: 'https://github.com/zigordev' },
+        {
+          label: 'LinkedIn',
+          href: 'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
+        },
+      ],
     });
+  });
+
+  it('keeps each profile at its address as a browser sends it, with its letters escaped', () => {
+    for (const profile of profiles) {
+      expect(new URL(profile.href).href).toBe(profile.href);
+    }
+  });
+
+  it('writes an address out as people type it: no scheme, no www, every letter whole', () => {
+    expect(writtenOut('https://cv.zigordev.com/es')).toBe('cv.zigordev.com/es');
+    expect(writtenOut('https://github.com/zigordev')).toBe('github.com/zigordev');
+    expect(writtenOut('https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239')).toBe(
+      'linkedin.com/in/zigor-lópez-san-pelayo-728660239'
+    );
   });
 
   it('splits a list of skills at its commas, trimmed, without empty items', () => {

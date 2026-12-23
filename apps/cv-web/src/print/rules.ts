@@ -180,7 +180,11 @@ function wordsBroken(pdf: ReadPdf, cv: Cv, locale: Locale): string[] {
   if (/[\w.+-]+@[\w-]+\.\w/.test(text)) {
     broken.push('an email address shows');
   }
-  if (/\d(?:[\s.-]?\d){8,}/.test(text)) {
+  const unlinked = linksOf(cv, locale).reduce(
+    (rest, link) => rest.replaceAll(link.label, ''),
+    text
+  );
+  if (/\d(?:[\s.-]?\d){8,}/.test(unlinked)) {
     broken.push('a phone number shows');
   }
   const joined = [...text].filter((letter) => letter >= '\uFB00' && letter <= '\uFB06');

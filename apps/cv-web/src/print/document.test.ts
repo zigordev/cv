@@ -20,6 +20,10 @@ describe('the print page', () => {
     expect(linksOf(cvIn('en'), 'en')).toEqual([
       { label: 'cv.zigordev.com', href: 'https://cv.zigordev.com' },
       { label: 'github.com/zigordev', href: 'https://github.com/zigordev' },
+      {
+        label: 'linkedin.com/in/zigor-lópez-san-pelayo-728660239',
+        href: 'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
+      },
     ]);
     expect(linksOf(cvIn('es'), 'es')[0]).toEqual({
       label: 'cv.zigordev.com/es',

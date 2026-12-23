@@ -371,16 +371,16 @@ pnpm --dir apps/cv-web pdf
 
 It writes `apps/cv-web/pdf/zigor-lopez-cv.<language>.pdf`, which git ignores, and prints one line per language. It uses Playwright's Chromium, or the one that `CHROMIUM_PATH` names. The image's build names Alpine's own, `/usr/bin/chromium`, because Playwright's does not run on Alpine, and a broken rule fails the build. `pnpm dev web` serves the files once they are printed.
 
-| Rule                                                                                         | How the check reads it                                          |
-| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Real text in one column: the name, the role and place, the contact line, then the five parts | Each of those lines, in that order                              |
-| The projects on page 2, and two pages in all                                                 | Page 2 starts with the heading of the projects                  |
-| Standard section names                                                                       | The headings, against one list per language                     |
-| The site and GitHub written out, and no email or phone                                       | The contact line, and no address or long number anywhere        |
-| Every job as its title, company and place, then its dates, in one format                     | One line per job, one shape of date, one word for now           |
-| Nothing in a page header or footer                                                           | The name once, and no page number                               |
-| Fixed fonts, never Type 3, and whole letters                                                 | The fonts in the file, no joined "fi" or "fl", every text whole |
-| Tagged, with bookmarks, titled "Zigor López, CV", in its language                            | The file's tags, bookmarks, title and language                  |
+| Rule                                                                                         | How the check reads it                                              |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Real text in one column: the name, the role and place, the contact line, then the five parts | Each of those lines, in that order                                  |
+| The projects on page 2, and two pages in all                                                 | Page 2 starts with the heading of the projects                      |
+| Standard section names                                                                       | The headings, against one list per language                         |
+| The site, GitHub and LinkedIn written out, and no email or phone                             | The contact line, and no email address or long number anywhere else |
+| Every job as its title, company and place, then its dates, in one format                     | One line per job, one shape of date, one word for now               |
+| Nothing in a page header or footer                                                           | The name once, and no page number                                   |
+| Fixed fonts, never Type 3, and whole letters                                                 | The fonts in the file, no joined "fi" or "fl", every text whole     |
+| Tagged, with bookmarks, titled "Zigor López, CV", in its language                            | The file's tags, bookmarks, title and language                      |
 
 `src/print/rules.test.ts` breaks each rule once on purpose and sees it fail. `pnpm test:browser` prints the files before its tests, and the page check reads them back. The journey downloads the Basque file from the container, and the image's build prints all three again.
 
