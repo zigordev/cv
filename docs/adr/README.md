@@ -17,3 +17,4 @@ To add one, use the `write-decision-record` skill, or copy [its template](../../
 | [0005](0005-the-contact-form-emails-each-message-to-the-owner-and-the-cv-stores-none.md) | The contact form emails each message to the owner, and the CV stores none | 2026-12-22 | accepted                            |
 | [0006](0006-ask-answers-from-the-cv-through-anthropics-api-and-keeps-no-question.md)     | Ask answers from the CV through Anthropic's API, and keeps no question    | 2026-12-23 | accepted, partly superseded by 0007 |
 | [0007](0007-ask-answers-with-claude-sonnet-5-6-and-spends-at-most-5-dollars-a-month.md)  | Ask answers with Claude Sonnet 5.6, and spends at most $5 a month         | 2026-12-23 | accepted                            |
+| [0008](0008-browser-monitoring-sends-browser-errors-too-and-asks-no-consent.md)          | Browser monitoring sends browser errors too, and asks no consent          | 2026-12-23 | accepted                            |

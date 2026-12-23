@@ -1,6 +1,6 @@
 # How the CV reaches production
 
-The CV is not deployed yet. Its pipeline checks every pull request and publishes both images on every merge to `main`. Once production has what this page lists, every green merge to `main` deploys it to <https://cv.zigordev.com>, with no manual step. This page says how, what production needs once, and how to look after it. The handbook page [Delivery](https://github.com/zigordev/toolkit/blob/main/docs/handbook/delivery.md) explains every step in depth.
+Every green merge to `main` deploys the CV to <https://cv.zigordev.com>, with no manual step: the pipeline checks every pull request, and each merge publishes both images and deploys them. This page says how, what production needed once, and how to look after it. The handbook page [Delivery](https://github.com/zigordev/toolkit/blob/main/docs/handbook/delivery.md) explains every step in depth.
 
 ## The path of a merge
 
@@ -8,16 +8,16 @@ The CV is not deployed yet. Its pipeline checks every pull request and publishes
 flowchart LR
   merge["Merge to main"] --> check["check: the pipeline"]
   check --> publish["Publish: both images, built and attested"]
-  publish --> deploy["Deploy, still to come: verified, then sent to the host"]
+  publish --> deploy["Deploy: verified, then sent to the host"]
   deploy --> host["The host runs the new version"]
   host --> outside["https://cv.zigordev.com/health names the commit"]
 ```
 
-| Job                   | What it does                                                                                                                                                           |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| check                 | toolkit's pipeline: `pnpm check`, the title, the dependencies, the code scan, the browser tests, the journey, and the contract on both built images                    |
-| Publish               | Builds `ghcr.io/zigordev/cv-api` and `ghcr.io/zigordev/cv-web` for arm64 under the commit, and records how each was built                                              |
-| Deploy, still to come | Verifies both records, asks the host through AWS Systems Manager to run the commit, waits for `version` to be the commit from outside, and rolls back when it never is |
+| Job     | What it does                                                                                                                                                           |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| check   | toolkit's pipeline: `pnpm check`, the title, the dependencies, the code scan, the browser tests, the journey, and the contract on both built images                    |
+| Publish | Builds `ghcr.io/zigordev/cv-api` and `ghcr.io/zigordev/cv-web` for arm64 under the commit, and records how each was built                                              |
+| Deploy  | Verifies both records, asks the host through AWS Systems Manager to run the commit, waits for `version` to be the commit from outside, and rolls back when it never is |
 
 The workflows are toolkit's, pinned to one commit of it in `.github/workflows/ci.yml`. Renovate proposes each new version of toolkit.
 
@@ -25,20 +25,20 @@ On the host, the deploy reads `compose.yaml`, `compose.production.yaml` and `.en
 
 ## What production needs, once
 
-None of these is in this repo, and each one waits for the owner.
+Each was done once, before the first deploy, by the owner or with the owner's approval.
 
-| What                                                                                                                                                                                                                              | Who                                                         |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                                                                            | The platform session, with the owner's approval of the plan |
-| The deploy target `cv` in `platform/infra/products.json`, with `"files": true`, which brings its command, its role, the environment `production`, the address and the right to read its files                                     | The platform session, with the owner's approval of the plan |
-| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                                                                  | A pull request here                                         |
-| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                                                                  | The owner, in the repo's settings                           |
-| A workspace `cv` in the Claude Console, with a monthly spend limit, credits on its organization, and an API key made in that workspace, as [below](#asks-key)                                                                     | The owner, in the Claude Console                            |
-| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD`, `/cv/KAFKA_PASSWORD`, `/cv/CONTACT_INBOX` and `/cv/ANTHROPIC_API_KEY` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
-| The owner's photo, `cv/photo.webp` in the platform's bucket `zigordev-platform-product-files`, with the command [below](#the-photo)                                                                                               | The owner                                                   |
-| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                                                                             | The platform session, with the owner's approval of the plan |
-| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                                                                       | A session in `notifications`                                |
-| Both image packages made public, after the first publish, if GitHub created them as private                                                                                                                                       | The owner, in each package's settings                       |
+| What                                                                                                                                                                                                                              | Who, and when                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                                                                            | The platform session, applied on 2026-12-22 in platform#159                 |
+| The deploy target `cv` in `platform/infra/products.json`, with `"files": true`, which brings its command, its role, the environment `production`, the address and the right to read its files                                     | The platform session, applied on 2026-12-23 in platform#166                 |
+| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                                                                  | A pull request here, cv#17                                                  |
+| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                                                                  | The owner, in the repo's settings, on 2026-12-23                            |
+| A workspace `cv` in the Claude Console, with a monthly spend limit, credits on its organization, and an API key made in that workspace, as [below](#asks-key)                                                                     | The owner, in the Claude Console, on 2026-12-23                             |
+| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD`, `/cv/KAFKA_PASSWORD`, `/cv/CONTACT_INBOX` and `/cv/ANTHROPIC_API_KEY` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner: `/cv/KAFKA_PASSWORD` on 2026-12-22, the other four on 2026-12-23 |
+| The owner's photo, `cv/photo.webp` in the platform's bucket `zigordev-platform-product-files`, with the command [below](#the-photo)                                                                                               | The owner, a first photo on 2026-12-23. A new one goes over it the same way |
+| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                                                                             | The platform session, deployed on 2026-12-22 in platform#163                |
+| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                                                                       | A session in `notifications`, deployed on 2026-12-22 in notifications#78    |
+| Both image packages made public, after the first publish, if GitHub created them as private                                                                                                                                       | Both public, as GitHub showed on 2026-12-23                                 |
 
 The CV holds no accounts, so it has no sign-in secret and gives out no API keys, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. It holds one key of another service: Anthropic's, with which Ask asks Claude, as [record 0006](adr/0006-ask-answers-from-the-cv-through-anthropics-api-and-keeps-no-question.md) says.
 
@@ -93,7 +93,13 @@ A changed secret reaches the apps with the next deploy.
 
 The home page shows the owner's photo from `/photo`: a 192 × 192 WebP of a few kilobytes. It never enters git or an image. It lives in the platform's private bucket `zigordev-platform-product-files` as `cv/photo.webp`, as platform's [record 0043](https://github.com/zigordev/platform/blob/main/docs/adr/0043-a-products-private-files-live-in-a-bucket-that-each-deploy-copies-to-the-host.md) says. Each deploy copies it into the folder `files` of the version it starts, and `cv-web` reads it there, at `/files/photo.webp`, the path in `PHOTO_FILE`. Without the file, the neutral stand-in shows.
 
-The owner signs in with `aws sso login --profile platform-ops`, then uploads the file from the folder that holds it:
+To make the file from any photo, an iPhone's HEIC included, run this in the Mac's Terminal from the repo's folder. It asks for the photo, which you drag into the window, and writes `photo.webp` on the Desktop: a 192 × 192 square cropped around the face, without the photo's own data, such as the place and the camera. Then it opens the file in Preview. `sips`, the Mac's own image tool, reads the photo first, because sharp, which `pnpm install` puts in the repo, reads no HEIC:
+
+```bash
+read "src?Drag your photo into this window, then press Enter: " && sips -s format png "$src" --out "$TMPDIR/cv-photo.png" >/dev/null && node -e "require('sharp')(process.argv[1]).rotate().resize(192, 192, { fit: 'cover', position: 'attention' }).webp({ quality: 82 }).toFile(process.argv[2]).then((i) => console.log('Saved photo.webp: ' + i.width + ' x ' + i.height + ', ' + i.size + ' bytes'))" "$TMPDIR/cv-photo.png" ~/Desktop/photo.webp && rm "$TMPDIR/cv-photo.png" && open ~/Desktop/photo.webp
+```
+
+The owner signs in with `aws sso login --profile platform-ops`, then uploads the file from the folder that holds it, such as the Desktop:
 
 ```bash
 aws s3 cp photo.webp s3://zigordev-platform-product-files/cv/photo.webp --profile platform-ops --region eu-west-1
