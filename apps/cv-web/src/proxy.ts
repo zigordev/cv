@@ -22,7 +22,7 @@ export const config = {
   matcher: [
     {
       source:
-        '/((?!api/|_next/static|_next/image|health$|photo$|favicon.ico$|icon.svg$|apple-icon.png$|opengraph-image.png$|logo/).*)',
+        '/((?!api/|_next/static|_next/image|health$|photo$|favicon.ico$|icon.svg$|apple-icon.png$|opengraph-image.png$|(?:[^/]+/)*opengraph-image/|sitemap.xml$|robots.txt$|logo/).*)',
     },
   ],
 };

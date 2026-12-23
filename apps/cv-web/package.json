@@ -20,10 +20,12 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "catalog:",
     "@fontsource-variable/mona-sans": "catalog:",
+    "@fontsource/mona-sans": "catalog:",
     "@opentelemetry/api": "catalog:",
     "@zigordev/config": "catalog:",
     "@zigordev/otel": "catalog:",
     "@zigordev/rum": "catalog:",
+    "@zigordev/tokens": "catalog:",
     "@zigordev/ui": "catalog:",
     "cv-api-client": "workspace:*",
     "next": "catalog:",
@@ -35,7 +37,6 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",
-    "@fontsource/mona-sans": "catalog:",
     "@inlang/cli": "catalog:",
     "@inlang/plugin-next-intl": "catalog:",
     "@types/node": "catalog:",
@@ -45,7 +46,6 @@
     "@vitest/browser-playwright": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "@zigordev/dev": "catalog:",
-    "@zigordev/tokens": "catalog:",
     "pdfjs-dist": "catalog:",
     "playwright": "catalog:",
     "typescript": "catalog:",

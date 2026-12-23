@@ -3,11 +3,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { testLocale } from '../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../test/texts.ts';
-import { locales } from '../../i18n/locales.ts';
+import { homeOf, locales } from '../../i18n/locales.ts';
 import { messagesOf } from '../../i18n/messages.ts';
 import { pdfPathOf } from '../../print/file.ts';
 import { readCv } from './cv.ts';
-import Home, { jsonLdOf, profileOf } from './page.tsx';
+import Home, { generateMetadata, jsonLdOf, profileOf } from './page.tsx';
 
 vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -128,6 +128,21 @@ describe('the home page', () => {
       expect(html).toContain(asHtml(t('cv.hero.title')));
       expect(html).toContain(asHtml(t('cv.experience.wise.point1')));
       expect(html).toContain(asHtml(t('cv.skills.backend.note')));
+    }
+  });
+
+  it('is shared as a profile, under its title and description, at its own address', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const t = textsIn(locale);
+
+      expect(await generateMetadata()).toMatchObject({
+        title: t('app.title'),
+        description: t('app.description'),
+        alternates: { canonical: homeOf(locale) },
+        openGraph: { type: 'profile', url: homeOf(locale), siteName: t('cv.name') },
+        twitter: { card: 'summary_large_image' },
+      });
     }
   });
 });
