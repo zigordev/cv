@@ -76,7 +76,7 @@ A plus address, such as `name+cv@gmail.com`, reaches the same Gmail inbox, and l
 Ask's key comes from the Claude Console, at <https://platform.claude.com>, which is apart from a claude.ai account. The API has no free tier: its organization needs credits, bought under Billing, from $5.
 
 1. Make a workspace named `cv`, so that Ask's key, usage and spending stay apart from anything else.
-2. Give the workspace a monthly spend limit a little above `ASK_MONTHLY_BUDGET_USD`, such as $15. It stops Ask's spending should the app's own cap ever fail.
+2. Give the workspace a monthly spend limit above `ASK_MONTHLY_BUDGET_USD`, with room for a test of the models, such as $15. It stops Ask's spending should the app's own cap ever fail.
 3. Make an API key in that workspace, named `cv-api-production`. The Console shows it once.
 4. Store it with this command, which asks for the key without showing it, so that it stays out of the screen and the shell's history:
 

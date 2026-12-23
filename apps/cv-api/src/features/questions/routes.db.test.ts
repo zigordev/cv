@@ -99,7 +99,7 @@ function answer(
     id: 'msg_test',
     type: 'message',
     role: 'assistant',
-    model: 'claude-opus-5-6',
+    model: 'claude-sonnet-5-6',
     stop_reason: stopReason,
     stop_sequence: null,
     stop_details: null,
@@ -143,7 +143,7 @@ async function spending() {
     .orderBy(askSpending.month);
 }
 
-const answerCost = (25 * 4 + 120 * 20 + 3400 * 0.2) / 1_000_000;
+const answerCost = (25 * 2 + 120 * 10 + 3400 * 0.1) / 1_000_000;
 
 beforeEach(async () => {
   await on.app.db.execute(sql`DELETE FROM ask_spending`);
@@ -168,7 +168,7 @@ describe('POST /api/v1/questions', () => {
       sources: [{ label: 'Experience · DEHN digital solutions GmbH', path: '/#experience-dehn' }],
     });
     expect(sent).toHaveLength(1);
-    expect(sent[0]?.model).toBe('claude-opus-5-6');
+    expect(sent[0]?.model).toBe('claude-sonnet-5-6');
     expect(sent[0]?.messages[0]?.content).toEqual([
       expect.objectContaining({ type: 'document', title: 'Zigor López · CV' }),
       { type: 'text', text: 'Where does Zigor work?' },
@@ -222,7 +222,7 @@ describe('POST /api/v1/questions', () => {
         level: 'info',
         outcome: 'answered',
         language: 'en',
-        model: 'claude-opus-5-6',
+        model: 'claude-sonnet-5-6',
         fallback: false,
         citations: 1,
         inputTokens: 25,
@@ -231,7 +231,7 @@ describe('POST /api/v1/questions', () => {
         cacheWriteTokens: 0,
         costUsd: Math.round(answerCost * 1e6) / 1e6,
         monthUsd: Math.round(answerCost * 1e6) / 1e6,
-        budgetUsd: 10,
+        budgetUsd: 5,
       }),
     ]);
     const written = JSON.stringify(logs.lines);
@@ -304,8 +304,8 @@ describe('POST /api/v1/questions', () => {
 
   it("answers 429 once the month's budget is spent, until the first of next month, without asking Claude", async () => {
     await on.app.db.insert(askSpending).values([
-      { month: '2026-11', questions: 70, costUsd: 10 },
-      { month: '2026-12', questions: 71, costUsd: 10.000001 },
+      { month: '2026-11', questions: 70, costUsd: 5 },
+      { month: '2026-12', questions: 71, costUsd: 5.000001 },
     ]);
 
     const response = await ask({ question: 'Where does Zigor work?', language: 'en' });
@@ -315,7 +315,7 @@ describe('POST /api/v1/questions', () => {
     expect(response.headers['retry-after']).toBe(String(9 * 24 * 3600 - 10 * 3600));
     expect(sent).toEqual([]);
     expect(logs.find('question.budget_spent')).toEqual([
-      expect.objectContaining({ monthUsd: 10.000001, budgetUsd: 10 }),
+      expect.objectContaining({ monthUsd: 5.000001, budgetUsd: 5 }),
     ]);
 
     clock = new Date('2027-01-01T00:00:00Z');

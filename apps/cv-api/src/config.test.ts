@@ -30,9 +30,9 @@ describe('readConfig', () => {
       DATABASE_URL: database,
       CONTACT_INBOX: inbox,
       FLAGS_FILE: fileURLToPath(new URL('../flags.json', import.meta.url)),
-      ASK_MODEL: 'claude-opus-5-6',
+      ASK_MODEL: 'claude-sonnet-5-6',
       ASK_EFFORT: 'low',
-      ASK_MONTHLY_BUDGET_USD: 10,
+      ASK_MONTHLY_BUDGET_USD: 5,
     });
   });
 
