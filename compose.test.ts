@@ -31,7 +31,12 @@ interface Service {
   readonly command?: readonly string[];
   readonly restart?: string;
   readonly depends_on?: Readonly<Record<string, { readonly condition: string }>>;
-  readonly volumes?: readonly { readonly source?: string; readonly target?: string }[];
+  readonly volumes?: readonly {
+    readonly type?: string;
+    readonly source?: string;
+    readonly target?: string;
+    readonly read_only?: boolean;
+  }[];
 }
 
 interface Model {
@@ -434,6 +439,36 @@ describe('cv-web and browser monitoring', () => {
     expect(everywhere.services['cv-web']?.environment?.RUM_URL).toBe('/rum');
     expect(laptop.services['cv-web']?.environment?.RUM_URL).toBe('/rum');
     expect(production.services['cv-web']?.environment?.RUM_URL).toBe('/rum');
+  });
+});
+
+describe("cv-web and the owner's photo", () => {
+  it('reads it in production from the folder files beside the compose files, which the deploy fills, read-only', () => {
+    expect(production.services['cv-web']?.environment?.PHOTO_FILE).toBe('/files/photo.webp');
+    expect(production.services['cv-web']?.volumes).toEqual([
+      expect.objectContaining({
+        type: 'bind',
+        source: `${folder}files`,
+        target: '/files',
+        read_only: true,
+      }),
+    ]);
+  });
+
+  it('has no photo and no files folder on the laptop, so the neutral stand-in shows there', () => {
+    expect(laptop.services['cv-web']?.environment?.PHOTO_FILE).toBeUndefined();
+    expect(laptop.services['cv-web']?.volumes).toBeUndefined();
+    expect(everywhere.services['cv-web']?.volumes).toBeUndefined();
+  });
+
+  it('binds no other folder of the host into any service', () => {
+    const binds = Object.entries(production.services).flatMap(([name, service]) =>
+      (service.volumes ?? [])
+        .filter((volume) => volume.type === 'bind')
+        .map((volume) => `${name}:${volume.source}`)
+    );
+
+    expect(binds).toEqual([`cv-web:${folder}files`]);
   });
 });
 

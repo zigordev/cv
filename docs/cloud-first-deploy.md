@@ -21,7 +21,7 @@ flowchart LR
 
 The workflows are toolkit's, pinned to one commit of it in `.github/workflows/ci.yml`. Renovate proposes each new version of toolkit.
 
-On the host, the deploy reads `compose.yaml`, `compose.production.yaml` and `.env.production.example` from `main`. It starts PostgreSQL, runs the job `cv-api-migrate` once, and then replaces each app with docker-rollout, which waits for the new container's health check and drains the old one.
+On the host, the deploy reads `compose.yaml`, `compose.production.yaml` and `.env.production.example` from `main`. Because `cv-web` binds the folder `files` beside them, read-only at `/files`, it first copies the CV's files from the platform's private bucket into that folder: the owner's photo. It starts PostgreSQL, runs the job `cv-api-migrate` once, and then replaces each app with docker-rollout, which waits for the new container's health check and drains the old one.
 
 ## What production needs, once
 
@@ -30,11 +30,12 @@ None of these is in this repo, and each one waits for the owner.
 | What                                                                                                                                                                                                                              | Who                                                         |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                                                                            | The platform session, with the owner's approval of the plan |
-| The deploy target `cv` in `platform/infra/products.json`, which brings its command, its role, the environment `production` and the address                                                                                        | The platform session, with the owner's approval of the plan |
+| The deploy target `cv` in `platform/infra/products.json`, with `"files": true`, which brings its command, its role, the environment `production`, the address and the right to read its files                                     | The platform session, with the owner's approval of the plan |
 | The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                                                                  | A pull request here                                         |
 | The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                                                                  | The owner, in the repo's settings                           |
 | A workspace `cv` in the Claude Console, with a monthly spend limit, credits on its organization, and an API key made in that workspace, as [below](#asks-key)                                                                     | The owner, in the Claude Console                            |
 | `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD`, `/cv/KAFKA_PASSWORD`, `/cv/CONTACT_INBOX` and `/cv/ANTHROPIC_API_KEY` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
+| The owner's photo, `cv/photo.webp` in the platform's bucket `zigordev-platform-product-files`, with the command [below](#the-photo)                                                                                               | The owner                                                   |
 | The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                                                                             | The platform session, with the owner's approval of the plan |
 | The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                                                                       | A session in `notifications`                                |
 | Both image packages made public, after the first publish, if GitHub created them as private                                                                                                                                       | The owner, in each package's settings                       |
@@ -88,6 +89,18 @@ The host refuses to deploy while the key is missing, like every name in `.env.pr
 
 A changed secret reaches the apps with the next deploy.
 
+## The photo
+
+The home page shows the owner's photo from `/photo`: a 192 × 192 WebP of a few kilobytes. It never enters git or an image. It lives in the platform's private bucket `zigordev-platform-product-files` as `cv/photo.webp`, as platform's [record 0043](https://github.com/zigordev/platform/blob/main/docs/adr/0043-a-products-private-files-live-in-a-bucket-that-each-deploy-copies-to-the-host.md) says. Each deploy copies it into the folder `files` of the version it starts, and `cv-web` reads it there, at `/files/photo.webp`, the path in `PHOTO_FILE`. Without the file, the neutral stand-in shows.
+
+The owner signs in with `aws sso login --profile platform-ops`, then uploads the file from the folder that holds it:
+
+```bash
+aws s3 cp photo.webp s3://zigordev-platform-product-files/cv/photo.webp --profile platform-ops --region eu-west-1
+```
+
+The bucket keeps no old versions, so keep the original elsewhere. A new photo, or one taken down, reaches the site at the next deploy. The platform's [A product's files](https://github.com/zigordev/platform/blob/main/docs/cloud-first-deploy.md#a-products-files) lists the commands to see what the bucket holds and to take a file down.
+
 ## Looking after it
 
 | You want to                       | Do this                                                                                                                                                                           |
@@ -96,6 +109,7 @@ A changed secret reaches the apps with the next deploy.
 | See a deploy                      | Open the run of the merge on GitHub. Its summary names the commit, the version before it and the result                                                                           |
 | Read the logs, traces and metrics | Grafana Cloud, under the services `cv-api`, `cv-api-migrate` and `cv-web`                                                                                                         |
 | Undo a bad version                | A version that answers wrongly from outside is rolled back by the deploy itself. To undo one that answers well, revert its pull request: the revert deploys like any merge        |
+| Change the photo                  | Upload the new file over the old one, as in [The photo](#the-photo). The next deploy copies it                                                                                    |
 | Change a secret                   | The owner sets the new value in Parameter Store. The next deploy reads it                                                                                                         |
 | See what Ask spends               | Grafana's counter `cv.ask.cost`, the table `ask_spending`, one row a month, or the usage of the workspace `cv` in the Claude Console                                              |
 | Stop Ask at once                  | Lower the spend limit of the workspace `cv` in the Claude Console, or disable its key there. Ask then answers that Claude could not answer, until the limit or the key comes back |
