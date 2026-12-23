@@ -1,6 +1,6 @@
 # 0006. Ask answers from the CV through Anthropic's API, and keeps no question
 
-- Status: proposed
+- Status: accepted
 - Date: 2026-12-23
 - Supersedes: none
 
@@ -12,6 +12,7 @@ The owner's answers set the frame:
 
 - Question 11 of the CV's plan, answered 2026-12-13: A, keep Ask behind the flag `cv-ask`, with two spending stops, the app's monthly cap and the spend limit of a CV workspace in the Claude Console. Its answers say they come from Claude, an AI. Questions are counted, never stored. The model and the cap are chosen in a pull request of their own, after a test of 20 real questions on each model.
 - 2026-12-23: Ask comes before going live, "Is something I want to have from day 1", and works as it did before: "in the legacy one I did it in a way, I want the same way".
+- 2026-12-23: the basis in law for sending a question to Anthropic is legitimate interest, article 6(1)(f) of the GDPR, as for the contact form in record 0005: a visitor chooses to ask, and the question serves only its answer, with no box to tick. The owner chose it over consent, which would add a step before the first question and a record of each consent.
 
 Four facts shaped the design:
 
