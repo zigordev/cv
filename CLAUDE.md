@@ -1,6 +1,6 @@
 # cv
 
-The CV on the zigordev platform: an API on its own PostgreSQL and a web app, with no phone app, made on 2026-12-22 from toolkit's product template at v1.98.0. The template's sample is gone: the web app shows the CV on its home page in English, Spanish and Basque, with a case study page for each project, a contact page whose form the API emails to the owner, and a privacy page. The home page offers the CV as a PDF, which the image's build prints. The search also answers questions about the CV with Claude, through the API, switched off behind the flag `cv-ask` in both apps until the owner turns it on. It is not deployed yet. Records 0001 to 0006 in `docs/adr/` say why it is this way. The core rules in `.claude/rules/core.md` apply here as everywhere.
+The CV on the zigordev platform: an API on its own PostgreSQL and a web app, with no phone app, made on 2026-12-22 from toolkit's product template at v1.98.0. The template's sample is gone: the web app shows the CV on its home page in English, Spanish and Basque, with a case study page for each project, a contact page whose form the API emails to the owner, and a privacy page. The home page offers the CV as a PDF, which the image's build prints. The search also answers questions about the CV with Claude, through the API, behind the flag `cv-ask`, which is on in both apps. It is not deployed yet. Records 0001 to 0007 in `docs/adr/` say why it is this way. The core rules in `.claude/rules/core.md` apply here as everywhere.
 
 ## Where things live
 
@@ -37,7 +37,7 @@ The CV on the zigordev platform: an API on its own PostgreSQL and a web app, wit
 
 - The CV has no phone app (record 0001), and holds no accounts (record 0002): no sign-in, no API keys for callers and no routes for phones.
 - A contact message is personal data. The CV keeps no table of messages, and no log line, metric or trace holds a visitor's name, address or words (record 0005).
-- A question to Ask is personal data too. It goes to Anthropic and nowhere else, and no table, log line, metric or trace holds it or its answer (record 0006). `cv-ask` turns on in both apps' `flags.json` in one pull request, once the owner has chosen Ask's model and budget.
+- A question to Ask is personal data too. It goes to Anthropic and nowhere else, and no table, log line, metric or trace holds it or its answer (record 0006). `cv-ask` is on in both apps' `flags.json`, and a pull request that switches it changes both files.
 - A change to the CV's texts runs `pnpm --dir apps/cv-web run corpus` in the same pull request, a Fink pull request too, so that Ask answers from the texts the page shows.
 - The privacy page, `apps/cv-web/src/app/[locale]/privacy/`, says what the CV collects, why, who handles it, where and for how long. A change to any of that changes its texts in the same pull request, and so does a change of the notice under the contact form.
 - The repo keeps the template's shape. A new slice of the template arrives as one pull request that copies it in, and a change that the template should have too goes to toolkit first.

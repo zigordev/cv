@@ -203,7 +203,7 @@ No line holds the visitor's name, address or words. When the outbox refuses a me
 
 ### Ask
 
-`POST /api/v1/questions` answers a visitor's question about the CV with Claude, an AI by Anthropic, as [record 0006](docs/adr/0006-ask-answers-from-the-cv-through-anthropics-api-and-keeps-no-question.md) says. The search asks it, as [Ask in the search](#ask-in-the-search) says, and the privacy page names Anthropic. The flag `cv-ask` keeps both halves off until a pull request of its own turns it on.
+`POST /api/v1/questions` answers a visitor's question about the CV with Claude, an AI by Anthropic, as [record 0006](docs/adr/0006-ask-answers-from-the-cv-through-anthropics-api-and-keeps-no-question.md) says. The search asks it, as [Ask in the search](#ask-in-the-search) says, and the privacy page names Anthropic. The flag `cv-ask` switches both halves, and it is on, as [the feature flags](#the-feature-flags) say.
 
 | Field      | What it holds                                  | Rules                                                                                                |
 | ---------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -232,7 +232,7 @@ The CV's text lives in the web app, so the web app writes Ask's copy. `pnpm --di
 
 No line holds the question or the answer. The metric `cv.ask.questions` counts questions by `outcome`, `cv.ask.cost` adds what they cost in US dollars, and `cv.ask.tokens` adds their tokens by `type`. Anthropic's client adds a span to each call, with its metadata and none of its text.
 
-To try Ask on the laptop, set the default of `cv-ask` to `on` in both apps' `flags.json`, without committing it, and start the API with a key of your own in `ANTHROPIC_API_KEY`. `pnpm local:up` passes it from the shell to the container. Each question then costs real money.
+To try Ask on the laptop, run `pnpm local:up` from a shell that holds a key of your own in `ANTHROPIC_API_KEY`, which it passes to the API's container. Each question then costs real money. Without a key, the search still offers Ask, and a question gets "Claude is not answering questions for now".
 
 `src/features/questions/routes.db.test.ts` tests the route on a real PostgreSQL with a stand-in for Claude: the request, the answers and refusals, the costs by month, the budget, the limit, every field's rule, the flag, the key, and logs that never hold the question or the answer.
 
@@ -388,7 +388,7 @@ It writes `apps/cv-web/pdf/zigor-lopez-cv.<language>.pdf`, which git ignores, an
 
 Each app keeps its flags in its own file, `apps/cv-api/flags.json` and `apps/cv-web/flags.json`, and reads them through [`@zigordev/flags`](https://github.com/zigordev/toolkit/blob/main/packages/flags/README.md), as toolkit's record 0046 says. Each image carries its file, so a flag changes through a pull request and takes effect with the deploy. No flag server runs. The web app reads its file once, before it serves, and the page's server asks it; the browser gets only what the page shows.
 
-The CV has one flag, `cv-ask`, which switches [Ask](#ask) on in both apps, and goes by 2027-03-31. A test of the web app fails while the two files hold it differently, so one pull request turns it on in both. It is off. The search shows Ask and the privacy page names Anthropic, so that pull request comes after the test of 20 real questions. The template's one flag, `friendly-greeting`, went with the greeting.
+The CV has one flag, `cv-ask`, which switches [Ask](#ask) in both apps, and goes by 2027-03-31. It is on, since the test of 20 real questions in [record 0007](docs/adr/0007-ask-answers-with-claude-sonnet-5-6-and-spends-at-most-5-dollars-a-month.md) chose Ask's model and budget. A test of the web app fails while the two files hold it differently, so one pull request switches both, and setting it to `off` in both is how Ask stops. The template's one flag, `friendly-greeting`, went with the greeting.
 
 Every flag carries a removal date in `metadata.removeBy`. The `flags` rule of `zigordev check` fails `pnpm check` on a flag without one, or past its date.
 

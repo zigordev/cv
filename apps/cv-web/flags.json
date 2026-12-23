@@ -4,7 +4,7 @@
     "cv-ask": {
       "state": "ENABLED",
       "variants": { "on": true, "off": false },
-      "defaultVariant": "off",
+      "defaultVariant": "on",
       "metadata": { "removeBy": "2027-03-31" }
     }
   }

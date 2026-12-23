@@ -29,31 +29,31 @@ afterEach(async () => {
 });
 
 describe('the flags of the web app', () => {
-  it('keeps Ask off in its own file', async () => {
+  it('turns Ask on in its own file', async () => {
     await webFlags({ OTEL_SERVICE_NAME: 'cv-web', FLAGS_FILE: ownFile });
 
-    expect(await isAskOn()).toBe(false);
+    expect(await isAskOn()).toBe(true);
   });
 
   it('holds cv-ask exactly as the API holds it, so that one pull request turns both on', () => {
     expect(askIn(ownFile)).toEqual(askIn(apiFile));
   });
 
-  it('turns Ask on once its file switches cv-ask on', async () => {
-    await webFlags({ OTEL_SERVICE_NAME: 'cv-web', FLAGS_FILE: fileWithAsk('on') });
+  it('turns Ask off once its file switches cv-ask off', async () => {
+    await webFlags({ OTEL_SERVICE_NAME: 'cv-web', FLAGS_FILE: fileWithAsk('off') });
 
-    expect(await isAskOn()).toBe(true);
+    expect(await isAskOn()).toBe(false);
   });
 
   it('reads the file that FLAGS_FILE names when a page asks before the start', async () => {
     stubAppEnv();
-    vi.stubEnv('FLAGS_FILE', fileWithAsk('on'));
+    vi.stubEnv('FLAGS_FILE', fileWithAsk('off'));
 
-    expect(await isAskOn()).toBe(true);
+    expect(await isAskOn()).toBe(false);
   });
 
   it('starts once, however often it is asked', async () => {
-    const first = webFlags({ OTEL_SERVICE_NAME: 'cv-web', FLAGS_FILE: ownFile });
+    const first = webFlags({ OTEL_SERVICE_NAME: 'cv-web', FLAGS_FILE: fileWithAsk('off') });
 
     expect(webFlags({ OTEL_SERVICE_NAME: 'cv-web', FLAGS_FILE: fileWithAsk('on') })).toBe(first);
     await first;
