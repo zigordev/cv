@@ -50,6 +50,13 @@
       "when": 1797936077504,
       "tag": "0006_drop_the_templates_examples_and_sign_in",
       "breakpoints": false
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798019043434,
+      "tag": "0007_add_ask_spending",
+      "breakpoints": false
     }
   ]
 }

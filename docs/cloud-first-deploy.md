@@ -27,18 +27,19 @@ On the host, the deploy reads `compose.yaml`, `compose.production.yaml` and `.en
 
 None of these is in this repo, and each one waits for the owner.
 
-| What                                                                                                                                                                                                     | Who                                                         |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                                                   | The platform session, with the owner's approval of the plan |
-| The deploy target `cv` in `platform/infra/products.json`, which brings its command, its role, the environment `production` and the address                                                               | The platform session, with the owner's approval of the plan |
-| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                                         | A pull request here                                         |
-| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                                         | The owner, in the repo's settings                           |
-| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD`, `/cv/KAFKA_PASSWORD` and `/cv/CONTACT_INBOX` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
-| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                                                    | The platform session, with the owner's approval of the plan |
-| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                                              | A session in `notifications`                                |
-| Both image packages made public, after the first publish, if GitHub created them as private                                                                                                              | The owner, in each package's settings                       |
+| What                                                                                                                                                                                                                              | Who                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| The repo's settings, its ruleset with `check` required, and the alerts that switch on the dependency graph, in `platform/infra/github`                                                                                            | The platform session, with the owner's approval of the plan |
+| The deploy target `cv` in `platform/infra/products.json`, which brings its command, its role, the environment `production` and the address                                                                                        | The platform session, with the owner's approval of the plan |
+| The Deploy job in `.github/workflows/ci.yml`, with `target: cv` and `health-url: https://cv.zigordev.com/health`, after the deploy target exists                                                                                  | A pull request here                                         |
+| The repo secret `AWS_ACCOUNT_ID`                                                                                                                                                                                                  | The owner, in the repo's settings                           |
+| A workspace `cv` in the Claude Console, with a monthly spend limit, credits on its organization, and an API key made in that workspace, as [below](#asks-key)                                                                     | The owner, in the Claude Console                            |
+| `/cv/POSTGRES_PASSWORD`, `/cv/CV_API_DATABASE_PASSWORD`, `/cv/KAFKA_PASSWORD`, `/cv/CONTACT_INBOX` and `/cv/ANTHROPIC_API_KEY` in AWS Parameter Store, as SecureString, with the commands [below](#the-values-in-parameter-store) | The owner                                                   |
+| The Kafka user `cv-api`, its four topics and its rules on every broker, in `platform`'s `KAFKA_SETUP`                                                                                                                             | The platform session, with the owner's approval of the plan |
+| The entry of `cv-api` in the notifications service's `producers.json`, after the topics exist in production                                                                                                                       | A session in `notifications`                                |
+| Both image packages made public, after the first publish, if GitHub created them as private                                                                                                                                       | The owner, in each package's settings                       |
 
-The CV holds no accounts, so it has no sign-in secret and no API keys, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says.
+The CV holds no accounts, so it has no sign-in secret and gives out no API keys, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. It holds one key of another service: Anthropic's, with which Ask asks Claude, as [record 0006](adr/0006-ask-answers-from-the-cv-through-anthropics-api-and-keeps-no-question.md) says.
 
 ## The values in Parameter Store
 
@@ -70,15 +71,33 @@ read -r "inbox?The address for the contact form's messages: " && aws ssm put-par
 
 A plus address, such as `name+cv@gmail.com`, reaches the same Gmail inbox, and lets a filter label the CV's messages by their recipient. The subject, "New message from your CV", works for a filter too.
 
+### Ask's key
+
+Ask's key comes from the Claude Console, at <https://platform.claude.com>, which is apart from a claude.ai account. The API has no free tier: its organization needs credits, bought under Billing, from $5.
+
+1. Make a workspace named `cv`, so that Ask's key, usage and spending stay apart from anything else.
+2. Give the workspace a monthly spend limit a little above `ASK_MONTHLY_BUDGET_USD`, such as $15. It stops Ask's spending should the app's own cap ever fail.
+3. Make an API key in that workspace, named `cv-api-production`. The Console shows it once.
+4. Store it with this command, which asks for the key without showing it, so that it stays out of the screen and the shell's history:
+
+```bash
+read -rs "key?The Anthropic key for Ask: " && aws ssm put-parameter --profile platform-ops --region eu-west-1 --type SecureString --name /cv/ANTHROPIC_API_KEY --value "$key"
+```
+
+The host refuses to deploy while the key is missing, like every name in `.env.production.example`. With the key in place, Ask still answers only while the flag `cv-ask` is on.
+
 A changed secret reaches the apps with the next deploy.
 
 ## Looking after it
 
-| You want to                       | Do this                                                                                                                                                                    |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Know which version runs           | Open <https://cv.zigordev.com/health>. `version` is the commit                                                                                                             |
-| See a deploy                      | Open the run of the merge on GitHub. Its summary names the commit, the version before it and the result                                                                    |
-| Read the logs, traces and metrics | Grafana Cloud, under the services `cv-api`, `cv-api-migrate` and `cv-web`                                                                                                  |
-| Undo a bad version                | A version that answers wrongly from outside is rolled back by the deploy itself. To undo one that answers well, revert its pull request: the revert deploys like any merge |
-| Change a secret                   | The owner sets the new value in Parameter Store. The next deploy reads it                                                                                                  |
-| Run a deploy again by hand        | Only with the owner's yes                                                                                                                                                  |
+| You want to                       | Do this                                                                                                                                                                           |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Know which version runs           | Open <https://cv.zigordev.com/health>. `version` is the commit                                                                                                                    |
+| See a deploy                      | Open the run of the merge on GitHub. Its summary names the commit, the version before it and the result                                                                           |
+| Read the logs, traces and metrics | Grafana Cloud, under the services `cv-api`, `cv-api-migrate` and `cv-web`                                                                                                         |
+| Undo a bad version                | A version that answers wrongly from outside is rolled back by the deploy itself. To undo one that answers well, revert its pull request: the revert deploys like any merge        |
+| Change a secret                   | The owner sets the new value in Parameter Store. The next deploy reads it                                                                                                         |
+| See what Ask spends               | Grafana's counter `cv.ask.cost`, the table `ask_spending`, one row a month, or the usage of the workspace `cv` in the Claude Console                                              |
+| Stop Ask at once                  | Lower the spend limit of the workspace `cv` in the Claude Console, or disable its key there. Ask then answers that Claude could not answer, until the limit or the key comes back |
+| Switch Ask off                    | A pull request that sets the default of `cv-ask` in `apps/cv-api/flags.json` to `off`. The search and the contact form go on working                                              |
+| Run a deploy again by hand        | Only with the owner's yes                                                                                                                                                         |

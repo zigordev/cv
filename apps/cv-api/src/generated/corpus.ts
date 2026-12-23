@@ -1,0 +1,275 @@
+export const corpus = {
+  "en": {
+    "title": "Zigor López · CV",
+    "context": "Language of this CV: English. Each content block is one self-contained part of the CV.",
+    "blocks": [
+      {
+        "text": "Zigor López. Product engineer · Bilbao, Spain. Simplicity leaves room for appreciation. Full-stack product engineer with a backend centre of gravity. Nine years building products for regulated industries — banking, insurance, e-mobility and digital identity — first in Java and Spring, now in Node and NestJS, along with the front ends that sit on them.",
+        "label": "Summary",
+        "path": "/"
+      },
+      {
+        "text": "Software Engineer, DEHN digital solutions GmbH, Remote, Sep 2022 — Present. Migrating a legacy platform to a microservices architecture, across both the services and the front ends that consume them. Replaced a legacy Spring and Angular platform with NestJS microservices, now released and running in production. Owned the full vertical on the migrated pieces — the NestJS services and the Vue front ends built on them — rather than one side of an interface. The rewrite removed a substantial amount of accumulated technical debt and improved the platform’s performance.",
+        "label": "Experience · DEHN digital solutions GmbH",
+        "path": "/#experience-dehn"
+      },
+      {
+        "text": "Software Engineer, Wise Security Global, Remote, Dec 2021 — Aug 2022. Building a distributed, blockchain-based identity provider. Java services for a distributed identity provider, integrating with an application on the Solana blockchain.",
+        "label": "Experience · Wise Security Global",
+        "path": "/#experience-wise"
+      },
+      {
+        "text": "Software Engineer, everis, Bilbao, Spain, Apr 2021 — Nov 2021. Open banking product development and deployment.",
+        "label": "Experience · everis",
+        "path": "/#experience-everis"
+      },
+      {
+        "text": "Software Engineer, Entelgy, Bilbao, Spain, Nov 2019 — Mar 2021. Backend development in Spring under a microservices architecture, for the e-mobility industry. Spring services for the platform that controls electric-vehicle charging infrastructure.",
+        "label": "Experience · Entelgy",
+        "path": "/#experience-entelgy"
+      },
+      {
+        "text": "Full-stack Developer, DOMINION GLOBAL, Bilbao, Spain, May 2017 — Oct 2019. Full-stack development of Alert, a RegTech product for the banking and insurance industry. Built KYC, regulatory reporting and risk scoring for a compliance platform used by banks and insurers. Worked across the whole stack — a Spring Boot monolith and the React front end on top of it.",
+        "label": "Experience · DOMINION GLOBAL",
+        "path": "/#experience-dominion"
+      },
+      {
+        "text": "The zigordev platform (Platform, Live). One server at AWS runs every product I build, with deploys, backups, monitoring and phone alerts written as code.\nStack: TypeScript · OpenTofu · AWS · Cloudflare · Grafana Cloud · Kafka · GitHub Actions\nRole: Sole engineer\nWhen: Since November 2026\nAWS, for every product: ≈ $37 a month; Back after the server was rebuilt, 9 December 2026: 7 min 25 s; Drills passed on 11 December 2026: 4 of 4.\nThe problem: I wanted to run my own products the way a good company would: changed only through code, watched, backed up, and cheap enough to keep for years. Most hosting is either a black box or a bill that grows with every service.\nWhat I did: One server at AWS, with no open inbound port. Visitors reach it through a Cloudflare tunnel. Every change to AWS, Cloudflare, GitHub and Grafana is OpenTofu code, and waits for my approval before it applies. Metrics, logs and traces in Grafana Cloud, with alerts that ring my phone. Database dumps every hour to S3, locked for 30 days, with a restore test every month. Shared packages, public on npm as @zigordev/*, and a product template, so every product starts from the same base.\nHow it works: A merge to main builds a product’s images, signs them and deploys them. The new version starts beside the old one, and stays only when its health check and a check from outside both pass. Otherwise the deploy rolls it back by itself. The products talk to each other over Kafka, which runs on the same server.\nThe outcome: On 11 December 2026 I ran four drills on the live system: a phone alert, a rollback, a secret rotation and a restore from backup. All four passed. When the server was last rebuilt from nothing, on 9 December 2026, the products were back after 7 minutes 25 seconds. The notifications service and the playground run on it, and this CV will too.",
+        "label": "Projects · The zigordev platform",
+        "path": "/projects/platform"
+      },
+      {
+        "text": "Notifications (Shared service, Live). Sends the email and phone notifications of every product. Products ask over Kafka, and each request gets an answer.\nStack: Fastify · Kafka · PostgreSQL · pg-boss · Amazon SES · Firebase Cloud Messaging\nRole: Sole engineer\nWhen: Since November 2026\nAnswers to a probe during the rollback drill: 1,097 of 1,097; To roll back by itself after a failed check: 51 s; From merge to production, median of 20 deploys: 4 min 26 s.\nThe problem: Every product needs to send email, and some send push notifications to phones. If each one holds its own mail credentials, retries and limits, the same hard parts get built again and again, and no one place shows every message.\nWhat I did: One service that delivers the email and the push notifications of every product: email through Amazon SES, push through Firebase Cloud Messaging. Products ask over Kafka, from an outbox written in the same transaction as their own change, so a request is never lost, and a request that arrives twice is sent once. Every request gets an answer, sent or failed, so a product always knows what happened to its message. The text of every email and push is deleted after 30 days. The trail of each attempt stays.\nHow it works: The service reads each product’s requests as its own Kafka user, and stores the message and its delivery job in PostgreSQL in one transaction. A worker sends it, and tries again after a growing pause when the provider is busy. The outcome is written in the same transaction as the message’s new status. A product may send only from the addresses it is allowed.\nThe outcome: It has run in production since November 2026, and the playground sends its email through it. In the rollback drill of 11 December 2026, a deploy that failed its outside check rolled itself back in 51 seconds, while a probe that asked the service once a second got an answer every time. This CV’s contact form is its newest sender.",
+        "label": "Projects · Notifications",
+        "path": "/projects/notifications"
+      },
+      {
+        "text": "The design system (Design system, Live). The components, colours and type that every product shares, tested in the browser in light and dark, in each product’s colours.\nStack: React · Base UI · Terrazzo · Storybook · Playwright\nRole: Sole engineer\nWhen: Since November 2026\nComponents: 69; Looks each one is tested in: 8; Browser tests on every change, each checked with axe: 2,720.\nThe problem: Several products and one person. Without one shared set of parts, every product would draw its own buttons, forms and pages, each a little different, and accessibility would be checked once and then forgotten.\nWhat I did: Colours, type and spacing as design tokens, built with Terrazzo: a colour set for each product, each in light and dark. Components on Base UI, published on npm as @zigordev/ui, which every product and the product template use. A story for every state of every component, run as a test in a real browser in every look, with axe checking accessibility. Parts for whole pages, such as the app shell, the top bar, the search bar and the timeline of this CV.\nHow it works: Each product names itself on the page, and the tokens give it its own colours, in light and in dark. A change to the design system runs every story in Chromium in eight looks: the template’s colours and those of three products, each light and dark. A story that breaks, or that axe finds a fault in, stops the change.\nThe outcome: Every page of this CV is built from it. New parts arrive one at a time, each in its own pull request with its stories, and every product gets them with its next update.",
+        "label": "Projects · The design system",
+        "path": "/projects/design-system"
+      },
+      {
+        "text": "This CV (Product, In development). This site, made from the product template: English, Spanish and Basque, light and dark, and a PDF built with every release.\nStack: Next.js · Fastify · PostgreSQL · Kafka\nRole: Sole engineer\nWhen: Since December 2026\nFrom the template to running on my laptop: 14 min 19 s; Languages, each with its own PDF: 3; Code covered by tests: 99%.\nThe problem: My old CV was one long page about tools I no longer use. I wanted one that shows today’s work, reads well in English, Spanish and Basque, and is itself an example of how I build products.\nWhat I did: The site, made from the platform’s product template: a Next.js web app and a Fastify API on PostgreSQL. The whole CV on one page, with a search of its words as you type, and a case study for each project. A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need. A contact form whose messages reach me as email through the notifications service, with no table that keeps them.\nHow it works: The texts live in one file per language, and translators correct them in Fink. Every change opens every page in Chromium, in three languages and both colour schemes, checks each with axe, and walks a visitor’s journey: search, change the language, read a case study, download the PDF and send a message.\nThe outcome: Made from the template in 14 minutes 19 seconds on 22 December 2026, it has been built in small public pull requests since. It goes live at cv.zigordev.com once its texts are final.",
+        "label": "Projects · This CV",
+        "path": "/projects/cv"
+      },
+      {
+        "text": "Languages: TypeScript, JavaScript, Rust, Java, SQL. Daily first, then fluent enough to be useful.",
+        "label": "Skills · Languages",
+        "path": "/#skills-languages"
+      },
+      {
+        "text": "Product front-end: React, Next.js, Three.js, Design systems, Accessibility, Vue, Angular. Accessible, fast, no framework religion.",
+        "label": "Skills · Product front-end",
+        "path": "/#skills-front-end"
+      },
+      {
+        "text": "Backend & data: NestJS, Node.js, Spring Boot, PostgreSQL, Kafka. Boring architecture, carefully chosen.",
+        "label": "Skills · Backend & data",
+        "path": "/#skills-backend"
+      },
+      {
+        "text": "Platform & practice: Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Supply-chain security. How the work reaches production.",
+        "label": "Skills · Platform & practice",
+        "path": "/#skills-platform"
+      },
+      {
+        "text": "B.Sc. Mathematics, UNED, 2026 — Present.",
+        "label": "Education · B.Sc. Mathematics",
+        "path": "/#education-mathematics"
+      },
+      {
+        "text": "B.Sc. Computer Science, University of the Basque Country, 2013 — 2017.",
+        "label": "Education · B.Sc. Computer Science",
+        "path": "/#education-computer-science"
+      },
+      {
+        "text": "Spanish: Native; Basque: Native; English: Fluent.",
+        "label": "Languages",
+        "path": "/#languages"
+      }
+    ]
+  },
+  "es": {
+    "title": "Zigor López · CV",
+    "context": "Language of this CV: Spanish. Each content block is one self-contained part of the CV.",
+    "blocks": [
+      {
+        "text": "Zigor López. Product engineer · Bilbao, España. La simplicidad deja espacio para la apreciación. Product engineer full stack con el peso en el backend. Nueve años construyendo productos para sectores regulados — banca, seguros, e-movilidad e identidad digital — primero en Java y Spring, ahora en Node y NestJS, junto con las interfaces que se apoyan en ellos.",
+        "label": "Resumen",
+        "path": "/es"
+      },
+      {
+        "text": "Ingeniero de Software, DEHN digital solutions GmbH, En remoto, Sep 2022 — Actualidad. Migración de una plataforma heredada a una arquitectura de microservicios, tanto en los servicios como en las interfaces que los consumen. Sustitución de una plataforma heredada en Spring y Angular por microservicios en NestJS, ya publicada y funcionando en producción. Responsable de la vertical completa en las piezas migradas — los servicios en NestJS y las interfaces en Vue construidas sobre ellos — y no de un solo lado de la interfaz. La reescritura eliminó una cantidad importante de deuda técnica acumulada y mejoró el rendimiento de la plataforma.",
+        "label": "Experiencia · DEHN digital solutions GmbH",
+        "path": "/es#experience-dehn"
+      },
+      {
+        "text": "Ingeniero de Software, Wise Security Global, En remoto, Dic 2021 — Ago 2022. Desarrollo de un proveedor de identidad distribuido basado en blockchain. Servicios en Java para un proveedor de identidad distribuido, integrados con una aplicación en la blockchain de Solana.",
+        "label": "Experiencia · Wise Security Global",
+        "path": "/es#experience-wise"
+      },
+      {
+        "text": "Ingeniero de Software, everis, Bilbao, España, Abr 2021 — Nov 2021. Desarrollo y despliegue de producto de open banking.",
+        "label": "Experiencia · everis",
+        "path": "/es#experience-everis"
+      },
+      {
+        "text": "Ingeniero de Software, Entelgy, Bilbao, España, Nov 2019 — Mar 2021. Desarrollo backend en Spring bajo una arquitectura de microservicios, para el sector de la e-movilidad. Servicios en Spring para la plataforma que controla la infraestructura de recarga de vehículos eléctricos.",
+        "label": "Experiencia · Entelgy",
+        "path": "/es#experience-entelgy"
+      },
+      {
+        "text": "Desarrollador full stack, DOMINION GLOBAL, Bilbao, España, May 2017 — Oct 2019. Desarrollo full stack de Alert, un producto RegTech para el sector de banca y seguros. Desarrollo de KYC, reporting regulatorio y scoring de riesgo para una plataforma de cumplimiento usada por bancos y aseguradoras. Trabajo sobre todo el stack — un monolito en Spring Boot y la interfaz en React montada sobre él.",
+        "label": "Experiencia · DOMINION GLOBAL",
+        "path": "/es#experience-dominion"
+      },
+      {
+        "text": "La plataforma zigordev (Plataforma, En producción). Un servidor en AWS ejecuta todos los productos que construyo, con despliegues, copias de seguridad, monitorización y alertas al móvil escritos como código.\nStack: TypeScript · OpenTofu · AWS · Cloudflare · Grafana Cloud · Kafka · GitHub Actions\nRol: Único ingeniero\nCuándo: Desde noviembre de 2026\nAWS, para todos los productos: ≈ 37 $ al mes; Vuelta tras reconstruir el servidor, 9 de diciembre de 2026: 7 min 25 s; Simulacros superados el 11 de diciembre de 2026: 4 de 4.\nEl problema: Quería ejecutar mis propios productos como lo haría una buena empresa: cambiados solo mediante código, vigilados, con copias de seguridad y lo bastante baratos como para mantenerlos durante años. Casi todo el hosting es o una caja negra o una factura que crece con cada servicio.\nQué hice: Un servidor en AWS sin ningún puerto de entrada abierto. Las visitas llegan por un túnel de Cloudflare. Cada cambio en AWS, Cloudflare, GitHub y Grafana es código de OpenTofu, y espera mi aprobación antes de aplicarse. Métricas, logs y trazas en Grafana Cloud, con alertas que suenan en mi móvil. Copias de la base de datos cada hora en S3, bloqueadas durante 30 días, con una prueba de restauración cada mes. Paquetes compartidos, públicos en npm como @zigordev/*, y una plantilla de producto, para que todos los productos partan de la misma base.\nCómo funciona: Un merge a main construye las imágenes de un producto, las firma y las despliega. La versión nueva arranca junto a la antigua y solo se queda si pasan su comprobación de salud y una comprobación desde fuera. Si no, el despliegue la revierte por sí solo. Los productos se hablan por Kafka, que corre en el mismo servidor.\nEl resultado: El 11 de diciembre de 2026 hice cuatro simulacros en el sistema real: una alerta al móvil, una vuelta atrás, una rotación de secretos y una restauración desde copia. Los cuatro salieron bien. La última vez que el servidor se reconstruyó desde cero, el 9 de diciembre de 2026, los productos volvieron en 7 minutos y 25 segundos. Sobre ella funcionan el servicio de notificaciones y el playground, y pronto también este CV.",
+        "label": "Proyectos · La plataforma zigordev",
+        "path": "/es/projects/platform"
+      },
+      {
+        "text": "Notificaciones (Servicio compartido, En producción). Envía los emails y las notificaciones al móvil de todos los productos. Los productos lo piden por Kafka y cada petición recibe respuesta.\nStack: Fastify · Kafka · PostgreSQL · pg-boss · Amazon SES · Firebase Cloud Messaging\nRol: Único ingeniero\nCuándo: Desde noviembre de 2026\nRespuestas a una sonda durante el simulacro de vuelta atrás: 1.097 de 1.097; Para volver atrás por sí solo tras fallar una comprobación: 51 s; Del merge a producción, mediana de 20 despliegues: 4 min 26 s.\nEl problema: Todos los productos necesitan enviar emails, y algunos envían notificaciones push a móviles. Si cada uno guarda sus credenciales de correo, sus reintentos y sus límites, las mismas partes difíciles se construyen una y otra vez, y ningún sitio muestra todos los mensajes.\nQué hice: Un servicio que entrega los emails y las notificaciones push de todos los productos: el email por Amazon SES y el push por Firebase Cloud Messaging. Los productos piden por Kafka, desde un outbox escrito en la misma transacción que su propio cambio, así que ninguna petición se pierde, y una petición que llega dos veces se envía una sola vez. Cada petición recibe una respuesta, enviado o fallido, así que un producto siempre sabe qué pasó con su mensaje. El texto de cada email y de cada push se borra a los 30 días. El registro de cada intento se queda.\nCómo funciona: El servicio lee las peticiones de cada producto con su propio usuario de Kafka, y guarda el mensaje y su tarea de entrega en PostgreSQL en una sola transacción. Un worker lo envía, y lo reintenta tras una pausa cada vez mayor cuando el proveedor está ocupado. El resultado se escribe en la misma transacción que el nuevo estado del mensaje. Un producto solo puede enviar desde las direcciones que tiene permitidas.\nEl resultado: Funciona en producción desde noviembre de 2026, y el playground envía su correo a través de él. En el simulacro de vuelta atrás del 11 de diciembre de 2026, un despliegue que falló su comprobación desde fuera se revirtió solo en 51 segundos, mientras una sonda que preguntaba al servicio una vez por segundo recibía respuesta cada vez. El formulario de contacto de este CV es su emisor más reciente.",
+        "label": "Proyectos · Notificaciones",
+        "path": "/es/projects/notifications"
+      },
+      {
+        "text": "El design system (Design system, En producción). Los componentes, colores y tipografía que comparten todos los productos, probados en el navegador en claro y oscuro, con los colores de cada producto.\nStack: React · Base UI · Terrazzo · Storybook · Playwright\nRol: Único ingeniero\nCuándo: Desde noviembre de 2026\nComponentes: 69; Aspectos en los que se prueba cada uno: 8; Pruebas en el navegador en cada cambio, cada una revisada con axe: 2.720.\nEl problema: Varios productos y una sola persona. Sin un conjunto de piezas compartido, cada producto dibujaría sus propios botones, formularios y páginas, cada uno un poco distinto, y la accesibilidad se revisaría una vez y luego se olvidaría.\nQué hice: Colores, tipografía y espaciado como design tokens, generados con Terrazzo: un juego de colores para cada producto, cada uno en claro y en oscuro. Componentes sobre Base UI, publicados en npm como @zigordev/ui, que usan todos los productos y la plantilla de producto. Una story para cada estado de cada componente, ejecutada como prueba en un navegador real en cada aspecto, con axe revisando la accesibilidad. Piezas para páginas enteras, como el marco de la app, la barra superior, la barra de búsqueda y la línea de tiempo de este CV.\nCómo funciona: Cada producto se nombra en la página, y los tokens le dan sus propios colores, en claro y en oscuro. Un cambio en el design system ejecuta todas las stories en Chromium en ocho aspectos: los colores de la plantilla y los de tres productos, cada uno en claro y en oscuro. Una story que se rompe, o en la que axe encuentra un fallo, para el cambio.\nEl resultado: Todas las páginas de este CV están hechas con él. Las piezas nuevas llegan de una en una, cada una en su propia pull request con sus stories, y cada producto las recibe con su siguiente actualización.",
+        "label": "Proyectos · El design system",
+        "path": "/es/projects/design-system"
+      },
+      {
+        "text": "Este CV (Producto, En desarrollo). Este sitio, hecho con la plantilla de producto: en inglés, en español y en euskera, en claro y oscuro, y con un PDF generado en cada versión.\nStack: Next.js · Fastify · PostgreSQL · Kafka\nRol: Único ingeniero\nCuándo: Desde diciembre de 2026\nDe la plantilla a funcionar en mi portátil: 14 min 19 s; Idiomas, cada uno con su PDF: 3; Código cubierto por pruebas: 99 %.\nEl problema: Mi antiguo CV era una página larga sobre herramientas que ya no uso. Quería uno que mostrara el trabajo de hoy, se leyera bien en inglés, en español y en euskera, y fuera en sí mismo un ejemplo de cómo construyo productos.\nQué hice: El sitio, hecho a partir de la plantilla de producto de la plataforma: una web en Next.js y una API en Fastify sobre PostgreSQL. Todo el CV en una página, con una búsqueda de sus palabras mientras escribes, y un caso de estudio para cada proyecto. Un PDF en cada idioma, impreso con los mismos textos en cada build y revisado con las reglas que necesitan los lectores de CV. Un formulario de contacto cuyos mensajes me llegan como email a través del servicio de notificaciones, sin ninguna tabla que los guarde.\nCómo funciona: Los textos viven en un archivo por idioma, y los traductores los corrigen en Fink. Cada cambio abre todas las páginas en Chromium, en tres idiomas y en los dos esquemas de color, las revisa con axe y recorre el camino de una visita: buscar, cambiar de idioma, leer un caso de estudio, descargar el PDF y enviar un mensaje.\nEl resultado: Hecho a partir de la plantilla en 14 minutos y 19 segundos el 22 de diciembre de 2026, se ha ido construyendo desde entonces en pull requests pequeñas y públicas. Se publicará en cv.zigordev.com cuando sus textos sean definitivos.",
+        "label": "Proyectos · Este CV",
+        "path": "/es/projects/cv"
+      },
+      {
+        "text": "Lenguajes: TypeScript, JavaScript, Rust, Java, SQL. Primero los del día a día, después los que manejo lo suficiente.",
+        "label": "Habilidades · Lenguajes",
+        "path": "/es#skills-languages"
+      },
+      {
+        "text": "Front-end de producto: React, Next.js, Three.js, Design systems, Accesibilidad, Vue, Angular. Accesible, rápido y sin fanatismo de frameworks.",
+        "label": "Habilidades · Front-end de producto",
+        "path": "/es#skills-front-end"
+      },
+      {
+        "text": "Backend y datos: NestJS, Node.js, Spring Boot, PostgreSQL, Kafka. Arquitectura aburrida, elegida con cuidado.",
+        "label": "Habilidades · Backend y datos",
+        "path": "/es#skills-backend"
+      },
+      {
+        "text": "Plataforma y práctica: Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Seguridad de la cadena de suministro. Cómo el trabajo llega a producción.",
+        "label": "Habilidades · Plataforma y práctica",
+        "path": "/es#skills-platform"
+      },
+      {
+        "text": "Grado en Matemáticas, UNED, 2026 — Actualidad.",
+        "label": "Formación · Grado en Matemáticas",
+        "path": "/es#education-mathematics"
+      },
+      {
+        "text": "Grado en Ingeniería Informática, Universidad del País Vasco, 2013 — 2017.",
+        "label": "Formación · Grado en Ingeniería Informática",
+        "path": "/es#education-computer-science"
+      },
+      {
+        "text": "Español: Nativo; Euskera: Nativo; Inglés: Fluido.",
+        "label": "Idiomas",
+        "path": "/es#languages"
+      }
+    ]
+  },
+  "eu": {
+    "title": "Zigor López · CV",
+    "context": "Language of this CV: Basque. Each content block is one self-contained part of the CV.",
+    "blocks": [
+      {
+        "text": "Zigor López. Product engineer · Bilbo, Espainia. Sinpletasunak balioespenari lekua uzten dio. Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen — banka, aseguruak, e-mugikortasuna eta identitate digitala —, lehenik Java eta Springekin, orain Node eta NestJSekin, haien gainean dauden interfazeekin batera.",
+        "label": "Laburpena",
+        "path": "/eu"
+      },
+      {
+        "text": "Software ingeniaria, DEHN digital solutions GmbH, Urrunetik, 2022ko iraila — gaur egun. Ondare-plataforma bat mikrozerbitzuen arkitekturara migratzen, bai zerbitzuetan bai haiek erabiltzen dituzten interfazeetan. Spring eta Angularreko ondare-plataforma bat NestJS mikrozerbitzuekin ordezkatu nuen; argitaratuta dago eta produkzioan dabil. Migratutako zatietan bertikal osoaren ardura izan nuen — NestJS zerbitzuak eta haien gainean eraikitako Vue interfazeak —, interfaze baten alde bakarrarena beharrean. Berridazketak metatutako zor tekniko handia kendu zuen, eta plataformaren errendimendua hobetu zuen.",
+        "label": "Esperientzia · DEHN digital solutions GmbH",
+        "path": "/eu#experience-dehn"
+      },
+      {
+        "text": "Software ingeniaria, Wise Security Global, Urrunetik, 2021eko abendua — 2022ko abuztua. Blockchainean oinarritutako identitate-hornitzaile banatu bat eraikitzen. Java zerbitzuak identitate-hornitzaile banatu baterako, Solana blockchaineko aplikazio batekin integratuta.",
+        "label": "Esperientzia · Wise Security Global",
+        "path": "/eu#experience-wise"
+      },
+      {
+        "text": "Software ingeniaria, everis, Bilbo, Espainia, 2021eko apirila — 2021eko azaroa. Open banking produktuen garapena eta hedapena.",
+        "label": "Esperientzia · everis",
+        "path": "/eu#experience-everis"
+      },
+      {
+        "text": "Software ingeniaria, Entelgy, Bilbo, Espainia, 2019ko azaroa — 2021eko martxoa. Backend garapena Springen, mikrozerbitzuen arkitektura batean, e-mugikortasunaren sektorerako. Spring zerbitzuak ibilgailu elektrikoak kargatzeko azpiegitura kontrolatzen duen plataformarako.",
+        "label": "Esperientzia · Entelgy",
+        "path": "/eu#experience-entelgy"
+      },
+      {
+        "text": "Full-stack garatzailea, DOMINION GLOBAL, Bilbo, Espainia, 2017ko maiatza — 2019ko urria. Alert-en full stack garapena, banka eta aseguruen sektorerako RegTech produktu bat. KYCa, erregulazio-txostenak eta arrisku-puntuazioa eraiki nituen, bankuek eta aseguru-etxeek erabiltzen duten betetze-plataforma baterako. Stack osoan lan egin nuen — Spring Boot monolito bat eta haren gaineko React interfazea.",
+        "label": "Esperientzia · DOMINION GLOBAL",
+        "path": "/eu#experience-dominion"
+      },
+      {
+        "text": "zigordev plataforma (Plataforma, Produkzioan). AWSko zerbitzari batek nik eraikitzen ditudan produktu guztiak exekutatzen ditu, eta hedapenak, babeskopiak, monitorizazioa eta telefonorako alertak kode gisa idatzita daude.\nStack: TypeScript · OpenTofu · AWS · Cloudflare · Grafana Cloud · Kafka · GitHub Actions\nRola: Ingeniari bakarra\nNoiz: 2026ko azarotik\nAWS, produktu guztietarako: ≈ 37 $ hilean; Zerbitzaria berreraiki ondoren berriro martxan, 2026ko abenduaren 9an: 7 min 25 s; 2026ko abenduaren 11n gainditutako simulakroak: 4tik 4.\nArazoa: Nire produktuak enpresa on batek egingo lukeen moduan exekutatu nahi nituen: kodearen bidez soilik aldatuak, zainduak, babeskopiekin, eta urte askoan mantentzeko bezain merkeak. Hosting gehiena kutxa beltz bat da, edo zerbitzu bakoitzarekin hazten den faktura bat.\nZer egin nuen: Zerbitzari bat AWSn, sarrerako atakarik ireki gabe. Bisitariak Cloudflareren tunel baten bidez iristen dira. AWSn, Cloudflaren, GitHuben eta Grafanan egiten den aldaketa oro OpenTofu kodea da, eta nire onespenaren zain geratzen da aplikatu aurretik. Metrikak, logak eta aztarnak Grafana Cloud-en, nire telefonoan jotzen duten alertekin. Datu-basearen kopiak orduro S3ra, 30 egunez blokeatuta, eta leheneratze-proba bat hilero. Pakete partekatuak, npm-n publikoak @zigordev/* gisa, eta produktu-txantiloi bat, produktu guztiak oinarri beretik abia daitezen.\nNola dabilen: main-era egindako merge batek produktu baten irudiak eraikitzen ditu, sinatu egiten ditu eta hedatu egiten ditu. Bertsio berria zaharraren ondoan abiatzen da, eta bere osasun-egiaztapena eta kanpoko egiaztapen bat gainditzen baditu bakarrik geratzen da. Bestela, hedapenak berak itzultzen du atzera. Produktuek Kafka bidez hitz egiten dute elkarrekin, eta Kafka zerbitzari berean dabil.\nEmaitza: 2026ko abenduaren 11n lau simulakro egin nituen sistema errealean: telefonorako alerta bat, atzera egite bat, sekretu baten errotazioa eta babeskopia batetik leheneratzea. Laurak ondo atera ziren. Zerbitzaria hutsetik berreraiki zen azken aldian, 2026ko abenduaren 9an, produktuak 7 minutu eta 25 segundoan itzuli ziren. Jakinarazpen-zerbitzua eta playground-a haren gainean dabiltza, eta laster CV hau ere bai.",
+        "label": "Proiektuak · zigordev plataforma",
+        "path": "/eu/projects/platform"
+      },
+      {
+        "text": "Jakinarazpenak (Zerbitzu partekatua, Produkzioan). Produktu guztien posta elektronikoko eta telefonoko jakinarazpenak bidaltzen ditu. Produktuek Kafka bidez eskatzen dute, eta eskaera bakoitzak erantzun bat jasotzen du.\nStack: Fastify · Kafka · PostgreSQL · pg-boss · Amazon SES · Firebase Cloud Messaging\nRola: Ingeniari bakarra\nNoiz: 2026ko azarotik\nZunda bati emandako erantzunak atzera egiteko simulakroan: 1.097tik 1.097; Egiaztapen batek huts egin ondoren bere kabuz atzera egiteko: 51 s; Merge-tik produkziora, 20 hedapenen mediana: 4 min 26 s.\nArazoa: Produktu guztiek posta elektronikoa bidali behar dute, eta batzuek push jakinarazpenak telefonoetara. Bakoitzak bere posta-kredentzialak, berrsaiakerak eta mugak gordetzen baditu, zati zail berberak behin eta berriz eraikitzen dira, eta ez dago mezu guztiak erakusten dituen leku bakar bat.\nZer egin nuen: Produktu guztien posta elektronikoa eta push jakinarazpenak entregatzen dituen zerbitzu bakarra: posta Amazon SES bidez, eta push-a Firebase Cloud Messaging bidez. Produktuek Kafka bidez eskatzen dute, beren aldaketaren transakzio berean idatzitako outbox batetik; beraz, eskaerarik ez da galtzen, eta bi aldiz iristen den eskaera bat behin bakarrik bidaltzen da. Eskaera bakoitzak erantzun bat jasotzen du, bidalia edo huts egina, eta horrela produktu batek beti daki zer gertatu zen bere mezuarekin. Posta eta push bakoitzaren testua 30 egunen buruan ezabatzen da. Saiakera bakoitzaren arrastoa geratzen da.\nNola dabilen: Zerbitzuak produktu bakoitzaren eskaerak bere Kafka-erabiltzailearekin irakurtzen ditu, eta mezua eta haren entrega-lana PostgreSQLn gordetzen ditu transakzio bakar batean. Langile batek bidaltzen du, eta hornitzailea lanpetuta dagoenean berriro saiatzen da, gero eta pausa luzeagoarekin. Emaitza mezuaren egoera berriaren transakzio berean idazten da. Produktu batek baimenduta dituen helbideetatik soilik bidal dezake.\nEmaitza: 2026ko azarotik dabil produkzioan, eta playground-ak bere posta haren bidez bidaltzen du. 2026ko abenduaren 11ko atzera egiteko simulakroan, kanpoko egiaztapena gainditu ez zuen hedapen bat bere kabuz itzuli zen atzera 51 segundotan, eta zerbitzuari segundoro galdetzen zion zunda batek erantzuna jaso zuen aldi oro. CV honen harremanetarako formularioa da haren igorle berriena.",
+        "label": "Proiektuak · Jakinarazpenak",
+        "path": "/eu/projects/notifications"
+      },
+      {
+        "text": "Diseinu-sistema (Diseinu-sistema, Produkzioan). Produktu guztiek partekatzen dituzten osagaiak, koloreak eta letrak, nabigatzailean probatuak argian eta ilunean, produktu bakoitzaren koloreekin.\nStack: React · Base UI · Terrazzo · Storybook · Playwright\nRola: Ingeniari bakarra\nNoiz: 2026ko azarotik\nOsagaiak: 69; Bakoitza probatzen den itxurak: 8; Nabigatzaileko probak aldaketa bakoitzean, bakoitza axe-rekin egiaztatua: 2.720.\nArazoa: Hainbat produktu eta pertsona bakarra. Zati partekatuen multzo bakar bat gabe, produktu bakoitzak bere botoiak, formularioak eta orriak marraztuko lituzke, bakoitza apur bat desberdina, eta irisgarritasuna behin egiaztatu eta gero ahaztu egingo litzateke.\nZer egin nuen: Koloreak, letrak eta tarteak diseinu-token gisa, Terrazzorekin eraikiak: kolore-multzo bat produktu bakoitzeko, bakoitza argian eta ilunean. Base UI-ren gaineko osagaiak, npm-n @zigordev/ui gisa argitaratuak, produktu guztiek eta produktu-txantiloiak erabiltzen dituztenak. Osagai bakoitzaren egoera bakoitzerako istorio bat, nabigatzaile erreal batean proba gisa exekutatua itxura bakoitzean, eta axe-k irisgarritasuna egiaztatzen du. Orri osoetarako zatiak, hala nola aplikazioaren markoa, goiko barra, bilaketa-barra eta CV honen denbora-lerroa.\nNola dabilen: Produktu bakoitzak bere izena ematen dio orriari, eta tokenek bere koloreak ematen dizkiote, argian eta ilunean. Diseinu-sistemako aldaketa batek istorio guztiak exekutatzen ditu Chromiumen zortzi itxuratan: txantiloiaren koloreak eta beste hiru produkturenak, bakoitza argian eta ilunean. Hausten den istorio batek, edo axe-k akats bat aurkitzen dion batek, aldaketa geldiarazten du.\nEmaitza: CV honen orri guztiak harekin eginak daude. Zati berriak banan-banan iristen dira, bakoitza bere pull requestean eta bere istorioekin, eta produktu bakoitzak hurrengo eguneratzearekin jasotzen ditu.",
+        "label": "Proiektuak · Diseinu-sistema",
+        "path": "/eu/projects/design-system"
+      },
+      {
+        "text": "CV hau (Produktua, Garapenean). Gune hau, produktu-txantiloitik egina: ingelesez, gaztelaniaz eta euskaraz, argian eta ilunean, eta bertsio bakoitzarekin eraikitako PDF bat.\nStack: Next.js · Fastify · PostgreSQL · Kafka\nRola: Ingeniari bakarra\nNoiz: 2026ko abendutik\nTxantiloitik nire ordenagailu eramangarrian martxan egotera: 14 min 19 s; Hizkuntzak, bakoitza bere PDFarekin: 3; Probek estalitako kodea: % 99.\nArazoa: Nire CV zaharra jada erabiltzen ez ditudan tresnei buruzko orri luze bat zen. Gaurko lana erakutsiko zuen bat nahi nuen, ingelesez, gaztelaniaz eta euskaraz ondo irakurtzen dena, eta berez nik produktuak nola eraikitzen ditudan erakusten duen adibide bat.\nZer egin nuen: Gunea, plataformaren produktu-txantiloitik egina: Next.js-ko web aplikazio bat eta PostgreSQL gaineko Fastify API bat. CV osoa orri bakarrean, idatzi ahala bere hitzak bilatzen dituen bilaketa batekin, eta kasu-azterketa bat proiektu bakoitzeko. PDF bat hizkuntza bakoitzean, eraikitze bakoitzean testu beretatik inprimatua, eta CV-irakurleek behar dituzten arauen arabera egiaztatua. Harremanetarako formulario bat, zeinaren mezuak posta elektroniko gisa iristen zaizkidan jakinarazpen-zerbitzuaren bidez, haiek gordetzen dituen taularik gabe.\nNola dabilen: Testuak hizkuntza bakoitzeko fitxategi batean bizi dira, eta itzultzaileek Fink-en zuzentzen dituzte. Aldaketa bakoitzak orri guztiak irekitzen ditu Chromiumen, hiru hizkuntzatan eta bi kolore-eskemetan, bakoitza axe-rekin egiaztatzen du, eta bisitari baten ibilbidea egiten du: bilatu, hizkuntza aldatu, kasu-azterketa bat irakurri, PDFa deskargatu eta mezu bat bidali.\nEmaitza: 2026ko abenduaren 22an txantiloitik 14 minutu eta 19 segundotan egina, harrezkero pull request txiki eta publikoetan eraiki da. cv.zigordev.com helbidean argitaratuko da bere testuak behin betikoak direnean.",
+        "label": "Proiektuak · CV hau",
+        "path": "/eu/projects/cv"
+      },
+      {
+        "text": "Lengoaiak: TypeScript, JavaScript, Rust, Java, SQL. Lehenik egunerokoak, gero erabilgarri izateko adina menderatzen ditudanak.",
+        "label": "Gaitasunak · Lengoaiak",
+        "path": "/eu#skills-languages"
+      },
+      {
+        "text": "Produktuaren front-enda: React, Next.js, Three.js, Diseinu-sistemak, Irisgarritasuna, Vue, Angular. Irisgarria, azkarra, frameworkekiko fanatismorik gabe.",
+        "label": "Gaitasunak · Produktuaren front-enda",
+        "path": "/eu#skills-front-end"
+      },
+      {
+        "text": "Backenda eta datuak: NestJS, Node.js, Spring Boot, PostgreSQL, Kafka. Arkitektura aspergarria, arretaz aukeratua.",
+        "label": "Gaitasunak · Backenda eta datuak",
+        "path": "/eu#skills-backend"
+      },
+      {
+        "text": "Plataforma eta praktika: Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Hornikuntza-katearen segurtasuna. Lana produkziora nola iristen den.",
+        "label": "Gaitasunak · Plataforma eta praktika",
+        "path": "/eu#skills-platform"
+      },
+      {
+        "text": "Matematikako gradua, UNED, 2026 — gaur egun.",
+        "label": "Prestakuntza · Matematikako gradua",
+        "path": "/eu#education-mathematics"
+      },
+      {
+        "text": "Informatika Ingeniaritzako gradua, Euskal Herriko Unibertsitatea, 2013 — 2017.",
+        "label": "Prestakuntza · Informatika Ingeniaritzako gradua",
+        "path": "/eu#education-computer-science"
+      },
+      {
+        "text": "Gaztelania: Ama-hizkuntza; Euskara: Ama-hizkuntza; Ingelesa: Jariotasunez.",
+        "label": "Hizkuntzak",
+        "path": "/eu#languages"
+      }
+    ]
+  }
+};

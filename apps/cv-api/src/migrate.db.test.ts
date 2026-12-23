@@ -17,7 +17,7 @@ function address(role: string, password: string, database: string): string {
 }
 
 describe('the migrate job', () => {
-  it('makes the role and database of the app, migrates them to the events tables alone, and ends with code 0', async () => {
+  it("makes the role and database of the app, migrates them to the events tables and Ask's spending, and ends with code 0", async () => {
     const name = `cv_${randomUUID().replaceAll('-', '').slice(0, 10)}`;
     const password = randomBytes(18).toString('base64url');
     const logs = captureLogs();
@@ -33,7 +33,7 @@ describe('the migrate job', () => {
 
     expect(code).toBe(0);
     expect(logs.find('migration.finished')).toEqual([
-      expect.objectContaining({ applied: 7, total: 7 }),
+      expect.objectContaining({ applied: 8, total: 8 }),
     ]);
     const client = new pg.Client({ connectionString: address(name, password, name) });
     await client.connect();
@@ -41,7 +41,11 @@ describe('the migrate job', () => {
       "SELECT table_name FROM information_schema.tables WHERE table_schema = 'public' ORDER BY table_name"
     );
     await client.end();
-    expect(rows.map((row) => row.table_name)).toEqual(['events_handled', 'events_outbox']);
+    expect(rows.map((row) => row.table_name)).toEqual([
+      'ask_spending',
+      'events_handled',
+      'events_outbox',
+    ]);
   });
 
   it('ends with code 1 when it cannot reach the database, and says so', async () => {

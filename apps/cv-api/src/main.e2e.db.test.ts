@@ -158,6 +158,7 @@ describe('the API as a process', () => {
     expect(written[0]?.message).toMatch(/^Server listening at http:/);
     expect(written.filter((line) => line.event !== undefined).map((line) => line.event)).toEqual([
       'service.started',
+      'question.settings',
       'service.stopping',
     ]);
     expect(spans()).toEqual([]);

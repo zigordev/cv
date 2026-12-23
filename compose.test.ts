@@ -46,7 +46,7 @@ interface Model {
 const folder = fileURLToPath(new URL('.', import.meta.url));
 
 function model(files: readonly string[], version?: string): Model {
-  const { VERSION: _inherited, ...env } = process.env;
+  const { VERSION: _inherited, ANTHROPIC_API_KEY: _key, ...env } = process.env;
   const output = execFileSync(
     'docker',
     ['compose', ...files.flatMap((file) => ['--file', file]), 'config', '--format', 'json'],
@@ -412,6 +412,17 @@ describe('cv-api and the broker', () => {
   });
 });
 
+describe('cv-api and Claude', () => {
+  const api = 'cv-api';
+  const development = parseEnv(readFileSync(`${folder}apps/${api}/.env.development`, 'utf8'));
+
+  it("asks Claude with the key from Parameter Store in production, and with none of the repo's own anywhere", () => {
+    expect(production.services[api]?.environment?.ANTHROPIC_API_KEY).toBe('');
+    expect(laptop.services[api]?.environment?.ANTHROPIC_API_KEY).toBe('');
+    expect(development).not.toHaveProperty('ANTHROPIC_API_KEY');
+  });
+});
+
 describe('cv-web and browser monitoring', () => {
   it("sends what Faro measures to /rum on the product's own address, which platform routes to Alloy's receiver", () => {
     expect(everywhere.services['cv-web']?.environment?.RUM_URL).toBe('/rum');
@@ -425,6 +436,7 @@ describe('the secrets of production', () => {
     const example = parseEnv(readFileSync(`${folder}.env.production.example`, 'utf8'));
 
     expect(Object.keys(example).sort()).toEqual([
+      'ANTHROPIC_API_KEY',
       'CONTACT_INBOX',
       'CV_API_DATABASE_PASSWORD',
       'KAFKA_PASSWORD',

@@ -1,4 +1,11 @@
 {
   "$schema": "https://flagd.dev/schema/v0/flags.json",
-  "flags": {}
+  "flags": {
+    "cv-ask": {
+      "state": "ENABLED",
+      "variants": { "on": true, "off": false },
+      "defaultVariant": "off",
+      "metadata": { "removeBy": "2027-03-31" }
+    }
+  }
 }

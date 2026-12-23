@@ -14,6 +14,7 @@
     "start": "NEXT_TELEMETRY_DISABLED=1 NEXT_OTEL_FETCH_DISABLED=1 node --import @zigordev/otel/register node_modules/next/dist/bin/next start",
     "typecheck": "tsc -p tsconfig.json",
     "pdf": "node print/make.ts",
+    "corpus": "node scripts/corpus.ts",
     "test:browser": "node print/make.ts && vitest run --config vitest.browser.config.ts --coverage && vitest run --config vitest.pages.config.ts",
     "test:journeys": "vitest run --config vitest.journeys.config.ts"
   },
