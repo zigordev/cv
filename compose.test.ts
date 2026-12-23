@@ -139,6 +139,12 @@ describe('the web image', () => {
     expect(dockerfile).toContain('COPY --from=build /out/public ./public');
   });
 
+  it('carries its flags file, which the app reads before it serves', () => {
+    expect(dockerfile).toMatch(
+      /^COPY --from=build \/out\/package\.json [^\n]*\/out\/flags\.json \.\/$/m
+    );
+  });
+
   it('runs the build script there with Node.js itself, so that pnpm installs the copy only once', () => {
     expect(dockerfile).toContain('    && (cd /build && node --run build) \\\n');
     expect(dockerfile).not.toMatch(/pnpm[^\n]*--dir \/build/);

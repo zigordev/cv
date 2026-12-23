@@ -1,11 +1,15 @@
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { parseEnv } from 'node:util';
 import { ConfigError } from '@zigordev/config';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { runInAppFolder } from '../../test/env.ts';
+import { appFolder } from '../../test/folder.ts';
 import { environmentOf, readConfig } from './config.ts';
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
   vi.resetModules();
 });
 
@@ -22,7 +26,23 @@ describe('readConfig', () => {
       OTEL_SERVICE_NAME: 'cv-web',
       APP_URL: 'https://cv.zigordev.com',
       API_URL: 'http://cv-api:3000',
+      FLAGS_FILE: join(process.cwd(), 'flags.json'),
     });
+  });
+
+  it("reads the flags from the app's own file, or from the one FLAGS_FILE names", () => {
+    const base = {
+      OTEL_SERVICE_NAME: 'cv-web',
+      APP_URL: 'http://cv.localhost',
+      API_URL: 'http://cv-api:3000',
+    };
+    vi.spyOn(process, 'cwd').mockReturnValue('/app');
+
+    expect(readConfig(base).FLAGS_FILE).toBe(join('/app', 'flags.json'));
+    expect(readConfig({ ...base, FLAGS_FILE: '/tmp/flags.json' }).FLAGS_FILE).toBe(
+      '/tmp/flags.json'
+    );
+    expect(readConfig({ ...base, FLAGS_FILE: '' }).FLAGS_FILE).toBe(join('/app', 'flags.json'));
   });
 
   it('takes its own address only as an http or https address', () => {
@@ -82,6 +102,7 @@ describe('the settings of pnpm dev', () => {
     const development = parseEnv(
       readFileSync(new URL('../../.env.development', import.meta.url), 'utf8')
     );
+    runInAppFolder();
 
     expect(readConfig(development)).toEqual({
       LOG_LEVEL: 'info',
@@ -89,6 +110,7 @@ describe('the settings of pnpm dev', () => {
       OTEL_SERVICE_VERSION: 'dev',
       APP_URL: 'http://localhost:3001',
       API_URL: 'http://cv.localhost',
+      FLAGS_FILE: join(appFolder, 'flags.json'),
     });
   });
 });

@@ -23,11 +23,16 @@ const paragraphs = [
   'formBasis',
   'formRequired',
   'formLimit',
+  'askData',
+  'askBasis',
+  'askAdvice',
+  'askLimit',
   'visitCloudflare',
   'visitMeasure',
   'visitBasis',
   'processorsText',
   'abroadText',
+  'abroadAnthropic',
   'noDecisionsText',
   'updated',
 ] as const;
@@ -37,12 +42,16 @@ const items = [
   'processorAws',
   'processorGoogle',
   'processorGrafana',
+  'processorAnthropic',
   'keepDatabase',
   'keepQueue',
   'keepSender',
   'keepBackups',
   'keepInbox',
   'keepAddress',
+  'keepQuestion',
+  'keepAnthropic',
+  'keepAskAddress',
   'keepMeasure',
 ] as const;
 
@@ -64,6 +73,7 @@ describe('the privacy page', () => {
       for (const title of titles) {
         expect(html).toContain(`<h2>${asHtml(t(`privacy.${title}`))}</h2>`);
       }
+      expect(html).toContain(`<h2 id="ask">${asHtml(t('privacy.askTitle'))}</h2>`);
       for (const paragraph of paragraphs) {
         expect(html).toContain(`<p>${asHtml(t(`privacy.${paragraph}`))}</p>`);
       }

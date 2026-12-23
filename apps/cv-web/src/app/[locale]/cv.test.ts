@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { testFlags } from '../../../test/flags.ts';
 import { testLocale } from '../../../test/locale.ts';
 import { textsIn } from '../../../test/texts.ts';
 import { locales } from '../../i18n/locales.ts';
@@ -107,6 +108,7 @@ describe('the search of the CV', () => {
     const cv = await readCv();
     const search = await readSearch(cv, '/eu');
     expect(search.home).toBe('/eu');
+    expect(search.askable).toBe(false);
     expect(search.texts).toEqual({
       label: t('search.label'),
       placeholder: t('search.placeholder'),
@@ -129,5 +131,19 @@ describe('the search of the CV', () => {
       { id: 'contact', label: t('cv.nav.contact'), icon: 'mail' },
     ]);
     expect(search.entries).toEqual(searchEntriesOf(cv));
+  });
+
+  it('offers Ask, and says so in the field, once the flag cv-ask is on', async () => {
+    testLocale.current = 'es';
+    testFlags.askOn = true;
+    const t = textsIn('es');
+    const search = await readSearch(await readCv(), '/es');
+    expect(search.askable).toBe(true);
+    expect(search.texts).toMatchObject({
+      placeholder: t('search.ask.placeholder'),
+      shortPlaceholder: t('search.ask.shortPlaceholder'),
+      empty: t('search.ask.empty'),
+      button: t('search.button'),
+    });
   });
 });

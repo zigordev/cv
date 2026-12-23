@@ -38,6 +38,11 @@ export default async function PrivacyPage() {
         <p>{t('formBasis')}</p>
         <p>{t('formRequired')}</p>
         <p>{t('formLimit')}</p>
+        <h2 id="ask">{t('askTitle')}</h2>
+        <p>{t('askData')}</p>
+        <p>{t('askBasis')}</p>
+        <p>{t('askAdvice')}</p>
+        <p>{t('askLimit')}</p>
         <h2>{t('visitTitle')}</h2>
         <p>{t('visitCloudflare')}</p>
         <p>{t('visitMeasure')}</p>
@@ -49,9 +54,11 @@ export default async function PrivacyPage() {
           <li>{t('processorAws')}</li>
           <li>{t('processorGoogle')}</li>
           <li>{t('processorGrafana')}</li>
+          <li>{t('processorAnthropic')}</li>
         </ul>
         <h2>{t('abroadTitle')}</h2>
         <p>{t('abroadText')}</p>
+        <p>{t('abroadAnthropic')}</p>
         <h2>{t('keepTitle')}</h2>
         <ul>
           <li>{t('keepDatabase')}</li>
@@ -60,6 +67,9 @@ export default async function PrivacyPage() {
           <li>{t('keepBackups')}</li>
           <li>{t('keepInbox')}</li>
           <li>{t('keepAddress')}</li>
+          <li>{t('keepQuestion')}</li>
+          <li>{t('keepAnthropic')}</li>
+          <li>{t('keepAskAddress')}</li>
           <li>{t('keepMeasure')}</li>
         </ul>
         <h2>{t('rightsTitle')}</h2>
