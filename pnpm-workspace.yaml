@@ -3,6 +3,7 @@ packages:
   - packages/*
 
 catalog:
+  "@anthropic-ai/sdk": 1.24.0
   "@axe-core/playwright": 4.14.1
   "@biomejs/biome": 2.6.11
   "@commitlint/cli": 21.3.0

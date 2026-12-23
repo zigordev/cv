@@ -30,6 +30,9 @@ describe('readConfig', () => {
       DATABASE_URL: database,
       CONTACT_INBOX: inbox,
       FLAGS_FILE: fileURLToPath(new URL('../flags.json', import.meta.url)),
+      ASK_MODEL: 'claude-opus-5-6',
+      ASK_EFFORT: 'low',
+      ASK_MONTHLY_BUDGET_USD: 10,
     });
   });
 
@@ -72,6 +75,39 @@ describe('readConfig', () => {
 });
 
 const base = { OTEL_SERVICE_NAME: 'cv-api', DATABASE_URL: database, CONTACT_INBOX: inbox };
+
+describe("Ask's settings", () => {
+  it('take the key, the model, the effort and the monthly budget', () => {
+    expect(
+      readConfig({
+        ...base,
+        ANTHROPIC_API_KEY: 'sk-ant-not-a-real-key',
+        ASK_MODEL: 'claude-haiku-5-5',
+        ASK_EFFORT: 'medium',
+        ASK_MONTHLY_BUDGET_USD: '4.5',
+      })
+    ).toMatchObject({
+      ANTHROPIC_API_KEY: 'sk-ant-not-a-real-key',
+      ASK_MODEL: 'claude-haiku-5-5',
+      ASK_EFFORT: 'medium',
+      ASK_MONTHLY_BUDGET_USD: 4.5,
+    });
+  });
+
+  it('leave Ask without a key when the key is empty, as an unset secret arrives', () => {
+    expect(readConfig({ ...base, ANTHROPIC_API_KEY: '' }).ANTHROPIC_API_KEY).toBeUndefined();
+  });
+
+  it('refuse an effort the API does not know, and a budget that is none or too large', () => {
+    expect(issues(() => readConfig({ ...base, ASK_EFFORT: 'none' }))).toEqual(['ASK_EFFORT']);
+    expect(issues(() => readConfig({ ...base, ASK_MONTHLY_BUDGET_USD: '0' }))).toEqual([
+      'ASK_MONTHLY_BUDGET_USD',
+    ]);
+    expect(issues(() => readConfig({ ...base, ASK_MONTHLY_BUDGET_USD: '5000' }))).toEqual([
+      'ASK_MONTHLY_BUDGET_USD',
+    ]);
+  });
+});
 const kafka = {
   KAFKA_BROKERS: 'kafka:9092',
   KAFKA_USERNAME: 'cv-api',

@@ -77,6 +77,29 @@ describe('start', () => {
     );
   });
 
+  it("writes Ask's settings at start, with whether it has a key but never the key", async () => {
+    await startOne({ ANTHROPIC_API_KEY: 'sk-ant-not-a-real-key', ASK_MONTHLY_BUDGET_USD: '12.5' });
+
+    expect(records()).toContainEqual(
+      expect.objectContaining({
+        event: 'question.settings',
+        key: 'present',
+        model: 'claude-opus-5-6',
+        effort: 'low',
+        budgetUsd: 12.5,
+      })
+    );
+    expect(lines.join('\n')).not.toContain('sk-ant-not-a-real-key');
+  });
+
+  it('says Ask has no key when none is given, so it stays switched off', async () => {
+    await startOne({ ANTHROPIC_API_KEY: '' });
+
+    expect(records()).toContainEqual(
+      expect.objectContaining({ event: 'question.settings', key: 'absent' })
+    );
+  });
+
   it('refuses to start without the name of the service, and says which setting is missing', async () => {
     await expect(start({ env: { PORT: '3000' } })).rejects.toThrow(
       '- OTEL_SERVICE_NAME: is missing'

@@ -28,6 +28,13 @@ export async function start(options: StartOptions = {}): Promise<Server> {
   const stopWatching = logProcessCrashes(logger);
   const app = await buildApp({ config, logger });
   const serving = await serve(app, { port: config.PORT, host: config.HOST, logger });
+  logger.info({
+    event: 'question.settings',
+    key: config.ANTHROPIC_API_KEY === undefined ? 'absent' : 'present',
+    model: config.ASK_MODEL,
+    effort: config.ASK_EFFORT,
+    budgetUsd: config.ASK_MONTHLY_BUDGET_USD,
+  });
   return {
     app,
     config,

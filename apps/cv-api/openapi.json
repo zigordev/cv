@@ -168,6 +168,271 @@
           }
         }
       }
+    },
+    "/api/v1/questions": {
+      "post": {
+        "operationId": "askQuestion",
+        "summary": "Ask Claude a question about the CV",
+        "tags": ["questions"],
+        "description": "Claude, an AI by Anthropic, answers from the CV alone, in the question's language, and cites the parts it used, or says why it will not answer. The question is never stored or logged. Each visitor may ask six an hour and fifteen a day, and Ask stops for the rest of the month once its budget is spent.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "^(?:[\\t\\n\\r]|\\P{Cc})*$"
+                  },
+                  "language": {
+                    "type": "string",
+                    "enum": ["en", "es", "eu"]
+                  }
+                },
+                "required": ["question", "language"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "outcome": {
+                          "type": "string",
+                          "enum": ["answered"]
+                        },
+                        "answer": {
+                          "type": "string",
+                          "description": "Claude's answer, from the CV alone"
+                        },
+                        "sources": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "label": {
+                                "type": "string",
+                                "description": "The part of the CV, as its page names it"
+                              },
+                              "path": {
+                                "type": "string",
+                                "description": "The part's address on the site, in the question's page language"
+                              }
+                            },
+                            "required": ["label", "path"],
+                            "additionalProperties": false
+                          },
+                          "description": "The parts of the CV that the answer cites"
+                        }
+                      },
+                      "required": ["outcome", "answer", "sources"],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "outcome": {
+                          "type": "string",
+                          "enum": ["refused"]
+                        },
+                        "refusal": {
+                          "type": "string",
+                          "enum": ["not_in_cv", "contact", "speculation", "off_topic"],
+                          "description": "Why there is no answer: the CV does not say, a contact detail was asked for, only the owner could say, or the question is not about the CV"
+                        }
+                      },
+                      "required": ["outcome", "refusal"],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. params.errors lists every invalid field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["type", "title", "status", "detail", "instance", "code", "params"],
+                  "additionalProperties": false,
+                  "description": "The request is invalid. params.errors lists every invalid field."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The caller sent this request too often. Retry-After says when to try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["type", "title", "status", "detail", "instance", "code", "params"],
+                  "additionalProperties": false,
+                  "description": "The caller sent this request too often. Retry-After says when to try again."
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Claude failed, or its answer was cut short. Asking again may work.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["type", "title", "status", "detail", "instance", "code", "params"],
+                  "additionalProperties": false,
+                  "description": "Claude failed, or its answer was cut short. Asking again may work."
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ask is switched off.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "detail": {
+                      "type": "string"
+                    },
+                    "instance": {
+                      "type": "string"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": ["type", "title", "status", "detail", "instance", "code", "params"],
+                  "additionalProperties": false,
+                  "description": "Ask is switched off."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "security": [

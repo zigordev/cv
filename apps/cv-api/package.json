@@ -24,6 +24,7 @@
     "emails": "node scripts/emails.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "catalog:",
     "@grpc/grpc-js": "catalog:",
     "@openfeature/server-sdk": "catalog:",
     "@opentelemetry/api": "catalog:",

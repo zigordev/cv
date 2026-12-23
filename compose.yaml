@@ -22,6 +22,7 @@ services:
       KAFKA_USERNAME: cv-api
       KAFKA_PASSWORD: ${KAFKA_PASSWORD:-}
       CONTACT_INBOX: ${CONTACT_INBOX:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     depends_on:
       cv-api-migrate:
         condition: service_completed_successfully

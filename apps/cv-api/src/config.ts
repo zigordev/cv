@@ -19,6 +19,19 @@ const kafka = {
 
 const kafkaVariables = ['KAFKA_BROKERS', 'KAFKA_USERNAME', 'KAFKA_PASSWORD'] as const;
 
+export const askEfforts = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
+
+function emptyAsMissing(value: unknown): unknown {
+  return value === '' ? undefined : value;
+}
+
+const ask = {
+  ANTHROPIC_API_KEY: z.preprocess(emptyAsMissing, z.string().min(1).optional()),
+  ASK_MODEL: z.string().min(1).default('claude-opus-5-6'),
+  ASK_EFFORT: z.enum(askEfforts).default('low'),
+  ASK_MONTHLY_BUDGET_USD: z.coerce.number().positive().max(1000).default(10),
+};
+
 interface Settings {
   readonly KAFKA_BROKERS?: readonly string[] | undefined;
   readonly KAFKA_USERNAME?: string | undefined;
@@ -45,6 +58,7 @@ const schema = z
   .object({
     ...service,
     ...kafka,
+    ...ask,
     CONTACT_INBOX: z.email().max(254),
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
     HOST: z.string().min(1).default('0.0.0.0'),
