@@ -29,7 +29,7 @@ Every pull request that changes what a person can see or do changes this page to
 
 Search engines read a ProfilePage block on the home page: the name, the role, the summary and the GitHub profile, with no photo and no contact detail. They find every page in every language in `/sitemap.xml`, which `/robots.txt` names, and `robots.txt` keeps them out of the API and the photo.
 
-The photo comes from the server, at `/photo`. The deploy copies the owner's file there, and the web app reads it from the path in `PHOTO_FILE`. Without that setting, as on the laptop and in every test, a neutral stand-in shows instead. The photo never appears in the share picture, the PDF or the search markup.
+The photo comes from the server, at `/photo`. Each deploy copies the owner's file, `cv/photo.webp` in the platform's private bucket, into the folder that the web app reads it from, at `/files/photo.webp`, the path in `PHOTO_FILE`. A new photo shows after the next deploy, as [How the CV reaches production](cloud-first-deploy.md#the-photo) says. Without that setting, as on the laptop and in every test, or without the file, a neutral stand-in shows instead. The photo never appears in the share picture, the PDF or the search markup.
 
 ## The API
 
