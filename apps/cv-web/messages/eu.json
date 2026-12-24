@@ -24,8 +24,7 @@
     },
     "hero": {
       "label": "Product engineer · Bilbo, Espainia",
-      "title": "Sinpletasunak balioespenari lekua uzten dio",
-      "lede": "Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen: banka, aseguruak, e-mugikortasuna eta identitate digitala."
+      "title": "Sinpletasunak balioespenari lekua uzten dio"
     },
     "summaryTitle": "Laburpena",
     "summary": "Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen — banka, aseguruak, e-mugikortasuna eta identitate digitala —, lehenik Java eta Springekin, orain Node eta NestJSekin, haien gainean dauden interfazeekin batera.",
@@ -33,7 +32,6 @@
       "title": "Esperientzia",
       "dehn": {
         "role": "Software ingeniaria",
-        "place": "Urrunetik",
         "dates": "2022ko iraila — gaur egun",
         "summary": "Ondare-plataforma bat mikrozerbitzuen arkitekturara migratzen, bai zerbitzuetan bai haiek erabiltzen dituzten interfazeetan.",
         "point1": "Spring eta Angularreko ondare-plataforma bat NestJS mikrozerbitzuekin ordezkatu nuen; argitaratuta dago eta produkzioan dabil.",
@@ -42,27 +40,23 @@
       },
       "wise": {
         "role": "Software ingeniaria",
-        "place": "Urrunetik",
         "dates": "2021eko abendua — 2022ko abuztua",
         "summary": "Blockchainean oinarritutako identitate-hornitzaile banatu bat eraikitzen.",
         "point1": "Java zerbitzuak identitate-hornitzaile banatu baterako, Solana blockchaineko aplikazio batekin integratuta."
       },
-      "everis": {
+      "nttData": {
         "role": "Software ingeniaria",
-        "place": "Bilbo, Espainia",
         "dates": "2021eko apirila — 2021eko azaroa",
         "summary": "Open banking produktuen garapena eta hedapena."
       },
       "entelgy": {
         "role": "Software ingeniaria",
-        "place": "Bilbo, Espainia",
         "dates": "2019ko azaroa — 2021eko martxoa",
         "summary": "Backend garapena Springen, mikrozerbitzuen arkitektura batean, e-mugikortasunaren sektorerako.",
         "point1": "Spring zerbitzuak ibilgailu elektrikoak kargatzeko azpiegitura kontrolatzen duen plataformarako."
       },
       "dominion": {
         "role": "Full-stack garatzailea",
-        "place": "Bilbo, Espainia",
         "dates": "2017ko maiatza — 2019ko urria",
         "summary": "Alert-en full stack garapena, banka eta aseguruen sektorerako RegTech produktu bat.",
         "point1": "KYCa, erregulazio-txostenak eta arrisku-puntuazioa eraiki nituen, bankuek eta aseguru-etxeek erabiltzen duten betetze-plataforma baterako.",

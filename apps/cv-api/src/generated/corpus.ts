@@ -9,27 +9,27 @@ export const corpus = {
         "path": "/"
       },
       {
-        "text": "Software Engineer, DEHN digital solutions GmbH, Remote, Sep 2022 — Present. Migrating a legacy platform to a microservices architecture, across both the services and the front ends that consume them. Replaced a legacy Spring and Angular platform with NestJS microservices, now released and running in production. Owned the full vertical on the migrated pieces — the NestJS services and the Vue front ends built on them — rather than one side of an interface. The rewrite removed a substantial amount of accumulated technical debt and improved the platform’s performance.",
+        "text": "Software Engineer, DEHN digital solutions GmbH, Sep 2022 — Present. Migrating a legacy platform to a microservices architecture, across both the services and the front ends that consume them. Replaced a legacy Spring and Angular platform with NestJS microservices, now released and running in production. Owned the full vertical on the migrated pieces — the NestJS services and the Vue front ends built on them — rather than one side of an interface. The rewrite removed a substantial amount of accumulated technical debt and improved the platform’s performance.",
         "label": "Experience · DEHN digital solutions GmbH",
         "path": "/#experience-dehn"
       },
       {
-        "text": "Software Engineer, Wise Security Global, Remote, Dec 2021 — Aug 2022. Building a distributed, blockchain-based identity provider. Java services for a distributed identity provider, integrating with an application on the Solana blockchain.",
+        "text": "Software Engineer, Wise Security Global, Dec 2021 — Aug 2022. Building a distributed, blockchain-based identity provider. Java services for a distributed identity provider, integrating with an application on the Solana blockchain.",
         "label": "Experience · Wise Security Global",
         "path": "/#experience-wise"
       },
       {
-        "text": "Software Engineer, everis, Bilbao, Spain, Apr 2021 — Nov 2021. Open banking product development and deployment.",
-        "label": "Experience · everis",
-        "path": "/#experience-everis"
+        "text": "Software Engineer, NTT DATA, Apr 2021 — Nov 2021. Open banking product development and deployment.",
+        "label": "Experience · NTT DATA",
+        "path": "/#experience-ntt-data"
       },
       {
-        "text": "Software Engineer, Entelgy, Bilbao, Spain, Nov 2019 — Mar 2021. Backend development in Spring under a microservices architecture, for the e-mobility industry. Spring services for the platform that controls electric-vehicle charging infrastructure.",
+        "text": "Software Engineer, Entelgy, Nov 2019 — Mar 2021. Backend development in Spring under a microservices architecture, for the e-mobility industry. Spring services for the platform that controls electric-vehicle charging infrastructure.",
         "label": "Experience · Entelgy",
         "path": "/#experience-entelgy"
       },
       {
-        "text": "Full-stack Developer, DOMINION GLOBAL, Bilbao, Spain, May 2017 — Oct 2019. Full-stack development of Alert, a RegTech product for the banking and insurance industry. Built KYC, regulatory reporting and risk scoring for a compliance platform used by banks and insurers. Worked across the whole stack — a Spring Boot monolith and the React front end on top of it.",
+        "text": "Full-stack Developer, DOMINION GLOBAL, May 2017 — Oct 2019. Full-stack development of Alert, a RegTech product for the banking and insurance industry. Built KYC, regulatory reporting and risk scoring for a compliance platform used by banks and insurers. Worked across the whole stack — a Spring Boot monolith and the React front end on top of it.",
         "label": "Experience · DOMINION GLOBAL",
         "path": "/#experience-dominion"
       },
@@ -105,27 +105,27 @@ export const corpus = {
         "path": "/es"
       },
       {
-        "text": "Ingeniero de Software, DEHN digital solutions GmbH, En remoto, Sep 2022 — Actualidad. Migración de una plataforma heredada a una arquitectura de microservicios, tanto en los servicios como en las interfaces que los consumen. Sustitución de una plataforma heredada en Spring y Angular por microservicios en NestJS, ya publicada y funcionando en producción. Responsable de la vertical completa en las piezas migradas — los servicios en NestJS y las interfaces en Vue construidas sobre ellos — y no de un solo lado de la interfaz. La reescritura eliminó una cantidad importante de deuda técnica acumulada y mejoró el rendimiento de la plataforma.",
+        "text": "Ingeniero de Software, DEHN digital solutions GmbH, Sep 2022 — Actualidad. Migración de una plataforma heredada a una arquitectura de microservicios, tanto en los servicios como en las interfaces que los consumen. Sustitución de una plataforma heredada en Spring y Angular por microservicios en NestJS, ya publicada y funcionando en producción. Responsable de la vertical completa en las piezas migradas — los servicios en NestJS y las interfaces en Vue construidas sobre ellos — y no de un solo lado de la interfaz. La reescritura eliminó una cantidad importante de deuda técnica acumulada y mejoró el rendimiento de la plataforma.",
         "label": "Experiencia · DEHN digital solutions GmbH",
         "path": "/es#experience-dehn"
       },
       {
-        "text": "Ingeniero de Software, Wise Security Global, En remoto, Dic 2021 — Ago 2022. Desarrollo de un proveedor de identidad distribuido basado en blockchain. Servicios en Java para un proveedor de identidad distribuido, integrados con una aplicación en la blockchain de Solana.",
+        "text": "Ingeniero de Software, Wise Security Global, Dic 2021 — Ago 2022. Desarrollo de un proveedor de identidad distribuido basado en blockchain. Servicios en Java para un proveedor de identidad distribuido, integrados con una aplicación en la blockchain de Solana.",
         "label": "Experiencia · Wise Security Global",
         "path": "/es#experience-wise"
       },
       {
-        "text": "Ingeniero de Software, everis, Bilbao, España, Abr 2021 — Nov 2021. Desarrollo y despliegue de producto de open banking.",
-        "label": "Experiencia · everis",
-        "path": "/es#experience-everis"
+        "text": "Ingeniero de Software, NTT DATA, Abr 2021 — Nov 2021. Desarrollo y despliegue de producto de open banking.",
+        "label": "Experiencia · NTT DATA",
+        "path": "/es#experience-ntt-data"
       },
       {
-        "text": "Ingeniero de Software, Entelgy, Bilbao, España, Nov 2019 — Mar 2021. Desarrollo backend en Spring bajo una arquitectura de microservicios, para el sector de la e-movilidad. Servicios en Spring para la plataforma que controla la infraestructura de recarga de vehículos eléctricos.",
+        "text": "Ingeniero de Software, Entelgy, Nov 2019 — Mar 2021. Desarrollo backend en Spring bajo una arquitectura de microservicios, para el sector de la e-movilidad. Servicios en Spring para la plataforma que controla la infraestructura de recarga de vehículos eléctricos.",
         "label": "Experiencia · Entelgy",
         "path": "/es#experience-entelgy"
       },
       {
-        "text": "Desarrollador full stack, DOMINION GLOBAL, Bilbao, España, May 2017 — Oct 2019. Desarrollo full stack de Alert, un producto RegTech para el sector de banca y seguros. Desarrollo de KYC, reporting regulatorio y scoring de riesgo para una plataforma de cumplimiento usada por bancos y aseguradoras. Trabajo sobre todo el stack — un monolito en Spring Boot y la interfaz en React montada sobre él.",
+        "text": "Desarrollador full stack, DOMINION GLOBAL, May 2017 — Oct 2019. Desarrollo full stack de Alert, un producto RegTech para el sector de banca y seguros. Desarrollo de KYC, reporting regulatorio y scoring de riesgo para una plataforma de cumplimiento usada por bancos y aseguradoras. Trabajo sobre todo el stack — un monolito en Spring Boot y la interfaz en React montada sobre él.",
         "label": "Experiencia · DOMINION GLOBAL",
         "path": "/es#experience-dominion"
       },
@@ -201,27 +201,27 @@ export const corpus = {
         "path": "/eu"
       },
       {
-        "text": "Software ingeniaria, DEHN digital solutions GmbH, Urrunetik, 2022ko iraila — gaur egun. Ondare-plataforma bat mikrozerbitzuen arkitekturara migratzen, bai zerbitzuetan bai haiek erabiltzen dituzten interfazeetan. Spring eta Angularreko ondare-plataforma bat NestJS mikrozerbitzuekin ordezkatu nuen; argitaratuta dago eta produkzioan dabil. Migratutako zatietan bertikal osoaren ardura izan nuen — NestJS zerbitzuak eta haien gainean eraikitako Vue interfazeak —, interfaze baten alde bakarrarena beharrean. Berridazketak metatutako zor tekniko handia kendu zuen, eta plataformaren errendimendua hobetu zuen.",
+        "text": "Software ingeniaria, DEHN digital solutions GmbH, 2022ko iraila — gaur egun. Ondare-plataforma bat mikrozerbitzuen arkitekturara migratzen, bai zerbitzuetan bai haiek erabiltzen dituzten interfazeetan. Spring eta Angularreko ondare-plataforma bat NestJS mikrozerbitzuekin ordezkatu nuen; argitaratuta dago eta produkzioan dabil. Migratutako zatietan bertikal osoaren ardura izan nuen — NestJS zerbitzuak eta haien gainean eraikitako Vue interfazeak —, interfaze baten alde bakarrarena beharrean. Berridazketak metatutako zor tekniko handia kendu zuen, eta plataformaren errendimendua hobetu zuen.",
         "label": "Esperientzia · DEHN digital solutions GmbH",
         "path": "/eu#experience-dehn"
       },
       {
-        "text": "Software ingeniaria, Wise Security Global, Urrunetik, 2021eko abendua — 2022ko abuztua. Blockchainean oinarritutako identitate-hornitzaile banatu bat eraikitzen. Java zerbitzuak identitate-hornitzaile banatu baterako, Solana blockchaineko aplikazio batekin integratuta.",
+        "text": "Software ingeniaria, Wise Security Global, 2021eko abendua — 2022ko abuztua. Blockchainean oinarritutako identitate-hornitzaile banatu bat eraikitzen. Java zerbitzuak identitate-hornitzaile banatu baterako, Solana blockchaineko aplikazio batekin integratuta.",
         "label": "Esperientzia · Wise Security Global",
         "path": "/eu#experience-wise"
       },
       {
-        "text": "Software ingeniaria, everis, Bilbo, Espainia, 2021eko apirila — 2021eko azaroa. Open banking produktuen garapena eta hedapena.",
-        "label": "Esperientzia · everis",
-        "path": "/eu#experience-everis"
+        "text": "Software ingeniaria, NTT DATA, 2021eko apirila — 2021eko azaroa. Open banking produktuen garapena eta hedapena.",
+        "label": "Esperientzia · NTT DATA",
+        "path": "/eu#experience-ntt-data"
       },
       {
-        "text": "Software ingeniaria, Entelgy, Bilbo, Espainia, 2019ko azaroa — 2021eko martxoa. Backend garapena Springen, mikrozerbitzuen arkitektura batean, e-mugikortasunaren sektorerako. Spring zerbitzuak ibilgailu elektrikoak kargatzeko azpiegitura kontrolatzen duen plataformarako.",
+        "text": "Software ingeniaria, Entelgy, 2019ko azaroa — 2021eko martxoa. Backend garapena Springen, mikrozerbitzuen arkitektura batean, e-mugikortasunaren sektorerako. Spring zerbitzuak ibilgailu elektrikoak kargatzeko azpiegitura kontrolatzen duen plataformarako.",
         "label": "Esperientzia · Entelgy",
         "path": "/eu#experience-entelgy"
       },
       {
-        "text": "Full-stack garatzailea, DOMINION GLOBAL, Bilbo, Espainia, 2017ko maiatza — 2019ko urria. Alert-en full stack garapena, banka eta aseguruen sektorerako RegTech produktu bat. KYCa, erregulazio-txostenak eta arrisku-puntuazioa eraiki nituen, bankuek eta aseguru-etxeek erabiltzen duten betetze-plataforma baterako. Stack osoan lan egin nuen — Spring Boot monolito bat eta haren gaineko React interfazea.",
+        "text": "Full-stack garatzailea, DOMINION GLOBAL, 2017ko maiatza — 2019ko urria. Alert-en full stack garapena, banka eta aseguruen sektorerako RegTech produktu bat. KYCa, erregulazio-txostenak eta arrisku-puntuazioa eraiki nituen, bankuek eta aseguru-etxeek erabiltzen duten betetze-plataforma baterako. Stack osoan lan egin nuen — Spring Boot monolito bat eta haren gaineko React interfazea.",
         "label": "Esperientzia · DOMINION GLOBAL",
         "path": "/eu#experience-dominion"
       },

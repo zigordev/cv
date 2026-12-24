@@ -5,7 +5,6 @@ export interface Job {
   readonly id: string;
   readonly role: string;
   readonly org: string;
-  readonly place: string;
   readonly dates: string;
   readonly summary: string;
   readonly points: readonly string[];
@@ -60,7 +59,7 @@ export interface Cv {
     readonly menu: string;
     readonly close: string;
   };
-  readonly hero: { readonly label: string; readonly title: string; readonly lede: string };
+  readonly hero: { readonly label: string; readonly title: string };
   readonly summaryTitle: string;
   readonly summary: string;
   readonly experience: { readonly title: string; readonly jobs: readonly Job[] };
@@ -121,7 +120,7 @@ export function cvOf(t: CvTranslator): Cv {
       menu: t('nav.menu'),
       close: t('nav.close'),
     },
-    hero: { label: t('hero.label'), title: t('hero.title'), lede: t('hero.lede') },
+    hero: { label: t('hero.label'), title: t('hero.title') },
     summaryTitle: t('summaryTitle'),
     summary: t('summary'),
     experience: {
@@ -131,7 +130,6 @@ export function cvOf(t: CvTranslator): Cv {
           id: 'dehn',
           role: t('experience.dehn.role'),
           org: 'DEHN digital solutions GmbH',
-          place: t('experience.dehn.place'),
           dates: t('experience.dehn.dates'),
           summary: t('experience.dehn.summary'),
           points: [
@@ -144,25 +142,22 @@ export function cvOf(t: CvTranslator): Cv {
           id: 'wise',
           role: t('experience.wise.role'),
           org: 'Wise Security Global',
-          place: t('experience.wise.place'),
           dates: t('experience.wise.dates'),
           summary: t('experience.wise.summary'),
           points: [t('experience.wise.point1')],
         },
         {
-          id: 'everis',
-          role: t('experience.everis.role'),
-          org: 'everis',
-          place: t('experience.everis.place'),
-          dates: t('experience.everis.dates'),
-          summary: t('experience.everis.summary'),
+          id: 'ntt-data',
+          role: t('experience.nttData.role'),
+          org: 'NTT DATA',
+          dates: t('experience.nttData.dates'),
+          summary: t('experience.nttData.summary'),
           points: [],
         },
         {
           id: 'entelgy',
           role: t('experience.entelgy.role'),
           org: 'Entelgy',
-          place: t('experience.entelgy.place'),
           dates: t('experience.entelgy.dates'),
           summary: t('experience.entelgy.summary'),
           points: [t('experience.entelgy.point1')],
@@ -171,7 +166,6 @@ export function cvOf(t: CvTranslator): Cv {
           id: 'dominion',
           role: t('experience.dominion.role'),
           org: 'DOMINION GLOBAL',
-          place: t('experience.dominion.place'),
           dates: t('experience.dominion.dates'),
           summary: t('experience.dominion.summary'),
           points: [t('experience.dominion.point1'), t('experience.dominion.point2')],

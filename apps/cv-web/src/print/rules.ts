@@ -36,7 +36,7 @@ export function contactLineOf(cv: Cv, locale: Locale): string {
 }
 
 export function jobLineOf(job: Job): string {
-  return `${job.role}, ${job.org} · ${job.place} ${job.dates}`;
+  return `${job.role}, ${job.org} ${job.dates}`;
 }
 
 export function shapeOf(text: string): string {

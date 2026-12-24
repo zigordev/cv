@@ -377,7 +377,7 @@ It writes `apps/cv-web/pdf/zigor-lopez-cv.<language>.pdf`, which git ignores, an
 | The projects on page 2, and two pages in all                                                 | Page 2 starts with the heading of the projects                      |
 | Standard section names                                                                       | The headings, against one list per language                         |
 | The site, GitHub and LinkedIn written out, and no email or phone                             | The contact line, and no email address or long number anywhere else |
-| Every job as its title, company and place, then its dates, in one format                     | One line per job, one shape of date, one word for now               |
+| Every job as its title and company, then its dates, in one format                            | One line per job, one shape of date, one word for now               |
 | Nothing in a page header or footer                                                           | The name once, and no page number                                   |
 | Fixed fonts, never Type 3, and whole letters                                                 | The fonts in the file, no joined "fi" or "fl", every text whole     |
 | Tagged, with bookmarks, titled "Zigor López, CV", in its language                            | The file's tags, bookmarks, title and language                      |

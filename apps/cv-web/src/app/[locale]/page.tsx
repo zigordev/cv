@@ -74,7 +74,6 @@ export default async function Home() {
         align="center"
         label={cv.hero.label}
         title={cv.hero.title}
-        description={cv.hero.lede}
         search={
           askable ? (
             <div id="ask-bar">
@@ -96,7 +95,6 @@ export default async function Home() {
                   {job.role} <span className={styles.org}>· {job.org}</span>
                 </>
               }
-              place={job.place}
             >
               <p className={styles.summary}>{job.summary}</p>
               {job.points.length === 0 ? null : (
@@ -165,7 +163,7 @@ export default async function Home() {
       <Section id="languages" title={cv.languages.title}>
         <Tiles>
           {cv.languages.spoken.map((spoken) => (
-            <Tile key={spoken.id} label={spoken.name} value={spoken.level} />
+            <Tile key={spoken.id} label={spoken.level} value={spoken.name} />
           ))}
         </Tiles>
       </Section>

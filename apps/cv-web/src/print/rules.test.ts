@@ -150,7 +150,7 @@ describe('the rules of the PDF', () => {
   it('fail a job whose dates sit on a line of their own', () => {
     const [job] = cv.experience.jobs as [Job];
     const lines = firstPage(cv, 'en').flatMap((line) =>
-      line === jobLineOf(job) ? [`${job.role}, ${job.org} · ${job.place}`, job.dates] : [line]
+      line === jobLineOf(job) ? [`${job.role}, ${job.org}`, job.dates] : [line]
     );
     expect(brokenBy({ pages: [lines, secondPage(cv)] })).toEqual([
       `no line reads "${jobLineOf(job)}"`,
