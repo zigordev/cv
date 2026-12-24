@@ -17,7 +17,7 @@ async function contactPageIn(locale: (typeof locales)[number]): Promise<string> 
 }
 
 describe('the contact page', () => {
-  it('names itself, then holds the form, its notice and the profiles, in every language', async () => {
+  it('names itself, then holds the form and its notice, and leaves the profiles to the top bar', async () => {
     for (const locale of locales) {
       const t = textsIn(locale);
       const html = await contactPageIn(locale);
@@ -33,16 +33,8 @@ describe('the contact page', () => {
       expect(html).toContain(
         `href="${locale === 'en' ? '' : `/${locale}`}/privacy">${asHtml(t('contact.privacy'))}</a>`
       );
-      expect(html).toContain(`<h2 id="elsewhere">${asHtml(t('contact.elsewhere'))}</h2>`);
-      const newTab = `<span class="ds-visually-hidden"> ${asHtml(t('app.newTab'))}</span>`;
-      expect(html).toContain(
-        `<h3><a href="https://github.com/zigordev" target="_blank" rel="noopener">GitHub${newTab}</a></h3>`
-      );
-      expect(html).toContain('github.com/zigordev</div>');
-      expect(html).toContain(
-        `<h3><a href="https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239" target="_blank" rel="noopener">LinkedIn${newTab}</a></h3>`
-      );
-      expect(html).toContain('linkedin.com/in/zigor-lópez-san-pelayo-728660239</div>');
+      expect(html).not.toContain('<h2');
+      expect(html).not.toContain('https://');
       expect(await generateMetadata()).toMatchObject({
         title: t('contact.metaTitle'),
         description: t('contact.metaDescription'),

@@ -476,7 +476,7 @@ describe('the policy', () => {
 });
 
 describe('a link to GitHub or LinkedIn', () => {
-  it('opens in a new tab and leaves the CV open, from the top bar, the contact page and a case study', async () => {
+  it('opens in a new tab and leaves the CV open, from the top bar and from a case study', async () => {
     const t = textsIn('es');
     const context = await watchedContext({ locale: 'es', viewport: { width: 1280, height: 900 } });
     await context.route(/^https:\/\/(?:github|www\.linkedin)\.com\//, (route) =>
@@ -489,8 +489,6 @@ describe('a link to GitHub or LinkedIn', () => {
       for (const [path, part, address] of [
         ['/es', '.ds-top-bar', github],
         ['/es', '.ds-top-bar', linkedin],
-        ['/es/contact', 'main', github],
-        ['/es/contact', 'main', linkedin],
         ['/es/projects/platform', 'main', `${github}/platform`],
       ] as const) {
         await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
