@@ -133,7 +133,7 @@ async function start(env: Record<string, string>): Promise<Started> {
         NEXT_OTEL_FETCH_DISABLED: '1',
         OTEL_EXPORTER_OTLP_ENDPOINT: address(receiver),
         OTEL_EXPORTER_OTLP_PROTOCOL: 'http/json',
-        OTEL_METRIC_EXPORT_INTERVAL: '500',
+        OTEL_METRIC_EXPORT_INTERVAL: '600000',
         APP_URL: 'http://cv.localhost',
         API_URL: address(api),
         ...env,
@@ -253,9 +253,9 @@ describe('the web app as a process', () => {
       .split('\n')
       .map((line) => JSON.parse(line) as Record<string, unknown>);
     expect(server.errors()).toBe('');
-    for (const line of printed) {
-      expect(line).toMatchObject({ service: 'cv-web', level: 'info' });
-    }
+    expect(printed.filter((line) => line.service !== 'cv-web' || line.level !== 'info')).toEqual(
+      []
+    );
     expect(printed.filter((line) => line.source === 'console').map((line) => line.message)).toEqual(
       expect.arrayContaining([expect.stringContaining('Next.js')])
     );
