@@ -1,3 +1,4 @@
+import type { CompanyName } from '@zigordev/ui';
 import { getTranslations } from 'next-intl/server';
 
 export interface Job {
@@ -41,6 +42,7 @@ export interface Spoken {
 }
 
 export interface Profile {
+  readonly company: CompanyName;
   readonly label: string;
   readonly href: string;
 }
@@ -55,7 +57,6 @@ export interface Cv {
     readonly experience: string;
     readonly projects: string;
     readonly skills: string;
-    readonly contact: string;
     readonly menu: string;
     readonly close: string;
   };
@@ -79,8 +80,12 @@ export interface Cv {
 }
 
 export const profiles: readonly Profile[] = [
-  { label: 'GitHub', href: 'https://github.com/zigordev' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239' },
+  { company: 'github', label: 'GitHub', href: 'https://github.com/zigordev' },
+  {
+    company: 'linkedin',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
+  },
 ];
 
 export function writtenOut(href: string): string {
@@ -113,7 +118,6 @@ export function cvOf(t: CvTranslator): Cv {
       experience: t('nav.experience'),
       projects: t('nav.projects'),
       skills: t('nav.skills'),
-      contact: t('nav.contact'),
       menu: t('nav.menu'),
       close: t('nav.close'),
     },

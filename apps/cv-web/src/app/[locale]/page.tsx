@@ -1,21 +1,9 @@
-import {
-  Card,
-  Hero,
-  Icon,
-  LinkButton,
-  PageSection,
-  Pill,
-  Tile,
-  Tiles,
-  Timeline,
-  TimelineItem,
-} from '@zigordev/ui';
+import { Card, Hero, PageSection, Pill, Tile, Tiles, Timeline, TimelineItem } from '@zigordev/ui';
 import type { Metadata } from 'next';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { isAskOn } from '../../lib/flags.ts';
 import { Link } from '../../lib/link.ts';
-import { pdfName, pdfPathOf } from '../../print/file.ts';
 import { type Cv, readCv } from './cv.ts';
 import { CvAsk } from './cv-ask.client.tsx';
 import styles from './page.module.css';
@@ -72,9 +60,7 @@ function Section({ id, title, children }: SectionProps) {
 
 export default async function Home() {
   const cv = await readCv();
-  const locale = await getLocale();
   const askable = await isAskOn();
-  const pdf = pdfPathOf(locale);
   return (
     <>
       <script
@@ -95,21 +81,6 @@ export default async function Home() {
               <CvAsk />
             </div>
           ) : undefined
-        }
-        actions={
-          <>
-            <LinkButton href={pdf} download={pdfName} startIcon={<Icon name="download" />}>
-              {cv.download}
-            </LinkButton>
-            <LinkButton
-              render={<Link href="/contact" />}
-              variant="outline"
-              tone="neutral"
-              startIcon={<Icon name="mail" />}
-            >
-              {cv.send}
-            </LinkButton>
-          </>
         }
       />
       <Section id="experience" title={cv.experience.title}>
@@ -197,34 +168,6 @@ export default async function Home() {
             <Tile key={spoken.id} label={spoken.name} value={spoken.level} />
           ))}
         </Tiles>
-      </Section>
-      <Section id="contact" title={cv.contact.title}>
-        <p className={styles.intro}>{cv.contact.text}</p>
-        <div className={styles.actions}>
-          <LinkButton render={<Link href="/contact" />} startIcon={<Icon name="mail" />}>
-            {cv.send}
-          </LinkButton>
-          <LinkButton
-            href={pdf}
-            download={pdfName}
-            variant="outline"
-            tone="neutral"
-            startIcon={<Icon name="download" />}
-          >
-            {cv.download}
-          </LinkButton>
-          {cv.contact.profiles.map((profile) => (
-            <LinkButton
-              key={profile.href}
-              href={profile.href}
-              variant="outline"
-              tone="neutral"
-              endIcon={<Icon name="arrow-up-right" />}
-            >
-              {profile.label}
-            </LinkButton>
-          ))}
-        </div>
       </Section>
     </>
   );

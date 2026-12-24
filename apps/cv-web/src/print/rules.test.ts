@@ -175,7 +175,13 @@ describe('the rules of the PDF', () => {
       ...cv,
       contact: {
         ...cv.contact,
-        profiles: [{ label: 'Profile', href: 'https://example.com/in/someone-123456789' }],
+        profiles: [
+          {
+            company: 'linkedin',
+            label: 'Profile',
+            href: 'https://example.com/in/someone-123456789',
+          },
+        ],
       },
     };
     const pdf = cleanPdf(profiled, 'en');

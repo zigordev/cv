@@ -71,11 +71,10 @@ function Site({ locale = 'en', askable = true, heights = {}, children }: SitePro
             experience: t('cv.nav.experience'),
             projects: t('cv.nav.projects'),
             skills: t('cv.nav.skills'),
-            contact: t('cv.nav.contact'),
             menu: t('cv.nav.menu'),
             close: t('cv.nav.close'),
           }}
-          links={(['experience', 'projects', 'skills', 'contact'] as const).map((id) => ({
+          links={(['experience', 'projects', 'skills'] as const).map((id) => ({
             href: `#${id}`,
             label: t(`cv.nav.${id}`),
           }))}
@@ -86,6 +85,9 @@ function Site({ locale = 'en', askable = true, heights = {}, children }: SitePro
               names={{ en: t('language.en'), es: t('language.es'), eu: t('language.eu') }}
             />
           }
+          actions={<a href="#actions">Actions</a>}
+          menuActions={<a href="#menu-actions">Actions of the menu</a>}
+          profiles={<a href="#profiles">Profiles</a>}
           askable={askable}
         />
       </div>
@@ -108,7 +110,7 @@ function links() {
   return page.getByRole('navigation', { name: textsIn('en')('cv.nav.label') });
 }
 
-async function expectMark(section: 'experience' | 'projects' | 'skills' | 'contact' | undefined) {
+async function expectMark(section: 'experience' | 'projects' | 'skills' | undefined) {
   const t = textsIn('en');
   await expect
     .poll(() =>
@@ -170,24 +172,24 @@ describe('the section mark of the top bar', () => {
     await expectMark(undefined);
   });
 
-  it('names Contact at the end of the page, where it never reaches the top', async () => {
-    await render(<Site heights={{ languages: 200, contact: 200 }} />);
+  it('keeps Skills to the end of the page, while the short sections after it stay below the top', async () => {
+    await render(<Site heights={{ education: 200, languages: 200 }} />);
 
     window.scrollTo(0, document.documentElement.scrollHeight);
 
-    await expectMark('contact');
+    await expectMark('skills');
   });
 
   it('names the section chosen when the page ends before it can reach the top', async () => {
     const t = textsIn('en');
-    await render(<Site heights={{ skills: 150, education: 100, languages: 100, contact: 100 }} />);
+    await render(<Site heights={{ projects: 150, skills: 150, education: 100, languages: 100 }} />);
 
+    await userEvent.click(links().getByRole('link', { name: t('cv.nav.projects') }));
+    await expectMark('projects');
+    await expect.poll(() => document.activeElement?.id).toBe('projects');
     await userEvent.click(links().getByRole('link', { name: t('cv.nav.skills') }));
     await expectMark('skills');
     await expect.poll(() => document.activeElement?.id).toBe('skills');
-    await userEvent.click(links().getByRole('link', { name: t('cv.nav.contact') }));
-    await expectMark('contact');
-    await expect.poll(() => document.activeElement?.id).toBe('contact');
   });
 
   it('starts again when another page gives way to the home page', async () => {
@@ -218,6 +220,41 @@ describe('the name in the top bar', () => {
     const before = window.scrollY;
     await userEvent.click(name);
     expect(window.scrollY).toBe(before);
+  });
+});
+
+describe('the actions in the top bar', () => {
+  function slotsOf(name: string): (string | undefined)[] {
+    return page
+      .getByRole('banner')
+      .getByRole('link', { name, exact: true })
+      .elements()
+      .map((link) => link.closest('[class^="ds-top-bar__"]')?.className);
+  }
+
+  it('sit at its end with the profiles, and before the menu without them on a narrow screen', async () => {
+    await render(<Site />);
+    await expect.poll(() => slotsOf('Actions')).toEqual(['ds-top-bar__end']);
+    expect(slotsOf('Profiles')).toEqual(['ds-top-bar__end']);
+
+    await page.viewport(899, 800);
+
+    await expect.poll(() => slotsOf('Actions')).toEqual(['ds-top-bar__nav']);
+    expect(slotsOf('Profiles')).toEqual([]);
+  });
+});
+
+describe('the smallest phones', () => {
+  it('show the photo alone, which keeps the name for a screen reader', async () => {
+    const name = textsIn('en')('cv.name');
+    await page.viewport(360, 800);
+    await render(<Site />);
+    await expect.element(page.getByText(name, { exact: true })).toBeVisible();
+
+    await page.viewport(359, 800);
+
+    await expect.element(page.getByText(name, { exact: true })).not.toBeVisible();
+    await expect.element(page.getByRole('link', { name, exact: true })).toBeVisible();
   });
 });
 
@@ -269,7 +306,7 @@ describe('the menu of a narrow screen', () => {
     await page.viewport(390, 844);
   });
 
-  it('holds the four sections, marks the one being read, and the languages', async () => {
+  it('holds the three sections, marks the one being read, then the actions and the languages', async () => {
     const t = textsIn('en');
     await render(<Site />);
     bring('skills');
@@ -287,7 +324,8 @@ describe('the menu of a narrow screen', () => {
         [t('cv.nav.experience'), null],
         [t('cv.nav.projects'), null],
         [t('cv.nav.skills'), 'location'],
-        [t('cv.nav.contact'), null],
+        ['Actions of the menu', null],
+        ['Profiles', null],
       ]);
     await userEvent.click(
       sheet().getByRole('button', { name: `${t('language.label')} ${t('language.en')}` })
@@ -311,7 +349,7 @@ describe('the menu of a narrow screen', () => {
   it('keeps Ask beside the menu, once the big Ask bar has scrolled away', async () => {
     await render(<Site />);
     await expect.element(menuButton()).toBeVisible();
-    const inTheBar = document.querySelector('.ds-top-bar__nav > button') as Element;
+    const inTheBar = document.querySelector('.ds-top-bar__nav button') as Element;
     expect(getComputedStyle(inTheBar).visibility).toBe('hidden');
 
     bring('projects');

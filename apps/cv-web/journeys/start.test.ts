@@ -152,7 +152,7 @@ describe('the journey', () => {
     expect(Object.keys(speeds)).toEqual(['/', '/es', '/eu']);
   });
 
-  it('downloads the CV from the hero in Basque: the PDF the image printed, which keeps every rule', async () => {
+  it('downloads the CV from the top bar in Basque: the PDF the image printed, which keeps every rule', async () => {
     const context = await (browser as Browser).newContext({ locale: 'eu' });
     const page = await context.newPage();
     try {
@@ -160,8 +160,8 @@ describe('the journey', () => {
       const [download] = await Promise.all([
         page.waitForEvent('download'),
         page
+          .getByRole('banner')
           .getByRole('link', { name: eu('cv.download') })
-          .first()
           .click(),
       ]);
       expect(download.suggestedFilename()).toBe(pdfName);
@@ -182,8 +182,8 @@ describe('the journey', () => {
     try {
       await page.goto(new URL('/es', site).href);
       await page
+        .getByRole('banner')
         .getByRole('link', { name: es('cv.send') })
-        .first()
         .click();
       await page.waitForURL(new URL('/es/contact', site).href);
       const trap = await page

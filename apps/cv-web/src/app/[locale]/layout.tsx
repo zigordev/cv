@@ -11,6 +11,8 @@ import type { ReactNode } from 'react';
 import { homeOf, isLocale, timeZone } from '../../i18n/locales.ts';
 import { environmentOf, getConfig } from '../../lib/config.ts';
 import { isAskOn } from '../../lib/flags.ts';
+import { pdfPathOf } from '../../print/file.ts';
+import { Actions, MenuActions, Profiles } from './bar-actions.tsx';
 import { readCv } from './cv.ts';
 import { Languages } from './language-selector.client.tsx';
 import styles from './layout.module.css';
@@ -43,8 +45,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     { href: `${home}#experience`, label: cv.nav.experience },
     { href: `${home}#projects`, label: cv.nav.projects },
     { href: `${home}#skills`, label: cv.nav.skills },
-    { href: `${home}#contact`, label: cv.nav.contact },
   ];
+  const pdf = pdfPathOf(locale);
   const config = getConfig();
   return (
     <html lang={locale} data-product="cv" data-mode="system">
@@ -68,6 +70,9 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                 languages={
                   <Languages locale={locale} label={language('label')} names={languages} />
                 }
+                actions={<Actions cv={cv} pdf={pdf} />}
+                menuActions={<MenuActions cv={cv} pdf={pdf} />}
+                profiles={<Profiles profiles={cv.contact.profiles} />}
                 askable={await isAskOn()}
               />
             }
