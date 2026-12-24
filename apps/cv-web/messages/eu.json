@@ -94,7 +94,7 @@
       "cv": {
         "kind": "Produktua",
         "title": "CV hau",
-        "status": "Garapenean",
+        "status": "Produkzioan",
         "description": "Gune hau, produktu-txantiloitik egina: ingelesez, gaztelaniaz eta euskaraz, argian eta ilunean, eta bertsio bakoitzarekin eraikitako PDF bat."
       }
     },
@@ -258,7 +258,7 @@
       "did3": "PDF bat hizkuntza bakoitzean, eraikitze bakoitzean testu beretatik inprimatua, eta CV-irakurleek behar dituzten arauen arabera egiaztatua.",
       "did4": "Harremanetarako formulario bat, zeinaren mezuak posta elektroniko gisa iristen zaizkidan jakinarazpen-zerbitzuaren bidez, haiek gordetzen dituen taularik gabe.",
       "how": "Testuak hizkuntza bakoitzeko fitxategi batean bizi dira, eta itzultzaileek Fink-en zuzentzen dituzte. Aldaketa bakoitzak orri guztiak irekitzen ditu Chromiumen, hiru hizkuntzatan eta bi kolore-eskemetan, bakoitza axe-rekin egiaztatzen du, eta bisitari baten ibilbidea egiten du: CVaren atal batera joan, hizkuntza aldatu, kasu-azterketa bat irakurri, PDFa deskargatu eta mezu bat bidali.",
-      "outcome": "2026ko abenduaren 22an txantiloitik 14 minutu eta 19 segundotan egina, harrezkero pull request txiki eta publikoetan eraiki da. cv.zigordev.com helbidean argitaratuko da bere testuak behin betikoak direnean."
+      "outcome": "2026ko abenduaren 22an txantiloitik 14 minutu eta 19 segundotan egina, harrezkero pull request txiki eta publikoetan eraiki da. 2026ko abenduaren 23tik dago produkzioan, cv.zigordev.com helbidean."
     }
   },
   "contact": {

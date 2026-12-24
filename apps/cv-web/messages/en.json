@@ -94,7 +94,7 @@
       "cv": {
         "kind": "Product",
         "title": "This CV",
-        "status": "In development",
+        "status": "Live",
         "description": "This site, made from the product template: English, Spanish and Basque, light and dark, and a PDF built with every release."
       }
     },
@@ -258,7 +258,7 @@
       "did3": "A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need.",
       "did4": "A contact form whose messages reach me as email through the notifications service, with no table that keeps them.",
       "how": "The texts live in one file per language, and translators correct them in Fink. Every change opens every page in Chromium, in three languages and both colour schemes, checks each with axe, and walks a visitor’s journey: go to a part of the CV, change the language, read a case study, download the PDF and send a message.",
-      "outcome": "Made from the template in 14 minutes 19 seconds on 22 December 2026, it has been built in small public pull requests since. It goes live at cv.zigordev.com once its texts are final."
+      "outcome": "Made from the template in 14 minutes 19 seconds on 22 December 2026, it has been built in small public pull requests since. It has been live at cv.zigordev.com since 23 December 2026."
     }
   },
   "contact": {

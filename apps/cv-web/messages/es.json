@@ -94,7 +94,7 @@
       "cv": {
         "kind": "Producto",
         "title": "Este CV",
-        "status": "En desarrollo",
+        "status": "En producción",
         "description": "Este sitio, hecho con la plantilla de producto: en inglés, en español y en euskera, en claro y oscuro, y con un PDF generado en cada versión."
       }
     },
@@ -258,7 +258,7 @@
       "did3": "Un PDF en cada idioma, impreso con los mismos textos en cada build y revisado con las reglas que necesitan los lectores de CV.",
       "did4": "Un formulario de contacto cuyos mensajes me llegan como email a través del servicio de notificaciones, sin ninguna tabla que los guarde.",
       "how": "Los textos viven en un archivo por idioma, y los traductores los corrigen en Fink. Cada cambio abre todas las páginas en Chromium, en tres idiomas y en los dos esquemas de color, las revisa con axe y recorre el camino de una visita: ir a una parte del CV, cambiar de idioma, leer un caso de estudio, descargar el PDF y enviar un mensaje.",
-      "outcome": "Hecho a partir de la plantilla en 14 minutos y 19 segundos el 22 de diciembre de 2026, se ha ido construyendo desde entonces en pull requests pequeñas y públicas. Se publicará en cv.zigordev.com cuando sus textos sean definitivos."
+      "outcome": "Hecho a partir de la plantilla en 14 minutos y 19 segundos el 22 de diciembre de 2026, se ha ido construyendo desde entonces en pull requests pequeñas y públicas. Está en producción en cv.zigordev.com desde el 23 de diciembre de 2026."
     }
   },
   "contact": {
