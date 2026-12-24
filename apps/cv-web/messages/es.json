@@ -24,8 +24,7 @@
     },
     "hero": {
       "label": "Product engineer · Bilbao, España",
-      "title": "La simplicidad deja espacio para la apreciación",
-      "lede": "Product engineer full stack con el peso en el backend. Nueve años construyendo productos para sectores regulados: banca, seguros, e-movilidad e identidad digital."
+      "title": "La simplicidad deja espacio para la apreciación"
     },
     "summaryTitle": "Resumen",
     "summary": "Product engineer full stack con el peso en el backend. Nueve años construyendo productos para sectores regulados — banca, seguros, e-movilidad e identidad digital — primero en Java y Spring, ahora en Node y NestJS, junto con las interfaces que se apoyan en ellos.",
@@ -33,7 +32,6 @@
       "title": "Experiencia",
       "dehn": {
         "role": "Ingeniero de Software",
-        "place": "En remoto",
         "dates": "Sep 2022 — Actualidad",
         "summary": "Migración de una plataforma heredada a una arquitectura de microservicios, tanto en los servicios como en las interfaces que los consumen.",
         "point1": "Sustitución de una plataforma heredada en Spring y Angular por microservicios en NestJS, ya publicada y funcionando en producción.",
@@ -42,27 +40,23 @@
       },
       "wise": {
         "role": "Ingeniero de Software",
-        "place": "En remoto",
         "dates": "Dic 2021 — Ago 2022",
         "summary": "Desarrollo de un proveedor de identidad distribuido basado en blockchain.",
         "point1": "Servicios en Java para un proveedor de identidad distribuido, integrados con una aplicación en la blockchain de Solana."
       },
-      "everis": {
+      "nttData": {
         "role": "Ingeniero de Software",
-        "place": "Bilbao, España",
         "dates": "Abr 2021 — Nov 2021",
         "summary": "Desarrollo y despliegue de producto de open banking."
       },
       "entelgy": {
         "role": "Ingeniero de Software",
-        "place": "Bilbao, España",
         "dates": "Nov 2019 — Mar 2021",
         "summary": "Desarrollo backend en Spring bajo una arquitectura de microservicios, para el sector de la e-movilidad.",
         "point1": "Servicios en Spring para la plataforma que controla la infraestructura de recarga de vehículos eléctricos."
       },
       "dominion": {
         "role": "Desarrollador full stack",
-        "place": "Bilbao, España",
         "dates": "May 2017 — Oct 2019",
         "summary": "Desarrollo full stack de Alert, un producto RegTech para el sector de banca y seguros.",
         "point1": "Desarrollo de KYC, reporting regulatorio y scoring de riesgo para una plataforma de cumplimiento usada por bancos y aseguradoras.",

@@ -30,7 +30,6 @@ describe('the home page', () => {
     const html = await home();
     expect(html).toContain(`<p class="ds-hero__label">${asHtml(t('cv.hero.label'))}</p>`);
     expect(html).toContain(`<h1 class="ds-hero__title">${asHtml(t('cv.hero.title'))}</h1>`);
-    expect(html).toContain(asHtml(t('cv.hero.lede')));
     expect(
       [...html.matchAll(/<section id="([^"]+)" tabindex="-1" class="[^"]+" ([^>]+)>/g)].map(
         (section) => section.slice(1)
@@ -53,11 +52,10 @@ describe('the home page', () => {
     expect(html).toContain(asHtml(t('cv.experience.dehn.point3')));
     expect(html).toContain(asHtml(t('cv.projects.cv.description')));
     expect(html).toContain('Fastify · Kafka · PostgreSQL · pg-boss');
-    expect(html).toContain(asHtml(t('cv.languages.basque.level')));
     expect(html).not.toContain('/photo');
   });
 
-  it('names the company beside the role, and the dates and the place of each job', async () => {
+  it('names the company beside the role, and the dates of each job', async () => {
     const t = textsIn('en');
     const html = await home();
     const job = html.slice(
@@ -72,10 +70,19 @@ describe('the home page', () => {
         `<h3 class="ds-timeline__title">${asHtml(t('cv.experience.dehn.role'))} <span class="[^"]+">· DEHN digital solutions GmbH</span></h3>`
       )
     );
-    expect(job).toContain(
-      `<p class="ds-timeline__place">${asHtml(t('cv.experience.dehn.place'))}</p>`
-    );
+    expect(job).not.toContain('ds-timeline__place');
     expect(html.split('class="ds-timeline" data-variant="rows"').length - 1).toBe(2);
+  });
+
+  it('shows each language as the value of its tile, under how well it is spoken', async () => {
+    const cv = await readCv();
+    const html = await home();
+    const languages = html.slice(html.indexOf('id="languages"'));
+    for (const spoken of cv.languages.spoken) {
+      expect(languages).toContain(
+        `<dt class="ds-tile__label">${asHtml(spoken.level)}</dt><dd class="ds-tile__value">${asHtml(spoken.name)}</dd>`
+      );
+    }
   });
 
   it('offers the Ask bar in the hero, and none while cv-ask is off', async () => {

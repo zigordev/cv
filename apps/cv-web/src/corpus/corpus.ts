@@ -107,7 +107,7 @@ export function corpusIn(locale: Locale): Corpus {
   };
   const jobs = cv.experience.jobs.map((job) => ({
     text: [
-      `${job.role}, ${job.org}, ${job.place}, ${job.dates}.`,
+      `${job.role}, ${job.org}, ${job.dates}.`,
       sentence(job.summary),
       ...job.points.map(sentence),
     ].join(' '),

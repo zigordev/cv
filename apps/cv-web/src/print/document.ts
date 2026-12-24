@@ -68,7 +68,7 @@ export function printDocument({ cv, locale, styles }: PrintPage): string {
     .map((job) =>
       [
         '<div class="job">',
-        row(`<b>${e(job.role)}</b>, ${e(job.org)} · ${e(job.place)}`, job.dates),
+        row(`<b>${e(job.role)}</b>, ${e(job.org)}`, job.dates),
         `<p>${e(job.summary)}</p>`,
         listOf(job.points),
         '</div>',

@@ -25,12 +25,11 @@ describe('the CV', () => {
     expect(cv.hero).toEqual({
       label: t('cv.hero.label'),
       title: t('cv.hero.title'),
-      lede: t('cv.hero.lede'),
     });
     expect(cv.experience.jobs.map((job) => job.id)).toEqual([
       'dehn',
       'wise',
-      'everis',
+      'ntt-data',
       'entelgy',
       'dominion',
     ]);
@@ -38,7 +37,6 @@ describe('the CV', () => {
       id: 'dehn',
       role: t('cv.experience.dehn.role'),
       org: 'DEHN digital solutions GmbH',
-      place: t('cv.experience.dehn.place'),
       dates: t('cv.experience.dehn.dates'),
       summary: t('cv.experience.dehn.summary'),
       points: [
