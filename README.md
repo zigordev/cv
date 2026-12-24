@@ -319,7 +319,7 @@ Every text of the web app exists in English, in Spanish and in Basque, in `apps/
 
 ## The logo
 
-The CV shows a logo made from one shape, as [Logos](https://github.com/zigordev/toolkit/blob/main/docs/handbook/logos.md) says. For now `logo/mark.svg` still holds the template's sample, a rounded square with a round hole, drawn only for the template itself. The CV's own shape is still to be drawn, and the sample goes then.
+The CV shows a logo made from one shape, as [Logos](https://github.com/zigordev/toolkit/blob/main/docs/handbook/logos.md) says. The shape, `logo/mark.svg`, is a page drawn as a speech bubble, because this CV answers questions. The owner chose it on 2026-12-24 from three drafts. Its edges fall on the pixels of a 16 px tab icon, so it stays sharp there.
 
 `logo/logo.json` names the product, `cv`, so the tile takes the colours of the CV's main button from `@zigordev/tokens`, the same ink that the page wears through `data-product="cv"` on its root. Run the command from this folder after a change to the shape or to the CV's colours in `@zigordev/tokens`, and commit what it writes:
 
@@ -502,7 +502,6 @@ The pipeline runs the same script on every pull request, in a job named Contract
 
 ## What is left for later
 
-- **The CV's own logo shape:** `logo/mark.svg` is still the template's sample.
 - **What a failed email changes:** the API logs `email.failed`, and nothing more. The contact form answers before the email leaves, so a visitor never hears of a failure.
 - **The logo in the emails:** the web app serves `/logo/email.png`, and the email layout of `@zigordev/email` does not show it yet.
 

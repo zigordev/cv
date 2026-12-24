@@ -1,14 +1,14 @@
 {
   "maker": 1,
-  "mark": "8c0a983532a4835fee630051aeb0034710db470c3358911bf97f313bce334fe3",
+  "mark": "37273f127c6cc22b2fa5d17b26aca90850abea6e9d8ef5698227d6ffe18a9fdc",
   "product": "cv",
   "tile": "#262e3d",
   "ink": "#fdfdfd",
   "files": {
-    "apps/cv-web/src/app/icon.svg": "59e38d3cf77b16d098f2a0131b40172707d09aba827660849cba2c178af3ad8f",
-    "apps/cv-web/src/app/favicon.ico": "fadab49350647184a8d86f426bd4ee20748aaca478c3839b6d3b429628e0d8d4",
-    "apps/cv-web/src/app/apple-icon.png": "eabea8392b96660ddfd224035ea6d0aa0b75c8c1c71cb4989d62142a7eb21276",
-    "apps/cv-web/src/app/opengraph-image.png": "d4d62e2ce84d536b714d41ab56e4d08d4de7db03afe0183025fb6cb1566aa55a",
-    "apps/cv-web/public/logo/email.png": "ef2e2e4b2c779d479fb38ada6e30d1d6960c0c5f43fd30670dc8f1c59bb22978"
+    "apps/cv-web/src/app/icon.svg": "af14efc42f2027cd087f2415f74d26dd0c779b1ad87a7afa53323ad07512fe96",
+    "apps/cv-web/src/app/favicon.ico": "07fbf3708579bc7e3e398be9e0314ba9a1fa5f0733f8f5575f4eaa8b934acc21",
+    "apps/cv-web/src/app/apple-icon.png": "4426224ef76790fbd6448021f186d91c5e94b5aa173e3d727aaa288fab6ba7fa",
+    "apps/cv-web/src/app/opengraph-image.png": "8f2ca1e02bc2d3d08d0addc1af2b5deef9517bf78693c962cf199d68c97b6be7",
+    "apps/cv-web/public/logo/email.png": "2ba09b342f10c9e1344f9204b7aa267dd9d4401992984fca69f412a9b756ba60"
   }
 }
