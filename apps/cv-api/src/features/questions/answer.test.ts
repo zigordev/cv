@@ -110,7 +110,10 @@ describe('readAnswer', () => {
   });
 
   it('reads a missing stop reason as a finished answer', () => {
-    expect(readAnswer(messageOf([['Zigor speaks Basque.', [cite(16)]]], null), cv)).toMatchObject({
+    const languages = cv.blocks.length - 1;
+    expect(
+      readAnswer(messageOf([['Zigor speaks Basque.', [cite(languages)]]], null), cv)
+    ).toMatchObject({
       outcome: 'answered',
       sources: [{ label: 'Languages', path: '/#languages' }],
     });

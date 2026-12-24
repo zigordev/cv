@@ -36,7 +36,7 @@ describe('the case studies', () => {
       expect(platform?.role).toBe(t('caseStudy.platform.role'));
       expect(platform?.projectsTitle).toBe(t('cv.projects.title'));
       expect(platform?.project.title).toBe(t('cv.projects.platform.title'));
-      expect(platform?.did.at(-1)).toBe(t('caseStudy.platform.did5'));
+      expect(platform?.did.at(-1)).toBe(t('caseStudy.platform.did4'));
       for (const id of caseStudyIds) {
         const caseStudy = await readCaseStudy(id);
         expect(caseStudy?.figures).toHaveLength(3);
@@ -45,10 +45,13 @@ describe('the case studies', () => {
     }
   });
 
-  it('link their code on GitHub, and the platform both of its repos', () => {
-    expect(codeOf.platform.map((link) => link.href)).toEqual([
-      'https://github.com/zigordev/platform',
-      'https://github.com/zigordev/toolkit',
+  it('link their code on GitHub, each its own repo, and the design system the toolkit that holds it', () => {
+    expect(caseStudyIds.map((id) => codeOf[id].map((link) => link.href))).toEqual([
+      ['https://github.com/zigordev/platform'],
+      ['https://github.com/zigordev/toolkit'],
+      ['https://github.com/zigordev/notifications'],
+      ['https://github.com/zigordev/toolkit'],
+      ['https://github.com/zigordev/cv'],
     ]);
     for (const id of caseStudyIds) {
       for (const link of codeOf[id]) {

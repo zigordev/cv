@@ -193,6 +193,15 @@ export function cvOf(t: CvTranslator): Cv {
             'TypeScript · OpenTofu · AWS · Cloudflare · Grafana Cloud · Kafka · GitHub Actions',
         },
         {
+          id: 'toolkit',
+          kind: t('projects.toolkit.kind'),
+          title: t('projects.toolkit.title'),
+          status: t('projects.toolkit.status'),
+          live: true,
+          description: t('projects.toolkit.description'),
+          stack: 'TypeScript · Node.js · pnpm · Vitest · Expo · GitHub Actions · npm',
+        },
+        {
           id: 'notifications',
           kind: t('projects.notifications.kind'),
           title: t('projects.notifications.title'),
