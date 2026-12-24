@@ -25,7 +25,7 @@ describe('the contact page', () => {
       expect(html).toContain(
         `<h1 class="ds-page-header__title">${asHtml(t('cv.contact.title'))}</h1>`
       );
-      expect(html).toContain(asHtml(t('cv.contact.text')));
+      expect(html).not.toContain('ds-page-header__description');
       expect(html).toMatch(/<form [^>]*novalidate=""/i);
       expect(html).toContain(asHtml(t('contact.send')));
       expect(html).toContain(asHtml(t('contact.notice')));

@@ -69,7 +69,6 @@ describe('the CV', () => {
     ]);
     expect(cv.contact).toEqual({
       title: t('cv.contact.title'),
-      text: t('cv.contact.text'),
       profiles: [
         { company: 'github', label: 'GitHub', href: 'https://github.com/zigordev' },
         {

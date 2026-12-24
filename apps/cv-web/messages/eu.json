@@ -144,8 +144,7 @@
       }
     },
     "contact": {
-      "title": "Harremana",
-      "text": "Egun bateko epean erantzuten dut, eta gustura hitz egiten dut lan bila ez nabilenean ere — plataforma-lana, garatzaileentzako tresnak eta beren pipelinean trabatuta dauden taldeak beti dira interesgarriak."
+      "title": "Harremana"
     }
   },
   "caseStudy": {
@@ -290,7 +289,7 @@
     "failed": "Zure mezua ez da bidali. Saiatu berriro une batean.",
     "limited": "Hainbat mezu bidali dituzu azken orduan. Saiatu berriro ordubete barru.",
     "sentTitle": "Mezua bidali da",
-    "sentText": "Eskerrik asko — zure mezua bidean da. Egun batean erantzuten dut.",
+    "sentText": "Eskerrik asko — zure mezua bidean da.",
     "back": "Itzuli CVra",
     "notice": "Zure izena, posta elektronikoa eta mezua zuri erantzuteko bakarrik erabiltzen ditut, nire interes legitimoagatik. Gune honek 30 egunen buruan ezabatzen du bere kopia, eta nire postontziak gure elkarrizketa gordetzen du azken mezutik urtebete igaro arte. Zure datuak ikusteko, zuzentzeko edo ezabatzeko, idatzi iezadazu formulario honen bidez.",
     "object": "Zure datuen erabilera horren aurka egin dezakezu edozein unetan, formulario honen bidez ere bai.",

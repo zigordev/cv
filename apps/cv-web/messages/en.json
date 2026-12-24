@@ -144,8 +144,7 @@
       }
     },
     "contact": {
-      "title": "Contact",
-      "text": "I reply within a day, and I am happy to talk even when I am not looking — platform work, developer tooling, and teams stuck on their build pipeline are always interesting."
+      "title": "Contact"
     }
   },
   "caseStudy": {
@@ -290,7 +289,7 @@
     "failed": "Your message did not go. Try again in a moment.",
     "limited": "You have sent several messages in the last hour. Try again in an hour.",
     "sentTitle": "Message sent",
-    "sentText": "Thanks — your message is on its way. I reply within a day.",
+    "sentText": "Thanks — your message is on its way.",
     "back": "Back to the CV",
     "notice": "I use your name, email and message only to reply to you, as my legitimate interest. This site deletes its copy after 30 days, and my inbox keeps our conversation until a year after its last message. To see, correct or delete your data, write to me through this form.",
     "object": "You can object to this use of your data at any time, through this form too.",
