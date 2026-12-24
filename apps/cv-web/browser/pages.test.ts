@@ -246,15 +246,15 @@ describe('every page', () => {
   );
 });
 
-async function findingsIn(page: Page): Promise<string[]> {
-  const { violations } = await new AxeBuilder({ page }).include('.ds-search-bar__popup').analyze();
+async function findingsIn(page: Page, part: string): Promise<string[]> {
+  const { violations } = await new AxeBuilder({ page }).include(part).analyze();
   return violations.map(
     (violation) =>
       `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`
   );
 }
 
-describe('Ask in the search', () => {
+describe('Ask in the hero', () => {
   it.each(locales.flatMap((locale) => schemes.map((scheme) => ({ locale, scheme }))))(
     'in $locale and $scheme offers its questions and shows its answer with no axe finding, and breaks no rule of the policy',
     async ({ locale, scheme }) => {
@@ -296,12 +296,12 @@ describe('Ask in the search', () => {
         await page.goto(`${base}${addressIn(locale, '/')}`, { waitUntil: 'networkidle' });
         await page.getByRole('combobox', { name: t('search.label') }).click();
         await page.getByRole('option', { name: t('search.ask.tryKafka') }).waitFor();
-        expect(await findingsIn(page)).toEqual([]);
+        expect(await findingsIn(page, '.ds-search-bar__popup')).toEqual([]);
 
         await page.keyboard.type('kafka');
         await page.keyboard.press('Enter');
         await page.getByText(answer).waitFor();
-        expect(await findingsIn(page)).toEqual([]);
+        expect(await findingsIn(page, '.ds-search-bar__popup')).toEqual([]);
         expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
         expect(errors).toEqual([]);
       } finally {
@@ -309,6 +309,120 @@ describe('Ask in the search', () => {
       }
     }
   );
+});
+
+describe('Ask in the top bar', () => {
+  it.each(
+    schemes.flatMap((scheme) =>
+      [
+        { width: 1280, height: 800 },
+        { width: 390, height: 844 },
+      ].map((viewport) => ({ scheme, viewport, width: viewport.width }))
+    )
+  )(
+    'opens from the contact page at $width px in $scheme, with no axe finding, and Escape goes back',
+    async ({ scheme, viewport }) => {
+      const t = textsIn('en');
+      const context = await watchedContext({
+        locale: 'en',
+        colorScheme: scheme,
+        reducedMotion: 'reduce',
+        viewport,
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
+        const ask = page.getByRole('button', { name: t('search.ask.button'), exact: true });
+        await ask.click();
+        const sheet = page.getByRole('dialog', { name: t('search.label') });
+        await sheet.getByRole('option', { name: t('search.ask.tryKafka') }).waitFor();
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        expect(await findingsIn(page, '[role="dialog"]')).toEqual([]);
+
+        await page.keyboard.press('Escape');
+        await sheet.waitFor({ state: 'hidden' });
+        expect(await ask.evaluate((button) => button === document.activeElement)).toBe(true);
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
+describe('the menu on a phone', () => {
+  it.each(schemes)(
+    'holds the four sections with no axe finding in %s, and closes on the one chosen, under the bar',
+    async (scheme) => {
+      const t = textsIn('en');
+      const context = await watchedContext({
+        locale: 'en',
+        colorScheme: scheme,
+        reducedMotion: 'reduce',
+        viewport: { width: 390, height: 844 },
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+        await page.getByRole('button', { name: t('cv.nav.menu') }).click();
+        const sheet = page.getByRole('dialog', { name: t('cv.name') });
+        await sheet.waitFor();
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        expect(await sheet.getByRole('link').allTextContents()).toEqual([
+          t('cv.nav.experience'),
+          t('cv.nav.projects'),
+          t('cv.nav.skills'),
+          t('cv.nav.contact'),
+        ]);
+        expect(await findingsIn(page, '[role="dialog"]')).toEqual([]);
+
+        await sheet.getByRole('link', { name: t('cv.nav.skills') }).click();
+        await sheet.waitFor({ state: 'hidden' });
+        expect(page.url()).toBe(`${base}/#skills`);
+        const [bar, section, title] = await page.evaluate(() =>
+          ['.ds-app-shell__top', '#skills', '#skills h2'].map(
+            (part) => document.querySelector(part)?.getBoundingClientRect().toJSON() as DOMRect
+          )
+        );
+        expect(bar?.top).toBe(0);
+        expect(section?.top).toBeLessThanOrEqual(bar?.bottom ?? 0);
+        expect(title?.top).toBeGreaterThan(bar?.bottom ?? 0);
+        expect(await page.evaluate(() => document.activeElement?.id)).toBe('skills');
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
+describe('the section mark', () => {
+  it('follows the reader after a change of page, and the name goes back to the top', async () => {
+    const t = textsIn('en');
+    const context = await watchedContext({
+      locale: 'en',
+      viewport: { width: 1280, height: 800 },
+    });
+    const page = await context.newPage();
+    const marked = page.locator('.ds-header-nav__link[aria-current="location"]');
+    const name = page.getByRole('link', { name: t('cv.name'), exact: true });
+    try {
+      await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
+      expect(await marked.count()).toBe(0);
+      await name.click();
+      await page.waitForURL(`${base}/`);
+      await page.locator('#projects').evaluate((section) => section.scrollIntoView());
+      await marked.waitFor();
+      expect(await marked.allTextContents()).toEqual([t('cv.nav.projects')]);
+
+      await name.evaluate((link: HTMLElement) => link.click());
+      await page.waitForFunction(() => window.scrollY === 0);
+      await marked.waitFor({ state: 'detached' });
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
 });
 
 describe('the policy', () => {
@@ -488,7 +602,7 @@ describe('the language selector', () => {
     }
   });
 
-  it('sits at the end of the top bar on a phone, as an icon, and turns the page English', async () => {
+  it('sits at the foot of the menu on a phone, with its name, and turns the page English', async () => {
     const context = await watchedContext({
       locale: 'es',
       colorScheme: 'light',
@@ -502,26 +616,17 @@ describe('the language selector', () => {
       const selector = page.getByRole('button', {
         name: `${es('language.label')} ${es('language.es')}`,
       });
-      const home = page.getByRole('link', { name: es('cv.name') });
-      const own = await selector.boundingBox();
-      const start = await home.boundingBox();
-      if (own === null || start === null) {
-        throw new Error('the top bar lacks the selector or the link to the start page');
-      }
-      expect(Math.abs(own.y + own.height / 2 - (start.y + start.height / 2))).toBeLessThan(1);
-      expect(start.x + start.width).toBeLessThanOrEqual(own.x);
-      expect(own.x + own.width).toBeLessThanOrEqual(390);
-      expect(await page.locator('.ds-language-selector__current').isVisible()).toBe(false);
+      expect(await selector.count()).toBe(0);
+      await page.getByRole('button', { name: es('cv.nav.menu') }).click();
+      const sheet = page.getByRole('dialog', { name: es('cv.name') });
+      await sheet.getByText(es('language.es'), { exact: true }).waitFor();
 
       await selector.click();
       const menu = page.getByRole('menu', { name: es('language.label') });
       await menu.getByRole('menuitem', { name: es('language.en') }).click();
       await page.waitForURL(`${base}/`);
       expect(await page.getAttribute('html', 'lang')).toBe('en');
-      const t = textsIn('en');
-      await page
-        .getByRole('button', { name: `${t('language.label')} ${t('language.en')}` })
-        .waitFor();
+      expect(await page.getByRole('dialog').count()).toBe(0);
       expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
     } finally {
       await context.close();
@@ -666,16 +771,16 @@ describe('the look', () => {
             return colour;
           };
           const product = root.getAttribute('data-product');
-          const latest = document.querySelector('.ds-timeline__item');
-          const ring = latest ? getComputedStyle(latest, '::before').backgroundColor : '';
+          const button = document.querySelector('.ds-hero__actions .ds-button');
+          const solid = button ? getComputedStyle(button).backgroundColor : '';
           const cv = accent();
           root.removeAttribute('data-product');
           const template = accent();
           if (product !== null) root.setAttribute('data-product', product);
-          return { product, ring, cv, template };
+          return { product, solid, cv, template };
         });
         expect(look.product).toBe('cv');
-        expect(look.ring).toBe(look.cv);
+        expect(look.solid).toBe(look.cv);
         expect(look.cv).not.toBe(look.template);
         expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
       } finally {
@@ -742,7 +847,7 @@ describe('the top bar', () => {
           const found = await page.evaluate((width) => {
             const parts = [
               ...document.querySelectorAll(
-                '.ds-top-bar__start a, .ds-header-nav__link, .ds-language-selector__trigger'
+                '.ds-top-bar__start a, .ds-header-nav__link, .ds-top-bar button'
               ),
             ]
               .map((part) => ({

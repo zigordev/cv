@@ -19,7 +19,9 @@
       "experience": "Experience",
       "projects": "Projects",
       "skills": "Skills",
-      "contact": "Contact"
+      "contact": "Contact",
+      "menu": "Menu",
+      "close": "Close"
     },
     "hero": {
       "label": "Product engineer · Bilbao, Spain",
@@ -231,7 +233,7 @@
       "did1": "Colours, type and spacing as design tokens, built with Terrazzo: a colour set for each product, each in light and dark.",
       "did2": "Components on Base UI, published on npm as @zigordev/ui, which every product and the product template use.",
       "did3": "A story for every state of every component, run as a test in a real browser in every look, with axe checking accessibility.",
-      "did4": "Parts for whole pages, such as the app shell, the top bar, the search bar and the timeline of this CV.",
+      "did4": "Parts for whole pages, such as the app shell, the top bar, the Ask bar and the timeline of this CV.",
       "how": "Each product names itself on the page, and the tokens give it its own colours, in light and in dark. A change to the design system runs every story in Chromium in eight looks: the template’s colours and those of three products, each light and dark. A story that breaks, or that axe finds a fault in, stops the change.",
       "outcome": "Every page of this CV is built from it. New parts arrive one at a time, each in its own pull request with its stories, and every product gets them with its next update."
     },
@@ -252,10 +254,10 @@
       },
       "problem": "My old CV was one long page about tools I no longer use. I wanted one that shows today’s work, reads well in English, Spanish and Basque, and is itself an example of how I build products.",
       "did1": "The site, made from the platform’s product template: a Next.js web app and a Fastify API on PostgreSQL.",
-      "did2": "The whole CV on one page, with a search of its words as you type, and a case study for each project.",
+      "did2": "The whole CV on one page, with a bar that answers questions about it with Claude, an AI, and a case study for each project.",
       "did3": "A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need.",
       "did4": "A contact form whose messages reach me as email through the notifications service, with no table that keeps them.",
-      "how": "The texts live in one file per language, and translators correct them in Fink. Every change opens every page in Chromium, in three languages and both colour schemes, checks each with axe, and walks a visitor’s journey: search, change the language, read a case study, download the PDF and send a message.",
+      "how": "The texts live in one file per language, and translators correct them in Fink. Every change opens every page in Chromium, in three languages and both colour schemes, checks each with axe, and walks a visitor’s journey: go to a part of the CV, change the language, read a case study, download the PDF and send a message.",
       "outcome": "Made from the template in 14 minutes 19 seconds on 22 December 2026, it has been built in small public pull requests since. It goes live at cv.zigordev.com once its texts are final."
     }
   },
@@ -292,7 +294,7 @@
     "formRequired": "You do not have to give me your data, but without your name, address and message I cannot reply.",
     "formLimit": "To stop floods of messages, the site counts the messages from your internet address for one hour, in its memory only.",
     "askTitle": "When you ask Claude",
-    "askData": "The search can answer questions about my work with Claude, an AI made by Anthropic. When you ask, the site sends Anthropic your question and the language of the page, together with the text of this CV, and shows you Claude's answer. Your internet address does not reach Anthropic.",
+    "askData": "You can ask questions about my work on this site, and Claude, an AI made by Anthropic, answers them. When you ask, the site sends Anthropic your question and the language of the page, together with the text of this CV, and shows you Claude's answer. Your internet address does not reach Anthropic.",
     "askBasis": "The legal basis is my legitimate interest in answering questions about my work, under article 6(1)(f) of the GDPR. I weighed it against your interests: you choose to ask, your question is used for nothing else, and this site keeps no copy of it.",
     "askAdvice": "Claude needs only the question, so please leave your name and other personal details out of it.",
     "askLimit": "To keep the cost in check, the site counts the questions from your internet address for one day, in its memory only. It also counts how each question ended, without its words.",
@@ -306,7 +308,7 @@
     "processorAws": "Amazon Web Services, whose servers in Ireland run the site and send me your message as an email.",
     "processorGoogle": "Google, whose Gmail is where I read and answer your message.",
     "processorGrafana": "Grafana Labs, which stores the site's measurements in Ireland.",
-    "processorAnthropic": "Anthropic, whose AI Claude answers the questions you ask in the search, and which trains no model on them.",
+    "processorAnthropic": "Anthropic, whose AI Claude answers the questions you ask on this site, and which trains no model on them.",
     "abroadTitle": "Data outside the EU",
     "abroadText": "Cloudflare, Amazon, Google and Grafana Labs are US companies, and Gmail may keep your message outside the EU. All four take part in the EU-US Data Privacy Framework, which the European Commission found to give adequate protection on 10 July 2023.",
     "abroadAnthropic": "Anthropic is a US company as well, and may handle your question in the US or elsewhere outside the EU. Its data processing terms include the European Commission's standard contractual clauses, which protect that transfer.",
@@ -330,17 +332,11 @@
     "updated": "Last updated on 23 December 2026."
   },
   "search": {
-    "label": "Search the CV",
-    "placeholder": "Search my work",
-    "shortPlaceholder": "Search",
-    "empty": "Nothing on this CV matches.",
-    "button": "Search",
+    "label": "Ask about this CV",
     "close": "Close",
-    "goTo": "Go to",
     "ask": {
-      "placeholder": "Search or ask about my work",
-      "shortPlaceholder": "Search or ask",
-      "empty": "Nothing on this CV matches. Ask Claude, or send a message.",
+      "placeholder": "Ask about my work",
+      "shortPlaceholder": "Ask about my work",
       "button": "Ask",
       "row": "Ask Claude: “{question}”",
       "rowText": "A written answer from this CV, with its sources",
@@ -352,15 +348,15 @@
       "by": "Answer by Claude, an AI",
       "reading": "Claude is reading the CV…",
       "sources": "From the CV:",
-      "note": "This site keeps no question, and sends it only to Anthropic, the maker of Claude. Claude has a monthly budget: when it runs out, search and the contact form still work. <link>How your question is handled</link>",
+      "note": "This site keeps no question, and sends it only to Anthropic, the maker of Claude. Claude has a monthly budget: when it runs out, the contact form still works. <link>How your question is handled</link>",
       "newQuestion": "New question",
       "notInCv": "The CV does not say. <link>Write to me</link>, and I will answer you myself.",
       "contact": "Claude hands out no contact details. To reach me, use the <link>contact form</link>.",
       "speculation": "Only I can answer that, not the CV. <link>Write to me</link>, and I will reply.",
       "offTopic": "Claude answers only questions about this CV and my work.",
       "limited": "You have asked many questions in a short time. Try again later, or <link>write to me</link>.",
-      "budgetSpent": "Claude has spent this month's budget, and answers again next month. Search and the contact form still work.",
-      "unavailable": "Claude is not answering questions for now. Search and the contact form still work.",
+      "budgetSpent": "Claude has spent this month's budget, and answers again next month. The contact form still works.",
+      "unavailable": "Claude is not answering questions for now. The contact form still works.",
       "tooLong": "A question can be up to {longest} characters long. Make it shorter, and ask again.",
       "failed": "Claude could not answer just now. Try again in a moment."
     }

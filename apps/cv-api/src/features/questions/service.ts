@@ -104,7 +104,7 @@ function unavailable(): ProblemError {
   return new ProblemError({
     status: 503,
     code: 'question.unavailable',
-    detail: 'Ask is switched off. The search and the contact form still work.',
+    detail: 'Ask is switched off. The contact form still works.',
   });
 }
 
@@ -115,7 +115,7 @@ function budgetSpent(now: Date): ProblemError {
   return new ProblemError({
     status: 429,
     code: 'question.budget_spent',
-    detail: `Ask has spent this month's budget, and answers again from ${day}. The search and the contact form still work.`,
+    detail: `Ask has spent this month's budget, and answers again from ${day}. The contact form still works.`,
     params: { resumesOn: day },
     headers: { 'retry-after': String(seconds) },
   });

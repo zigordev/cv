@@ -19,7 +19,9 @@
       "experience": "Experiencia",
       "projects": "Proyectos",
       "skills": "Habilidades",
-      "contact": "Contacto"
+      "contact": "Contacto",
+      "menu": "Menú",
+      "close": "Cerrar"
     },
     "hero": {
       "label": "Product engineer · Bilbao, España",
@@ -231,7 +233,7 @@
       "did1": "Colores, tipografía y espaciado como design tokens, generados con Terrazzo: un juego de colores para cada producto, cada uno en claro y en oscuro.",
       "did2": "Componentes sobre Base UI, publicados en npm como @zigordev/ui, que usan todos los productos y la plantilla de producto.",
       "did3": "Una story para cada estado de cada componente, ejecutada como prueba en un navegador real en cada aspecto, con axe revisando la accesibilidad.",
-      "did4": "Piezas para páginas enteras, como el marco de la app, la barra superior, la barra de búsqueda y la línea de tiempo de este CV.",
+      "did4": "Piezas para páginas enteras, como el marco de la app, la barra superior, la barra para preguntar y la línea de tiempo de este CV.",
       "how": "Cada producto se nombra en la página, y los tokens le dan sus propios colores, en claro y en oscuro. Un cambio en el design system ejecuta todas las stories en Chromium en ocho aspectos: los colores de la plantilla y los de tres productos, cada uno en claro y en oscuro. Una story que se rompe, o en la que axe encuentra un fallo, para el cambio.",
       "outcome": "Todas las páginas de este CV están hechas con él. Las piezas nuevas llegan de una en una, cada una en su propia pull request con sus stories, y cada producto las recibe con su siguiente actualización."
     },
@@ -252,10 +254,10 @@
       },
       "problem": "Mi antiguo CV era una página larga sobre herramientas que ya no uso. Quería uno que mostrara el trabajo de hoy, se leyera bien en inglés, en español y en euskera, y fuera en sí mismo un ejemplo de cómo construyo productos.",
       "did1": "El sitio, hecho a partir de la plantilla de producto de la plataforma: una web en Next.js y una API en Fastify sobre PostgreSQL.",
-      "did2": "Todo el CV en una página, con una búsqueda de sus palabras mientras escribes, y un caso de estudio para cada proyecto.",
+      "did2": "Todo el CV en una página, con una barra que responde preguntas sobre él con Claude, una IA, y un caso de estudio para cada proyecto.",
       "did3": "Un PDF en cada idioma, impreso con los mismos textos en cada build y revisado con las reglas que necesitan los lectores de CV.",
       "did4": "Un formulario de contacto cuyos mensajes me llegan como email a través del servicio de notificaciones, sin ninguna tabla que los guarde.",
-      "how": "Los textos viven en un archivo por idioma, y los traductores los corrigen en Fink. Cada cambio abre todas las páginas en Chromium, en tres idiomas y en los dos esquemas de color, las revisa con axe y recorre el camino de una visita: buscar, cambiar de idioma, leer un caso de estudio, descargar el PDF y enviar un mensaje.",
+      "how": "Los textos viven en un archivo por idioma, y los traductores los corrigen en Fink. Cada cambio abre todas las páginas en Chromium, en tres idiomas y en los dos esquemas de color, las revisa con axe y recorre el camino de una visita: ir a una parte del CV, cambiar de idioma, leer un caso de estudio, descargar el PDF y enviar un mensaje.",
       "outcome": "Hecho a partir de la plantilla en 14 minutos y 19 segundos el 22 de diciembre de 2026, se ha ido construyendo desde entonces en pull requests pequeñas y públicas. Se publicará en cv.zigordev.com cuando sus textos sean definitivos."
     }
   },
@@ -292,7 +294,7 @@
     "formRequired": "No tienes obligación de darme tus datos, pero sin tu nombre, tu dirección y tu mensaje no puedo responderte.",
     "formLimit": "Para frenar avalanchas de mensajes, el sitio cuenta los mensajes que llegan desde tu dirección de internet durante una hora, solo en su memoria.",
     "askTitle": "Cuando preguntas a Claude",
-    "askData": "La búsqueda puede responder preguntas sobre mi trabajo con Claude, una IA de Anthropic. Cuando preguntas, el sitio envía a Anthropic tu pregunta y el idioma de la página, junto con el texto de este CV, y te muestra la respuesta de Claude. Tu dirección de internet no llega a Anthropic.",
+    "askData": "En este sitio puedes hacer preguntas sobre mi trabajo, y las responde Claude, una IA de Anthropic. Cuando preguntas, el sitio envía a Anthropic tu pregunta y el idioma de la página, junto con el texto de este CV, y te muestra la respuesta de Claude. Tu dirección de internet no llega a Anthropic.",
     "askBasis": "La base legal es mi interés legítimo en responder preguntas sobre mi trabajo, según el artículo 6.1.f del RGPD. Lo he sopesado con tus intereses: decides preguntar, tu pregunta no se usa para nada más y este sitio no guarda ninguna copia de ella.",
     "askAdvice": "Claude solo necesita la pregunta, así que no pongas en ella tu nombre ni otros datos personales.",
     "askLimit": "Para contener el gasto, el sitio cuenta las preguntas que llegan desde tu dirección de internet durante un día, solo en su memoria. También cuenta cómo terminó cada pregunta, sin sus palabras.",
@@ -306,7 +308,7 @@
     "processorAws": "Amazon Web Services, cuyos servidores en Irlanda hacen funcionar el sitio y me envían tu mensaje como un email.",
     "processorGoogle": "Google, cuyo Gmail es donde leo y respondo tu mensaje.",
     "processorGrafana": "Grafana Labs, que guarda las mediciones del sitio en Irlanda.",
-    "processorAnthropic": "Anthropic, cuya IA Claude responde a las preguntas que haces en la búsqueda, y que no entrena ningún modelo con ellas.",
+    "processorAnthropic": "Anthropic, cuya IA Claude responde a las preguntas que haces en este sitio, y que no entrena ningún modelo con ellas.",
     "abroadTitle": "Datos fuera de la UE",
     "abroadText": "Cloudflare, Amazon, Google y Grafana Labs son empresas de Estados Unidos, y Gmail puede guardar tu mensaje fuera de la UE. Las cuatro participan en el Marco de Privacidad de Datos UE-EE. UU., que la Comisión Europea consideró adecuado el 10 de julio de 2023.",
     "abroadAnthropic": "Anthropic también es una empresa de Estados Unidos, y puede tratar tu pregunta en Estados Unidos o en otros lugares fuera de la UE. Sus condiciones de tratamiento de datos incluyen las cláusulas contractuales tipo de la Comisión Europea, que protegen esa transferencia.",
@@ -330,17 +332,11 @@
     "updated": "Última actualización: 23 de diciembre de 2026."
   },
   "search": {
-    "label": "Buscar en el CV",
-    "placeholder": "Busca en mi trabajo",
-    "shortPlaceholder": "Buscar",
-    "empty": "Nada de este CV coincide.",
-    "button": "Buscar",
+    "label": "Pregunta sobre este CV",
     "close": "Cerrar",
-    "goTo": "Ir a",
     "ask": {
-      "placeholder": "Busca o pregunta sobre mi trabajo",
-      "shortPlaceholder": "Busca o pregunta",
-      "empty": "Nada de este CV coincide. Pregunta a Claude, o envíame un mensaje.",
+      "placeholder": "Pregunta sobre mi trabajo",
+      "shortPlaceholder": "Tu pregunta",
       "button": "Preguntar",
       "row": "Preguntar a Claude: «{question}»",
       "rowText": "Una respuesta escrita a partir de este CV, con sus fuentes",
@@ -352,15 +348,15 @@
       "by": "Respuesta de Claude, una IA",
       "reading": "Claude está leyendo el CV…",
       "sources": "Del CV:",
-      "note": "Este sitio no guarda ninguna pregunta, y solo la envía a Anthropic, la empresa que hace Claude. Claude tiene un presupuesto mensual: cuando se agota, la búsqueda y el formulario de contacto siguen funcionando. <link>Cómo se trata tu pregunta</link>",
+      "note": "Este sitio no guarda ninguna pregunta, y solo la envía a Anthropic, la empresa que hace Claude. Claude tiene un presupuesto mensual: cuando se agota, el formulario de contacto sigue funcionando. <link>Cómo se trata tu pregunta</link>",
       "newQuestion": "Nueva pregunta",
       "notInCv": "El CV no lo dice. <link>Escríbeme</link> y te respondo yo.",
       "contact": "Claude no da datos de contacto. Para hablar conmigo, usa el <link>formulario de contacto</link>.",
       "speculation": "Eso solo puedo responderlo yo, no el CV. <link>Escríbeme</link> y te contesto.",
       "offTopic": "Claude solo responde preguntas sobre este CV y mi trabajo.",
       "limited": "Has hecho muchas preguntas en poco tiempo. Vuelve a intentarlo más tarde, o <link>escríbeme</link>.",
-      "budgetSpent": "Claude ha gastado el presupuesto de este mes, y vuelve a responder el mes que viene. La búsqueda y el formulario de contacto siguen funcionando.",
-      "unavailable": "Claude no responde preguntas por ahora. La búsqueda y el formulario de contacto siguen funcionando.",
+      "budgetSpent": "Claude ha gastado el presupuesto de este mes, y vuelve a responder el mes que viene. El formulario de contacto sigue funcionando.",
+      "unavailable": "Claude no responde preguntas por ahora. El formulario de contacto sigue funcionando.",
       "tooLong": "Una pregunta puede tener hasta {longest} caracteres. Acórtala y vuelve a preguntar.",
       "failed": "Claude no ha podido responder ahora. Inténtalo de nuevo en un momento."
     }

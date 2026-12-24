@@ -19,7 +19,9 @@
       "experience": "Esperientzia",
       "projects": "Proiektuak",
       "skills": "Gaitasunak",
-      "contact": "Harremana"
+      "contact": "Harremana",
+      "menu": "Menua",
+      "close": "Itxi"
     },
     "hero": {
       "label": "Product engineer · Bilbo, Espainia",
@@ -231,7 +233,7 @@
       "did1": "Koloreak, letrak eta tarteak diseinu-token gisa, Terrazzorekin eraikiak: kolore-multzo bat produktu bakoitzeko, bakoitza argian eta ilunean.",
       "did2": "Base UI-ren gaineko osagaiak, npm-n @zigordev/ui gisa argitaratuak, produktu guztiek eta produktu-txantiloiak erabiltzen dituztenak.",
       "did3": "Osagai bakoitzaren egoera bakoitzerako istorio bat, nabigatzaile erreal batean proba gisa exekutatua itxura bakoitzean, eta axe-k irisgarritasuna egiaztatzen du.",
-      "did4": "Orri osoetarako zatiak, hala nola aplikazioaren markoa, goiko barra, bilaketa-barra eta CV honen denbora-lerroa.",
+      "did4": "Orri osoetarako zatiak, hala nola aplikazioaren markoa, goiko barra, galdetzeko barra eta CV honen denbora-lerroa.",
       "how": "Produktu bakoitzak bere izena ematen dio orriari, eta tokenek bere koloreak ematen dizkiote, argian eta ilunean. Diseinu-sistemako aldaketa batek istorio guztiak exekutatzen ditu Chromiumen zortzi itxuratan: txantiloiaren koloreak eta beste hiru produkturenak, bakoitza argian eta ilunean. Hausten den istorio batek, edo axe-k akats bat aurkitzen dion batek, aldaketa geldiarazten du.",
       "outcome": "CV honen orri guztiak harekin eginak daude. Zati berriak banan-banan iristen dira, bakoitza bere pull requestean eta bere istorioekin, eta produktu bakoitzak hurrengo eguneratzearekin jasotzen ditu."
     },
@@ -252,10 +254,10 @@
       },
       "problem": "Nire CV zaharra jada erabiltzen ez ditudan tresnei buruzko orri luze bat zen. Gaurko lana erakutsiko zuen bat nahi nuen, ingelesez, gaztelaniaz eta euskaraz ondo irakurtzen dena, eta berez nik produktuak nola eraikitzen ditudan erakusten duen adibide bat.",
       "did1": "Gunea, plataformaren produktu-txantiloitik egina: Next.js-ko web aplikazio bat eta PostgreSQL gaineko Fastify API bat.",
-      "did2": "CV osoa orri bakarrean, idatzi ahala bere hitzak bilatzen dituen bilaketa batekin, eta kasu-azterketa bat proiektu bakoitzeko.",
+      "did2": "CV osoa orri bakarrean, hari buruzko galderei Clauderekin, adimen artifizial batekin, erantzuten dien barra batekin, eta kasu-azterketa bat proiektu bakoitzeko.",
       "did3": "PDF bat hizkuntza bakoitzean, eraikitze bakoitzean testu beretatik inprimatua, eta CV-irakurleek behar dituzten arauen arabera egiaztatua.",
       "did4": "Harremanetarako formulario bat, zeinaren mezuak posta elektroniko gisa iristen zaizkidan jakinarazpen-zerbitzuaren bidez, haiek gordetzen dituen taularik gabe.",
-      "how": "Testuak hizkuntza bakoitzeko fitxategi batean bizi dira, eta itzultzaileek Fink-en zuzentzen dituzte. Aldaketa bakoitzak orri guztiak irekitzen ditu Chromiumen, hiru hizkuntzatan eta bi kolore-eskemetan, bakoitza axe-rekin egiaztatzen du, eta bisitari baten ibilbidea egiten du: bilatu, hizkuntza aldatu, kasu-azterketa bat irakurri, PDFa deskargatu eta mezu bat bidali.",
+      "how": "Testuak hizkuntza bakoitzeko fitxategi batean bizi dira, eta itzultzaileek Fink-en zuzentzen dituzte. Aldaketa bakoitzak orri guztiak irekitzen ditu Chromiumen, hiru hizkuntzatan eta bi kolore-eskemetan, bakoitza axe-rekin egiaztatzen du, eta bisitari baten ibilbidea egiten du: CVaren atal batera joan, hizkuntza aldatu, kasu-azterketa bat irakurri, PDFa deskargatu eta mezu bat bidali.",
       "outcome": "2026ko abenduaren 22an txantiloitik 14 minutu eta 19 segundotan egina, harrezkero pull request txiki eta publikoetan eraiki da. cv.zigordev.com helbidean argitaratuko da bere testuak behin betikoak direnean."
     }
   },
@@ -292,7 +294,7 @@
     "formRequired": "Ez zaude behartuta zure datuak ematera, baina zure izena, helbidea eta mezua gabe ezin dizut erantzun.",
     "formLimit": "Mezu-uholdeak eragozteko, guneak zure interneteko helbidetik datozen mezuak zenbatzen ditu ordubetez, bere memorian bakarrik.",
     "askTitle": "Clauderi galdetzen diozunean",
-    "askData": "Bilaketak nire lanari buruzko galderak erantzun ditzake Clauderekin, Anthropicek egindako adimen artifizial batekin. Galdetzen duzunean, guneak zure galdera eta orriaren hizkuntza bidaltzen dizkio Anthropici, CV honen testuarekin batera, eta Clauderen erantzuna erakusten dizu. Zure interneteko helbidea ez zaio Anthropici iristen.",
+    "askData": "Gune honetan nire lanari buruzko galderak egin ditzakezu, eta Claudek erantzuten ditu, Anthropicek egindako adimen artifizial batek. Galdetzen duzunean, guneak zure galdera eta orriaren hizkuntza bidaltzen dizkio Anthropici, CV honen testuarekin batera, eta Clauderen erantzuna erakusten dizu. Zure interneteko helbidea ez zaio Anthropici iristen.",
     "askBasis": "Oinarri juridikoa nire lanari buruzko galderak erantzuteko dudan interes legitimoa da, DBEOren 6.1.f artikuluaren arabera. Zure interesekin haztatu dut: zuk erabakitzen duzu galdetzea, zure galdera ez da beste ezertarako erabiltzen, eta gune honek ez du haren kopiarik gordetzen.",
     "askAdvice": "Claudek galdera bakarrik behar du; beraz, ez jarri bertan zure izena edo beste datu pertsonalik.",
     "askLimit": "Gastuari eusteko, guneak zure interneteko helbidetik datozen galderak zenbatzen ditu egun batez, bere memorian bakarrik. Galdera bakoitza nola amaitu zen ere zenbatzen du, haren hitzik gabe.",
@@ -306,7 +308,7 @@
     "processorAws": "Amazon Web Services, zeinaren Irlandako zerbitzariek gunea martxan jartzen duten eta zure mezua posta elektroniko gisa bidaltzen didaten.",
     "processorGoogle": "Google, zeinaren Gmailen irakurtzen eta erantzuten dudan zure mezua.",
     "processorGrafana": "Grafana Labs, gunearen neurketak Irlandan gordetzen dituena.",
-    "processorAnthropic": "Anthropic, zeinaren Claude adimen artifizialak bilaketan egiten dituzun galderak erantzuten dituen, eta ez du eredurik entrenatzen haiekin.",
+    "processorAnthropic": "Anthropic, zeinaren Claude adimen artifizialak gune honetan egiten dituzun galderak erantzuten dituen, eta ez du eredurik entrenatzen haiekin.",
     "abroadTitle": "Datuak EBtik kanpo",
     "abroadText": "Cloudflare, Amazon, Google eta Grafana Labs Estatu Batuetako enpresak dira, eta Gmailek zure mezua EBtik kanpo gorde dezake. Laurak daude EB-AEB Datuen Pribatutasun Esparruan, eta Europako Batzordeak 2023ko uztailaren 10ean erabaki zuen esparru horrek babes egokia ematen duela.",
     "abroadAnthropic": "Anthropic ere Estatu Batuetako enpresa da, eta zure galdera Estatu Batuetan edo EBtik kanpoko beste leku batzuetan trata dezake. Bere datu-tratamenduko baldintzek Europako Batzordearen kontratu-klausula tipoak dituzte, transferentzia hori babesten dutenak.",
@@ -330,17 +332,11 @@
     "updated": "Azken eguneratzea: 2026ko abenduaren 23a."
   },
   "search": {
-    "label": "Bilatu CVan",
-    "placeholder": "Bilatu nire lanean",
-    "shortPlaceholder": "Bilatu",
-    "button": "Bilatu",
+    "label": "Galdetu CV honi buruz",
     "close": "Itxi",
-    "empty": "CV honetan ez dago bat datorren ezer.",
-    "goTo": "Atalak",
     "ask": {
-      "placeholder": "Bilatu edo galdetu nire lanari buruz",
-      "shortPlaceholder": "Bilatu edo galdetu",
-      "empty": "CV honetan ez dago bat datorren ezer. Galdetu Clauderi, edo bidali mezu bat.",
+      "placeholder": "Galdetu nire lanari buruz",
+      "shortPlaceholder": "Zure galdera",
       "button": "Galdetu",
       "row": "Galdetu Clauderi: «{question}»",
       "rowText": "CV honetatik idatzitako erantzuna, bere iturriekin",
@@ -352,15 +348,15 @@
       "by": "Claude adimen artifizialaren erantzuna",
       "reading": "Claude CVa irakurtzen ari da…",
       "sources": "CVtik:",
-      "note": "Gune honek ez du galderarik gordetzen, eta Anthropici bakarrik bidaltzen dio, Claude egiten duen enpresari. Claudek hileko aurrekontu bat du: agortzen denean, bilaketak eta harremanetarako formularioak funtzionatzen jarraitzen dute. <link>Nola tratatzen den zure galdera</link>",
+      "note": "Gune honek ez du galderarik gordetzen, eta Anthropici bakarrik bidaltzen dio, Claude egiten duen enpresari. Claudek hileko aurrekontu bat du: agortzen denean, harremanetarako formularioak funtzionatzen jarraitzen du. <link>Nola tratatzen den zure galdera</link>",
       "newQuestion": "Galdera berria",
       "notInCv": "CVak ez du hori esaten. <link>Idatzi iezadazu</link>, eta nik erantzungo dizut.",
       "contact": "Claudek ez du harremanetarako daturik ematen. Nirekin hitz egiteko, erabili <link>harremanetarako formularioa</link>.",
       "speculation": "Hori nik bakarrik erantzun dezaket, ez CVak. <link>Idatzi iezadazu</link>, eta erantzungo dizut.",
       "offTopic": "Claudek CV honi eta nire lanari buruzko galderak bakarrik erantzuten ditu.",
       "limited": "Galdera asko egin dituzu denbora gutxian. Saiatu berriro geroago, edo <link>idatzi iezadazu</link>.",
-      "budgetSpent": "Claudek hilabete honetako aurrekontua gastatu du, eta datorren hilean erantzungo du berriro. Bilaketak eta harremanetarako formularioak funtzionatzen jarraitzen dute.",
-      "unavailable": "Claudek ez du galderarik erantzuten oraingoz. Bilaketak eta harremanetarako formularioak funtzionatzen jarraitzen dute.",
+      "budgetSpent": "Claudek hilabete honetako aurrekontua gastatu du, eta datorren hilean erantzungo du berriro. Harremanetarako formularioak funtzionatzen jarraitzen du.",
+      "unavailable": "Claudek ez du galderarik erantzuten oraingoz. Harremanetarako formularioak funtzionatzen jarraitzen du.",
       "tooLong": "Galdera batek {longest} karaktere izan ditzake gehienez. Laburtu eta galdetu berriro.",
       "failed": "Claudek ezin izan du orain erantzun. Saiatu berriro une batean."
     }

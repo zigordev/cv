@@ -12,11 +12,12 @@ import {
 } from '@zigordev/ui';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
-import { homeOf } from '../../i18n/locales.ts';
+import type { ReactNode } from 'react';
+import { isAskOn } from '../../lib/flags.ts';
 import { Link } from '../../lib/link.ts';
 import { pdfName, pdfPathOf } from '../../print/file.ts';
-import { type Cv, readCv, readSearch } from './cv.ts';
-import { CvSearch } from './cv-search.client.tsx';
+import { type Cv, readCv } from './cv.ts';
+import { CvAsk } from './cv-ask.client.tsx';
 import styles from './page.module.css';
 import { pageMetadata } from './page-metadata.ts';
 
@@ -48,10 +49,31 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
+interface SectionProps {
+  readonly id: string;
+  readonly title: string;
+  readonly children: ReactNode;
+}
+
+function Section({ id, title, children }: SectionProps) {
+  return (
+    <PageSection
+      id={id}
+      tabIndex={-1}
+      className={styles.section}
+      layout="aside"
+      variant="label"
+      title={title}
+    >
+      {children}
+    </PageSection>
+  );
+}
+
 export default async function Home() {
   const cv = await readCv();
   const locale = await getLocale();
-  const search = await readSearch(cv, homeOf(locale));
+  const askable = await isAskOn();
   const pdf = pdfPathOf(locale);
   return (
     <>
@@ -67,7 +89,13 @@ export default async function Home() {
         label={cv.hero.label}
         title={cv.hero.title}
         description={cv.hero.lede}
-        search={<CvSearch {...search} />}
+        search={
+          askable ? (
+            <div id="ask-bar">
+              <CvAsk />
+            </div>
+          ) : undefined
+        }
         actions={
           <>
             <LinkButton href={pdf} download={pdfName} startIcon={<Icon name="download" />}>
@@ -84,21 +112,20 @@ export default async function Home() {
           </>
         }
       />
-      <PageSection id="experience" className={styles.section} title={cv.experience.title}>
-        <Timeline>
+      <Section id="experience" title={cv.experience.title}>
+        <Timeline variant="rows">
           {cv.experience.jobs.map((job) => (
             <TimelineItem
               key={job.id}
               id={`experience-${job.id}`}
               tabIndex={-1}
-              className={styles.target}
               dates={job.dates}
-              title={job.role}
-              place={
+              title={
                 <>
-                  <span className={styles.org}>{job.org}</span> · {job.place}
+                  {job.role} <span className={styles.org}>· {job.org}</span>
                 </>
               }
+              place={job.place}
             >
               <p className={styles.summary}>{job.summary}</p>
               {job.points.length === 0 ? null : (
@@ -111,17 +138,12 @@ export default async function Home() {
             </TimelineItem>
           ))}
         </Timeline>
-      </PageSection>
-      <PageSection id="projects" className={styles.section} title={cv.projects.title}>
+      </Section>
+      <Section id="projects" title={cv.projects.title}>
         <p className={styles.intro}>{cv.projects.lede}</p>
         <ul className={styles.cards}>
           {cv.projects.items.map((project) => (
-            <li
-              key={project.id}
-              id={`projects-${project.id}`}
-              tabIndex={-1}
-              className={styles.target}
-            >
+            <li key={project.id} id={`projects-${project.id}`} tabIndex={-1}>
               <Card
                 label={project.kind}
                 title={
@@ -137,16 +159,11 @@ export default async function Home() {
             </li>
           ))}
         </ul>
-      </PageSection>
-      <PageSection id="skills" className={styles.section} title={cv.skills.title}>
+      </Section>
+      <Section id="skills" title={cv.skills.title}>
         <div className={styles.skills}>
           {cv.skills.groups.map((group) => (
-            <div
-              key={group.id}
-              id={`skills-${group.id}`}
-              tabIndex={-1}
-              className={`${styles.skill} ${styles.target}`}
-            >
+            <div key={group.id} id={`skills-${group.id}`} tabIndex={-1} className={styles.skill}>
               <h3>{group.name}</h3>
               <p>{group.note}</p>
               <ul className={styles.tags}>
@@ -159,32 +176,29 @@ export default async function Home() {
             </div>
           ))}
         </div>
-      </PageSection>
-      <div id="more" className={`${styles.section} ${styles.more}`}>
-        <PageSection id="education" title={cv.education.title}>
-          <Timeline>
-            {cv.education.studies.map((study) => (
-              <TimelineItem
-                key={study.id}
-                id={`education-${study.id}`}
-                tabIndex={-1}
-                className={styles.target}
-                dates={study.dates}
-                title={study.degree}
-                place={study.school}
-              />
-            ))}
-          </Timeline>
-        </PageSection>
-        <PageSection id="languages" title={cv.languages.title}>
-          <Tiles>
-            {cv.languages.spoken.map((spoken) => (
-              <Tile key={spoken.id} label={spoken.name} value={spoken.level} />
-            ))}
-          </Tiles>
-        </PageSection>
-      </div>
-      <PageSection id="contact" className={styles.section} title={cv.contact.title}>
+      </Section>
+      <Section id="education" title={cv.education.title}>
+        <Timeline variant="rows">
+          {cv.education.studies.map((study) => (
+            <TimelineItem
+              key={study.id}
+              id={`education-${study.id}`}
+              tabIndex={-1}
+              dates={study.dates}
+              title={study.degree}
+              place={study.school}
+            />
+          ))}
+        </Timeline>
+      </Section>
+      <Section id="languages" title={cv.languages.title}>
+        <Tiles>
+          {cv.languages.spoken.map((spoken) => (
+            <Tile key={spoken.id} label={spoken.name} value={spoken.level} />
+          ))}
+        </Tiles>
+      </Section>
+      <Section id="contact" title={cv.contact.title}>
         <p className={styles.intro}>{cv.contact.text}</p>
         <div className={styles.actions}>
           <LinkButton render={<Link href="/contact" />} startIcon={<Icon name="mail" />}>
@@ -211,7 +225,7 @@ export default async function Home() {
             </LinkButton>
           ))}
         </div>
-      </PageSection>
+      </Section>
     </>
   );
 }

@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
+import { startingWith, Targets } from '../../../test/ask.tsx';
 import { cleanup, render } from '../../../test/render.tsx';
-import { setupIn, startingWith, Targets } from '../../../test/search.tsx';
 import { textsIn } from '../../../test/texts.ts';
-import { CvSearch } from './cv-search.client.tsx';
+import { CvAsk } from './cv-ask.client.tsx';
 
 const calls = vi.hoisted(() => ({ recordInteraction: vi.fn(), push: vi.fn() }));
 
@@ -21,76 +21,6 @@ afterEach(() => {
   calls.push.mockReset();
   window.history.replaceState(null, '', window.location.pathname + window.location.search);
   window.scrollTo(0, 0);
-});
-
-describe('the search of the CV', () => {
-  it('offers the parts to go to while nothing is typed', async () => {
-    const t = textsIn('en');
-    await render(<CvSearch {...setupIn('en')} />);
-
-    await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
-
-    await expect.element(page.getByText(t('search.goTo'))).toBeVisible();
-    await expect.element(page.getByRole('option', { name: t('cv.nav.contact') })).toBeVisible();
-  });
-
-  it('finds the words in each part, marks them, and jumps to the one chosen', async () => {
-    const t = textsIn('en');
-    await render(
-      <>
-        <CvSearch {...setupIn('en')} />
-        <Targets />
-      </>
-    );
-
-    await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
-    await userEvent.keyboard('kafka');
-
-    const project = page.getByRole('option', {
-      name: startingWith(t('cv.projects.notifications.title')),
-    });
-    await expect.element(project).toBeVisible();
-    await expect.element(page.getByText(t('cv.projects.title'), { exact: true })).toBeVisible();
-    await expect.element(page.getByText(t('cv.skills.title'), { exact: true })).toBeVisible();
-    await expect
-      .element(page.getByText(t('cv.experience.title'), { exact: true }))
-      .not.toBeInTheDocument();
-    expect(project.element().querySelector('mark')?.textContent).toBe('Kafka');
-
-    await userEvent.click(project);
-
-    await expect.poll(() => document.activeElement?.id).toBe('projects-notifications');
-    expect(window.location.hash).toBe('#projects-notifications');
-    expect(window.scrollY).toBeGreaterThan(0);
-    expect(calls.recordInteraction).toHaveBeenCalledWith('search.result_chosen', {
-      kind: 'projects',
-    });
-    expect(calls.push).not.toHaveBeenCalled();
-    await expect.element(page.getByRole('combobox', { name: t('search.label') })).toHaveValue('');
-  });
-
-  it('says when nothing matches', async () => {
-    const t = textsIn('es');
-    await render(<CvSearch {...setupIn('es')} />, 'es');
-
-    await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
-    await userEvent.keyboard('zzzz');
-
-    await expect.element(page.getByText(t('search.empty'))).toBeVisible();
-  });
-
-  it('goes to the part on the home page when this page does not hold it', async () => {
-    const t = textsIn('eu');
-    await render(<CvSearch {...setupIn('eu')} />, 'eu');
-
-    await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
-    await userEvent.click(page.getByRole('option', { name: t('cv.nav.experience') }));
-
-    await expect.poll(() => calls.push.mock.calls).toEqual([['/eu#experience']]);
-    expect(calls.recordInteraction).toHaveBeenCalledWith('search.result_chosen', {
-      kind: 'section',
-    });
-  });
 });
 
 const answered = {
@@ -147,7 +77,7 @@ function linkTextOf(text: string): string {
   return /<link>(.+)<\/link>/.exec(text)?.[1] ?? '';
 }
 
-describe('Ask in the search of the CV', () => {
+describe('the Ask bar', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     sent.length = 0;
@@ -156,7 +86,7 @@ describe('Ask in the search of the CV', () => {
   it('asks Claude, shows that it reads, then gives the answer, its sources and its fine print', async () => {
     const t = textsIn('en');
     const release = answerLater(answered);
-    await render(<CvSearch {...setupIn('en', true)} />);
+    await render(<CvAsk />);
 
     await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
     await userEvent.keyboard('kafka');
@@ -193,7 +123,7 @@ describe('Ask in the search of the CV', () => {
     answerWith(200, answered);
     await render(
       <>
-        <CvSearch {...setupIn('en', true)} />
+        <CvAsk />
         <Targets />
       </>
     );
@@ -211,10 +141,47 @@ describe('Ask in the search of the CV', () => {
     await expect.poll(() => calls.push.mock.calls).toEqual([['/projects/notifications']]);
   });
 
+  it('goes to the home page for a cited part that this page does not hold', async () => {
+    answerWith(200, {
+      ...answered,
+      sources: [{ label: 'Notifications service', path: '/eu#projects-notifications' }],
+    });
+    await render(<CvAsk />, 'eu');
+
+    await askAbout('kafka', 'eu');
+    await userEvent.click(page.getByRole('link', { name: 'Notifications service' }));
+
+    await expect.poll(() => calls.push.mock.calls).toEqual([['/eu#projects-notifications']]);
+  });
+
+  it('only asks: typed words find nothing in the CV, and one row asks them', async () => {
+    const t = textsIn('en');
+    await render(<CvAsk />);
+
+    await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
+    await expect.element(page.getByRole('option').first()).toBeVisible();
+    expect(
+      page
+        .getByRole('option')
+        .elements()
+        .map((option) => option.textContent)
+    ).toEqual([t('search.ask.tryKafka'), t('search.ask.tryPlatform'), t('search.ask.tryBackups')]);
+    await userEvent.keyboard('PostgreSQL');
+
+    await expect
+      .element(
+        page.getByRole('option', {
+          name: startingWith(t('search.ask.row', { question: 'PostgreSQL' })),
+        })
+      )
+      .toBeVisible();
+    expect(page.getByRole('option').elements()).toHaveLength(1);
+  });
+
   it('offers three questions to try, and asks the one chosen', async () => {
     const t = textsIn('es');
     answerWith(200, answered);
-    await render(<CvSearch {...setupIn('es', true)} />, 'es');
+    await render(<CvAsk />, 'es');
 
     await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
     await expect.element(page.getByText(t('search.ask.tryAsking'))).toBeVisible();
@@ -241,7 +208,7 @@ describe('Ask in the search of the CV', () => {
   ] as const)('says why Claude did not answer: %s', async (refusal, text, contact) => {
     const t = textsIn('eu');
     answerWith(200, { outcome: 'refused', refusal });
-    await render(<CvSearch {...setupIn('eu', true)} />, 'eu');
+    await render(<CvAsk />, 'eu');
 
     await askAbout('kafka', 'eu');
 
@@ -282,7 +249,7 @@ describe('Ask in the search of the CV', () => {
         detail: 'No answer',
         ...problem,
       });
-      await render(<CvSearch {...setupIn('en', true)} />);
+      await render(<CvAsk />);
 
       await askAbout('kafka');
 
@@ -296,7 +263,7 @@ describe('Ask in the search of the CV', () => {
     vi.stubGlobal('fetch', async () => {
       throw new TypeError('Failed to fetch');
     });
-    await render(<CvSearch {...setupIn('en', true)} />);
+    await render(<CvAsk />);
 
     await askAbout('kafka');
 
@@ -306,7 +273,7 @@ describe('Ask in the search of the CV', () => {
   it('sends no question longer than the API takes, and says how long one may be', async () => {
     const t = textsIn('en');
     answerWith(200, answered);
-    await render(<CvSearch {...setupIn('en', true)} />);
+    await render(<CvAsk />);
     const input = page.getByRole('combobox', { name: t('search.label') });
 
     await userEvent.click(input);
@@ -323,7 +290,7 @@ describe('Ask in the search of the CV', () => {
   it('asks with the Ask button of the big field', async () => {
     const t = textsIn('en');
     answerWith(200, answered);
-    await render(<CvSearch {...setupIn('en', true)} />);
+    await render(<CvAsk />);
 
     await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
     await userEvent.keyboard('backups');
@@ -338,7 +305,7 @@ describe('Ask in the search of the CV', () => {
   it('starts again from New question, and drops the answer once the words change', async () => {
     const t = textsIn('en');
     answerWith(200, answered);
-    await render(<CvSearch {...setupIn('en', true)} />);
+    await render(<CvAsk />);
     const input = page.getByRole('combobox', { name: t('search.label') });
 
     await askAbout('kafka');
@@ -366,7 +333,7 @@ describe('Ask in the search of the CV', () => {
   it('drops an answer that arrives after its question is gone', async () => {
     const t = textsIn('en');
     const release = answerLater(answered);
-    await render(<CvSearch {...setupIn('en', true)} />);
+    await render(<CvAsk />);
 
     await askAbout('kafka');
     await expect.element(page.getByText(t('search.ask.reading'))).toBeVisible();
@@ -379,29 +346,5 @@ describe('Ask in the search of the CV', () => {
       'search.question_asked',
       expect.anything()
     );
-  });
-
-  it('offers no Ask and no questions to try while cv-ask is off', async () => {
-    const t = textsIn('en');
-    await render(<CvSearch {...setupIn('en')} />);
-
-    await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
-    await expect.element(page.getByText(t('search.goTo'))).toBeVisible();
-    expect(page.getByText(t('search.ask.tryAsking')).elements()).toHaveLength(0);
-    await userEvent.keyboard('kafka');
-
-    await expect
-      .element(
-        page.getByRole('option', { name: startingWith(t('cv.projects.notifications.title')) })
-      )
-      .toBeVisible();
-    expect(
-      page
-        .getByRole('option', { name: startingWith(t('search.ask.row', { question: 'kafka' })) })
-        .elements()
-    ).toHaveLength(0);
-    expect(
-      page.getByRole('button', { name: t('search.ask.button'), exact: true }).elements()
-    ).toHaveLength(0);
   });
 });

@@ -1,12 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { testFlags } from '../../../test/flags.ts';
 import { testLocale } from '../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../test/texts.ts';
 import { generateMetadata } from './layout.tsx';
 
+const route = vi.hoisted(() => ({ pathname: '/' }));
+
 vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
-  usePathname: () => '/',
+  usePathname: () => route.pathname,
   useSearchParams: () => new URLSearchParams(),
   useParams: () => ({ locale: testLocale.current }),
   useRouter: () => ({}),
@@ -21,6 +24,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.resetModules();
+  route.pathname = '/';
 });
 
 async function layout(children: string): Promise<string> {
@@ -36,7 +40,7 @@ function between(html: string, start: string, end: string): string {
 }
 
 describe('the root layout', () => {
-  it('wraps every page in the shell: a skip link, the top bar, the bottom bar and one main, with no footer', async () => {
+  it('wraps every page in the shell: a skip link, the top bar and one main, with nothing at the bottom', async () => {
     const t = textsIn('en');
     const html = await layout('page');
     expect(html).toMatch(
@@ -48,6 +52,9 @@ describe('the root layout', () => {
     expect(html).toMatch(
       /<main id="main" tabindex="-1" class="ds-app-shell__main"><div class="[^"]+">page<\/div><\/main>/
     );
+    expect(html).toMatch(/<div class="ds-app-shell__top"><header class="ds-top-bar /);
+    expect(html).not.toContain('ds-app-shell__nav');
+    expect(html).not.toContain('ds-app-nav');
     expect(html).not.toContain('<footer');
     expect(html).not.toContain('aria-keyshortcuts');
     expect(html).not.toContain('role="dialog"');
@@ -71,7 +78,7 @@ describe('the root layout', () => {
   it('puts the four parts in the middle of the top bar and the languages at its end', async () => {
     const t = textsIn('en');
     const html = await layout('page');
-    const nav = between(html, '<div class="ds-header-nav"', '</nav>');
+    const nav = between(html, '<div class="ds-header-nav ', '</nav>');
     expect(nav).toContain('data-switch-at="900"');
     expect(nav).toContain(`<nav aria-label="${asHtml(t('cv.nav.label'))}"`);
     expect(
@@ -93,23 +100,43 @@ describe('the root layout', () => {
     expect(html).not.toContain('role="menu"');
   });
 
-  it('floats the bottom bar below 900 px, with three parts and Search, and its search closed', async () => {
+  it('carries a closed menu for a narrow screen, after the links', async () => {
     const t = textsIn('en');
-    const bar = between(await layout('page'), '<div class="ds-app-shell__nav">', '</nav>');
-    expect(bar).toContain(
-      `<nav aria-label="${asHtml(t('cv.nav.label'))}" class="ds-app-nav" data-floating="" data-switch-at="900">`
-    );
-    expect([...bar.matchAll(/<a href="([^"]+)"/g)].map((link) => link[1])).toEqual([
-      '/#experience',
-      '/#projects',
-      '/#contact',
-    ]);
-    expect(bar).toMatch(
+    const html = await layout('page');
+    const nav = between(html, '<div class="ds-top-bar__nav">', '<div class="ds-top-bar__end">');
+    expect(nav).toMatch(
       new RegExp(
-        `<button type="button" class="ds-app-nav__link" aria-haspopup="dialog">.*${asHtml(t('search.button'))}</span></button>`
+        `</nav><button [^>]*aria-label="${asHtml(t('cv.nav.menu'))}"[^>]*class="ds-button ds-header-nav__menu"`
       )
     );
-    expect(bar).not.toContain('aria-current');
+    expect(nav).toMatch(/aria-expanded="false"[^>]*class="ds-button ds-header-nav__menu"/);
+    expect(html).not.toContain('ds-menu-sheet');
+    expect(html).not.toContain('aria-current');
+  });
+
+  it('holds Ask before the menu and before the languages, away while the home page opens on its bar', async () => {
+    const label = asHtml(textsIn('en')('search.ask.button'));
+    const asks = (html: string) =>
+      [...html.matchAll(/<button [^>]*aria-haspopup="dialog"[^>]*>(?:(?!<\/button>).)*<\/button>/g)]
+        .map(([button]) => button)
+        .filter((button) => button.includes(`>${label}</span>`));
+    expect(asks(await layout('page'))).toEqual([]);
+
+    testFlags.askOn = true;
+
+    const home = await layout('page');
+    expect(asks(home)).toHaveLength(2);
+    expect(asks(home).every((button) => button.includes('data-away=""'))).toBe(true);
+    expect(home.indexOf(asks(home)[0] ?? '')).toBeLessThan(home.indexOf('class="ds-header-nav'));
+    expect(between(home, '<div class="ds-top-bar__end">', `${label}</span></button>`)).toBe(
+      `<div class="ds-top-bar__end">${asks(home)[1]}`
+    );
+
+    route.pathname = '/contact';
+
+    const contact = await layout('page');
+    expect(asks(contact)).toHaveLength(2);
+    expect(contact).not.toContain('data-away');
   });
 
   it('renders the same with browser monitoring on, which starts in the browser only', async () => {
@@ -134,7 +161,7 @@ describe('the root layout', () => {
       expect(html).toContain(`>${asHtml(t('app.skipToContent'))}</a>`);
       expect(html).toMatch(new RegExp(`href="/${locale}"><span `));
       expect(html).toContain(`<a href="/${locale}#projects" class="ds-header-nav__link">`);
-      expect(html).toContain(`>${asHtml(t('search.button'))}</span></button>`);
+      expect(html).toContain(`aria-label="${asHtml(t('cv.nav.menu'))}"`);
       expect(await generateMetadata()).toEqual({
         title: t('app.title'),
         description: t('app.description'),

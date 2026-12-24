@@ -1,39 +1,19 @@
 'use client';
 
 import { recordInteraction } from '@zigordev/rum';
-import {
-  type IconName,
-  SearchAnswer,
-  SearchBar,
-  type SearchGroup,
-  SearchMatch,
-  type SearchSource,
-} from '@zigordev/ui';
+import { SearchAnswer, SearchBar, type SearchGroup, type SearchSource } from '@zigordev/ui';
 import { createCvApiClient } from 'cv-api-client';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { type ComponentPropsWithRef, type ReactNode, useMemo, useRef, useState } from 'react';
-import { type Locale, pathIn } from '../../i18n/locales.ts';
-import type { EntryKind, SearchSetup } from './cv.ts';
-import styles from './cv-search.module.css';
-import { findEntries, termsOf } from './search.ts';
-
-const icons: Readonly<Record<EntryKind, IconName>> = {
-  experience: 'briefcase',
-  projects: 'layers',
-  skills: 'wrench',
-  education: 'graduation-cap',
-};
-
-const kindOrder: readonly EntryKind[] = ['experience', 'projects', 'skills', 'education'];
+import { type ComponentPropsWithRef, type ReactNode, useRef, useState } from 'react';
+import { homeOf, type Locale, pathIn } from '../../i18n/locales.ts';
+import styles from './cv-ask.module.css';
 
 export const longestQuestion = 500;
 
 const tooMany = 429;
 
 const switchedOff = 503;
-
-const suggestionMark = 'try-';
 
 const askClient = createCvApiClient({
   baseUrl: '',
@@ -101,18 +81,7 @@ export async function askClaude(
   }
 }
 
-export function jumpTo(id: string, home: string, go: (address: string) => void): void {
-  const target = document.getElementById(id);
-  if (target === null) {
-    go(`${home}#${id}`);
-    return;
-  }
-  window.history.replaceState(window.history.state, '', `#${id}`);
-  target.scrollIntoView({ block: 'start' });
-  target.focus({ preventScroll: true });
-}
-
-function afterTheSearchCloses(action: () => void): void {
+function afterTheSheetCloses(action: () => void): void {
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(action);
   });
@@ -136,68 +105,31 @@ function FollowLink({ href = '', onFollow, onClick, ...props }: FollowLinkProps)
   );
 }
 
-export interface CvSearchProps extends SearchSetup {
+export interface CvAskProps {
   readonly field?: boolean;
   readonly open?: boolean;
   readonly onOpenChange?: (open: boolean) => void;
 }
 
-export function CvSearch({
-  home,
-  askable,
-  texts,
-  entries,
-  kinds,
-  places,
-  field = true,
-  open,
-  onOpenChange,
-}: CvSearchProps) {
+export function CvAsk({ field = true, open, onOpenChange }: CvAskProps) {
   const router = useRouter();
   const language = useLocale();
+  const home = homeOf(language);
+  const bar = useTranslations('search');
   const t = useTranslations('search.ask');
   const [value, setValue] = useState('');
   const [ownOpen, setOwnOpen] = useState(false);
   const [asked, setAsked] = useState<Asked>();
   const asking = useRef<AbortController | undefined>(undefined);
-  const suggestions = useMemo(() => [t('tryKafka'), t('tryPlatform'), t('tryBackups')], [t]);
-  const groups = useMemo<SearchGroup[]>(() => {
-    if (value.trim() === '') {
-      const goTo: SearchGroup = {
-        label: texts.goTo,
-        results: places.map((place) => ({ id: place.id, label: place.label, icon: place.icon })),
-      };
-      if (!askable) {
-        return [goTo];
-      }
-      return [
-        {
-          label: t('tryAsking'),
-          results: suggestions.map((suggestion, index) => ({
-            id: `${suggestionMark}${index}`,
-            label: suggestion,
-            icon: 'sparkles',
-          })),
-        },
-        goTo,
-      ];
-    }
-    const terms = termsOf(value);
-    const found = findEntries(entries, value);
-    return kindOrder
-      .map((kind) => ({
-        label: kinds[kind],
-        results: found
-          .filter((entry) => entry.kind === kind)
-          .map((entry) => ({
-            id: entry.id,
-            label: <SearchMatch text={entry.label} terms={terms} />,
-            description: <SearchMatch text={entry.description} terms={terms} />,
-            icon: icons[kind],
-          })),
-      }))
-      .filter((group) => group.results.length > 0);
-  }, [value, entries, kinds, places, texts.goTo, askable, suggestions, t]);
+  const typed = value.trim();
+  const suggestions: SearchGroup = {
+    label: t('tryAsking'),
+    results: [t('tryKafka'), t('tryPlatform'), t('tryBackups')].map((question) => ({
+      id: question,
+      label: question,
+      icon: 'sparkles',
+    })),
+  };
 
   function forget(): void {
     asking.current?.abort();
@@ -235,12 +167,15 @@ export function CvSearch({
     close();
     setValue('');
     const [path, id] = address.split('#');
-    afterTheSearchCloses(() => {
-      if (path === home && id !== undefined) {
-        jumpTo(id, home, (fallback) => router.push(fallback));
-      } else {
+    afterTheSheetCloses(() => {
+      const target = path === home && id !== undefined ? document.getElementById(id) : null;
+      if (target === null) {
         router.push(address);
+        return;
       }
+      window.history.replaceState(window.history.state, '', `#${id}`);
+      target.scrollIntoView({ block: 'start' });
+      target.focus({ preventScroll: true });
     });
   }
 
@@ -302,42 +237,30 @@ export function CvSearch({
     }
   }
 
-  const typed = value.trim();
   return (
     <SearchBar
-      label={texts.label}
-      placeholder={texts.placeholder}
-      shortPlaceholder={texts.shortPlaceholder}
-      closeLabel={texts.close}
-      emptyLabel={texts.empty}
+      label={bar('label')}
+      placeholder={t('placeholder')}
+      shortPlaceholder={t('shortPlaceholder')}
+      closeLabel={bar('close')}
       value={value}
       onValueChange={(next) => {
         setValue(next);
         forget();
       }}
-      groups={groups}
-      onSelect={(result) => {
-        const suggestion = result.id.startsWith(suggestionMark)
-          ? suggestions[Number(result.id.slice(suggestionMark.length))]
-          : undefined;
-        if (suggestion !== undefined) {
-          setValue(suggestion);
-          changeOpen(true);
-          void ask(suggestion);
-          return;
-        }
-        const kind = entries.find((entry) => entry.id === result.id)?.kind ?? 'section';
-        recordInteraction('search.result_chosen', { kind });
-        setValue('');
-        afterTheSearchCloses(() => jumpTo(result.id, home, (address) => router.push(address)));
+      groups={typed === '' ? [suggestions] : []}
+      onSelect={({ id: question }) => {
+        setValue(question);
+        changeOpen(true);
+        void ask(question);
       }}
       ask={
-        askable && typed !== ''
-          ? { label: t('row', { question: typed }), description: t('rowText'), badge: t('badge') }
-          : undefined
+        typed === ''
+          ? undefined
+          : { label: t('row', { question: typed }), description: t('rowText'), badge: t('badge') }
       }
-      askLabel={askable && field ? t('button') : undefined}
-      onAsk={askable ? (question) => void ask(question) : undefined}
+      askLabel={field ? t('button') : undefined}
+      onAsk={(question) => void ask(question)}
       answer={
         asked === undefined ? undefined : (
           <SearchAnswer

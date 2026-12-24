@@ -1,0 +1,55 @@
+.ask {
+  flex: none;
+  transition-property: background-color, border-color, color, opacity, visibility;
+}
+
+.ask[data-away] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.beforeTheMenu {
+  margin-inline: auto var(--ds-space-2);
+}
+
+.beforeTheLanguages {
+  display: none;
+}
+
+.menuLanguages :global(.ds-language-selector__current) {
+  display: block;
+}
+
+@media (width < 24.375rem) {
+  .beforeTheMenu {
+    padding-inline: 0;
+  }
+
+  .beforeTheMenu .askLabel {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (width < 56.25rem) {
+  .bar > :global(.ds-top-bar__end) {
+    display: none;
+  }
+
+  .nav {
+    flex: none;
+  }
+}
+
+@media (width >= 56.25rem) {
+  .beforeTheMenu {
+    display: none;
+  }
+
+  .beforeTheLanguages {
+    display: inline-flex;
+  }
+}
