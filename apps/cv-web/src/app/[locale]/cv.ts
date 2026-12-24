@@ -70,11 +70,7 @@ export interface Cv {
   readonly skills: { readonly title: string; readonly groups: readonly SkillGroup[] };
   readonly education: { readonly title: string; readonly studies: readonly Study[] };
   readonly languages: { readonly title: string; readonly spoken: readonly Spoken[] };
-  readonly contact: {
-    readonly title: string;
-    readonly text: string;
-    readonly profiles: readonly Profile[];
-  };
+  readonly contact: { readonly title: string; readonly profiles: readonly Profile[] };
 }
 
 export const profiles: readonly Profile[] = [
@@ -285,6 +281,6 @@ export function cvOf(t: CvTranslator): Cv {
         },
       ],
     },
-    contact: { title: t('contact.title'), text: t('contact.text'), profiles },
+    contact: { title: t('contact.title'), profiles },
   };
 }

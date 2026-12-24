@@ -21,7 +21,7 @@ export default async function ContactPage() {
   const cv = await getTranslations('cv');
   return (
     <div className={styles.narrow}>
-      <PageHeader title={cv('contact.title')} description={cv('contact.text')} />
+      <PageHeader title={cv('contact.title')} />
       <ContactForm />
       <section className={contact.elsewhere} aria-labelledby="elsewhere">
         <h2 id="elsewhere">{t('elsewhere')}</h2>
