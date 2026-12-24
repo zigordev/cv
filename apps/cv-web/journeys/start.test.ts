@@ -6,6 +6,7 @@ import { readPdf } from '../print/read.ts';
 import { cvIn } from '../src/print/document.ts';
 import { pdfName } from '../src/print/file.ts';
 import { brokenRules } from '../src/print/rules.ts';
+import { startingWith } from '../test/ask.tsx';
 import { textsIn } from '../test/texts.ts';
 
 declare global {
@@ -81,10 +82,6 @@ afterAll(async () => {
 
 const eu = textsIn('eu');
 
-function startingWith(text: string): RegExp {
-  return new RegExp(`^${text.replaceAll(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
-}
-
 async function chooseLanguage(
   page: Page,
   t: typeof en,
@@ -101,7 +98,7 @@ async function chooseLanguage(
 }
 
 describe('the journey', () => {
-  it('opens the CV, finds a word and jumps to it, turns the page Spanish and Basque, within the speed budget', async () => {
+  it('opens the CV, goes to a section from the top bar, types in Ask, turns the page Spanish and Basque, within the speed budget', async () => {
     const context = await (browser as Browser).newContext({
       locale: 'en',
       viewport: { width: 1280, height: 800 },
@@ -112,15 +109,25 @@ describe('the journey', () => {
     try {
       await page.goto(new URL('/', site).href);
       await page.getByRole('heading', { level: 1, name: en('cv.hero.title') }).waitFor();
-      await page.getByRole('combobox', { name: en('search.label') }).click();
-      await page.keyboard.type('kafka');
       await page
-        .getByRole('option', { name: startingWith(en('cv.projects.notifications.title')) })
+        .getByRole('navigation', { name: en('cv.nav.label') })
+        .getByRole('link', { name: en('cv.nav.projects') })
         .click();
-      await page.waitForURL(new URL('/#projects-notifications', site).href);
-      await page.waitForFunction(() => document.activeElement?.id === 'projects-notifications');
+      await page.waitForURL(new URL('/#projects', site).href);
+      await page.locator('a[href="/#projects"][aria-current="location"]').waitFor();
+      expect(await page.evaluate(() => document.activeElement?.id)).toBe('projects');
+      await page
+        .getByRole('banner')
+        .getByRole('button', { name: en('search.ask.button'), exact: true })
+        .click();
+      const ask = page.getByRole('dialog', { name: en('search.label') });
+      await ask.getByRole('option', { name: en('search.ask.tryKafka') }).waitFor();
+      await page.keyboard.type('kafka');
+      const row = startingWith(en('search.ask.row', { question: 'kafka' }));
+      await ask.getByRole('option', { name: row }).waitFor();
+      await page.keyboard.press('Escape');
+      await ask.waitFor({ state: 'hidden' });
       speeds['/'] = await speedOf(page);
-      await page.evaluate(() => window.scrollTo(0, 0));
       await chooseLanguage(page, en, en('language.en'), en('language.es'), '/es');
       await page.getByRole('heading', { level: 1, name: es('cv.hero.title') }).waitFor();
       speeds['/es'] = await speedOf(page);

@@ -1,6 +1,4 @@
-import type { IconName } from '@zigordev/ui';
 import { getTranslations } from 'next-intl/server';
-import { isAskOn } from '../../lib/flags.ts';
 
 export interface Job {
   readonly id: string;
@@ -58,6 +56,8 @@ export interface Cv {
     readonly projects: string;
     readonly skills: string;
     readonly contact: string;
+    readonly menu: string;
+    readonly close: string;
   };
   readonly hero: { readonly label: string; readonly title: string; readonly lede: string };
   readonly summaryTitle: string;
@@ -76,41 +76,6 @@ export interface Cv {
     readonly text: string;
     readonly profiles: readonly Profile[];
   };
-}
-
-export type EntryKind = 'experience' | 'projects' | 'skills' | 'education';
-
-export interface SearchEntry {
-  readonly id: string;
-  readonly kind: EntryKind;
-  readonly label: string;
-  readonly description: string;
-  readonly words: string;
-}
-
-export interface SectionPlace {
-  readonly id: string;
-  readonly label: string;
-  readonly icon: IconName;
-}
-
-export interface SearchTexts {
-  readonly label: string;
-  readonly placeholder: string;
-  readonly shortPlaceholder: string;
-  readonly button: string;
-  readonly close: string;
-  readonly empty: string;
-  readonly goTo: string;
-}
-
-export interface SearchSetup {
-  readonly home: string;
-  readonly askable: boolean;
-  readonly texts: SearchTexts;
-  readonly entries: readonly SearchEntry[];
-  readonly kinds: Readonly<Record<EntryKind, string>>;
-  readonly places: readonly SectionPlace[];
 }
 
 export const profiles: readonly Profile[] = [
@@ -149,6 +114,8 @@ export function cvOf(t: CvTranslator): Cv {
       projects: t('nav.projects'),
       skills: t('nav.skills'),
       contact: t('nav.contact'),
+      menu: t('nav.menu'),
+      close: t('nav.close'),
     },
     hero: { label: t('hero.label'), title: t('hero.title'), lede: t('hero.lede') },
     summaryTitle: t('summaryTitle'),
@@ -313,69 +280,5 @@ export function cvOf(t: CvTranslator): Cv {
       ],
     },
     contact: { title: t('contact.title'), text: t('contact.text'), profiles },
-  };
-}
-
-export function searchEntriesOf(cv: Cv): SearchEntry[] {
-  return [
-    ...cv.experience.jobs.map((job) => ({
-      id: `experience-${job.id}`,
-      kind: 'experience' as const,
-      label: `${job.role} · ${job.org}`,
-      description: `${job.dates} · ${job.place}`,
-      words: [job.role, job.org, job.place, job.summary, ...job.points].join(' '),
-    })),
-    ...cv.projects.items.map((project) => ({
-      id: `projects-${project.id}`,
-      kind: 'projects' as const,
-      label: project.title,
-      description: `${project.kind} · ${project.description}`,
-      words: [project.kind, project.title, project.description, project.stack].join(' '),
-    })),
-    ...cv.skills.groups.map((group) => ({
-      id: `skills-${group.id}`,
-      kind: 'skills' as const,
-      label: group.name,
-      description: group.items.join(' · '),
-      words: [group.name, group.note, ...group.items].join(' '),
-    })),
-    ...cv.education.studies.map((study) => ({
-      id: `education-${study.id}`,
-      kind: 'education' as const,
-      label: study.degree,
-      description: `${study.school} · ${study.dates}`,
-      words: [study.degree, study.school].join(' '),
-    })),
-  ];
-}
-
-export async function readSearch(cv: Cv, home: string): Promise<SearchSetup> {
-  const t = await getTranslations('search');
-  const askable = await isAskOn();
-  return {
-    home,
-    askable,
-    texts: {
-      label: t('label'),
-      placeholder: askable ? t('ask.placeholder') : t('placeholder'),
-      shortPlaceholder: askable ? t('ask.shortPlaceholder') : t('shortPlaceholder'),
-      button: t('button'),
-      close: t('close'),
-      empty: askable ? t('ask.empty') : t('empty'),
-      goTo: t('goTo'),
-    },
-    entries: searchEntriesOf(cv),
-    kinds: {
-      experience: cv.experience.title,
-      projects: cv.projects.title,
-      skills: cv.skills.title,
-      education: cv.education.title,
-    },
-    places: [
-      { id: 'experience', label: cv.nav.experience, icon: 'briefcase' },
-      { id: 'projects', label: cv.nav.projects, icon: 'layers' },
-      { id: 'skills', label: cv.nav.skills, icon: 'wrench' },
-      { id: 'contact', label: cv.nav.contact, icon: 'mail' },
-    ],
   };
 }

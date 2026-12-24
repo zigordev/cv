@@ -1,6 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import { testFlags } from '../../../test/flags.ts';
 import { testLocale } from '../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../test/texts.ts';
 import { homeOf, locales } from '../../i18n/locales.ts';
@@ -24,17 +25,22 @@ async function home(): Promise<string> {
 }
 
 describe('the home page', () => {
-  it('opens with the hero and its search, then every part of the CV with an address to jump to', async () => {
+  it('opens with the hero, then every section of the CV with an address to jump to', async () => {
     const t = textsIn('en');
     const html = await home();
     expect(html).toContain(`<p class="ds-hero__label">${asHtml(t('cv.hero.label'))}</p>`);
     expect(html).toContain(`<h1 class="ds-hero__title">${asHtml(t('cv.hero.title'))}</h1>`);
     expect(html).toContain(asHtml(t('cv.hero.lede')));
-    expect(html).toContain(`aria-label="${asHtml(t('search.label'))}"`);
-    expect(html).toContain(`placeholder="${asHtml(t('search.placeholder'))}"`);
-    for (const part of ['experience', 'projects', 'skills', 'more', 'education', 'languages']) {
-      expect(html).toContain(`id="${part}"`);
-    }
+    expect(
+      [...html.matchAll(/<section id="([^"]+)" tabindex="-1" class="[^"]+" ([^>]+)>/g)].map(
+        (section) => section.slice(1)
+      )
+    ).toEqual(
+      ['experience', 'projects', 'skills', 'education', 'languages', 'contact'].map((id) => [
+        id,
+        'data-variant="label" data-layout="aside"',
+      ])
+    );
     for (const entry of [
       'experience-dehn',
       'experience-dominion',
@@ -49,6 +55,40 @@ describe('the home page', () => {
     expect(html).toContain('Fastify · Kafka · PostgreSQL · pg-boss');
     expect(html).toContain(asHtml(t('cv.languages.basque.level')));
     expect(html).not.toContain('/photo');
+  });
+
+  it('names the company beside the role, and the dates and the place of each job', async () => {
+    const t = textsIn('en');
+    const html = await home();
+    const job = html.slice(
+      html.indexOf('id="experience-dehn"'),
+      html.indexOf('id="experience-wise"')
+    );
+    expect(job).toContain(
+      `<p class="ds-timeline__dates">${asHtml(t('cv.experience.dehn.dates'))}</p>`
+    );
+    expect(job).toMatch(
+      new RegExp(
+        `<h3 class="ds-timeline__title">${asHtml(t('cv.experience.dehn.role'))} <span class="[^"]+">· DEHN digital solutions GmbH</span></h3>`
+      )
+    );
+    expect(job).toContain(
+      `<p class="ds-timeline__place">${asHtml(t('cv.experience.dehn.place'))}</p>`
+    );
+    expect(html.split('class="ds-timeline" data-variant="rows"').length - 1).toBe(2);
+  });
+
+  it('offers the Ask bar in the hero, and none while cv-ask is off', async () => {
+    const t = textsIn('en');
+    expect(await home()).not.toContain('ds-search-bar');
+
+    testFlags.askOn = true;
+
+    const html = await home();
+    const bar = html.slice(html.indexOf('<div id="ask-bar">'), html.indexOf('ds-hero__actions'));
+    expect(bar).toContain(`aria-label="${asHtml(t('search.label'))}"`);
+    expect(bar).toContain(`placeholder="${asHtml(t('search.ask.placeholder'))}"`);
+    expect(bar).toContain(`${asHtml(t('search.ask.button'))}</button>`);
   });
 
   it('links the title of every project to its case study, in the language of the page', async () => {
