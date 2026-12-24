@@ -45,7 +45,7 @@ describe('the PDF', () => {
   });
 
   it.each(locales)(
-    'is the file the build printed in %s, shown in the browser and never kept past a deploy',
+    'is the file the build printed in %s, shown in the browser and kept by nobody',
     async (locale) => {
       await printed(locale, [37, 80, 68, 70, locales.indexOf(locale)]);
       const response = await pdfIn(locale);
@@ -54,7 +54,9 @@ describe('the PDF', () => {
       expect(response.headers.get('content-disposition')).toBe(
         'inline; filename="zigor-lopez-cv.pdf"'
       );
-      expect(response.headers.get('cache-control')).toBe('no-cache');
+      expect(response.headers.get('cache-control')).toBe(
+        'private, no-cache, no-store, max-age=0, must-revalidate'
+      );
       expect([...new Uint8Array(await response.arrayBuffer())]).toEqual([
         37,
         80,
