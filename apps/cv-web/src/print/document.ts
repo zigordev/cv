@@ -96,7 +96,6 @@ export function printDocument({ cv, locale, styles }: PrintPage): string {
     `<head><meta charset="utf-8"><title>${e(titleOf(cv))}</title><style>${styles}</style></head>`,
     '<body>',
     `<div class="head"><h1>${e(cv.name)}</h1><p class="title">${e(cv.hero.label)}</p><p class="links">${links}</p></div>`,
-    `<section><h2>${e(cv.summaryTitle)}</h2><p>${e(cv.summary)}</p></section>`,
     `<section><h2>${e(cv.experience.title)}</h2>${jobs}</section>`,
     `<section><h2>${e(cv.skills.title)}</h2>${skills}</section>`,
     `<section><h2>${e(cv.education.title)}</h2>${studies}</section>`,

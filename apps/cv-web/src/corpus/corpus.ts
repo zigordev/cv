@@ -96,13 +96,9 @@ export function corpusIn(locale: Locale): Corpus {
     how: t('how'),
     outcome: t('outcome'),
   };
-  const summary: CorpusBlock = {
-    text: [
-      `${cv.name}. ${sentence(cv.hero.label)}`,
-      sentence(cv.hero.title),
-      sentence(cv.summary),
-    ].join(' '),
-    label: cv.summaryTitle,
+  const start: CorpusBlock = {
+    text: `${cv.name}. ${sentence(cv.hero.label)} ${sentence(cv.hero.title)}`,
+    label: cv.name,
     path: homeOf(locale),
   };
   const jobs = cv.experience.jobs.map((job) => ({
@@ -140,7 +136,7 @@ export function corpusIn(locale: Locale): Corpus {
   return {
     title: `${cv.name} · CV`,
     context: `Language of this CV: ${languageNames[locale]}. Each content block is one self-contained part of the CV.`,
-    blocks: [summary, ...jobs, ...projects, ...skills, ...studies, languages],
+    blocks: [start, ...jobs, ...projects, ...skills, ...studies, languages],
   };
 }
 

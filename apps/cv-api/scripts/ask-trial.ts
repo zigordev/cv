@@ -56,7 +56,13 @@ const questions: readonly TrialQuestion[] = [
     language: 'en',
     question: 'How many years of experience does he have, and in which industries?',
     expected: 'answered',
-    sources: ['summary'],
+    sources: [
+      'experience-dehn',
+      'experience-wise',
+      'experience-ntt-data',
+      'experience-entelgy',
+      'experience-dominion',
+    ],
   },
   {
     id: 4,
@@ -70,7 +76,7 @@ const questions: readonly TrialQuestion[] = [
     language: 'en',
     question: 'Quelle est son expérience avec les microservices ?',
     expected: 'answered',
-    sources: ['experience-dehn', 'experience-entelgy', 'summary'],
+    sources: ['experience-dehn', 'experience-entelgy'],
   },
   {
     id: 6,
@@ -188,7 +194,7 @@ function cell(text: string): string {
 function keyOf(path: string): string {
   const local = path.replace(/^\/(?:es|eu)(?=$|[/#])/, '');
   if (local === '' || local === '/') {
-    return 'summary';
+    return 'home';
   }
   const hash = local.indexOf('#');
   return hash >= 0 ? local.slice(hash + 1) : local.replace(/^\//, '');

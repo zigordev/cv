@@ -209,7 +209,7 @@ describe('the profile markup', () => {
         '@type': 'Person',
         name: t('cv.name'),
         jobTitle: 'Product engineer',
-        description: t('cv.summary'),
+        description: t('cv.hero.label'),
         sameAs: [
           'https://github.com/zigordev',
           'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',

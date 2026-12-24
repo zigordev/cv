@@ -27,7 +27,7 @@ export function profileOf(cv: Cv) {
       '@type': 'Person',
       name: cv.name,
       jobTitle: cv.jobTitle,
-      description: cv.summary,
+      description: cv.hero.label,
       sameAs: cv.contact.profiles.map((profile) => profile.href),
     },
   };

@@ -21,8 +21,6 @@ function firstPage(cv: Cv, locale: Locale): string[] {
     cv.name,
     cv.hero.label,
     contactLineOf(cv, locale),
-    cv.summaryTitle,
-    cv.summary,
     cv.experience.title,
     ...cv.experience.jobs.flatMap((job) => [jobLineOf(job), job.summary, ...job.points, job.stack]),
     cv.skills.title,
@@ -101,7 +99,7 @@ describe('the rules of the PDF', () => {
     expect(brokenBy({ language: '' })).toEqual(['the language is "", not "en"']);
     expect(brokenBy({ tagged: false })).toEqual(['the file is not tagged']);
     expect(brokenBy({ outline: [] })).toEqual([
-      'the bookmarks read "", not "Zigor López, Summary, Experience, Skills, Education, Languages, Projects"',
+      'the bookmarks read "", not "Zigor López, Experience, Skills, Education, Languages, Projects"',
     ]);
   });
 
@@ -187,24 +185,25 @@ describe('the rules of the PDF', () => {
     const pdf = cleanPdf(profiled, 'en');
     expect(brokenRules(pdf, profiled, 'en')).toEqual([]);
     const pages = pdf.pages.map((lines) =>
-      lines.map((line) => (line === profiled.summary ? `${line} 123456789` : line))
+      lines.map((line) => (line === profiled.languages.title ? `${line} 123456789` : line))
     );
     expect(brokenRules({ ...pdf, pages }, profiled, 'en')).toContain('a phone number shows');
   });
 
   it('fail joined letters and split words', () => {
+    const text = cv.experience.jobs[1]?.summary ?? '';
     const joined = firstPage(cv, 'en').map((line) =>
-      line === cv.summary ? line.replace('first', '\uFB01rst') : line
+      line === text ? line.replace('verified', 'veri\uFB01ed') : line
     );
     expect(brokenBy({ pages: [joined, secondPage(cv)] })).toEqual([
       'joined letters show, such as "\uFB01": 1 in all',
-      `the text "${cv.summary}" is missing or split`,
+      `the text "${text}" is missing or split`,
     ]);
     const split = firstPage(cv, 'en').map((line) =>
-      line === cv.summary ? line.replace('Spring', 'Spr ing') : line
+      line === text ? line.replace('credentials', 'cred entials') : line
     );
     expect(brokenBy({ pages: [split, secondPage(cv)] })).toEqual([
-      `the text "${cv.summary}" is missing or split`,
+      `the text "${text}" is missing or split`,
     ]);
   });
 });

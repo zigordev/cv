@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Zigor López — Product engineer",
-    "description": "Bederatzi urte banka, aseguru, e-mugikortasun eta identitate digitalerako produktuak eraikitzen.",
+    "description": "Product engineer Bilbon (Espainia): esperientzia, proiektuak eta gaitasunak.",
     "skipToContent": "Joan edukira"
   },
   "language": {
@@ -26,8 +26,6 @@
       "label": "Product engineer · Bilbo, Espainia",
       "title": "Sinpletasunak balioespenari lekua uzten dio"
     },
-    "summaryTitle": "Laburpena",
-    "summary": "Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen — banka, aseguruak, e-mugikortasuna eta identitate digitala —, lehenik Java eta Springekin, orain Node eta NestJSekin, haien gainean dauden interfazeekin batera.",
     "experience": {
       "title": "Esperientzia",
       "dehn": {
