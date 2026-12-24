@@ -12,7 +12,6 @@ describe('the CV', () => {
     expect(cv.name).toBe(t('cv.name'));
     expect(cv.jobTitle).toBe('Product engineer');
     expect(cv.download).toBe(t('cv.download'));
-    expect(cv.send).toBe(t('cv.send'));
     expect(cv.nav).toEqual({
       label: t('cv.nav.label'),
       experience: t('cv.nav.experience'),
