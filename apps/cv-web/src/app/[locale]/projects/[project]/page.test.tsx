@@ -71,7 +71,6 @@ describe('a case study', () => {
         'TypeScript · OpenTofu · AWS',
         t('caseStudy.code'),
         '<a href="https://github.com/zigordev/platform">github.com/<wbr/>zigordev/<wbr/>platform<svg',
-        '<a href="https://github.com/zigordev/toolkit">github.com/<wbr/>zigordev/<wbr/>toolkit<svg',
         t('caseStudy.platform.figure1.label'),
         t('caseStudy.platform.figure1.value'),
         t('caseStudy.platform.figure2.label'),

@@ -78,6 +78,12 @@
         "status": "En producción",
         "description": "Un servidor en AWS ejecuta todos los productos que construyo, con despliegues, copias de seguridad, monitorización y alertas al móvil escritos como código."
       },
+      "toolkit": {
+        "kind": "Base compartida",
+        "title": "El toolkit",
+        "status": "En producción",
+        "description": "Los paquetes, el pipeline y la plantilla de producto que comparten todos los proyectos de aquí, para que un producto nuevo arranque en minutos."
+      },
       "notifications": {
         "kind": "Servicio compartido",
         "title": "Notificaciones",
@@ -186,9 +192,31 @@
       "did2": "Cada cambio en AWS, Cloudflare, GitHub y Grafana es código de OpenTofu, y espera mi aprobación antes de aplicarse.",
       "did3": "Métricas, logs y trazas en Grafana Cloud, con alertas que suenan en mi móvil.",
       "did4": "Copias de la base de datos cada hora en S3, bloqueadas durante 30 días, con una prueba de restauración cada mes.",
-      "did5": "Paquetes compartidos, públicos en npm como @zigordev/*, y una plantilla de producto, para que todos los productos partan de la misma base.",
       "how": "Un merge a main construye las imágenes de un producto, las firma y las despliega. La versión nueva arranca junto a la antigua y solo se queda si pasan su comprobación de salud y una comprobación desde fuera. Si no, el despliegue la revierte por sí solo. Los productos se hablan por Kafka, que corre en el mismo servidor.",
       "outcome": "El 11 de diciembre de 2026 hice cuatro simulacros en el sistema real: una alerta al móvil, una vuelta atrás, una rotación de secretos y una restauración desde copia. Los cuatro salieron bien. La última vez que el servidor se reconstruyó desde cero, el 9 de diciembre de 2026, los productos volvieron en 7 minutos y 25 segundos. Sobre ella funcionan el servicio de notificaciones y también este CV."
+    },
+    "toolkit": {
+      "role": "Único ingeniero",
+      "when": "Desde noviembre de 2026",
+      "figure1": {
+        "label": "Paquetes, públicos en npm",
+        "value": "14"
+      },
+      "figure2": {
+        "label": "Versiones en su primer mes",
+        "value": "141"
+      },
+      "figure3": {
+        "label": "De su plantilla a este CV funcionando en mi portátil",
+        "value": "14 min 19 s"
+      },
+      "problem": "Todo producto necesita la misma base antes de su primera funcionalidad: inicio de sesión, logs, pruebas, un pipeline, una forma de desplegar. Si se construye de nuevo cada vez, la base acaba siendo la mayor parte del trabajo, y después cada copia envejece por su cuenta. Una sola persona no puede mantenerlas todas al día a mano.",
+      "did1": "14 paquetes, públicos en npm como @zigordev/*, cada uno para una tarea: la base de una API, el inicio de sesión, los eventos por Kafka, los emails, las actualizaciones en directo, los feature flags, la monitorización, el design system y más.",
+      "did2": "Una plantilla de producto con una API, una web y una app móvil que ya funcionan juntas, cada una con sus pruebas.",
+      "did3": "Un único pipeline en GitHub Actions al que llaman todos los repositorios. Ejecuta las pruebas sobre un PostgreSQL y un Kafka reales, abre las páginas en un navegador real, recorre la app móvil en iOS y en Android, y despliega un producto cuando todo pasa.",
+      "did4": "Un comando que revisa, en cada repositorio, las reglas que una máquina puede comprobar, como una fecha de retirada en cada feature flag y cada texto en todos los idiomas.",
+      "how": "Cada merge que añade o corrige algo publica a la vez los 14 paquetes en npm, sin ninguna contraseña guardada: npm confía en el propio pipeline. Después, un bot abre una pull request con la versión nueva en la plataforma y en el servicio de notificaciones, y se fusiona sola cuando pasa sus comprobaciones. Así, un arreglo les llega sin que nadie lo copie.",
+      "outcome": "El servicio de notificaciones y este CV partieron de su plantilla. El 22 de diciembre de 2026, este CV ya funcionaba en mi portátil 14 minutos y 19 segundos después de empezar. Los cambios salen en pasos pequeños: 141 versiones en el mes que siguió a la primera, del 22 de noviembre de 2026."
     },
     "notifications": {
       "role": "Único ingeniero",
@@ -252,7 +280,7 @@
         "value": "99 %"
       },
       "problem": "Mi antiguo CV era una página larga sobre herramientas que ya no uso. Quería uno que mostrara el trabajo de hoy, se leyera bien en inglés, en español y en euskera, y fuera en sí mismo un ejemplo de cómo construyo productos.",
-      "did1": "El sitio, hecho a partir de la plantilla de producto de la plataforma: una web en Next.js y una API en Fastify sobre PostgreSQL.",
+      "did1": "El sitio, hecho a partir de la plantilla de producto del toolkit: una web en Next.js y una API en Fastify sobre PostgreSQL.",
       "did2": "Todo el CV en una página, con una barra que responde preguntas sobre él con Claude, una IA, y un caso de estudio para cada proyecto.",
       "did3": "Un PDF en cada idioma, impreso con los mismos textos en cada build y revisado con las reglas que necesitan los lectores de CV.",
       "did4": "Un formulario de contacto cuyos mensajes me llegan como email a través del servicio de notificaciones, sin ninguna tabla que los guarde.",

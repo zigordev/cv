@@ -1,7 +1,13 @@
 import { getTranslations } from 'next-intl/server';
 import { type Project, readCv } from '../../cv.ts';
 
-export const caseStudyIds = ['platform', 'notifications', 'design-system', 'cv'] as const;
+export const caseStudyIds = [
+  'platform',
+  'toolkit',
+  'notifications',
+  'design-system',
+  'cv',
+] as const;
 
 export type CaseStudyId = (typeof caseStudyIds)[number];
 
@@ -39,7 +45,8 @@ function repo(name: string): CodeLink {
 }
 
 export const codeOf: Readonly<Record<CaseStudyId, readonly CodeLink[]>> = {
-  platform: [repo('platform'), repo('toolkit')],
+  platform: [repo('platform')],
+  toolkit: [repo('toolkit')],
   notifications: [repo('notifications')],
   'design-system': [repo('toolkit')],
   cv: [repo('cv')],
@@ -60,15 +67,22 @@ export function caseStudyTextsOf(t: CaseStudyTranslator): Record<CaseStudyId, Ca
         { label: t('platform.figure3.label'), value: t('platform.figure3.value') },
       ],
       problem: t('platform.problem'),
-      did: [
-        t('platform.did1'),
-        t('platform.did2'),
-        t('platform.did3'),
-        t('platform.did4'),
-        t('platform.did5'),
-      ],
+      did: [t('platform.did1'), t('platform.did2'), t('platform.did3'), t('platform.did4')],
       how: t('platform.how'),
       outcome: t('platform.outcome'),
+    },
+    toolkit: {
+      role: t('toolkit.role'),
+      when: t('toolkit.when'),
+      figures: [
+        { label: t('toolkit.figure1.label'), value: t('toolkit.figure1.value') },
+        { label: t('toolkit.figure2.label'), value: t('toolkit.figure2.value') },
+        { label: t('toolkit.figure3.label'), value: t('toolkit.figure3.value') },
+      ],
+      problem: t('toolkit.problem'),
+      did: [t('toolkit.did1'), t('toolkit.did2'), t('toolkit.did3'), t('toolkit.did4')],
+      how: t('toolkit.how'),
+      outcome: t('toolkit.outcome'),
     },
     notifications: {
       role: t('notifications.role'),

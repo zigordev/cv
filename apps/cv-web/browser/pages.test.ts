@@ -47,6 +47,7 @@ const visits: readonly Visit[] = [
   { path: '/contact', status: 200 },
   { path: '/privacy', status: 200 },
   { path: '/projects/platform', status: 200 },
+  { path: '/projects/toolkit', status: 200 },
   { path: '/projects/notifications', status: 200 },
   { path: '/projects/design-system', status: 200 },
   { path: '/projects/cv', status: 200 },

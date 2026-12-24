@@ -50,6 +50,7 @@ describe('the CV', () => {
     expect(cv.experience.jobs.map((job) => job.points.length)).toEqual([3, 1, 0, 1, 2]);
     expect(cv.projects.items.map((project) => [project.id, project.live])).toEqual([
       ['platform', true],
+      ['toolkit', true],
       ['notifications', true],
       ['design-system', true],
       ['cv', true],

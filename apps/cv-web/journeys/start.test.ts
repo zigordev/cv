@@ -217,6 +217,7 @@ describe('the journey', () => {
     const page = await context.newPage();
     const studies = [
       { path: '/projects/platform', title: en('cv.projects.platform.title') },
+      { path: '/projects/toolkit', title: en('cv.projects.toolkit.title') },
       { path: '/projects/notifications', title: en('cv.projects.notifications.title') },
       { path: '/projects/design-system', title: en('cv.projects.designSystem.title') },
       { path: '/projects/cv', title: en('cv.projects.cv.title') },

@@ -15,13 +15,14 @@ describe('the sitemap', () => {
     expect(sitemapPaths).toEqual([
       '/',
       '/projects/platform',
+      '/projects/toolkit',
       '/projects/notifications',
       '/projects/design-system',
       '/projects/cv',
       '/contact',
       '/privacy',
     ]);
-    expect(sitemapOf('https://cv.zigordev.com').map((entry) => entry.url)).toHaveLength(21);
+    expect(sitemapOf('https://cv.zigordev.com').map((entry) => entry.url)).toHaveLength(24);
   });
 
   it('links each page to itself in the other languages, with English as the default', () => {

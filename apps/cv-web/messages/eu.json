@@ -78,6 +78,12 @@
         "status": "Produkzioan",
         "description": "AWSko zerbitzari batek nik eraikitzen ditudan produktu guztiak exekutatzen ditu, eta hedapenak, babeskopiak, monitorizazioa eta telefonorako alertak kode gisa idatzita daude."
       },
+      "toolkit": {
+        "kind": "Oinarri partekatua",
+        "title": "Toolkita",
+        "status": "Produkzioan",
+        "description": "Hemengo proiektu guztiek partekatzen dituzten paketeak, pipelinea eta produktu-txantiloia, produktu berri bat minutu gutxitan abia dadin."
+      },
       "notifications": {
         "kind": "Zerbitzu partekatua",
         "title": "Jakinarazpenak",
@@ -186,9 +192,31 @@
       "did2": "AWSn, Cloudflaren, GitHuben eta Grafanan egiten den aldaketa oro OpenTofu kodea da, eta nire onespenaren zain geratzen da aplikatu aurretik.",
       "did3": "Metrikak, logak eta aztarnak Grafana Cloud-en, nire telefonoan jotzen duten alertekin.",
       "did4": "Datu-basearen kopiak orduro S3ra, 30 egunez blokeatuta, eta leheneratze-proba bat hilero.",
-      "did5": "Pakete partekatuak, npm-n publikoak @zigordev/* gisa, eta produktu-txantiloi bat, produktu guztiak oinarri beretik abia daitezen.",
       "how": "main-era egindako merge batek produktu baten irudiak eraikitzen ditu, sinatu egiten ditu eta hedatu egiten ditu. Bertsio berria zaharraren ondoan abiatzen da, eta bere osasun-egiaztapena eta kanpoko egiaztapen bat gainditzen baditu bakarrik geratzen da. Bestela, hedapenak berak itzultzen du atzera. Produktuek Kafka bidez hitz egiten dute elkarrekin, eta Kafka zerbitzari berean dabil.",
       "outcome": "2026ko abenduaren 11n lau simulakro egin nituen sistema errealean: telefonorako alerta bat, atzera egite bat, sekretu baten errotazioa eta babeskopia batetik leheneratzea. Laurak ondo atera ziren. Zerbitzaria hutsetik berreraiki zen azken aldian, 2026ko abenduaren 9an, produktuak 7 minutu eta 25 segundoan itzuli ziren. Jakinarazpen-zerbitzua haren gainean dabil, eta CV hau ere bai."
+    },
+    "toolkit": {
+      "role": "Ingeniari bakarra",
+      "when": "2026ko azarotik",
+      "figure1": {
+        "label": "Paketeak, npm-n publikoak",
+        "value": "14"
+      },
+      "figure2": {
+        "label": "Bertsioak lehen hilabetean",
+        "value": "141"
+      },
+      "figure3": {
+        "label": "Bere txantiloitik CV hau nire ordenagailu eramangarrian martxan egotera",
+        "value": "14 min 19 s"
+      },
+      "problem": "Produktu orok oinarri bera behar du lehen funtzionalitatearen aurretik: saio-hasiera, logak, probak, pipeline bat, hedatzeko modu bat. Aldi bakoitzean berriro eraikiz gero, oinarria lanaren zatirik handiena bihurtzen da, eta gero kopia bakoitza bere kabuz zahartzen da. Pertsona bakar batek ezin ditu denak eskuz egunean eduki.",
+      "did1": "14 pakete, npm-n publikoak @zigordev/* gisa, bakoitza lan baterako: API baten oinarria, saio-hasiera, Kafka bidezko gertaerak, posta elektronikoa, zuzeneko eguneraketak, feature flagak, monitorizazioa, diseinu-sistema eta gehiago.",
+      "did2": "Produktu-txantiloi bat, jada elkarrekin dabiltzan API batekin, web aplikazio batekin eta telefonorako aplikazio batekin, bakoitza bere probekin.",
+      "did3": "Biltegi guztiek deitzen duten pipeline bakarra, GitHub Actions-en. Probak benetako PostgreSQL eta Kafka baten gainean exekutatzen ditu, orriak benetako nabigatzaile batean irekitzen ditu, telefonorako aplikazioa iOS-en eta Android-en zeharkatzen du, eta produktu bat hedatzen du dena gainditzen duenean.",
+      "did4": "Makina batek egiazta ditzakeen arauak biltegi bakoitzean egiaztatzen dituen komando bat, hala nola kentze-data bat feature flag bakoitzean eta testu bakoitza hizkuntza guztietan.",
+      "how": "Zerbait gehitzen edo konpontzen duen merge bakoitzak 14 paketeak batera argitaratzen ditu npm-n, pasahitzik gorde gabe: npm pipelineaz beraz fidatzen da. Gero, bot batek pull request bat irekitzen du bertsio berriarekin plataforman eta jakinarazpen-zerbitzuan, eta bere kabuz bateratzen da egiaztapenak gainditzen dituenean. Horrela, konponketa bat haiengana iristen da inork kopiatu gabe.",
+      "outcome": "Jakinarazpen-zerbitzua eta CV hau bere txantiloitik abiatu ziren. 2026ko abenduaren 22an, CV hau nire ordenagailu eramangarrian martxan zegoen hasi eta 14 minutu eta 19 segundora. Aldaketak urrats txikietan ateratzen dira: 141 bertsio lehenengoaren ondorengo hilabetean, 2026ko azaroaren 22tik aurrera."
     },
     "notifications": {
       "role": "Ingeniari bakarra",
@@ -252,7 +280,7 @@
         "value": "% 99"
       },
       "problem": "Nire CV zaharra jada erabiltzen ez ditudan tresnei buruzko orri luze bat zen. Gaurko lana erakutsiko zuen bat nahi nuen, ingelesez, gaztelaniaz eta euskaraz ondo irakurtzen dena, eta berez nik produktuak nola eraikitzen ditudan erakusten duen adibide bat.",
-      "did1": "Gunea, plataformaren produktu-txantiloitik egina: Next.js-ko web aplikazio bat eta PostgreSQL gaineko Fastify API bat.",
+      "did1": "Gunea, toolkitaren produktu-txantiloitik egina: Next.js-ko web aplikazio bat eta PostgreSQL gaineko Fastify API bat.",
       "did2": "CV osoa orri bakarrean, hari buruzko galderei Clauderekin, adimen artifizial batekin, erantzuten dien barra batekin, eta kasu-azterketa bat proiektu bakoitzeko.",
       "did3": "PDF bat hizkuntza bakoitzean, eraikitze bakoitzean testu beretatik inprimatua, eta CV-irakurleek behar dituzten arauen arabera egiaztatua.",
       "did4": "Harremanetarako formulario bat, zeinaren mezuak posta elektroniko gisa iristen zaizkidan jakinarazpen-zerbitzuaren bidez, haiek gordetzen dituen taularik gabe.",

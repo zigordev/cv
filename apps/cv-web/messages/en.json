@@ -78,6 +78,12 @@
         "status": "Live",
         "description": "One server at AWS runs every product I build, with deploys, backups, monitoring and phone alerts written as code."
       },
+      "toolkit": {
+        "kind": "Shared base",
+        "title": "The toolkit",
+        "status": "Live",
+        "description": "The shared packages, pipeline and product template behind every project here, so a new product starts in minutes."
+      },
       "notifications": {
         "kind": "Shared service",
         "title": "Notifications",
@@ -186,9 +192,31 @@
       "did2": "Every change to AWS, Cloudflare, GitHub and Grafana is OpenTofu code, and waits for my approval before it applies.",
       "did3": "Metrics, logs and traces in Grafana Cloud, with alerts that ring my phone.",
       "did4": "Database dumps every hour to S3, locked for 30 days, with a restore test every month.",
-      "did5": "Shared packages, public on npm as @zigordev/*, and a product template, so every product starts from the same base.",
       "how": "A merge to main builds a product’s images, signs them and deploys them. The new version starts beside the old one, and stays only when its health check and a check from outside both pass. Otherwise the deploy rolls it back by itself. The products talk to each other over Kafka, which runs on the same server.",
       "outcome": "On 11 December 2026 I ran four drills on the live system: a phone alert, a rollback, a secret rotation and a restore from backup. All four passed. When the server was last rebuilt from nothing, on 9 December 2026, the products were back after 7 minutes 25 seconds. The notifications service runs on it, and so does this CV."
+    },
+    "toolkit": {
+      "role": "Sole engineer",
+      "when": "Since November 2026",
+      "figure1": {
+        "label": "Packages, public on npm",
+        "value": "14"
+      },
+      "figure2": {
+        "label": "Releases in its first month",
+        "value": "141"
+      },
+      "figure3": {
+        "label": "From its template to this CV running on my laptop",
+        "value": "14 min 19 s"
+      },
+      "problem": "Every product needs the same base before its first feature: sign-in, logs, tests, a pipeline, a way to deploy. Built again each time, the base becomes most of the work, and every copy then ages on its own. One person cannot keep them all in step by hand.",
+      "did1": "14 packages, public on npm as @zigordev/*, each for one job: the base of an API, sign-in, events over Kafka, email, live updates, feature flags, monitoring, the design system and more.",
+      "did2": "A product template with an API, a web app and a phone app that already work together, each with its tests.",
+      "did3": "One pipeline in GitHub Actions that every repository calls. It runs the tests on a real PostgreSQL and a real Kafka, opens the pages in a real browser, walks through the phone app on iOS and Android, and deploys a product once everything passes.",
+      "did4": "A command that checks, in every repository, the rules a machine can check, such as a removal date on each feature flag and each text in every language.",
+      "how": "Each merge that adds or fixes something releases all 14 packages together on npm, with no password stored: npm trusts the pipeline itself. Then a bot opens a pull request with the new version in the platform and in the notifications service, and it merges by itself once its checks pass. So a fix reaches them without anyone copying it.",
+      "outcome": "The notifications service and this CV both started from its template. On 22 December 2026 this CV was running on my laptop 14 minutes 19 seconds after I began. Changes go out in small steps: 141 releases in the month after the first one, on 22 November 2026."
     },
     "notifications": {
       "role": "Sole engineer",
@@ -252,7 +280,7 @@
         "value": "99%"
       },
       "problem": "My old CV was one long page about tools I no longer use. I wanted one that shows today’s work, reads well in English, Spanish and Basque, and is itself an example of how I build products.",
-      "did1": "The site, made from the platform’s product template: a Next.js web app and a Fastify API on PostgreSQL.",
+      "did1": "The site, made from the toolkit’s product template: a Next.js web app and a Fastify API on PostgreSQL.",
       "did2": "The whole CV on one page, with a bar that answers questions about it with Claude, an AI, and a case study for each project.",
       "did3": "A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need.",
       "did4": "A contact form whose messages reach me as email through the notifications service, with no table that keeps them.",
