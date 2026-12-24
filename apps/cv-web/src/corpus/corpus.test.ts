@@ -70,6 +70,15 @@ describe('the corpus that Ask answers from', () => {
     expect(platform?.text.split('\n')).toHaveLength(9);
   });
 
+  it('says that a project is in development, and leads to its row, as it has no case study', () => {
+    const gpool = corpusIn('en').blocks.find((block) => block.path === '/#projects-gpool');
+    const basque = corpusIn('eu').blocks.map((block) => block.path);
+
+    expect(gpool?.label).toBe('Projects · Gpool');
+    expect(gpool?.text).toMatch(/^Gpool \(Product, In development\)\. .+\.\nStack: .+$/);
+    expect(basque).toContain('/eu#projects-trading-bot');
+  });
+
   it('ends every sentence it joins with a stop, and adds none after one', () => {
     const [start] = corpusIn('en').blocks;
 

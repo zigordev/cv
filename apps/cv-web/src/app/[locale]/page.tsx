@@ -18,6 +18,7 @@ import { type Cv, readCv } from './cv.ts';
 import { CvAsk } from './cv-ask.client.tsx';
 import styles from './page.module.css';
 import { pageMetadata } from './page-metadata.ts';
+import { hasCaseStudy } from './projects/[project]/case-studies.ts';
 
 export function profileOf(cv: Cv) {
   return {
@@ -126,7 +127,13 @@ export default async function Home() {
               id={`projects-${project.id}`}
               tabIndex={-1}
               lead={<IconTile {...project.mark} />}
-              title={<Link href={`/projects/${project.id}`}>{project.title}</Link>}
+              title={
+                hasCaseStudy(project) ? (
+                  <Link href={`/projects/${project.id}`}>{project.title}</Link>
+                ) : (
+                  project.title
+                )
+              }
               end={<Pill tone={project.live ? 'success' : 'info'}>{project.status}</Pill>}
             >
               <p>{project.description}</p>

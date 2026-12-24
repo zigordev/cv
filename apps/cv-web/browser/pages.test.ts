@@ -501,6 +501,8 @@ describe('the logo', () => {
         ...head.icons.map(({ href, type }) => [href, type ?? ''] as const),
         ['/opengraph-image.png', 'image/png'] as const,
         ['/logo/email.png', 'image/png'] as const,
+        ['/logo/gpool.svg', 'image/svg+xml'] as const,
+        ['/logo/trading-bot.svg', 'image/svg+xml'] as const,
       ];
       for (const [href, type] of files) {
         const response = await fetch(new URL(href, base));

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { nativeTheme } from '@zigordev/tokens/native';
 import { describe, expect, it } from 'vitest';
 import { testLocale } from '../../../test/locale.ts';
 import { textsIn } from '../../../test/texts.ts';
@@ -5,6 +7,20 @@ import { locales } from '../../i18n/locales.ts';
 import { itemsOf, profiles, readCv, writtenOut } from './cv.ts';
 
 describe('the CV', () => {
+  it('shows each product in development by its logo, in that product’s own colours', async () => {
+    const cv = await readCv();
+    const coming = cv.projects.items.filter((project) => !project.live).map(({ mark }) => mark);
+    const logos = (['gpool', 'trading-bot'] as const).map((product) => {
+      const file = `/logo/${product}.svg`;
+      const drawing = readFileSync(new URL(`../../../public${file}`, import.meta.url), 'utf8');
+      const theme = nativeTheme({ mode: 'light', product });
+      expect(drawing).toContain(`fill="${theme['color-accent-solid']}"`);
+      expect(drawing).toContain(`color="${theme['color-accent-on']}"`);
+      return { src: file };
+    });
+    expect(coming).toEqual(logos);
+  });
+
   it.each(locales)('reads every part from the texts of %s', async (locale) => {
     testLocale.current = locale;
     const t = textsIn(locale);
@@ -49,6 +65,8 @@ describe('the CV', () => {
       ['notifications', true],
       ['design-system', true],
       ['cv', true],
+      ['gpool', false],
+      ['trading-bot', false],
     ]);
     expect(cv.projects.items.map((project) => project.mark)).toEqual([
       { name: 'server' },
@@ -56,6 +74,8 @@ describe('the CV', () => {
       { name: 'bell' },
       { name: 'palette' },
       { src: '/icon.svg' },
+      { src: '/logo/gpool.svg' },
+      { src: '/logo/trading-bot.svg' },
     ]);
     expect(cv.skills.groups[3]?.items).toEqual(itemsOf(t('cv.skills.platform.items')));
     expect(cv.education.studies.map((study) => study.school)).toEqual([
