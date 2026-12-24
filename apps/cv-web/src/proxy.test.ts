@@ -98,6 +98,7 @@ describe('the proxy', () => {
       '/apple-icon.png',
       '/opengraph-image.png',
       '/logo/email.png',
+      '/logo/gpool.svg',
     ]) {
       expect(covered(logo), logo).toBe(false);
     }

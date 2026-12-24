@@ -64,7 +64,7 @@
     },
     "projects": {
       "title": "Proyectos",
-      "lede": "Lo que construyo en mi tiempo libre: una pequeña plataforma y los productos que funcionan sobre ella. Cada uno tiene su caso de estudio.",
+      "lede": "Lo que construyo en mi tiempo libre: una pequeña plataforma y los productos que funcionan sobre ella. Cada proyecto en producción tiene su caso de estudio.",
       "platform": {
         "kind": "Plataforma",
         "title": "La plataforma zigordev",
@@ -94,6 +94,18 @@
         "title": "Este CV",
         "status": "En producción",
         "description": "Este sitio, hecho con la plantilla de producto: en inglés, en español y en euskera, en claro y oscuro, y con un PDF generado en cada versión."
+      },
+      "gpool": {
+        "kind": "Producto",
+        "title": "Gpool",
+        "status": "En desarrollo",
+        "description": "Una porra de fútbol para torneos, en la que grupos de amigos pronosticarán los partidos y seguirán su clasificación."
+      },
+      "tradingBot": {
+        "kind": "Producto",
+        "title": "Trading bot",
+        "status": "En desarrollo",
+        "description": "Un bot para el mercado spot de Binance. Probará estrategias con precios pasados y después ejecutará las mejores con dinero simulado."
       }
     },
     "skills": {
@@ -269,7 +281,7 @@
       },
       "problem": "Mi antiguo CV era una página larga sobre herramientas que ya no uso. Quería uno que mostrara el trabajo de hoy, se leyera bien en inglés, en español y en euskera, y fuera en sí mismo un ejemplo de cómo construyo productos.",
       "did1": "El sitio, hecho a partir de la plantilla de producto del toolkit: una web en Next.js y una API en Fastify sobre PostgreSQL.",
-      "did2": "Todo el CV en una página, con una barra que responde preguntas sobre él con Claude, una IA, y un caso de estudio para cada proyecto.",
+      "did2": "Todo el CV en una página, con una barra que responde preguntas sobre él con Claude, una IA, y un caso de estudio para cada proyecto en producción.",
       "did3": "Un PDF en cada idioma, impreso con los mismos textos en cada build y revisado con las reglas que necesitan los lectores de CV.",
       "did4": "Un formulario de contacto cuyos mensajes me llegan como email a través del servicio de notificaciones, sin ninguna tabla que los guarde.",
       "how": "Los textos viven en un archivo por idioma, y los traductores los corrigen en Fink. Cada cambio abre todas las páginas en Chromium, en tres idiomas y en los dos esquemas de color, las revisa con axe y recorre el camino de una visita: ir a una parte del CV, cambiar de idioma, leer un caso de estudio, descargar el PDF y enviar un mensaje.",

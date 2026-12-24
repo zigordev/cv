@@ -64,7 +64,7 @@
     },
     "projects": {
       "title": "Projects",
-      "lede": "What I build in my own time: a small platform and the products that run on it. Each one has a case study.",
+      "lede": "What I build in my own time: a small platform and the products that run on it. Each live project has a case study.",
       "platform": {
         "kind": "Platform",
         "title": "The zigordev platform",
@@ -94,6 +94,18 @@
         "title": "This CV",
         "status": "Live",
         "description": "This site, made from the product template: English, Spanish and Basque, light and dark, and a PDF built with every release."
+      },
+      "gpool": {
+        "kind": "Product",
+        "title": "Gpool",
+        "status": "In development",
+        "description": "A football pool for tournaments, where groups of friends will predict the matches and follow their standings."
+      },
+      "tradingBot": {
+        "kind": "Product",
+        "title": "Trading bot",
+        "status": "In development",
+        "description": "A bot for Binance’s spot market. It will test strategies on past prices, then run the best ones with simulated money."
       }
     },
     "skills": {
@@ -269,7 +281,7 @@
       },
       "problem": "My old CV was one long page about tools I no longer use. I wanted one that shows today’s work, reads well in English, Spanish and Basque, and is itself an example of how I build products.",
       "did1": "The site, made from the toolkit’s product template: a Next.js web app and a Fastify API on PostgreSQL.",
-      "did2": "The whole CV on one page, with a bar that answers questions about it with Claude, an AI, and a case study for each project.",
+      "did2": "The whole CV on one page, with a bar that answers questions about it with Claude, an AI, and a case study for each live project.",
       "did3": "A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need.",
       "did4": "A contact form whose messages reach me as email through the notifications service, with no table that keeps them.",
       "how": "The texts live in one file per language, and translators correct them in Fink. Every change opens every page in Chromium, in three languages and both colour schemes, checks each with axe, and walks a visitor’s journey: go to a part of the CV, change the language, read a case study, download the PDF and send a message.",

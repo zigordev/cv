@@ -56,6 +56,12 @@ export function isCaseStudyId(value: string): value is CaseStudyId {
   return (caseStudyIds as readonly string[]).includes(value);
 }
 
+export type CaseStudyProject = Project & { readonly id: CaseStudyId };
+
+export function hasCaseStudy(project: Project): project is CaseStudyProject {
+  return isCaseStudyId(project.id);
+}
+
 export function caseStudyTextsOf(t: CaseStudyTranslator): Record<CaseStudyId, CaseStudyTexts> {
   return {
     platform: {
@@ -142,10 +148,11 @@ export function caseStudyOf(
   projects: readonly Project[],
   texts: Record<CaseStudyId, CaseStudyTexts>
 ): CaseStudy | undefined {
-  const index = projects.findIndex((project) => project.id === id);
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
-  if (project === undefined || next === undefined || !isCaseStudyId(project.id)) {
+  const written = projects.filter(hasCaseStudy);
+  const index = written.findIndex((project) => project.id === id);
+  const project = written[index];
+  const next = written[(index + 1) % written.length];
+  if (project === undefined || next === undefined) {
     return undefined;
   }
   return { ...texts[project.id], project, code: codeOf[project.id], next, projectsTitle };

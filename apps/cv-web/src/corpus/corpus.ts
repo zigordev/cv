@@ -1,10 +1,10 @@
 import { createTranslator } from 'next-intl';
 import type { Project } from '../app/[locale]/cv.ts';
 import {
-  type CaseStudyId,
+  type CaseStudyProject,
   type CaseStudyTexts,
   caseStudyTextsOf,
-  isCaseStudyId,
+  hasCaseStudy,
 } from '../app/[locale]/projects/[project]/case-studies.ts';
 import { homeOf, type Locale, locales, pathIn, timeZone } from '../i18n/locales.ts';
 import { messagesOf } from '../i18n/messages.ts';
@@ -47,10 +47,24 @@ function anchorIn(locale: Locale, id: string): string {
   return `${homeOf(locale)}#${id}`;
 }
 
-type CaseStudyProject = Project & { readonly id: CaseStudyId };
+function introductionOf(project: Project, headings: Headings): string[] {
+  return [
+    `${project.title} (${project.kind}, ${project.status}). ${sentence(project.description)}`,
+    `${headings.stack}: ${project.stack}`,
+  ];
+}
 
-function hasCaseStudy(project: Project): project is CaseStudyProject {
-  return isCaseStudyId(project.id);
+function projectBlock(
+  locale: Locale,
+  projectsTitle: string,
+  project: Project,
+  headings: Headings
+): CorpusBlock {
+  return {
+    text: introductionOf(project, headings).join('\n'),
+    label: `${projectsTitle} · ${project.title}`,
+    path: anchorIn(locale, `projects-${project.id}`),
+  };
 }
 
 function caseStudyBlock(
@@ -63,8 +77,7 @@ function caseStudyBlock(
   const figures = texts.figures.map((figure) => `${figure.label}: ${figure.value}`).join('; ');
   return {
     text: [
-      `${project.title} (${project.kind}, ${project.status}). ${sentence(project.description)}`,
-      `${headings.stack}: ${project.stack}`,
+      ...introductionOf(project, headings),
       `${headings.role}: ${texts.role}`,
       `${headings.when}: ${texts.when}`,
       sentence(figures),
@@ -111,11 +124,11 @@ export function corpusIn(locale: Locale): Corpus {
     label: `${cv.experience.title} · ${job.org}`,
     path: anchorIn(locale, `experience-${job.id}`),
   }));
-  const projects = cv.projects.items
-    .filter(hasCaseStudy)
-    .map((project) =>
-      caseStudyBlock(locale, cv.projects.title, project, caseStudies[project.id], headings)
-    );
+  const projects = cv.projects.items.map((project) =>
+    hasCaseStudy(project)
+      ? caseStudyBlock(locale, cv.projects.title, project, caseStudies[project.id], headings)
+      : projectBlock(locale, cv.projects.title, project, headings)
+  );
   const skills = cv.skills.groups.map((group) => ({
     text: `${group.name}: ${group.items.join(', ')}.`,
     label: `${cv.skills.title} · ${group.name}`,

@@ -14,9 +14,10 @@ import {
 } from './case-studies.ts';
 
 describe('the case studies', () => {
-  it('are one for every project of the CV, in the order of the home page', async () => {
+  it('are one for every live project of the CV, in the order of the home page', async () => {
     const cv = await readCv();
-    expect(cv.projects.items.map((project) => project.id)).toEqual([...caseStudyIds]);
+    const live = cv.projects.items.filter((project) => project.live);
+    expect(live.map((project) => project.id)).toEqual([...caseStudyIds]);
   });
 
   it('lead each to the next project, and the last back to the first', async () => {
@@ -64,6 +65,7 @@ describe('the case studies', () => {
     expect(isCaseStudyId('design-system')).toBe(true);
     expect(isCaseStudyId('designSystem')).toBe(false);
     expect(await readCaseStudy('no-such-project')).toBeUndefined();
+    expect(await readCaseStudy('gpool')).toBeUndefined();
     const texts = caseStudyTextsOf(await getTranslations('caseStudy'));
     const other: Project = {
       id: 'other',
@@ -73,7 +75,7 @@ describe('the case studies', () => {
       live: true,
       description: 'A product with no case study.',
       stack: 'Next.js',
-      mark: { name: 'bell' },
+      mark: { icon: 'bell' },
     };
     expect(caseStudyOf('other', 'Projects', [other], texts)).toBeUndefined();
     expect(caseStudyOf('platform', 'Projects', [], texts)).toBeUndefined();

@@ -1,0 +1,16 @@
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--ds-size-control-md);
+  block-size: var(--ds-size-control-md);
+  border-radius: var(--ds-radius-lg);
+  background-color: var(--ds-color-accent-soft);
+  color: var(--ds-color-accent-text);
+}
+
+.shape {
+  inline-size: var(--ds-size-icon-md);
+  block-size: var(--ds-size-icon-md);
+  fill: currentcolor;
+}

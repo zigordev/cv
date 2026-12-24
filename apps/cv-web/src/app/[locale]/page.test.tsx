@@ -1,3 +1,4 @@
+import { IconTile } from '@zigordev/ui';
 import { NextIntlClientProvider } from 'next-intl';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -9,6 +10,8 @@ import { messagesOf } from '../../i18n/messages.ts';
 import { pdfPathOf } from '../../print/file.ts';
 import { readCv } from './cv.ts';
 import Home, { generateMetadata, jsonLdOf, profileOf } from './page.tsx';
+import { ProductLogo } from './product-logo.tsx';
+import { hasCaseStudy } from './projects/[project]/case-studies.ts';
 
 vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -122,16 +125,31 @@ describe('the home page', () => {
     expect(bar).toContain(`${asHtml(t('search.ask.button'))}</button>`);
   });
 
-  it('links the title of every project to its case study, in the language of the page', async () => {
+  it('links the title of every live project to its case study, in the language of the page', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const cv = await readCv();
       const html = await home();
       const prefix = locale === 'en' ? '' : `/${locale}`;
-      for (const project of cv.projects.items) {
+      for (const project of cv.projects.items.filter((item) => item.live)) {
         expect(html).toContain(
           `<a href="${prefix}/projects/${project.id}">${asHtml(project.title)}</a></h3>`
         );
+      }
+    }
+  });
+
+  it('names a project in development with no link, because it has no case study yet', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const cv = await readCv();
+      const html = await home();
+      const coming = cv.projects.items.filter((item) => !item.live);
+      expect(coming.map((project) => project.id)).toEqual(['gpool', 'trading-bot']);
+      for (const project of coming) {
+        expect(hasCaseStudy(project)).toBe(false);
+        expect(html).toContain(`<h3 class="ds-entry__title">${asHtml(project.title)}</h3>`);
+        expect(html).not.toContain(`/projects/${project.id}"`);
       }
     }
   });
@@ -145,12 +163,15 @@ describe('the home page', () => {
       .slice(1);
     expect(rows).toHaveLength(cv.projects.items.length);
     for (const [index, project] of cv.projects.items.entries()) {
-      const mark =
-        'src' in project.mark
-          ? `<div class="ds-entry__lead"><img class="ds-icon-tile" src="${project.mark.src}" alt=""`
-          : '<div class="ds-entry__lead"><span class="ds-icon-tile" aria-hidden="true"><svg ';
+      const mark = renderToStaticMarkup(
+        'logo' in project.mark ? (
+          <ProductLogo name={project.mark.logo} />
+        ) : (
+          <IconTile name={project.mark.icon} />
+        )
+      );
       expect(rows[index]).toContain(`id="projects-${project.id}" tabindex="-1"`);
-      expect(rows[index]).toContain(mark);
+      expect(rows[index]).toContain(`<div class="ds-entry__lead">${mark}</div>`);
       expect(rows[index]).toContain(`<p>${asHtml(project.description)}</p>`);
       expect(rows[index]).toContain(`>${asHtml(project.stack.replaceAll(' ·', '\u00a0·'))}</p>`);
       expect(rows[index]).toContain(`>${asHtml(project.status)}</span>`);

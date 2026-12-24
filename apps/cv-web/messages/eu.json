@@ -64,7 +64,7 @@
     },
     "projects": {
       "title": "Proiektuak",
-      "lede": "Nire denbora librean eraikitzen dudana: plataforma txiki bat eta haren gainean dabiltzan produktuak. Bakoitzak bere kasu-azterketa du.",
+      "lede": "Nire denbora librean eraikitzen dudana: plataforma txiki bat eta haren gainean dabiltzan produktuak. Produkzioan dagoen proiektu bakoitzak bere kasu-azterketa du.",
       "platform": {
         "kind": "Plataforma",
         "title": "zigordev plataforma",
@@ -94,6 +94,18 @@
         "title": "CV hau",
         "status": "Produkzioan",
         "description": "Gune hau, produktu-txantiloitik egina: ingelesez, gaztelaniaz eta euskaraz, argian eta ilunean, eta bertsio bakoitzarekin eraikitako PDF bat."
+      },
+      "gpool": {
+        "kind": "Produktua",
+        "title": "Gpool",
+        "status": "Garapenean",
+        "description": "Txapelketetarako futbol-porra bat: lagun-taldeek partiden emaitzak iragarriko dituzte eta beren sailkapena jarraituko dute."
+      },
+      "tradingBot": {
+        "kind": "Produktua",
+        "title": "Trading bot",
+        "status": "Garapenean",
+        "description": "Binanceren spot merkaturako bot bat. Estrategiak iraganeko prezioekin probatuko ditu, eta gero onenak diru simulatuarekin exekutatuko ditu."
       }
     },
     "skills": {
@@ -269,7 +281,7 @@
       },
       "problem": "Nire CV zaharra jada erabiltzen ez ditudan tresnei buruzko orri luze bat zen. Gaurko lana erakutsiko zuen bat nahi nuen, ingelesez, gaztelaniaz eta euskaraz ondo irakurtzen dena, eta berez nik produktuak nola eraikitzen ditudan erakusten duen adibide bat.",
       "did1": "Gunea, toolkitaren produktu-txantiloitik egina: Next.js-ko web aplikazio bat eta PostgreSQL gaineko Fastify API bat.",
-      "did2": "CV osoa orri bakarrean, hari buruzko galderei Clauderekin, adimen artifizial batekin, erantzuten dien barra batekin, eta kasu-azterketa bat proiektu bakoitzeko.",
+      "did2": "CV osoa orri bakarrean, hari buruzko galderei Clauderekin, adimen artifizial batekin, erantzuten dien barra batekin, eta kasu-azterketa bat produkzioan dagoen proiektu bakoitzeko.",
       "did3": "PDF bat hizkuntza bakoitzean, eraikitze bakoitzean testu beretatik inprimatua, eta CV-irakurleek behar dituzten arauen arabera egiaztatua.",
       "did4": "Harremanetarako formulario bat, zeinaren mezuak posta elektroniko gisa iristen zaizkidan jakinarazpen-zerbitzuaren bidez, haiek gordetzen dituen taularik gabe.",
       "how": "Testuak hizkuntza bakoitzeko fitxategi batean bizi dira, eta itzultzaileek Fink-en zuzentzen dituzte. Aldaketa bakoitzak orri guztiak irekitzen ditu Chromiumen, hiru hizkuntzatan eta bi kolore-eskemetan, bakoitza axe-rekin egiaztatzen du, eta bisitari baten ibilbidea egiten du: CVaren atal batera joan, hizkuntza aldatu, kasu-azterketa bat irakurri, PDFa deskargatu eta mezu bat bidali.",
