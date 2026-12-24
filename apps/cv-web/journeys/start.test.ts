@@ -122,6 +122,7 @@ describe('the journey', () => {
         .click();
       const ask = page.getByRole('dialog', { name: en('search.label') });
       await ask.getByRole('option', { name: en('search.ask.tryKafka') }).waitFor();
+      await ask.locator('input:focus').waitFor();
       await page.keyboard.type('kafka');
       const row = startingWith(en('search.ask.row', { question: 'kafka' }));
       await ask.getByRole('option', { name: row }).waitFor();
