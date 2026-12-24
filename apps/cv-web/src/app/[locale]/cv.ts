@@ -52,14 +52,7 @@ export interface Cv {
   readonly name: string;
   readonly jobTitle: string;
   readonly download: string;
-  readonly nav: {
-    readonly label: string;
-    readonly experience: string;
-    readonly projects: string;
-    readonly skills: string;
-    readonly menu: string;
-    readonly close: string;
-  };
+  readonly nav: { readonly menu: string; readonly close: string };
   readonly hero: { readonly label: string; readonly title: string };
   readonly experience: { readonly title: string; readonly jobs: readonly Job[] };
   readonly projects: {
@@ -106,14 +99,7 @@ export function cvOf(t: CvTranslator): Cv {
     name: t('name'),
     jobTitle: 'Product engineer',
     download: t('download'),
-    nav: {
-      label: t('nav.label'),
-      experience: t('nav.experience'),
-      projects: t('nav.projects'),
-      skills: t('nav.skills'),
-      menu: t('nav.menu'),
-      close: t('nav.close'),
-    },
+    nav: { menu: t('nav.menu'), close: t('nav.close') },
     hero: { label: t('hero.label'), title: t('hero.title') },
     experience: {
       title: t('experience.title'),

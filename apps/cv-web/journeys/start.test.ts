@@ -98,7 +98,7 @@ async function chooseLanguage(
 }
 
 describe('the journey', () => {
-  it('opens the CV, goes to a section from the top bar, types in Ask, turns the page Spanish and Basque, within the speed budget', async () => {
+  it('opens the CV, types in Ask from its projects, turns the page Spanish and Basque, within the speed budget', async () => {
     const context = await (browser as Browser).newContext({
       locale: 'en',
       viewport: { width: 1280, height: 800 },
@@ -110,24 +110,20 @@ describe('the journey', () => {
       await page.goto(new URL('/', site).href);
       await page.getByRole('heading', { level: 1, name: en('cv.hero.title') }).waitFor();
       await page
-        .getByRole('navigation', { name: en('cv.nav.label') })
-        .getByRole('link', { name: en('cv.nav.projects') })
-        .click();
-      await page.waitForURL(new URL('/#projects', site).href);
-      await page.locator('a[href="/#projects"][aria-current="location"]').waitFor();
-      expect(await page.evaluate(() => document.activeElement?.id)).toBe('projects');
+        .getByRole('heading', { level: 2, name: en('cv.projects.title') })
+        .evaluate((title) => title.scrollIntoView());
       await page
         .getByRole('banner')
-        .getByRole('button', { name: en('search.ask.button'), exact: true })
+        .getByRole('combobox', { name: en('search.label') })
         .click();
-      const ask = page.getByRole('dialog', { name: en('search.label') });
-      await ask.getByRole('option', { name: en('search.ask.tryKafka') }).waitFor();
-      await ask.locator('input:focus').waitFor();
+      await page.getByRole('option', { name: en('search.ask.tryKafka') }).waitFor();
       await page.keyboard.type('kafka');
-      const row = startingWith(en('search.ask.row', { question: 'kafka' }));
-      await ask.getByRole('option', { name: row }).waitFor();
+      const row = page.getByRole('option', {
+        name: startingWith(en('search.ask.row', { question: 'kafka' })),
+      });
+      await row.waitFor();
       await page.keyboard.press('Escape');
-      await ask.waitFor({ state: 'hidden' });
+      await row.waitFor({ state: 'hidden' });
       speeds['/'] = await speedOf(page);
       await chooseLanguage(page, en, en('language.en'), en('language.es'), '/es');
       await page.getByRole('heading', { level: 1, name: es('cv.hero.title') }).waitFor();

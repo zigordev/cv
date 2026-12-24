@@ -12,14 +12,7 @@ describe('the CV', () => {
     expect(cv.name).toBe(t('cv.name'));
     expect(cv.jobTitle).toBe('Product engineer');
     expect(cv.download).toBe(t('cv.download'));
-    expect(cv.nav).toEqual({
-      label: t('cv.nav.label'),
-      experience: t('cv.nav.experience'),
-      projects: t('cv.nav.projects'),
-      skills: t('cv.nav.skills'),
-      menu: t('cv.nav.menu'),
-      close: t('cv.nav.close'),
-    });
+    expect(cv.nav).toEqual({ menu: t('cv.nav.menu'), close: t('cv.nav.close') });
     expect(cv.hero).toEqual({
       label: t('cv.hero.label'),
       title: t('cv.hero.title'),

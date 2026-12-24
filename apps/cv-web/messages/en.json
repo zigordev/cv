@@ -15,10 +15,6 @@
     "name": "Zigor López",
     "download": "Download CV",
     "nav": {
-      "label": "Main",
-      "experience": "Experience",
-      "projects": "Projects",
-      "skills": "Skills",
       "menu": "Menu",
       "close": "Close"
     },
@@ -362,7 +358,7 @@
     "close": "Close",
     "ask": {
       "placeholder": "Ask about my work",
-      "shortPlaceholder": "Ask about my work",
+      "shortPlaceholder": "Ask my CV",
       "button": "Ask",
       "row": "Ask Claude: “{question}”",
       "rowText": "A written answer from this CV, with its sources",

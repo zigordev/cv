@@ -15,7 +15,6 @@ import type { ReactNode } from 'react';
 import { isAskOn } from '../../lib/flags.ts';
 import { Link } from '../../lib/link.ts';
 import { type Cv, readCv } from './cv.ts';
-import { CvAsk } from './cv-ask.client.tsx';
 import styles from './page.module.css';
 import { pageMetadata } from './page-metadata.ts';
 import { ProductLogo } from './product-logo.tsx';
@@ -84,15 +83,16 @@ export default async function Home() {
       <Hero
         className={styles.hero}
         align="center"
-        label={cv.hero.label}
-        title={cv.hero.title}
-        search={
+        label={
           askable ? (
-            <div id="ask-bar">
-              <CvAsk />
-            </div>
-          ) : undefined
+            <>
+              <span className={styles.name}>{cv.name}</span> {cv.hero.label}
+            </>
+          ) : (
+            cv.hero.label
+          )
         }
+        title={cv.hero.title}
       />
       <Section id="experience" title={cv.experience.title}>
         <Timeline variant="rows">

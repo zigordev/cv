@@ -1,67 +1,90 @@
+:global(:root):has(.bar :focus:not([href*="#"])) {
+  scroll-padding-block-start: auto;
+}
+
 .ask {
-  flex: none;
-  transition-property: background-color, border-color, color, opacity, visibility;
+  flex: 1 1 0;
+  min-inline-size: 0;
 }
 
-.ask[data-away] {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.beforeTheMenu {
+.onAPhone {
   display: flex;
-  flex: 1 1 auto;
+  flex: none;
   align-items: center;
-  justify-content: flex-end;
+  margin-inline-start: auto;
 }
 
-.menuFoot {
+.menu {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ds-space-3);
 }
 
-.menuFoot > :global(.ds-language-selector__trigger) {
+.menu > :global(.ds-language-selector__trigger) {
   margin-inline-start: auto;
 }
 
-.menuFoot :global(.ds-language-selector__current) {
+.menu :global(.ds-language-selector__current) {
   display: block;
 }
 
 @media (width < 22.5rem) {
-  .name {
+  .besideTheMenu {
     display: none;
   }
 }
 
 @media (width < 37.5rem) {
+  .bar > :global(.ds-top-bar__nav) {
+    align-items: center;
+    gap: var(--ds-space-1);
+  }
+
+  .bar > :global(.ds-top-bar__end),
+  .nameBesideAsk {
+    display: none;
+  }
+
   .home {
-    padding-inline: var(--ds-space-2);
+    padding-inline: var(--ds-space-1);
+  }
+}
+
+@media (width >= 37.5rem) {
+  .bar {
+    flex-wrap: nowrap;
   }
 
-  .ask {
-    padding-inline: 0;
+  .bar > :is(:global(.ds-top-bar__start), :global(.ds-top-bar__end)) {
+    flex: 1 1 0;
+    min-inline-size: max-content;
   }
 
-  .askLabel {
+  .bar > :global(.ds-top-bar__nav) {
+    flex: 0 1 var(--ds-size-overlay-dialog-md);
+  }
+
+  .bar > :global(.ds-top-bar__end) {
+    justify-content: flex-end;
+  }
+
+  .onAPhone {
     display: none;
   }
 }
 
 @media (width < 56.25rem) {
-  .bar > :global(.ds-top-bar__end) {
-    display: none;
+  .bar {
+    gap: var(--ds-space-2);
   }
 
-  .nav {
-    flex: none;
+  .ask :global(.ds-search-bar__field) {
+    gap: var(--ds-space-2);
+    padding-inline-start: var(--ds-space-3);
   }
-}
 
-@media (width >= 56.25rem) {
-  .beforeTheMenu {
+  .ask :global(.ds-search-bar__ask) {
     display: none;
   }
 }

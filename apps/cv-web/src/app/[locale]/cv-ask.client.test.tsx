@@ -287,7 +287,7 @@ describe('the Ask bar', () => {
     });
   });
 
-  it('asks with the Ask button of the big field', async () => {
+  it('asks with the Ask button of the field', async () => {
     const t = textsIn('en');
     answerWith(200, answered);
     await render(<CvAsk />);

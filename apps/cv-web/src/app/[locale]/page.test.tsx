@@ -112,17 +112,20 @@ describe('the home page', () => {
     });
   });
 
-  it('offers the Ask bar in the hero, and none while cv-ask is off', async () => {
+  it('starts the hero with the name while Ask takes its room in the top bar of a phone, and holds no Ask of its own', async () => {
     const t = textsIn('en');
-    expect(await home()).not.toContain('ds-search-bar');
+    const label = /<p class="ds-hero__label">(.*?)<\/p>/;
+    expect((await home()).match(label)?.[1]).toBe(asHtml(t('cv.hero.label')));
 
     testFlags.askOn = true;
 
     const html = await home();
-    const bar = html.slice(html.indexOf('<div id="ask-bar">'), html.indexOf('id="experience"'));
-    expect(bar).toContain(`aria-label="${asHtml(t('search.label'))}"`);
-    expect(bar).toContain(`placeholder="${asHtml(t('search.ask.placeholder'))}"`);
-    expect(bar).toContain(`${asHtml(t('search.ask.button'))}</button>`);
+    expect(html.match(label)?.[1]).toMatch(
+      new RegExp(
+        `^<span class="[^"]+">${asHtml(t('cv.name'))}</span> ${asHtml(t('cv.hero.label'))}$`
+      )
+    );
+    expect(html).not.toContain('ds-search-bar');
   });
 
   it('links the title of every live project to its case study, in the language of the page', async () => {
