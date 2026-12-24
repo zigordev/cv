@@ -108,7 +108,8 @@ describe('the home page', () => {
   it('leaves the PDF, the message and the profiles to the top bar', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
-      const html = (await home()).replace(/<script .*?<\/script>/, '');
+      const html = (await home()).split('</script>').at(-1);
+      expect(html).toContain(asHtml(textsIn(locale)('cv.hero.title')));
       expect(html).not.toContain(pdfPathOf(locale));
       expect(html).not.toContain('/contact"');
       expect(html).not.toContain('https://');

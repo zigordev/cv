@@ -42,11 +42,15 @@ function between(html: string, start: string, end: string): string {
   return html.slice(from, html.indexOf(end, from) + end.length);
 }
 
+function textIn(html: string): string {
+  return [...html.matchAll(/(?:^|>)([^<>]+)/g)].map(([, text]) => text).join('');
+}
+
 function linksIn(html: string): (string | undefined)[][] {
   return [...html.matchAll(/<a ([^>]*)>(.*?)<\/a>/g)].map(([, attributes = '', content = '']) => [
     attributes.match(/href="([^"]*)"/)?.[1],
     attributes.match(/aria-label="([^"]*)"/)?.[1],
-    content.replace(/<[^>]*>/g, ''),
+    textIn(content),
   ]);
 }
 
