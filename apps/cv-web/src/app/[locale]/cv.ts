@@ -1,5 +1,6 @@
 import type { CompanyName, IconName } from '@zigordev/ui';
 import { getTranslations } from 'next-intl/server';
+import type { ProductName } from './product-logo.tsx';
 
 export interface Job {
   readonly id: string;
@@ -19,7 +20,7 @@ export interface Project {
   readonly live: boolean;
   readonly description: string;
   readonly stack: string;
-  readonly mark: { readonly name: IconName } | { readonly src: string };
+  readonly mark: { readonly icon: IconName } | { readonly logo: ProductName };
 }
 
 export interface SkillGroup {
@@ -179,7 +180,7 @@ export function cvOf(t: CvTranslator): Cv {
           description: t('projects.platform.description'),
           stack:
             'TypeScript · OpenTofu · AWS · Cloudflare · Grafana Cloud · Kafka · GitHub Actions',
-          mark: { name: 'server' },
+          mark: { icon: 'server' },
         },
         {
           id: 'toolkit',
@@ -189,7 +190,7 @@ export function cvOf(t: CvTranslator): Cv {
           live: true,
           description: t('projects.toolkit.description'),
           stack: 'TypeScript · Node.js · pnpm · Vitest · Expo · GitHub Actions · npm',
-          mark: { name: 'toolbox' },
+          mark: { icon: 'toolbox' },
         },
         {
           id: 'notifications',
@@ -199,7 +200,7 @@ export function cvOf(t: CvTranslator): Cv {
           live: true,
           description: t('projects.notifications.description'),
           stack: 'Fastify · Kafka · PostgreSQL · pg-boss · Amazon SES · Firebase Cloud Messaging',
-          mark: { name: 'bell' },
+          mark: { icon: 'bell' },
         },
         {
           id: 'design-system',
@@ -209,7 +210,7 @@ export function cvOf(t: CvTranslator): Cv {
           live: true,
           description: t('projects.designSystem.description'),
           stack: 'React · Base UI · Terrazzo · Storybook · Playwright',
-          mark: { name: 'palette' },
+          mark: { icon: 'palette' },
         },
         {
           id: 'cv',
@@ -219,7 +220,7 @@ export function cvOf(t: CvTranslator): Cv {
           live: true,
           description: t('projects.cv.description'),
           stack: 'Next.js · Fastify · PostgreSQL · Kafka',
-          mark: { src: '/icon.svg' },
+          mark: { logo: 'cv' },
         },
         {
           id: 'gpool',
@@ -229,7 +230,7 @@ export function cvOf(t: CvTranslator): Cv {
           live: false,
           description: t('projects.gpool.description'),
           stack: 'Next.js · Fastify · PostgreSQL · Kafka',
-          mark: { src: '/logo/gpool.svg' },
+          mark: { logo: 'gpool' },
         },
         {
           id: 'trading-bot',
@@ -239,7 +240,7 @@ export function cvOf(t: CvTranslator): Cv {
           live: false,
           description: t('projects.tradingBot.description'),
           stack: 'Rust · Next.js · Fastify · PostgreSQL · DuckDB',
-          mark: { src: '/logo/trading-bot.svg' },
+          mark: { logo: 'trading-bot' },
         },
       ],
     },

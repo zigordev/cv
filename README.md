@@ -351,6 +351,8 @@ Each live project on the home page has a case study at `/projects/<project>`, `/
 
 A project in development, `live: false` in `src/app/[locale]/cv.ts`, has no case study, because nothing of it runs yet. Its row says so in its label, names it without a link, and says what it will do. The PDF and Ask's copy of the CV hold the same words, and an answer of Ask that takes from them leads to the row. Gpool and the trading bot joined this way on 2026-12-24, at the owner's word. When one goes live, the same pull request sets `live`, writes its case study and adds its id to `caseStudyIds`.
 
+A project's row starts with an icon of the design system, or, for a product, with its logo. `src/app/[locale]/product-logo.tsx` holds the shape of each logo and draws it in the ink of the icons, on the same square and at the same size, so every row looks alike in light and in dark. A logo in its own colours stays with its product: here only the tab icon and the pictures of the logo carry the CV's.
+
 The numbers are real and measured, with their date where they can change: the platform's cost at AWS from AWS's prices of 2026-12-10, its last rebuild on 2026-12-09 and its drills of 2026-12-11; the toolkit's public packages, counted on npm on 2026-12-24, and its releases on GitHub from the first, on 2026-11-22 at 19:20 UTC, to the same hour of 2026-12-22; the notifications service's rollback drill of 2026-12-11 and its median from merge to production over 20 deploys up to 2026-12-14; the design system's components in `@zigordev/ui` 1.100.3 and its browser tests in toolkit's pipeline of 2026-12-22; and the CV's copy from the template on 2026-12-22. A pull request that changes a number says where it was measured.
 
 ### Shared links and search engines

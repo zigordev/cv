@@ -452,6 +452,43 @@ describe('the section mark', () => {
   });
 });
 
+describe('the logos of the projects', () => {
+  it.each(schemes)('look like the icons beside them, in %s', async (colorScheme) => {
+    const context = await watchedContext({ locale: 'en', colorScheme });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+      const squares = await page.locator('#projects .ds-entry__lead > *').evaluateAll((all) =>
+        all.map((square) => {
+          const box = square.getBoundingClientRect();
+          const drawing = square.querySelector('svg');
+          const style = getComputedStyle(square);
+          return {
+            logo: square.getAttribute('data-logo'),
+            size: [box.width, box.height, drawing?.getBoundingClientRect().width],
+            background: style.backgroundColor,
+            radius: style.borderRadius,
+            ink: drawing === null ? null : getComputedStyle(drawing).color,
+          };
+        })
+      );
+      expect(squares.map(({ logo }) => logo)).toEqual([
+        null,
+        null,
+        null,
+        null,
+        'cv',
+        'gpool',
+        'trading-bot',
+      ]);
+      expect(new Set(squares.map(({ logo, ...look }) => JSON.stringify(look))).size).toBe(1);
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
 describe('the policy', () => {
   it('refuses a script that carries no nonce, and reports it', async () => {
     const context = await watchedContext();
@@ -501,8 +538,6 @@ describe('the logo', () => {
         ...head.icons.map(({ href, type }) => [href, type ?? ''] as const),
         ['/opengraph-image.png', 'image/png'] as const,
         ['/logo/email.png', 'image/png'] as const,
-        ['/logo/gpool.svg', 'image/svg+xml'] as const,
-        ['/logo/trading-bot.svg', 'image/svg+xml'] as const,
       ];
       for (const [href, type] of files) {
         const response = await fetch(new URL(href, base));
