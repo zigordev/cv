@@ -8,6 +8,7 @@ export interface Job {
   readonly dates: string;
   readonly summary: string;
   readonly points: readonly string[];
+  readonly stack: string;
 }
 
 export interface Project {
@@ -130,14 +131,11 @@ export function cvOf(t: CvTranslator): Cv {
         {
           id: 'dehn',
           role: t('experience.dehn.role'),
-          org: 'DEHN digital solutions GmbH',
+          org: 'DEHN',
           dates: t('experience.dehn.dates'),
           summary: t('experience.dehn.summary'),
-          points: [
-            t('experience.dehn.point1'),
-            t('experience.dehn.point2'),
-            t('experience.dehn.point3'),
-          ],
+          points: [t('experience.dehn.point1'), t('experience.dehn.point2')],
+          stack: 'TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker',
         },
         {
           id: 'wise',
@@ -145,7 +143,8 @@ export function cvOf(t: CvTranslator): Cv {
           org: 'Wise Security Global',
           dates: t('experience.wise.dates'),
           summary: t('experience.wise.summary'),
-          points: [t('experience.wise.point1')],
+          points: [t('experience.wise.point1'), t('experience.wise.point2')],
+          stack: 'Java · Ethereum · Docker · JMeter',
         },
         {
           id: 'ntt-data',
@@ -153,7 +152,8 @@ export function cvOf(t: CvTranslator): Cv {
           org: 'NTT DATA',
           dates: t('experience.nttData.dates'),
           summary: t('experience.nttData.summary'),
-          points: [],
+          points: [t('experience.nttData.point1')],
+          stack: 'Java · Spring · Polymer',
         },
         {
           id: 'entelgy',
@@ -162,14 +162,16 @@ export function cvOf(t: CvTranslator): Cv {
           dates: t('experience.entelgy.dates'),
           summary: t('experience.entelgy.summary'),
           points: [t('experience.entelgy.point1')],
+          stack: 'Java · Spring',
         },
         {
           id: 'dominion',
           role: t('experience.dominion.role'),
-          org: 'DOMINION GLOBAL',
+          org: 'Dominion',
           dates: t('experience.dominion.dates'),
           summary: t('experience.dominion.summary'),
           points: [t('experience.dominion.point1'), t('experience.dominion.point2')],
+          stack: 'Java · Spring Boot · React',
         },
       ],
     },

@@ -54,15 +54,15 @@ describe('the corpus that Ask answers from', () => {
     expect(corpusIn('eu').context).toContain('Language of this CV: Basque.');
   });
 
-  it("holds a job's employer, dates and points, and a project's case study", () => {
+  it("holds a job's employer, dates, points and stack, and a project's case study", () => {
     const blocks = corpusIn('en').blocks;
     const dehn = blocks.find((block) => block.path === '/#experience-dehn');
     const platform = blocks.find((block) => block.path === '/projects/platform');
 
-    expect(dehn?.label).toBe('Experience · DEHN digital solutions GmbH');
-    expect(dehn?.text).toContain('DEHN digital solutions GmbH');
-    expect(dehn?.text).toContain('Sep 2022');
-    expect(dehn?.text).toContain('NestJS microservices');
+    expect(dehn?.label).toBe('Experience · DEHN');
+    expect(dehn?.text).toContain('Full-stack engineer, DEHN, Sep 2022');
+    expect(dehn?.text).toContain('IEC\u00a062305');
+    expect(dehn?.text).toMatch(/ Stack: TypeScript · NestJS · .+\.$/);
     expect(platform?.label).toBe('Projects · The zigordev platform');
     expect(platform?.text).toContain('The problem: ');
     expect(platform?.text).toContain('What I did: ');

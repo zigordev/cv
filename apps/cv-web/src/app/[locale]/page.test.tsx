@@ -49,13 +49,13 @@ describe('the home page', () => {
     ]) {
       expect(html).toContain(`id="${entry}" tabindex="-1"`);
     }
-    expect(html).toContain(asHtml(t('cv.experience.dehn.point3')));
+    expect(html).toContain(asHtml(t('cv.experience.dehn.point2')));
     expect(html).toContain(asHtml(t('cv.projects.cv.description')));
     expect(html).toContain('Fastify\u00a0· Kafka\u00a0· PostgreSQL\u00a0· pg-boss');
     expect(html).not.toContain('/photo');
   });
 
-  it('names the company beside the role, and the dates of each job', async () => {
+  it('leads a job with the kind of work, then says the company and the dates, and ends with its stack', async () => {
     const t = textsIn('en');
     const html = await home();
     const job = html.slice(
@@ -67,10 +67,13 @@ describe('the home page', () => {
     );
     expect(job).toMatch(
       new RegExp(
-        `<h3 class="ds-timeline__title">${asHtml(t('cv.experience.dehn.role'))} <span class="[^"]+">· DEHN digital solutions GmbH</span></h3>`
+        `<h3 class="ds-timeline__title">${asHtml(t('cv.experience.dehn.role'))} <span class="[^"]+">· DEHN</span></h3>`
       )
     );
     expect(job).not.toContain('ds-timeline__place');
+    expect(job).toMatch(
+      /<\/ul><p class="[^"]+">TypeScript\u00a0· NestJS\u00a0· Vue\u00a0· Java\u00a0· Spring\u00a0· Angular\u00a0· AWS\u00a0· Docker<\/p>/
+    );
     expect(html.split('class="ds-timeline" data-variant="rows"').length - 1).toBe(2);
   });
 

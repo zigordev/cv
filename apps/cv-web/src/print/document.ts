@@ -53,9 +53,6 @@ function row(main: string, date: string): string {
 }
 
 function listOf(points: readonly string[]): string {
-  if (points.length === 0) {
-    return '';
-  }
   return `<ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ul>`;
 }
 
@@ -71,6 +68,7 @@ export function printDocument({ cv, locale, styles }: PrintPage): string {
         row(`<b>${e(job.role)}</b>, ${e(job.org)}`, job.dates),
         `<p>${e(job.summary)}</p>`,
         listOf(job.points),
+        `<p class="stack">${e(job.stack)}</p>`,
         '</div>',
       ].join('')
     )
