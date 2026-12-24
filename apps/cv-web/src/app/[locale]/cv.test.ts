@@ -18,7 +18,6 @@ describe('the CV', () => {
       experience: t('cv.nav.experience'),
       projects: t('cv.nav.projects'),
       skills: t('cv.nav.skills'),
-      contact: t('cv.nav.contact'),
       menu: t('cv.nav.menu'),
       close: t('cv.nav.close'),
     });
@@ -69,8 +68,9 @@ describe('the CV', () => {
       title: t('cv.contact.title'),
       text: t('cv.contact.text'),
       profiles: [
-        { label: 'GitHub', href: 'https://github.com/zigordev' },
+        { company: 'github', label: 'GitHub', href: 'https://github.com/zigordev' },
         {
+          company: 'linkedin',
           label: 'LinkedIn',
           href: 'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
         },

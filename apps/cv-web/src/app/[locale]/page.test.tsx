@@ -36,7 +36,7 @@ describe('the home page', () => {
         (section) => section.slice(1)
       )
     ).toEqual(
-      ['experience', 'projects', 'skills', 'education', 'languages', 'contact'].map((id) => [
+      ['experience', 'projects', 'skills', 'education', 'languages'].map((id) => [
         id,
         'data-variant="label" data-layout="aside"',
       ])
@@ -85,7 +85,7 @@ describe('the home page', () => {
     testFlags.askOn = true;
 
     const html = await home();
-    const bar = html.slice(html.indexOf('<div id="ask-bar">'), html.indexOf('ds-hero__actions'));
+    const bar = html.slice(html.indexOf('<div id="ask-bar">'), html.indexOf('id="experience"'));
     expect(bar).toContain(`aria-label="${asHtml(t('search.label'))}"`);
     expect(bar).toContain(`placeholder="${asHtml(t('search.ask.placeholder'))}"`);
     expect(bar).toContain(`${asHtml(t('search.ask.button'))}</button>`);
@@ -105,62 +105,14 @@ describe('the home page', () => {
     }
   });
 
-  it('ends with Contact, its text and the profiles', async () => {
-    const t = textsIn('en');
-    const html = await home();
-    const contact = html.slice(html.indexOf('id="contact"'));
-    expect(contact).toContain(`>${asHtml(t('cv.contact.title'))}</h2>`);
-    expect(contact).toContain(asHtml(t('cv.contact.text')));
-    expect(contact).toMatch(/<a [^>]*href="https:\/\/github.com\/zigordev"[^>]*>GitHub/);
-    expect(contact).toMatch(
-      /GitHub<span class="ds-button__icon" aria-hidden="true"><svg [^>]*class="lucide lucide-arrow-up-right /
-    );
-    expect(contact).toMatch(
-      /<a [^>]*href="https:\/\/www.linkedin.com\/in\/zigor-l%C3%B3pez-san-pelayo-728660239"[^>]*>LinkedIn<span class="ds-button__icon" aria-hidden="true"><svg [^>]*class="lucide lucide-arrow-up-right /
-    );
-    expect(contact.indexOf('>GitHub<')).toBeLessThan(contact.indexOf('>LinkedIn<'));
-    expect(contact).not.toContain('>arrow-up-right<');
-    expect(contact).toMatch(/<\/section>$/);
-  });
-
-  it('offers the PDF in its language: solid in the hero, quiet in Contact before the profiles', async () => {
+  it('leaves the PDF, the message and the profiles to the top bar', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
-      const label = asHtml(textsIn(locale)('cv.download'));
-      const html = await home();
-      const link = `<a href="${pdfPathOf(locale)}" download="zigor-lopez-cv.pdf" class="ds-button"`;
-      const solid = html.indexOf(
-        `<div class="ds-hero__actions">${link} data-variant="solid" data-tone="accent"`
-      );
-      const quiet = html.indexOf(`${link} data-variant="outline" data-tone="neutral"`);
-      expect(solid).toBeGreaterThan(0);
-      expect(solid).toBeLessThan(html.indexOf('id="experience"'));
-      expect(quiet).toBeGreaterThan(html.indexOf('id="contact"'));
-      expect(quiet).toBeLessThan(html.indexOf('href="https://github.com/zigordev"'));
-      expect(html.split('lucide-download').length - 1).toBe(2);
-      expect(html.split(`${label}</a>`).length - 1).toBe(2);
-    }
-  });
-
-  it('offers to send a message: quiet in the hero after the PDF, solid in Contact before it', async () => {
-    for (const locale of locales) {
-      testLocale.current = locale;
-      const label = asHtml(textsIn(locale)('cv.send'));
-      const contact = locale === 'en' ? '/contact' : `/${locale}/contact`;
-      const html = await home();
-      const quiet = html.indexOf(
-        `<a class="ds-button" data-variant="outline" data-tone="neutral" data-size="md" href="${contact}">`
-      );
-      const solid = html.indexOf(
-        `<a class="ds-button" data-variant="solid" data-tone="accent" data-size="md" href="${contact}">`
-      );
-      expect(quiet).toBeGreaterThan(html.indexOf('<div class="ds-hero__actions">'));
-      expect(quiet).toBeGreaterThan(html.indexOf(`href="${pdfPathOf(locale)}"`));
-      expect(quiet).toBeLessThan(html.indexOf('id="experience"'));
-      expect(solid).toBeGreaterThan(html.indexOf('id="contact"'));
-      expect(solid).toBeLessThan(html.lastIndexOf(`href="${pdfPathOf(locale)}"`));
-      expect(html.split('lucide-mail').length - 1).toBe(2);
-      expect(html.split(`${label}</a>`).length - 1).toBe(2);
+      const html = (await home()).replace(/<script .*?<\/script>/, '');
+      expect(html).not.toContain(pdfPathOf(locale));
+      expect(html).not.toContain('/contact"');
+      expect(html).not.toContain('https://');
+      expect(html).not.toContain('class="ds-button"');
     }
   });
 

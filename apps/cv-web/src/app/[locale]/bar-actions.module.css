@@ -1,0 +1,39 @@
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.action {
+  padding-inline: var(--ds-space-2);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.wide {
+  flex: 1 1 100%;
+}
+
+@media (width >= 37.5rem) {
+  .wide {
+    flex: none;
+  }
+}
+
+@media (width < 75rem) {
+  .action {
+    padding-inline: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) and (width >= 23.4375rem) {
+  .action,
+  .profile {
+    min-inline-size: var(--ds-size-control-lg);
+    min-block-size: var(--ds-size-control-lg);
+  }
+}

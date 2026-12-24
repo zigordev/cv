@@ -103,12 +103,6 @@
   list-style: none;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ds-space-3);
-}
-
 @media (width < 37.5rem) {
   .hero[data-align="center"] :global(.ds-hero__text) {
     align-items: flex-start;

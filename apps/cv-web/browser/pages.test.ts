@@ -352,7 +352,7 @@ describe('Ask in the top bar', () => {
 
 describe('the menu on a phone', () => {
   it.each(schemes)(
-    'holds the four sections with no axe finding in %s, and closes on the one chosen, under the bar',
+    'holds the three sections, the actions and the profiles with no axe finding in %s, and closes on the section chosen, under the bar',
     async (scheme) => {
       const t = textsIn('en');
       const context = await watchedContext({
@@ -368,11 +368,19 @@ describe('the menu on a phone', () => {
         const sheet = page.getByRole('dialog', { name: t('cv.name') });
         await sheet.waitFor();
         await page.waitForFunction(() => document.getAnimations().length === 0);
-        expect(await sheet.getByRole('link').allTextContents()).toEqual([
+        const links = await sheet
+          .getByRole('link')
+          .evaluateAll((found) =>
+            found.map((link) => link.getAttribute('aria-label') ?? link.textContent)
+          );
+        expect(links).toEqual([
           t('cv.nav.experience'),
           t('cv.nav.projects'),
           t('cv.nav.skills'),
-          t('cv.nav.contact'),
+          t('cv.download'),
+          t('cv.send'),
+          'GitHub',
+          'LinkedIn',
         ]);
         expect(await findingsIn(page, '[role="dialog"]')).toEqual([]);
 
@@ -394,6 +402,24 @@ describe('the menu on a phone', () => {
       }
     }
   );
+
+  it('closes on "Send a message" on the contact page too, where that link leads nowhere else', async () => {
+    const t = textsIn('en');
+    const context = await watchedContext({ locale: 'en', viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
+      await page.getByRole('button', { name: t('cv.nav.menu') }).click();
+      const sheet = page.getByRole('dialog', { name: t('cv.name') });
+      await sheet.getByRole('link', { name: t('cv.send') }).click();
+
+      await sheet.waitFor({ state: 'hidden' });
+      expect(page.url()).toBe(`${base}/contact`);
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
 });
 
 describe('the section mark', () => {
@@ -724,32 +750,30 @@ describe('the PDF', () => {
     }
   );
 
-  it.each(locales)(
-    'downloads from the button in the hero in %s, under the policy',
-    async (locale) => {
-      const context = await watchedContext({ locale });
-      const page = await context.newPage();
-      try {
-        await page.goto(`${base}${addressIn(locale, '/')}`);
-        const buttons = page.getByRole('link', { name: textsIn(locale)('cv.download') });
-        expect(await buttons.count()).toBe(2);
-        const [download] = await Promise.all([
-          page.waitForEvent('download'),
-          buttons.first().click(),
-        ]);
-        expect(download.suggestedFilename()).toBe(pdfName);
-        expect(download.url()).toBe(`${base}${addressIn(locale, '/zigor-lopez-cv.pdf')}`);
-        expect(
-          Buffer.from(await readFile(await download.path())).equals(
-            await readFile(pdfFileOf(folder, locale))
-          )
-        ).toBe(true);
-        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-      } finally {
-        await context.close();
-      }
+  it.each(locales)('downloads from the top bar in %s, under the policy', async (locale) => {
+    const context = await watchedContext({ locale });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${base}${addressIn(locale, '/')}`);
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page
+          .getByRole('banner')
+          .getByRole('link', { name: textsIn(locale)('cv.download') })
+          .click(),
+      ]);
+      expect(download.suggestedFilename()).toBe(pdfName);
+      expect(download.url()).toBe(`${base}${addressIn(locale, '/zigor-lopez-cv.pdf')}`);
+      expect(
+        Buffer.from(await readFile(await download.path())).equals(
+          await readFile(pdfFileOf(folder, locale))
+        )
+      ).toBe(true);
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
     }
-  );
+  });
 });
 
 describe('the look', () => {
@@ -771,7 +795,7 @@ describe('the look', () => {
             return colour;
           };
           const product = root.getAttribute('data-product');
-          const button = document.querySelector('.ds-hero__actions .ds-button');
+          const button = document.querySelector('#ask-bar .ds-button');
           const solid = button ? getComputedStyle(button).backgroundColor : '';
           const cv = accent();
           root.removeAttribute('data-product');
@@ -829,38 +853,46 @@ describe('the profile markup', () => {
 });
 
 describe('the top bar', () => {
-  it.each(locales)(
-    'keeps its parts apart and inside the window at every width from 320 to 1440 px, in %s',
-    async (locale) => {
+  it.each(locales.flatMap((locale) => [false, true].map((touch) => ({ locale, touch }))))(
+    'keeps its parts apart and inside its padding, and offers each action once, at every width from 320 to 1440 px, in $locale with touch $touch',
+    async ({ locale, touch }) => {
+      const t = textsIn(locale);
       const context = await watchedContext({
         locale,
         colorScheme: 'light',
         viewport: { width: 1440, height: 800 },
+        hasTouch: touch,
+        isMobile: touch,
       });
       const page = await context.newPage();
       try {
         await page.goto(`${base}${addressIn(locale, '/')}`, { waitUntil: 'networkidle' });
+        expect(await page.evaluate(() => matchMedia('(pointer: coarse)').matches)).toBe(touch);
         const faults: string[] = [];
-        const linksAt: Record<number, number> = {};
+        const linksFrom: Record<number, string[]> = {};
+        let last = '';
         for (let width = 320; width <= 1440; width += 1) {
           await page.setViewportSize({ width, height: 800 });
-          const found = await page.evaluate((width) => {
-            const parts = [
-              ...document.querySelectorAll(
-                '.ds-top-bar__start a, .ds-header-nav__link, .ds-top-bar button'
-              ),
-            ]
-              .map((part) => ({
-                name: part.textContent?.trim() || part.className,
-                box: part.getBoundingClientRect(),
-              }))
+          const { links, fault } = await page.evaluate((width) => {
+            const parts = [...document.querySelectorAll('.ds-top-bar a, .ds-top-bar button')]
+              .map((part) => {
+                const label = part.getAttribute('aria-label') ?? part.textContent?.trim();
+                const words = [...part.querySelectorAll('span')].find(
+                  (span) => span.textContent === label
+                );
+                const isIcon =
+                  part.hasAttribute('data-icon-only') || words?.getBoundingClientRect().width === 0;
+                return {
+                  name: isIcon ? `(${label})` : `${label}`,
+                  isLink: part.matches('a:not(.ds-top-bar__start a)'),
+                  box: part.getBoundingClientRect(),
+                };
+              })
               .filter(({ box }) => box.width > 0 && box.height > 0);
-            const links = [...document.querySelectorAll('.ds-header-nav__link')].filter(
-              (link) => link.getBoundingClientRect().width > 0
-            ).length;
+            const links = parts.filter(({ isLink }) => isLink).map(({ name }) => name);
             for (const [index, { name, box }] of parts.entries()) {
-              if (box.left < -0.5 || box.right > width + 0.5) {
-                return { links, fault: `${name} leaves the window` };
+              if (box.left < 15.5 || box.right > width - 15.5) {
+                return { links, fault: `${name} leaves the bar` };
               }
               for (const other of parts.slice(index + 1)) {
                 const apart =
@@ -879,15 +911,22 @@ describe('the top bar', () => {
             }
             return { links, fault: '' };
           }, width);
-          if (found.fault !== '') {
-            faults.push(`${width} px: ${found.fault}`);
+          if (fault !== '') {
+            faults.push(`${width} px: ${fault}`);
           }
-          if (width === 899 || width === 900) {
-            linksAt[width] = found.links;
+          if (links.join() !== last) {
+            last = links.join();
+            linksFrom[width] = links;
           }
         }
         expect(faults).toEqual([]);
-        expect(linksAt).toEqual({ 899: 0, 900: 4 });
+        const [download, send] = [t('cv.download'), t('cv.send')];
+        const sections = [t('cv.nav.experience'), t('cv.nav.projects'), t('cv.nav.skills')];
+        expect(linksFrom).toEqual({
+          320: [`(${download})`, `(${send})`],
+          900: [...sections, `(${download})`, `(${send})`, '(GitHub)', '(LinkedIn)'],
+          1200: [...sections, download, send, '(GitHub)', '(LinkedIn)'],
+        });
       } finally {
         await context.close();
       }

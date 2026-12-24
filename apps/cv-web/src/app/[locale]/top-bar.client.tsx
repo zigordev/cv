@@ -8,14 +8,7 @@ import type { Cv } from './cv.ts';
 import { CvAsk } from './cv-ask.client.tsx';
 import styles from './top-bar.module.css';
 
-export const sections = [
-  'experience',
-  'projects',
-  'skills',
-  'education',
-  'languages',
-  'contact',
-] as const;
+export const sections = ['experience', 'projects', 'skills', 'education', 'languages'] as const;
 
 const askBar = 'ask-bar';
 
@@ -32,11 +25,11 @@ function isWhollyShown(element: Element): boolean {
 
 function sectionBeingRead(): string | undefined {
   const shown = sections.map((id) => document.getElementById(id)).filter((part) => part !== null);
+  const target = document.getElementById(window.location.hash.slice(1));
+  const chosen = shown.find((section) => section.contains(target));
   const last = shown.at(-1);
-  if (last !== undefined && isWhollyShown(last)) {
-    const target = document.getElementById(window.location.hash.slice(1));
-    const chosen = shown.find((section) => section.contains(target));
-    return (chosen !== undefined && isWhollyShown(chosen) ? chosen : last).id;
+  if (chosen && last && isWhollyShown(chosen) && isWhollyShown(last)) {
+    return chosen.id;
   }
   const line = readingLine();
   return shown.findLast((section) => section.getBoundingClientRect().top <= line)?.id;
@@ -83,10 +76,22 @@ export interface CvTopBarProps {
   readonly nav: Cv['nav'];
   readonly links: readonly PageLink[];
   readonly languages: ReactNode;
+  readonly actions: ReactNode;
+  readonly menuActions: ReactNode;
+  readonly profiles: ReactNode;
   readonly askable: boolean;
 }
 
-export function CvTopBar({ name, nav, links, languages, askable }: CvTopBarProps) {
+export function CvTopBar({
+  name,
+  nav,
+  links,
+  languages,
+  actions,
+  menuActions,
+  profiles,
+  askable,
+}: CvTopBarProps) {
   const pathname = usePathname();
   const { section, askBarShown } = useReading(pathname);
   const [asking, setAsking] = useState(false);
@@ -98,15 +103,16 @@ export function CvTopBar({ name, nav, links, languages, askable }: CvTopBarProps
     }
   }
 
-  function askButton(place: string | undefined): ReactNode {
+  function askButton(): ReactNode {
     if (!askable) {
       return null;
     }
     return (
       <Button
-        className={`${styles.ask} ${place}`}
+        className={styles.ask}
         data-away={askBarShown ? '' : undefined}
         aria-haspopup="dialog"
+        aria-label={t('button')}
         startIcon={<Icon name="sparkles" />}
         onClick={() => setAsking(true)}
       >
@@ -121,17 +127,22 @@ export function CvTopBar({ name, nav, links, languages, askable }: CvTopBarProps
         className={styles.bar}
         start={
           <LinkButton
+            className={styles.home}
             render={<Link href="/" onClick={goToTheTop} />}
+            aria-label={name}
             variant="ghost"
             tone="neutral"
           >
             <Avatar name={name} src="/photo" />
-            {name}
+            <span className={styles.name}>{name}</span>
           </LinkButton>
         }
         nav={
           <>
-            {askButton(styles.beforeTheMenu)}
+            <div className={styles.beforeTheMenu}>
+              {askButton()}
+              {actions}
+            </div>
             <HeaderNav
               className={styles.nav}
               label={nav.label}
@@ -142,13 +153,21 @@ export function CvTopBar({ name, nav, links, languages, askable }: CvTopBarProps
               title={name}
               menuLabel={nav.menu}
               closeLabel={nav.close}
-              footer={<div className={styles.menuLanguages}>{languages}</div>}
+              footer={
+                <div className={styles.menuFoot}>
+                  {menuActions}
+                  {profiles}
+                  {languages}
+                </div>
+              }
             />
           </>
         }
         end={
           <>
-            {askButton(styles.beforeTheLanguages)}
+            {askButton()}
+            {actions}
+            {profiles}
             {languages}
           </>
         }
