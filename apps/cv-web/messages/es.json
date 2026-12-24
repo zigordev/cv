@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Zigor López — Product engineer",
-    "description": "Nueve años construyendo productos para banca, seguros, e-movilidad e identidad digital.",
+    "description": "Product engineer en Bilbao, España: experiencia, proyectos y habilidades.",
     "skipToContent": "Saltar al contenido"
   },
   "language": {
@@ -26,8 +26,6 @@
       "label": "Product engineer · Bilbao, España",
       "title": "La simplicidad deja espacio para la apreciación"
     },
-    "summaryTitle": "Resumen",
-    "summary": "Product engineer full stack con el peso en el backend. Nueve años construyendo productos para sectores regulados — banca, seguros, e-movilidad e identidad digital — primero en Java y Spring, ahora en Node y NestJS, junto con las interfaces que se apoyan en ellos.",
     "experience": {
       "title": "Experiencia",
       "dehn": {

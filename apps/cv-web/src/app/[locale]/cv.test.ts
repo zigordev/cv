@@ -21,7 +21,6 @@ describe('the CV', () => {
       menu: t('cv.nav.menu'),
       close: t('cv.nav.close'),
     });
-    expect(cv.summaryTitle).toBe(t('cv.summaryTitle'));
     expect(cv.hero).toEqual({
       label: t('cv.hero.label'),
       title: t('cv.hero.title'),

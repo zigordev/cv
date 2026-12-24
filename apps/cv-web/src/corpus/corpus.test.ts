@@ -71,9 +71,12 @@ describe('the corpus that Ask answers from', () => {
   });
 
   it('ends every sentence it joins with a stop, and adds none after one', () => {
-    const summary = corpusIn('en').blocks[0]?.text ?? '';
+    const [start] = corpusIn('en').blocks;
 
-    expect(summary).toMatch(/^Zigor López\. Product engineer · Bilbao, Spain\. /);
-    expect(summary).not.toContain('..');
+    expect(start?.text).toBe(
+      'Zigor López. Product engineer · Bilbao, Spain. Simplicity leaves room for appreciation.'
+    );
+    expect(start?.label).toBe('Zigor López');
+    expect(start?.path).toBe('/');
   });
 });

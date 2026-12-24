@@ -13,14 +13,13 @@ export interface ReadPdf {
 }
 
 export const standardNames: Readonly<Record<Locale, readonly string[]>> = {
-  en: ['Summary', 'Experience', 'Skills', 'Education', 'Languages', 'Projects'],
-  es: ['Resumen', 'Experiencia', 'Habilidades', 'Formación', 'Idiomas', 'Proyectos'],
-  eu: ['Laburpena', 'Esperientzia', 'Gaitasunak', 'Prestakuntza', 'Hizkuntzak', 'Proiektuak'],
+  en: ['Experience', 'Skills', 'Education', 'Languages', 'Projects'],
+  es: ['Experiencia', 'Habilidades', 'Formación', 'Idiomas', 'Proyectos'],
+  eu: ['Esperientzia', 'Gaitasunak', 'Prestakuntza', 'Hizkuntzak', 'Proiektuak'],
 };
 
 export function sectionsOf(cv: Cv): string[] {
   return [
-    cv.summaryTitle,
     cv.experience.title,
     cv.skills.title,
     cv.education.title,
@@ -100,7 +99,6 @@ export function orderBroken(lines: readonly string[], order: readonly string[]):
 
 export function wholeTextsOf(cv: Cv, locale: Locale): string[] {
   return [
-    cv.summary,
     ...cv.experience.jobs.flatMap((job) => [job.summary, ...job.points, job.stack]),
     ...cv.skills.groups.map((group) => `${group.name}: ${group.items.join(', ')}`),
     ...cv.education.studies.map((study) => `${study.degree}, ${study.school} ${study.dates}`),

@@ -4,8 +4,8 @@ export const corpus = {
     "context": "Language of this CV: English. Each content block is one self-contained part of the CV.",
     "blocks": [
       {
-        "text": "Zigor López. Product engineer · Bilbao, Spain. Simplicity leaves room for appreciation. Full-stack product engineer with a backend centre of gravity. Nine years building products for regulated industries — banking, insurance, e-mobility and digital identity — first in Java and Spring, now in Node and NestJS, along with the front ends that sit on them.",
-        "label": "Summary",
+        "text": "Zigor López. Product engineer · Bilbao, Spain. Simplicity leaves room for appreciation.",
+        "label": "Zigor López",
         "path": "/"
       },
       {
@@ -100,8 +100,8 @@ export const corpus = {
     "context": "Language of this CV: Spanish. Each content block is one self-contained part of the CV.",
     "blocks": [
       {
-        "text": "Zigor López. Product engineer · Bilbao, España. La simplicidad deja espacio para la apreciación. Product engineer full stack con el peso en el backend. Nueve años construyendo productos para sectores regulados — banca, seguros, e-movilidad e identidad digital — primero en Java y Spring, ahora en Node y NestJS, junto con las interfaces que se apoyan en ellos.",
-        "label": "Resumen",
+        "text": "Zigor López. Product engineer · Bilbao, España. La simplicidad deja espacio para la apreciación.",
+        "label": "Zigor López",
         "path": "/es"
       },
       {
@@ -196,8 +196,8 @@ export const corpus = {
     "context": "Language of this CV: Basque. Each content block is one self-contained part of the CV.",
     "blocks": [
       {
-        "text": "Zigor López. Product engineer · Bilbo, Espainia. Sinpletasunak balioespenari lekua uzten dio. Product engineer full stack, pisu handiena backendean duena. Bederatzi urte sektore arautuetarako produktuak eraikitzen — banka, aseguruak, e-mugikortasuna eta identitate digitala —, lehenik Java eta Springekin, orain Node eta NestJSekin, haien gainean dauden interfazeekin batera.",
-        "label": "Laburpena",
+        "text": "Zigor López. Product engineer · Bilbo, Espainia. Sinpletasunak balioespenari lekua uzten dio.",
+        "label": "Zigor López",
         "path": "/eu"
       },
       {
