@@ -51,7 +51,7 @@ describe('the home page', () => {
     }
     expect(html).toContain(asHtml(t('cv.experience.dehn.point3')));
     expect(html).toContain(asHtml(t('cv.projects.cv.description')));
-    expect(html).toContain('Fastify · Kafka · PostgreSQL · pg-boss');
+    expect(html).toContain('Fastify\u00a0· Kafka\u00a0· PostgreSQL\u00a0· pg-boss');
     expect(html).not.toContain('/photo');
   });
 
@@ -109,6 +109,27 @@ describe('the home page', () => {
           `<a href="${prefix}/projects/${project.id}">${asHtml(project.title)}</a></h3>`
         );
       }
+    }
+  });
+
+  it('lists the projects a row each, with an icon, and a product with its own logo', async () => {
+    const cv = await readCv();
+    const html = await home();
+    const rows = html
+      .slice(html.indexOf('id="projects"'), html.indexOf('id="skills"'))
+      .split('<li ')
+      .slice(1);
+    expect(rows).toHaveLength(cv.projects.items.length);
+    for (const [index, project] of cv.projects.items.entries()) {
+      const mark =
+        'src' in project.mark
+          ? `<div class="ds-entry__lead"><img class="ds-icon-tile" src="${project.mark.src}" alt=""`
+          : '<div class="ds-entry__lead"><span class="ds-icon-tile" aria-hidden="true"><svg ';
+      expect(rows[index]).toContain(`id="projects-${project.id}" tabindex="-1"`);
+      expect(rows[index]).toContain(mark);
+      expect(rows[index]).toContain(`<p>${asHtml(project.description)}</p>`);
+      expect(rows[index]).toContain(`>${asHtml(project.stack.replaceAll(' ·', '\u00a0·'))}</p>`);
+      expect(rows[index]).toContain(`>${asHtml(project.status)}</span>`);
     }
   });
 

@@ -73,6 +73,7 @@ describe('the case studies', () => {
       live: true,
       description: 'A product with no case study.',
       stack: 'Next.js',
+      mark: { name: 'bell' },
     };
     expect(caseStudyOf('other', 'Projects', [other], texts)).toBeUndefined();
     expect(caseStudyOf('platform', 'Projects', [], texts)).toBeUndefined();

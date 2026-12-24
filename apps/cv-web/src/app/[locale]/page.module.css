@@ -37,43 +37,14 @@
 
 .intro {
   max-inline-size: var(--ds-size-measure);
-  margin: 0 0 var(--ds-space-5);
-  color: var(--ds-color-fg-muted);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: var(--ds-space-4);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cards > li {
-  display: flex;
-  min-inline-size: 0;
-}
-
-.cards > li > * {
-  flex: 1 1 auto;
-}
-
-.cardHeading {
-  margin: 0;
-  font: inherit;
-}
-
-.cardText {
-  margin: 0;
+  margin: 0 0 var(--ds-space-6);
   color: var(--ds-color-fg-muted);
 }
 
 .stack {
-  margin: var(--ds-space-2) 0 0;
   color: var(--ds-color-fg-muted);
   font-family: var(--ds-font-family-mono);
-  font-size: var(--ds-font-size-sm);
+  font-size: var(--ds-font-size-xs);
 }
 
 .skills {
