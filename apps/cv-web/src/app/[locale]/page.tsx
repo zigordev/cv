@@ -108,13 +108,12 @@ export default async function Home() {
               }
             >
               <p className={styles.summary}>{job.summary}</p>
-              {job.points.length === 0 ? null : (
-                <ul className={styles.points}>
-                  {job.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              )}
+              <ul className={styles.points}>
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <p className={styles.stack}>{job.stack.replaceAll(' ·', '\u00a0·')}</p>
             </TimelineItem>
           ))}
         </Timeline>

@@ -9,7 +9,7 @@ body {
   font-family: var(--ds-font-family-sans);
   font-size: var(--ds-font-size-xs);
   font-variant-ligatures: none;
-  line-height: var(--ds-font-line-height-normal);
+  line-height: 1.42;
 }
 
 :is(h1, h2, p, ul) {

@@ -101,7 +101,7 @@ export function orderBroken(lines: readonly string[], order: readonly string[]):
 export function wholeTextsOf(cv: Cv, locale: Locale): string[] {
   return [
     cv.summary,
-    ...cv.experience.jobs.flatMap((job) => [job.summary, ...job.points]),
+    ...cv.experience.jobs.flatMap((job) => [job.summary, ...job.points, job.stack]),
     ...cv.skills.groups.map((group) => `${group.name}: ${group.items.join(', ')}`),
     ...cv.education.studies.map((study) => `${study.degree}, ${study.school} ${study.dates}`),
     spokenOf(cv, locale),

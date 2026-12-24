@@ -165,7 +165,7 @@ describe('POST /api/v1/questions', () => {
     expect(response.json()).toEqual({
       outcome: 'answered',
       answer: 'Zigor works at DEHN digital solutions, where he moved a platform to NestJS.',
-      sources: [{ label: 'Experience · DEHN digital solutions GmbH', path: '/#experience-dehn' }],
+      sources: [{ label: 'Experience · DEHN', path: '/#experience-dehn' }],
     });
     expect(sent).toHaveLength(1);
     expect(sent[0]?.model).toBe('claude-sonnet-5-6');

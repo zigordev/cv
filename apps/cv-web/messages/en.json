@@ -31,36 +31,37 @@
     "experience": {
       "title": "Experience",
       "dehn": {
-        "role": "Software Engineer",
+        "role": "Full-stack engineer",
         "dates": "Sep 2022 — Present",
-        "summary": "Migrating a legacy platform to a microservices architecture, across both the services and the front ends that consume them.",
-        "point1": "Replaced a legacy Spring and Angular platform with NestJS microservices, now released and running in production.",
-        "point2": "Owned the full vertical on the migrated pieces — the NestJS services and the Vue front ends built on them — rather than one side of an interface.",
-        "point3": "The rewrite removed a substantial amount of accumulated technical debt and improved the platform’s performance."
+        "summary": "Build DEHNrisk, a web tool that works out a building’s lightning risk by the international standard IEC 62305 and shows the protection it needs.",
+        "point1": "Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product.",
+        "point2": "Own features from the first talk with the business to production: design, services, screens and cloud."
       },
       "wise": {
-        "role": "Software Engineer",
+        "role": "Backend engineer",
         "dates": "Dec 2021 — Aug 2022",
-        "summary": "Building a distributed, blockchain-based identity provider.",
-        "point1": "Java services for a distributed identity provider, integrating with an application on the Solana blockchain."
+        "summary": "Worked on Definitive ID, a digital identity that people hold themselves and prove with verified credentials.",
+        "point1": "Designed the data model and the API that issue and manage the credentials on the Alastria blockchain.",
+        "point2": "Set up nodes of that network, and tested the service under load."
       },
       "nttData": {
-        "role": "Software Engineer",
+        "role": "Full-stack engineer",
         "dates": "Apr 2021 — Nov 2021",
-        "summary": "Open banking product development and deployment."
+        "summary": "Connected BBVA’s open banking with Trusple, Ant Group’s trade platform, so that importers could pay and finance their purchases in one place.",
+        "point1": "Built both the services and the screens, on the bank’s own frameworks."
       },
       "entelgy": {
-        "role": "Software Engineer",
+        "role": "Backend engineer",
         "dates": "Nov 2019 — Mar 2021",
-        "summary": "Backend development in Spring under a microservices architecture, for the e-mobility industry.",
-        "point1": "Spring services for the platform that controls electric-vehicle charging infrastructure."
+        "summary": "Developed the platform with which IBIL reaches and controls its electric-vehicle charging points.",
+        "point1": "Built the microservices that talk to the chargers."
       },
       "dominion": {
-        "role": "Full-stack Developer",
+        "role": "Full-stack engineer",
         "dates": "May 2017 — Oct 2019",
-        "summary": "Full-stack development of Alert, a RegTech product for the banking and insurance industry.",
-        "point1": "Built KYC, regulatory reporting and risk scoring for a compliance platform used by banks and insurers.",
-        "point2": "Worked across the whole stack — a Spring Boot monolith and the React front end on top of it."
+        "summary": "Developed Alert, a RegTech product for banks and insurers.",
+        "point1": "Built the customer checks (KYC), the risk scores and the reports to the regulator.",
+        "point2": "Worked across the whole product, from the backend to the screens."
       }
     },
     "projects": {

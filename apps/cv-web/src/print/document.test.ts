@@ -56,9 +56,8 @@ describe('the print page', () => {
       expect(html.match(/<div class="job">/g)).toHaveLength(
         cv.experience.jobs.length + cv.projects.items.length
       );
-      expect(html.match(/<ul>/g)).toHaveLength(
-        cv.experience.jobs.filter((job) => job.points.length > 0).length
-      );
+      expect(html.match(/<ul>/g)).toHaveLength(cv.experience.jobs.length);
+      expect(html.match(/<\/ul><p class="stack">/g)).toHaveLength(cv.experience.jobs.length);
       expect(html).not.toMatch(/<script|<img|<header|<footer|@/);
     }
   );

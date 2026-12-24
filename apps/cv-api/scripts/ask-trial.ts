@@ -110,7 +110,7 @@ const questions: readonly TrialQuestion[] = [
   {
     id: 11,
     language: 'es',
-    question: '¿Qué hizo en DOMINION GLOBAL?',
+    question: '¿Qué hizo en Dominion?',
     expected: 'answered',
     sources: ['experience-dominion'],
   },

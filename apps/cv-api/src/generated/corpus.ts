@@ -9,28 +9,28 @@ export const corpus = {
         "path": "/"
       },
       {
-        "text": "Software Engineer, DEHN digital solutions GmbH, Sep 2022 — Present. Migrating a legacy platform to a microservices architecture, across both the services and the front ends that consume them. Replaced a legacy Spring and Angular platform with NestJS microservices, now released and running in production. Owned the full vertical on the migrated pieces — the NestJS services and the Vue front ends built on them — rather than one side of an interface. The rewrite removed a substantial amount of accumulated technical debt and improved the platform’s performance.",
-        "label": "Experience · DEHN digital solutions GmbH",
+        "text": "Full-stack engineer, DEHN, Sep 2022 — Present. Build DEHNrisk, a web tool that works out a building’s lightning risk by the international standard IEC 62305 and shows the protection it needs. Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product. Own features from the first talk with the business to production: design, services, screens and cloud. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "label": "Experience · DEHN",
         "path": "/#experience-dehn"
       },
       {
-        "text": "Software Engineer, Wise Security Global, Dec 2021 — Aug 2022. Building a distributed, blockchain-based identity provider. Java services for a distributed identity provider, integrating with an application on the Solana blockchain.",
+        "text": "Backend engineer, Wise Security Global, Dec 2021 — Aug 2022. Worked on Definitive ID, a digital identity that people hold themselves and prove with verified credentials. Designed the data model and the API that issue and manage the credentials on the Alastria blockchain. Set up nodes of that network, and tested the service under load. Stack: Java · Ethereum · Docker · JMeter.",
         "label": "Experience · Wise Security Global",
         "path": "/#experience-wise"
       },
       {
-        "text": "Software Engineer, NTT DATA, Apr 2021 — Nov 2021. Open banking product development and deployment.",
+        "text": "Full-stack engineer, NTT DATA, Apr 2021 — Nov 2021. Connected BBVA’s open banking with Trusple, Ant Group’s trade platform, so that importers could pay and finance their purchases in one place. Built both the services and the screens, on the bank’s own frameworks. Stack: Java · Spring · Polymer.",
         "label": "Experience · NTT DATA",
         "path": "/#experience-ntt-data"
       },
       {
-        "text": "Software Engineer, Entelgy, Nov 2019 — Mar 2021. Backend development in Spring under a microservices architecture, for the e-mobility industry. Spring services for the platform that controls electric-vehicle charging infrastructure.",
+        "text": "Backend engineer, Entelgy, Nov 2019 — Mar 2021. Developed the platform with which IBIL reaches and controls its electric-vehicle charging points. Built the microservices that talk to the chargers. Stack: Java · Spring.",
         "label": "Experience · Entelgy",
         "path": "/#experience-entelgy"
       },
       {
-        "text": "Full-stack Developer, DOMINION GLOBAL, May 2017 — Oct 2019. Full-stack development of Alert, a RegTech product for the banking and insurance industry. Built KYC, regulatory reporting and risk scoring for a compliance platform used by banks and insurers. Worked across the whole stack — a Spring Boot monolith and the React front end on top of it.",
-        "label": "Experience · DOMINION GLOBAL",
+        "text": "Full-stack engineer, Dominion, May 2017 — Oct 2019. Developed Alert, a RegTech product for banks and insurers. Built the customer checks (KYC), the risk scores and the reports to the regulator. Worked across the whole product, from the backend to the screens. Stack: Java · Spring Boot · React.",
+        "label": "Experience · Dominion",
         "path": "/#experience-dominion"
       },
       {
@@ -105,28 +105,28 @@ export const corpus = {
         "path": "/es"
       },
       {
-        "text": "Ingeniero de Software, DEHN digital solutions GmbH, Sep 2022 — Actualidad. Migración de una plataforma heredada a una arquitectura de microservicios, tanto en los servicios como en las interfaces que los consumen. Sustitución de una plataforma heredada en Spring y Angular por microservicios en NestJS, ya publicada y funcionando en producción. Responsable de la vertical completa en las piezas migradas — los servicios en NestJS y las interfaces en Vue construidas sobre ellos — y no de un solo lado de la interfaz. La reescritura eliminó una cantidad importante de deuda técnica acumulada y mejoró el rendimiento de la plataforma.",
-        "label": "Experiencia · DEHN digital solutions GmbH",
+        "text": "Ingeniero full stack, DEHN, Sep 2022 — Actualidad. Desarrollo DEHNrisk, una herramienta web que calcula el riesgo de rayo de un edificio según la norma internacional IEC 62305 y muestra la protección que necesita. Rehíce una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido. Me encargo de las funcionalidades desde la primera conversación con negocio hasta producción: diseño, servicios, pantallas y nube. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "label": "Experiencia · DEHN",
         "path": "/es#experience-dehn"
       },
       {
-        "text": "Ingeniero de Software, Wise Security Global, Dic 2021 — Ago 2022. Desarrollo de un proveedor de identidad distribuido basado en blockchain. Servicios en Java para un proveedor de identidad distribuido, integrados con una aplicación en la blockchain de Solana.",
+        "text": "Ingeniero backend, Wise Security Global, Dic 2021 — Ago 2022. Trabajé en Definitive ID, una identidad digital que cada persona controla y demuestra con credenciales verificadas. Diseñé el modelo de datos y la API que emiten y gestionan las credenciales en la blockchain de Alastria. Monté nodos de esa red y probé el servicio bajo carga. Stack: Java · Ethereum · Docker · JMeter.",
         "label": "Experiencia · Wise Security Global",
         "path": "/es#experience-wise"
       },
       {
-        "text": "Ingeniero de Software, NTT DATA, Abr 2021 — Nov 2021. Desarrollo y despliegue de producto de open banking.",
+        "text": "Ingeniero full stack, NTT DATA, Abr 2021 — Nov 2021. Conecté el open banking de BBVA con Trusple, la plataforma de comercio de Ant Group, para que los importadores pudieran pagar y financiar sus compras en un solo lugar. Desarrollé tanto los servicios como las pantallas, con los frameworks propios del banco. Stack: Java · Spring · Polymer.",
         "label": "Experiencia · NTT DATA",
         "path": "/es#experience-ntt-data"
       },
       {
-        "text": "Ingeniero de Software, Entelgy, Nov 2019 — Mar 2021. Desarrollo backend en Spring bajo una arquitectura de microservicios, para el sector de la e-movilidad. Servicios en Spring para la plataforma que controla la infraestructura de recarga de vehículos eléctricos.",
+        "text": "Ingeniero backend, Entelgy, Nov 2019 — Mar 2021. Desarrollé la plataforma con la que IBIL accede a sus puntos de recarga de vehículos eléctricos y los controla. Creé los microservicios que hablan con los cargadores. Stack: Java · Spring.",
         "label": "Experiencia · Entelgy",
         "path": "/es#experience-entelgy"
       },
       {
-        "text": "Desarrollador full stack, DOMINION GLOBAL, May 2017 — Oct 2019. Desarrollo full stack de Alert, un producto RegTech para el sector de banca y seguros. Desarrollo de KYC, reporting regulatorio y scoring de riesgo para una plataforma de cumplimiento usada por bancos y aseguradoras. Trabajo sobre todo el stack — un monolito en Spring Boot y la interfaz en React montada sobre él.",
-        "label": "Experiencia · DOMINION GLOBAL",
+        "text": "Ingeniero full stack, Dominion, May 2017 — Oct 2019. Desarrollé Alert, un producto RegTech para bancos y aseguradoras. Creé las comprobaciones de clientes (KYC), las puntuaciones de riesgo y los informes al regulador. Trabajé en todo el producto, del backend a las pantallas. Stack: Java · Spring Boot · React.",
+        "label": "Experiencia · Dominion",
         "path": "/es#experience-dominion"
       },
       {
@@ -201,28 +201,28 @@ export const corpus = {
         "path": "/eu"
       },
       {
-        "text": "Software ingeniaria, DEHN digital solutions GmbH, 2022ko iraila — gaur egun. Ondare-plataforma bat mikrozerbitzuen arkitekturara migratzen, bai zerbitzuetan bai haiek erabiltzen dituzten interfazeetan. Spring eta Angularreko ondare-plataforma bat NestJS mikrozerbitzuekin ordezkatu nuen; argitaratuta dago eta produkzioan dabil. Migratutako zatietan bertikal osoaren ardura izan nuen — NestJS zerbitzuak eta haien gainean eraikitako Vue interfazeak —, interfaze baten alde bakarrarena beharrean. Berridazketak metatutako zor tekniko handia kendu zuen, eta plataformaren errendimendua hobetu zuen.",
-        "label": "Esperientzia · DEHN digital solutions GmbH",
+        "text": "Full-stack ingeniaria, DEHN, 2022ko iraila — gaur egun. DEHNrisk garatzen dut, eraikin baten tximista-arriskua IEC 62305 nazioarteko arauaren arabera kalkulatzen duen eta behar duen babesa erakusten duen web-tresna. Ondare-plataforma bat zerbitzu txiki eta interfaze berri gisa berregin nuen: % 60 kode gutxiago eta produktu azkarragoa. Funtzionalitateen ardura dut negozioarekiko lehen elkarrizketatik produkziora arte: diseinua, zerbitzuak, pantailak eta hodeia. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "label": "Esperientzia · DEHN",
         "path": "/eu#experience-dehn"
       },
       {
-        "text": "Software ingeniaria, Wise Security Global, 2021eko abendua — 2022ko abuztua. Blockchainean oinarritutako identitate-hornitzaile banatu bat eraikitzen. Java zerbitzuak identitate-hornitzaile banatu baterako, Solana blockchaineko aplikazio batekin integratuta.",
+        "text": "Backend ingeniaria, Wise Security Global, 2021eko abendua — 2022ko abuztua. Definitive ID-n lan egin nuen, pertsona bakoitzak berak gordetzen duen eta egiaztatutako kredentzialekin frogatzen duen identitate digitalean. Kredentzialak Alastriaren blockchainean igorri eta kudeatzen dituzten datu-eredua eta APIa diseinatu nituen. Sare horretako nodoak martxan jarri nituen, eta zerbitzua kargapean probatu nuen. Stack: Java · Ethereum · Docker · JMeter.",
         "label": "Esperientzia · Wise Security Global",
         "path": "/eu#experience-wise"
       },
       {
-        "text": "Software ingeniaria, NTT DATA, 2021eko apirila — 2021eko azaroa. Open banking produktuen garapena eta hedapena.",
+        "text": "Full-stack ingeniaria, NTT DATA, 2021eko apirila — 2021eko azaroa. BBVAren open bankinga Trusplerekin, Ant Groupen merkataritza-plataformarekin, konektatu nuen, inportatzaileek erosketak leku bakarrean ordaindu eta finantzatu ahal izan zitzaten. Zerbitzuak zein pantailak garatu nituen, bankuaren beraren frameworkekin. Stack: Java · Spring · Polymer.",
         "label": "Esperientzia · NTT DATA",
         "path": "/eu#experience-ntt-data"
       },
       {
-        "text": "Software ingeniaria, Entelgy, 2019ko azaroa — 2021eko martxoa. Backend garapena Springen, mikrozerbitzuen arkitektura batean, e-mugikortasunaren sektorerako. Spring zerbitzuak ibilgailu elektrikoak kargatzeko azpiegitura kontrolatzen duen plataformarako.",
+        "text": "Backend ingeniaria, Entelgy, 2019ko azaroa — 2021eko martxoa. IBILek ibilgailu elektrikoen karga-puntuetara iristeko eta haiek kontrolatzeko erabiltzen duen plataforma garatu nuen. Kargagailuekin hitz egiten duten mikrozerbitzuak eraiki nituen. Stack: Java · Spring.",
         "label": "Esperientzia · Entelgy",
         "path": "/eu#experience-entelgy"
       },
       {
-        "text": "Full-stack garatzailea, DOMINION GLOBAL, 2017ko maiatza — 2019ko urria. Alert-en full stack garapena, banka eta aseguruen sektorerako RegTech produktu bat. KYCa, erregulazio-txostenak eta arrisku-puntuazioa eraiki nituen, bankuek eta aseguru-etxeek erabiltzen duten betetze-plataforma baterako. Stack osoan lan egin nuen — Spring Boot monolito bat eta haren gaineko React interfazea.",
-        "label": "Esperientzia · DOMINION GLOBAL",
+        "text": "Full-stack ingeniaria, Dominion, 2017ko maiatza — 2019ko urria. Alert garatu nuen, banku eta aseguru-etxeentzako RegTech produktu bat. Bezeroen egiaztapenak (KYC), arrisku-puntuazioak eta erregulatzailearentzako txostenak eraiki nituen. Produktu osoan lan egin nuen, backendetik pantailetaraino. Stack: Java · Spring Boot · React.",
+        "label": "Esperientzia · Dominion",
         "path": "/eu#experience-dominion"
       },
       {

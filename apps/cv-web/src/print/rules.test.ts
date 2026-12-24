@@ -24,7 +24,7 @@ function firstPage(cv: Cv, locale: Locale): string[] {
     cv.summaryTitle,
     cv.summary,
     cv.experience.title,
-    ...cv.experience.jobs.flatMap((job) => [jobLineOf(job), job.summary, ...job.points]),
+    ...cv.experience.jobs.flatMap((job) => [jobLineOf(job), job.summary, ...job.points, job.stack]),
     cv.skills.title,
     ...cv.skills.groups.map((group) => `${group.name}: ${group.items.join(', ')}`),
     cv.education.title,

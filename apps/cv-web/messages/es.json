@@ -31,36 +31,37 @@
     "experience": {
       "title": "Experiencia",
       "dehn": {
-        "role": "Ingeniero de Software",
+        "role": "Ingeniero full stack",
         "dates": "Sep 2022 — Actualidad",
-        "summary": "Migración de una plataforma heredada a una arquitectura de microservicios, tanto en los servicios como en las interfaces que los consumen.",
-        "point1": "Sustitución de una plataforma heredada en Spring y Angular por microservicios en NestJS, ya publicada y funcionando en producción.",
-        "point2": "Responsable de la vertical completa en las piezas migradas — los servicios en NestJS y las interfaces en Vue construidas sobre ellos — y no de un solo lado de la interfaz.",
-        "point3": "La reescritura eliminó una cantidad importante de deuda técnica acumulada y mejoró el rendimiento de la plataforma."
+        "summary": "Desarrollo DEHNrisk, una herramienta web que calcula el riesgo de rayo de un edificio según la norma internacional IEC 62305 y muestra la protección que necesita.",
+        "point1": "Rehíce una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido.",
+        "point2": "Me encargo de las funcionalidades desde la primera conversación con negocio hasta producción: diseño, servicios, pantallas y nube."
       },
       "wise": {
-        "role": "Ingeniero de Software",
+        "role": "Ingeniero backend",
         "dates": "Dic 2021 — Ago 2022",
-        "summary": "Desarrollo de un proveedor de identidad distribuido basado en blockchain.",
-        "point1": "Servicios en Java para un proveedor de identidad distribuido, integrados con una aplicación en la blockchain de Solana."
+        "summary": "Trabajé en Definitive ID, una identidad digital que cada persona controla y demuestra con credenciales verificadas.",
+        "point1": "Diseñé el modelo de datos y la API que emiten y gestionan las credenciales en la blockchain de Alastria.",
+        "point2": "Monté nodos de esa red y probé el servicio bajo carga."
       },
       "nttData": {
-        "role": "Ingeniero de Software",
+        "role": "Ingeniero full stack",
         "dates": "Abr 2021 — Nov 2021",
-        "summary": "Desarrollo y despliegue de producto de open banking."
+        "summary": "Conecté el open banking de BBVA con Trusple, la plataforma de comercio de Ant Group, para que los importadores pudieran pagar y financiar sus compras en un solo lugar.",
+        "point1": "Desarrollé tanto los servicios como las pantallas, con los frameworks propios del banco."
       },
       "entelgy": {
-        "role": "Ingeniero de Software",
+        "role": "Ingeniero backend",
         "dates": "Nov 2019 — Mar 2021",
-        "summary": "Desarrollo backend en Spring bajo una arquitectura de microservicios, para el sector de la e-movilidad.",
-        "point1": "Servicios en Spring para la plataforma que controla la infraestructura de recarga de vehículos eléctricos."
+        "summary": "Desarrollé la plataforma con la que IBIL accede a sus puntos de recarga de vehículos eléctricos y los controla.",
+        "point1": "Creé los microservicios que hablan con los cargadores."
       },
       "dominion": {
-        "role": "Desarrollador full stack",
+        "role": "Ingeniero full stack",
         "dates": "May 2017 — Oct 2019",
-        "summary": "Desarrollo full stack de Alert, un producto RegTech para el sector de banca y seguros.",
-        "point1": "Desarrollo de KYC, reporting regulatorio y scoring de riesgo para una plataforma de cumplimiento usada por bancos y aseguradoras.",
-        "point2": "Trabajo sobre todo el stack — un monolito en Spring Boot y la interfaz en React montada sobre él."
+        "summary": "Desarrollé Alert, un producto RegTech para bancos y aseguradoras.",
+        "point1": "Creé las comprobaciones de clientes (KYC), las puntuaciones de riesgo y los informes al regulador.",
+        "point2": "Trabajé en todo el producto, del backend a las pantallas."
       }
     },
     "projects": {

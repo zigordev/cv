@@ -53,7 +53,7 @@ describe('readAnswer', () => {
       outcome: 'answered',
       answer: 'Zigor works at DEHN, where he moved a platform to NestJS.',
       sources: [
-        { label: 'Experience · DEHN digital solutions GmbH', path: '/#experience-dehn' },
+        { label: 'Experience · DEHN', path: '/#experience-dehn' },
         { label: 'Projects · The zigordev platform', path: '/projects/platform' },
       ],
     });

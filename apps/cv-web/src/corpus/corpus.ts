@@ -110,6 +110,7 @@ export function corpusIn(locale: Locale): Corpus {
       `${job.role}, ${job.org}, ${job.dates}.`,
       sentence(job.summary),
       ...job.points.map(sentence),
+      `${headings.stack}: ${job.stack}.`,
     ].join(' '),
     label: `${cv.experience.title} · ${job.org}`,
     path: anchorIn(locale, `experience-${job.id}`),

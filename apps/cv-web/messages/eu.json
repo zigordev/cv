@@ -31,36 +31,37 @@
     "experience": {
       "title": "Esperientzia",
       "dehn": {
-        "role": "Software ingeniaria",
+        "role": "Full-stack ingeniaria",
         "dates": "2022ko iraila — gaur egun",
-        "summary": "Ondare-plataforma bat mikrozerbitzuen arkitekturara migratzen, bai zerbitzuetan bai haiek erabiltzen dituzten interfazeetan.",
-        "point1": "Spring eta Angularreko ondare-plataforma bat NestJS mikrozerbitzuekin ordezkatu nuen; argitaratuta dago eta produkzioan dabil.",
-        "point2": "Migratutako zatietan bertikal osoaren ardura izan nuen — NestJS zerbitzuak eta haien gainean eraikitako Vue interfazeak —, interfaze baten alde bakarrarena beharrean.",
-        "point3": "Berridazketak metatutako zor tekniko handia kendu zuen, eta plataformaren errendimendua hobetu zuen."
+        "summary": "DEHNrisk garatzen dut, eraikin baten tximista-arriskua IEC 62305 nazioarteko arauaren arabera kalkulatzen duen eta behar duen babesa erakusten duen web-tresna.",
+        "point1": "Ondare-plataforma bat zerbitzu txiki eta interfaze berri gisa berregin nuen: % 60 kode gutxiago eta produktu azkarragoa.",
+        "point2": "Funtzionalitateen ardura dut negozioarekiko lehen elkarrizketatik produkziora arte: diseinua, zerbitzuak, pantailak eta hodeia."
       },
       "wise": {
-        "role": "Software ingeniaria",
+        "role": "Backend ingeniaria",
         "dates": "2021eko abendua — 2022ko abuztua",
-        "summary": "Blockchainean oinarritutako identitate-hornitzaile banatu bat eraikitzen.",
-        "point1": "Java zerbitzuak identitate-hornitzaile banatu baterako, Solana blockchaineko aplikazio batekin integratuta."
+        "summary": "Definitive ID-n lan egin nuen, pertsona bakoitzak berak gordetzen duen eta egiaztatutako kredentzialekin frogatzen duen identitate digitalean.",
+        "point1": "Kredentzialak Alastriaren blockchainean igorri eta kudeatzen dituzten datu-eredua eta APIa diseinatu nituen.",
+        "point2": "Sare horretako nodoak martxan jarri nituen, eta zerbitzua kargapean probatu nuen."
       },
       "nttData": {
-        "role": "Software ingeniaria",
+        "role": "Full-stack ingeniaria",
         "dates": "2021eko apirila — 2021eko azaroa",
-        "summary": "Open banking produktuen garapena eta hedapena."
+        "summary": "BBVAren open bankinga Trusplerekin, Ant Groupen merkataritza-plataformarekin, konektatu nuen, inportatzaileek erosketak leku bakarrean ordaindu eta finantzatu ahal izan zitzaten.",
+        "point1": "Zerbitzuak zein pantailak garatu nituen, bankuaren beraren frameworkekin."
       },
       "entelgy": {
-        "role": "Software ingeniaria",
+        "role": "Backend ingeniaria",
         "dates": "2019ko azaroa — 2021eko martxoa",
-        "summary": "Backend garapena Springen, mikrozerbitzuen arkitektura batean, e-mugikortasunaren sektorerako.",
-        "point1": "Spring zerbitzuak ibilgailu elektrikoak kargatzeko azpiegitura kontrolatzen duen plataformarako."
+        "summary": "IBILek ibilgailu elektrikoen karga-puntuetara iristeko eta haiek kontrolatzeko erabiltzen duen plataforma garatu nuen.",
+        "point1": "Kargagailuekin hitz egiten duten mikrozerbitzuak eraiki nituen."
       },
       "dominion": {
-        "role": "Full-stack garatzailea",
+        "role": "Full-stack ingeniaria",
         "dates": "2017ko maiatza — 2019ko urria",
-        "summary": "Alert-en full stack garapena, banka eta aseguruen sektorerako RegTech produktu bat.",
-        "point1": "KYCa, erregulazio-txostenak eta arrisku-puntuazioa eraiki nituen, bankuek eta aseguru-etxeek erabiltzen duten betetze-plataforma baterako.",
-        "point2": "Stack osoan lan egin nuen — Spring Boot monolito bat eta haren gaineko React interfazea."
+        "summary": "Alert garatu nuen, banku eta aseguru-etxeentzako RegTech produktu bat.",
+        "point1": "Bezeroen egiaztapenak (KYC), arrisku-puntuazioak eta erregulatzailearentzako txostenak eraiki nituen.",
+        "point2": "Produktu osoan lan egin nuen, backendetik pantailetaraino."
       }
     },
     "projects": {
