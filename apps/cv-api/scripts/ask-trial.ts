@@ -49,7 +49,7 @@ const questions: readonly TrialQuestion[] = [
     language: 'en',
     question: 'Where has Kafka been used in production?',
     expected: 'answered',
-    sources: ['projects/notifications', 'projects/platform', 'projects/cv', 'skills-backend'],
+    sources: ['projects/notifications', 'projects/platform', 'projects/cv', 'skills-platform'],
   },
   {
     id: 3,
@@ -63,7 +63,7 @@ const questions: readonly TrialQuestion[] = [
     language: 'en',
     question: 'Which front-end frameworks has he used?',
     expected: 'answered',
-    sources: ['skills-front-end', 'experience-dehn', 'experience-dominion'],
+    sources: ['skills-frameworks', 'experience-dehn', 'experience-dominion'],
   },
   {
     id: 5,

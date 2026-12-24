@@ -102,23 +102,19 @@
       "title": "Habilidades",
       "languages": {
         "name": "Lenguajes",
-        "note": "Primero los del día a día, después los que manejo lo suficiente.",
-        "items": "TypeScript, JavaScript, Rust, Java, SQL"
+        "items": "TypeScript, JavaScript, Rust, Java"
       },
-      "frontEnd": {
-        "name": "Front-end de producto",
-        "note": "Accesible, rápido y sin fanatismo de frameworks.",
-        "items": "React, Next.js, Three.js, Design systems, Accesibilidad, Vue, Angular"
+      "frameworks": {
+        "name": "Frameworks",
+        "items": "NestJS, Spring Boot, Node.js, Next.js, React, Vue, Angular"
       },
-      "backend": {
-        "name": "Backend y datos",
-        "note": "Arquitectura aburrida, elegida con cuidado.",
-        "items": "NestJS, Node.js, Spring Boot, PostgreSQL, Kafka"
+      "databases": {
+        "name": "Bases de datos",
+        "items": "SQL, NoSQL"
       },
       "platform": {
-        "name": "Plataforma y práctica",
-        "note": "Cómo el trabajo llega a producción.",
-        "items": "Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Seguridad de la cadena de suministro"
+        "name": "Plataforma e infra",
+        "items": "Docker, AWS, Kafka, Terraform"
       }
     },
     "education": {

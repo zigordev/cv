@@ -121,7 +121,7 @@ export function corpusIn(locale: Locale): Corpus {
       caseStudyBlock(locale, cv.projects.title, project, caseStudies[project.id], headings)
     );
   const skills = cv.skills.groups.map((group) => ({
-    text: `${group.name}: ${group.items.join(', ')}. ${sentence(group.note)}`,
+    text: `${group.name}: ${group.items.join(', ')}.`,
     label: `${cv.skills.title} · ${group.name}`,
     path: anchorIn(locale, `skills-${group.id}`),
   }));
