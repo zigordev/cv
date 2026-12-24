@@ -53,7 +53,7 @@ describe('the CV', () => {
       ['platform', true],
       ['notifications', true],
       ['design-system', true],
-      ['cv', false],
+      ['cv', true],
     ]);
     expect(cv.skills.groups[3]?.items).toEqual(itemsOf(t('cv.skills.platform.items')));
     expect(cv.education.studies.map((study) => study.school)).toEqual([

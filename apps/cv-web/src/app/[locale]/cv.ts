@@ -211,7 +211,7 @@ export function cvOf(t: CvTranslator): Cv {
           kind: t('projects.cv.kind'),
           title: t('projects.cv.title'),
           status: t('projects.cv.status'),
-          live: false,
+          live: true,
           description: t('projects.cv.description'),
           stack: 'Next.js · Fastify · PostgreSQL · Kafka',
         },

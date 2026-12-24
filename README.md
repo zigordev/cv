@@ -311,7 +311,7 @@ All three work in production since 2026-12-22. On the laptop, the broker learns 
 
 ## The texts in English, Spanish and Basque
 
-Every text of the web app exists in English, in Spanish and in Basque, in `apps/cv-web/messages/en.json`, `messages/es.json` and `messages/eu.json`, under the same names. The Basque texts are a first draft, which the owner corrects in Fink before the CV goes live, as [record 0003](docs/adr/0003-the-cv-speaks-basque-too.md) says. [Web apps](https://github.com/zigordev/toolkit/blob/main/docs/handbook/web-apps.md) explains the whole of it: how a page reads its texts, how a request picks its language, and the check.
+Every text of the web app exists in English, in Spanish and in Basque, in `apps/cv-web/messages/en.json`, `messages/es.json` and `messages/eu.json`, under the same names. The Basque texts are a first draft, which the owner corrects in Fink, as [record 0003](docs/adr/0003-the-cv-speaks-basque-too.md) says. [Web apps](https://github.com/zigordev/toolkit/blob/main/docs/handbook/web-apps.md) explains the whole of it: how a page reads its texts, how a request picks its language, and the check.
 
 - **The language:** the address says it, as [record 0089](https://github.com/zigordev/toolkit/blob/main/docs/adr/0089-every-web-app-puts-its-language-in-the-address.md) decides. English has no prefix, `/`, Spanish starts with `/es` and Basque with `/eu`. The language selector in the top bar of every page links to the same page in each language. Nothing follows the browser's language, and no cookie keeps it.
 - **The texts in a page:** `getTranslations('cv')` in a server component, `useTranslations('failure')` in a component that runs in the browser. The names are typed from `en.json`, so `pnpm check` fails on a page that asks for a name with no text. The CV's own texts sit under `cv`, and `apps/cv-web/src/app/[locale]/cv.ts` reads each one by its full name, so `inlang check` sees every one in use. A list of skills is one text, its items split at commas.
@@ -319,7 +319,7 @@ Every text of the web app exists in English, in Spanish and in Basque, in `apps/
 
 ## The logo
 
-The CV shows a logo made from one shape, as [Logos](https://github.com/zigordev/toolkit/blob/main/docs/handbook/logos.md) says. For now `logo/mark.svg` still holds the template's sample, a rounded square with a round hole, drawn only for the template itself. The CV draws its own shape before it goes live, and the sample goes then.
+The CV shows a logo made from one shape, as [Logos](https://github.com/zigordev/toolkit/blob/main/docs/handbook/logos.md) says. For now `logo/mark.svg` still holds the template's sample, a rounded square with a round hole, drawn only for the template itself. The CV's own shape is still to be drawn, and the sample goes then.
 
 `logo/logo.json` names the product, `cv`, so the tile takes the colours of the CV's main button from `@zigordev/tokens`, the same ink that the page wears through `data-product="cv"` on its root. Run the command from this folder after a change to the shape or to the CV's colours in `@zigordev/tokens`, and commit what it writes:
 

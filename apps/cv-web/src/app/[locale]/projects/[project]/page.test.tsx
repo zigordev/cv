@@ -47,14 +47,15 @@ describe('a case study', () => {
     }
   });
 
-  it('marks a live project as live, and this CV as in development', async () => {
-    const t = textsIn('en');
-    expect(await caseStudyPage('en', 'platform')).toMatch(
-      new RegExp(`data-tone="success"[^>]*>${t('cv.projects.platform.status')}<`)
-    );
-    expect(await caseStudyPage('en', 'cv')).toMatch(
-      new RegExp(`data-tone="info"[^>]*>${t('cv.projects.cv.status')}<`)
-    );
+  it('marks every project as live, this CV too, in every language', async () => {
+    for (const locale of locales) {
+      for (const id of caseStudyIds) {
+        const html = await caseStudyPage(locale, id);
+        const status = (await readCaseStudy(id))?.project.status ?? '';
+        expect(status).toBe(textsIn(locale)('cv.projects.platform.status'));
+        expect(html).toMatch(new RegExp(`data-tone="success"[^>]*>${asHtml(status)}<`));
+      }
+    }
   });
 
   it('gives the role, the dates, the stack and the code, which breaks only after a slash, then its three numbers', async () => {
