@@ -20,7 +20,7 @@ export async function GET(_request: Request, { params }: PdfRoute): Promise<Resp
       headers: {
         'content-type': 'application/pdf',
         'content-disposition': `inline; filename="${pdfName}"`,
-        'cache-control': 'no-cache',
+        'cache-control': 'private, no-cache, no-store, max-age=0, must-revalidate',
       },
     });
   } catch (error) {
