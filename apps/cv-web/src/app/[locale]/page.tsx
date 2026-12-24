@@ -1,4 +1,15 @@
-import { Card, Hero, PageSection, Pill, Tile, Tiles, Timeline, TimelineItem } from '@zigordev/ui';
+import {
+  EntryItem,
+  EntryList,
+  Hero,
+  IconTile,
+  PageSection,
+  Pill,
+  Tile,
+  Tiles,
+  Timeline,
+  TimelineItem,
+} from '@zigordev/ui';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
@@ -110,24 +121,21 @@ export default async function Home() {
       </Section>
       <Section id="projects" title={cv.projects.title}>
         <p className={styles.intro}>{cv.projects.lede}</p>
-        <ul className={styles.cards}>
+        <EntryList>
           {cv.projects.items.map((project) => (
-            <li key={project.id} id={`projects-${project.id}`} tabIndex={-1}>
-              <Card
-                label={project.kind}
-                title={
-                  <h3 className={styles.cardHeading}>
-                    <Link href={`/projects/${project.id}`}>{project.title}</Link>
-                  </h3>
-                }
-                end={<Pill tone={project.live ? 'success' : 'info'}>{project.status}</Pill>}
-              >
-                <p className={styles.cardText}>{project.description}</p>
-                <p className={styles.stack}>{project.stack}</p>
-              </Card>
-            </li>
+            <EntryItem
+              key={project.id}
+              id={`projects-${project.id}`}
+              tabIndex={-1}
+              lead={<IconTile {...project.mark} />}
+              title={<Link href={`/projects/${project.id}`}>{project.title}</Link>}
+              end={<Pill tone={project.live ? 'success' : 'info'}>{project.status}</Pill>}
+            >
+              <p>{project.description}</p>
+              <p className={styles.stack}>{project.stack.replaceAll(' ·', '\u00a0·')}</p>
+            </EntryItem>
           ))}
-        </ul>
+        </EntryList>
       </Section>
       <Section id="skills" title={cv.skills.title}>
         <div className={styles.skills}>

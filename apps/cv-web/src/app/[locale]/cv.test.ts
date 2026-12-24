@@ -53,6 +53,13 @@ describe('the CV', () => {
       ['design-system', true],
       ['cv', true],
     ]);
+    expect(cv.projects.items.map((project) => project.mark)).toEqual([
+      { name: 'server' },
+      { name: 'toolbox' },
+      { name: 'bell' },
+      { name: 'palette' },
+      { src: '/icon.svg' },
+    ]);
     expect(cv.skills.groups[3]?.items).toEqual(itemsOf(t('cv.skills.platform.items')));
     expect(cv.education.studies.map((study) => study.school)).toEqual([
       t('cv.education.mathematics.school'),
