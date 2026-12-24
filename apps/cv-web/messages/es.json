@@ -187,7 +187,7 @@
       "did4": "Copias de la base de datos cada hora en S3, bloqueadas durante 30 días, con una prueba de restauración cada mes.",
       "did5": "Paquetes compartidos, públicos en npm como @zigordev/*, y una plantilla de producto, para que todos los productos partan de la misma base.",
       "how": "Un merge a main construye las imágenes de un producto, las firma y las despliega. La versión nueva arranca junto a la antigua y solo se queda si pasan su comprobación de salud y una comprobación desde fuera. Si no, el despliegue la revierte por sí solo. Los productos se hablan por Kafka, que corre en el mismo servidor.",
-      "outcome": "El 11 de diciembre de 2026 hice cuatro simulacros en el sistema real: una alerta al móvil, una vuelta atrás, una rotación de secretos y una restauración desde copia. Los cuatro salieron bien. La última vez que el servidor se reconstruyó desde cero, el 9 de diciembre de 2026, los productos volvieron en 7 minutos y 25 segundos. Sobre ella funcionan el servicio de notificaciones y el playground, y pronto también este CV."
+      "outcome": "El 11 de diciembre de 2026 hice cuatro simulacros en el sistema real: una alerta al móvil, una vuelta atrás, una rotación de secretos y una restauración desde copia. Los cuatro salieron bien. La última vez que el servidor se reconstruyó desde cero, el 9 de diciembre de 2026, los productos volvieron en 7 minutos y 25 segundos. Sobre ella funcionan el servicio de notificaciones y también este CV."
     },
     "notifications": {
       "role": "Único ingeniero",
@@ -210,7 +210,7 @@
       "did3": "Cada petición recibe una respuesta, enviado o fallido, así que un producto siempre sabe qué pasó con su mensaje.",
       "did4": "El texto de cada email y de cada push se borra a los 30 días. El registro de cada intento se queda.",
       "how": "El servicio lee las peticiones de cada producto con su propio usuario de Kafka, y guarda el mensaje y su tarea de entrega en PostgreSQL en una sola transacción. Un worker lo envía, y lo reintenta tras una pausa cada vez mayor cuando el proveedor está ocupado. El resultado se escribe en la misma transacción que el nuevo estado del mensaje. Un producto solo puede enviar desde las direcciones que tiene permitidas.",
-      "outcome": "Funciona en producción desde noviembre de 2026, y el playground envía su correo a través de él. En el simulacro de vuelta atrás del 11 de diciembre de 2026, un despliegue que falló su comprobación desde fuera se revirtió solo en 51 segundos, mientras una sonda que preguntaba al servicio una vez por segundo recibía respuesta cada vez. El formulario de contacto de este CV es su emisor más reciente."
+      "outcome": "Funciona en producción desde noviembre de 2026, y el formulario de contacto de este CV envía su correo a través de él. En el simulacro de vuelta atrás del 11 de diciembre de 2026, un despliegue que falló su comprobación desde fuera se revirtió solo en 51 segundos, mientras una sonda que preguntaba al servicio una vez por segundo recibía respuesta cada vez."
     },
     "designSystem": {
       "role": "Único ingeniero",
