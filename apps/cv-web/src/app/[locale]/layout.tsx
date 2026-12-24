@@ -72,7 +72,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                 }
                 actions={<Actions cv={cv} pdf={pdf} />}
                 menuActions={<MenuActions cv={cv} pdf={pdf} />}
-                profiles={<Profiles profiles={cv.contact.profiles} />}
+                profiles={<Profiles profiles={cv.contact.profiles} note={app('newTab')} />}
                 askable={await isAskOn()}
               />
             }

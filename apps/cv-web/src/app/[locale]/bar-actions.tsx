@@ -37,7 +37,11 @@ export function Actions({ cv, pdf }: ActionsProps) {
   );
 }
 
-export function Profiles({ profiles }: Pick<Cv['contact'], 'profiles'>) {
+export interface ProfilesProps extends Pick<Cv['contact'], 'profiles'> {
+  readonly note: string;
+}
+
+export function Profiles({ profiles, note }: ProfilesProps) {
   return (
     <div className={styles.actions}>
       {profiles.map(({ company, label, href }) => (
@@ -46,8 +50,10 @@ export function Profiles({ profiles }: Pick<Cv['contact'], 'profiles'>) {
           {...quiet}
           className={styles.profile}
           href={href}
+          target="_blank"
+          rel="noopener"
           iconOnly
-          aria-label={label}
+          aria-label={`${label} ${note}`}
         >
           <CompanyLogo name={company} />
         </LinkButton>

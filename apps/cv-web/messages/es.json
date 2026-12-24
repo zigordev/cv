@@ -2,7 +2,8 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Product engineer en Bilbao, España: experiencia, proyectos y habilidades.",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "newTab": "(se abre en una pestaña nueva)"
   },
   "language": {
     "label": "Idioma",
@@ -305,8 +306,7 @@
     "back": "Volver al CV",
     "notice": "Uso tu nombre, tu email y tu mensaje solo para responderte, por mi interés legítimo. Este sitio borra su copia a los 30 días, y mi buzón guarda nuestra conversación hasta un año después de su último mensaje. Para ver, corregir o borrar tus datos, escríbeme con este formulario.",
     "object": "Puedes oponerte a este uso de tus datos en cualquier momento, también con este formulario.",
-    "privacy": "Cómo se trata tu mensaje",
-    "elsewhere": "En otros sitios"
+    "privacy": "Cómo se trata tu mensaje"
   },
   "privacy": {
     "metaTitle": "Privacidad — Zigor López",

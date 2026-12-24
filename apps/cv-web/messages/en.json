@@ -2,7 +2,8 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Product engineer in Bilbao, Spain: experience, projects and skills.",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "newTab": "(opens in a new tab)"
   },
   "language": {
     "label": "Language",
@@ -305,8 +306,7 @@
     "back": "Back to the CV",
     "notice": "I use your name, email and message only to reply to you, as my legitimate interest. This site deletes its copy after 30 days, and my inbox keeps our conversation until a year after its last message. To see, correct or delete your data, write to me through this form.",
     "object": "You can object to this use of your data at any time, through this form too.",
-    "privacy": "How your message is handled",
-    "elsewhere": "Elsewhere"
+    "privacy": "How your message is handled"
   },
   "privacy": {
     "metaTitle": "Privacy — Zigor López",
