@@ -34,10 +34,13 @@ describe('the contact page', () => {
         `href="${locale === 'en' ? '' : `/${locale}`}/privacy">${asHtml(t('contact.privacy'))}</a>`
       );
       expect(html).toContain(`<h2 id="elsewhere">${asHtml(t('contact.elsewhere'))}</h2>`);
-      expect(html).toContain('<h3><a href="https://github.com/zigordev">GitHub</a></h3>');
+      const newTab = `<span class="ds-visually-hidden"> ${asHtml(t('app.newTab'))}</span>`;
+      expect(html).toContain(
+        `<h3><a href="https://github.com/zigordev" target="_blank" rel="noopener">GitHub${newTab}</a></h3>`
+      );
       expect(html).toContain('github.com/zigordev</div>');
       expect(html).toContain(
-        '<h3><a href="https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239">LinkedIn</a></h3>'
+        `<h3><a href="https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239" target="_blank" rel="noopener">LinkedIn${newTab}</a></h3>`
       );
       expect(html).toContain('linkedin.com/in/zigor-lópez-san-pelayo-728660239</div>');
       expect(await generateMetadata()).toMatchObject({

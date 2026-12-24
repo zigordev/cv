@@ -2,7 +2,8 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Product engineer Bilbon (Espainia): esperientzia, proiektuak eta gaitasunak.",
-    "skipToContent": "Joan edukira"
+    "skipToContent": "Joan edukira",
+    "newTab": "(fitxa berri batean irekitzen da)"
   },
   "language": {
     "label": "Hizkuntza",

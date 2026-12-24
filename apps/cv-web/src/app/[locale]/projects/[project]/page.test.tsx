@@ -70,14 +70,15 @@ describe('a case study', () => {
         t('caseStudy.stack'),
         'TypeScript · OpenTofu · AWS',
         t('caseStudy.code'),
-        '<a href="https://github.com/zigordev/platform">github.com/<wbr/>zigordev/<wbr/>platform<svg',
+        '<a href="https://github.com/zigordev/platform" target="_blank" rel="noopener">github.com/<wbr/>zigordev/<wbr/>platform<svg',
+        `</svg><span class="ds-visually-hidden"> ${t('app.newTab')}</span></a>`,
         t('caseStudy.platform.figure1.label'),
         t('caseStudy.platform.figure1.value'),
         t('caseStudy.platform.figure2.label'),
         t('caseStudy.platform.figure2.value'),
         t('caseStudy.platform.figure3.label'),
         t('caseStudy.platform.figure3.value'),
-      ].map((fact) => (fact.startsWith('<a ') ? fact : asHtml(fact)));
+      ].map((fact) => (fact.startsWith('<') ? fact : asHtml(fact)));
       const places = facts.map((fact) => html.indexOf(fact));
       expect(places).not.toContain(-1);
       expect(places).toEqual([...places].sort((a, b) => a - b));

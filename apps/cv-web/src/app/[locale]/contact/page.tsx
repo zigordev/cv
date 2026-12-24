@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { profiles, writtenOut } from '../cv.ts';
 import styles from '../layout.module.css';
+import { NewTabLink } from '../new-tab-link.tsx';
 import { pageMetadata } from '../page-metadata.ts';
 import contact from './contact.module.css';
 import { ContactForm } from './contact-form.client.tsx';
@@ -19,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ContactPage() {
   const t = await getTranslations('contact');
   const cv = await getTranslations('cv');
+  const app = await getTranslations('app');
   return (
     <div className={styles.narrow}>
       <PageHeader title={cv('contact.title')} />
@@ -30,7 +32,9 @@ export default async function ContactPage() {
             key={profile.href}
             title={
               <h3>
-                <a href={profile.href}>{profile.label}</a>
+                <NewTabLink href={profile.href} note={app('newTab')}>
+                  {profile.label}
+                </NewTabLink>
               </h3>
             }
             end={<Icon name="arrow-up-right" />}

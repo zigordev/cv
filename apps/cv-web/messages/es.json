@@ -2,7 +2,8 @@
   "app": {
     "title": "Zigor López — Product engineer",
     "description": "Product engineer en Bilbao, España: experiencia, proyectos y habilidades.",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "newTab": "(se abre en una pestaña nueva)"
   },
   "language": {
     "label": "Idioma",

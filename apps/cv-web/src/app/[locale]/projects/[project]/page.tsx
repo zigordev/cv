@@ -17,6 +17,7 @@ import { Fragment, type ReactNode } from 'react';
 import { homeOf, isLocale } from '../../../../i18n/locales.ts';
 import { Link } from '../../../../lib/link.ts';
 import styles from '../../layout.module.css';
+import { NewTabLink } from '../../new-tab-link.tsx';
 import { pageMetadata } from '../../page-metadata.ts';
 import { readCaseStudy } from './case-studies.ts';
 import study from './case-study.module.css';
@@ -60,6 +61,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
     notFound();
   }
   const t = await getTranslations('caseStudy');
+  const app = await getTranslations('app');
   const { project, next } = caseStudy;
   return (
     <div className={styles.narrow}>
@@ -86,10 +88,10 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           value={
             <span className={study.links}>
               {caseStudy.code.map((link) => (
-                <a key={link.href} href={link.href}>
+                <NewTabLink key={link.href} href={link.href} note={app('newTab')}>
                   {breakingAfterSlashes(link.label)}
                   <Icon name="arrow-up-right" />
-                </a>
+                </NewTabLink>
               ))}
             </span>
           }

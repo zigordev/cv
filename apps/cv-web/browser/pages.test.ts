@@ -380,8 +380,8 @@ describe('the menu on a phone', () => {
           t('cv.nav.skills'),
           t('cv.download'),
           t('cv.send'),
-          'GitHub',
-          'LinkedIn',
+          `GitHub ${t('app.newTab')}`,
+          `LinkedIn ${t('app.newTab')}`,
         ]);
         expect(await findingsIn(page, '[role="dialog"]')).toEqual([]);
 
@@ -469,6 +469,41 @@ describe('the policy', () => {
 
       expect(await page.evaluate(() => window.ranWithoutNonce)).toBeUndefined();
       expect(await page.evaluate(() => window.blockedByPolicy)).toEqual(['script-src-elem inline']);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
+describe('a link to GitHub or LinkedIn', () => {
+  it('opens in a new tab and leaves the CV open, from the top bar, the contact page and a case study', async () => {
+    const t = textsIn('es');
+    const context = await watchedContext({ locale: 'es', viewport: { width: 1280, height: 900 } });
+    await context.route(/^https:\/\/(?:github|www\.linkedin)\.com\//, (route) =>
+      route.fulfill({ contentType: 'text/html', body: '<title>Elsewhere</title>' })
+    );
+    const page = await context.newPage();
+    const github = 'https://github.com/zigordev';
+    const linkedin = 'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239';
+    try {
+      for (const [path, part, address] of [
+        ['/es', '.ds-top-bar', github],
+        ['/es', '.ds-top-bar', linkedin],
+        ['/es/contact', 'main', github],
+        ['/es/contact', 'main', linkedin],
+        ['/es/projects/platform', 'main', `${github}/platform`],
+      ] as const) {
+        await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
+        const link = page
+          .locator(`${part} a[href="${address}"]`)
+          .and(page.getByRole('link', { name: t('app.newTab') }));
+        const [opened] = await Promise.all([context.waitForEvent('page'), link.click()]);
+        await opened.waitForLoadState();
+        expect(opened.url()).toBe(address);
+        expect(await opened.evaluate(() => window.opener)).toBeNull();
+        expect(page.url()).toBe(`${base}${path}`);
+        await opened.close();
+      }
     } finally {
       await context.close();
     }
@@ -923,10 +958,11 @@ describe('the top bar', () => {
         expect(faults).toEqual([]);
         const [download, send] = [t('cv.download'), t('cv.send')];
         const sections = [t('cv.nav.experience'), t('cv.nav.projects'), t('cv.nav.skills')];
+        const profiles = ['GitHub', 'LinkedIn'].map((name) => `(${name} ${t('app.newTab')})`);
         expect(linksFrom).toEqual({
           320: [`(${download})`, `(${send})`],
-          900: [...sections, `(${download})`, `(${send})`, '(GitHub)', '(LinkedIn)'],
-          1200: [...sections, download, send, '(GitHub)', '(LinkedIn)'],
+          900: [...sections, `(${download})`, `(${send})`, ...profiles],
+          1200: [...sections, download, send, ...profiles],
         });
       } finally {
         await context.close();

@@ -125,9 +125,14 @@ describe('the root layout', () => {
       expect(linksIn(end)).toEqual([
         [pdfPathOf(locale), t('cv.download'), t('cv.download')],
         [getPathname({ href: '/contact', locale }), t('cv.send'), t('cv.send')],
-        ['https://github.com/zigordev', 'GitHub', ''],
-        ['https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239', 'LinkedIn', ''],
+        ['https://github.com/zigordev', `GitHub ${t('app.newTab')}`, ''],
+        [
+          'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
+          `LinkedIn ${t('app.newTab')}`,
+          '',
+        ],
       ]);
+      expect(end.match(/<a [^>]*target="_blank" rel="noopener"/g)).toHaveLength(2);
       expect(end.indexOf('>LinkedIn<')).toBe(-1);
       expect(end.lastIndexOf('</a>')).toBeLessThan(end.indexOf('ds-language-selector'));
       expect(end).toContain(`<a href="${pdfPathOf(locale)}" download="zigor-lopez-cv.pdf"`);
