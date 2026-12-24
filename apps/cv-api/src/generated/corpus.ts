@@ -59,23 +59,23 @@ export const corpus = {
         "path": "/projects/cv"
       },
       {
-        "text": "Languages: TypeScript, JavaScript, Rust, Java, SQL. Daily first, then fluent enough to be useful.",
+        "text": "Languages: TypeScript, JavaScript, Rust, Java.",
         "label": "Skills · Languages",
         "path": "/#skills-languages"
       },
       {
-        "text": "Product front-end: React, Next.js, Three.js, Design systems, Accessibility, Vue, Angular. Accessible, fast, no framework religion.",
-        "label": "Skills · Product front-end",
-        "path": "/#skills-front-end"
+        "text": "Frameworks: NestJS, Spring Boot, Node.js, Next.js, React, Vue, Angular.",
+        "label": "Skills · Frameworks",
+        "path": "/#skills-frameworks"
       },
       {
-        "text": "Backend & data: NestJS, Node.js, Spring Boot, PostgreSQL, Kafka. Boring architecture, carefully chosen.",
-        "label": "Skills · Backend & data",
-        "path": "/#skills-backend"
+        "text": "Databases: SQL, NoSQL.",
+        "label": "Skills · Databases",
+        "path": "/#skills-databases"
       },
       {
-        "text": "Platform & practice: Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Supply-chain security. How the work reaches production.",
-        "label": "Skills · Platform & practice",
+        "text": "Platform & infra: Docker, AWS, Kafka, Terraform.",
+        "label": "Skills · Platform & infra",
         "path": "/#skills-platform"
       },
       {
@@ -155,23 +155,23 @@ export const corpus = {
         "path": "/es/projects/cv"
       },
       {
-        "text": "Lenguajes: TypeScript, JavaScript, Rust, Java, SQL. Primero los del día a día, después los que manejo lo suficiente.",
+        "text": "Lenguajes: TypeScript, JavaScript, Rust, Java.",
         "label": "Habilidades · Lenguajes",
         "path": "/es#skills-languages"
       },
       {
-        "text": "Front-end de producto: React, Next.js, Three.js, Design systems, Accesibilidad, Vue, Angular. Accesible, rápido y sin fanatismo de frameworks.",
-        "label": "Habilidades · Front-end de producto",
-        "path": "/es#skills-front-end"
+        "text": "Frameworks: NestJS, Spring Boot, Node.js, Next.js, React, Vue, Angular.",
+        "label": "Habilidades · Frameworks",
+        "path": "/es#skills-frameworks"
       },
       {
-        "text": "Backend y datos: NestJS, Node.js, Spring Boot, PostgreSQL, Kafka. Arquitectura aburrida, elegida con cuidado.",
-        "label": "Habilidades · Backend y datos",
-        "path": "/es#skills-backend"
+        "text": "Bases de datos: SQL, NoSQL.",
+        "label": "Habilidades · Bases de datos",
+        "path": "/es#skills-databases"
       },
       {
-        "text": "Plataforma y práctica: Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Seguridad de la cadena de suministro. Cómo el trabajo llega a producción.",
-        "label": "Habilidades · Plataforma y práctica",
+        "text": "Plataforma e infra: Docker, AWS, Kafka, Terraform.",
+        "label": "Habilidades · Plataforma e infra",
         "path": "/es#skills-platform"
       },
       {
@@ -251,23 +251,23 @@ export const corpus = {
         "path": "/eu/projects/cv"
       },
       {
-        "text": "Lengoaiak: TypeScript, JavaScript, Rust, Java, SQL. Lehenik egunerokoak, gero erabilgarri izateko adina menderatzen ditudanak.",
+        "text": "Lengoaiak: TypeScript, JavaScript, Rust, Java.",
         "label": "Gaitasunak · Lengoaiak",
         "path": "/eu#skills-languages"
       },
       {
-        "text": "Produktuaren front-enda: React, Next.js, Three.js, Diseinu-sistemak, Irisgarritasuna, Vue, Angular. Irisgarria, azkarra, frameworkekiko fanatismorik gabe.",
-        "label": "Gaitasunak · Produktuaren front-enda",
-        "path": "/eu#skills-front-end"
+        "text": "Frameworkak: NestJS, Spring Boot, Node.js, Next.js, React, Vue, Angular.",
+        "label": "Gaitasunak · Frameworkak",
+        "path": "/eu#skills-frameworks"
       },
       {
-        "text": "Backenda eta datuak: NestJS, Node.js, Spring Boot, PostgreSQL, Kafka. Arkitektura aspergarria, arretaz aukeratua.",
-        "label": "Gaitasunak · Backenda eta datuak",
-        "path": "/eu#skills-backend"
+        "text": "Datu-baseak: SQL, NoSQL.",
+        "label": "Gaitasunak · Datu-baseak",
+        "path": "/eu#skills-databases"
       },
       {
-        "text": "Plataforma eta praktika: Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Hornikuntza-katearen segurtasuna. Lana produkziora nola iristen den.",
-        "label": "Gaitasunak · Plataforma eta praktika",
+        "text": "Plataforma eta azpiegitura: Docker, AWS, Kafka, Terraform.",
+        "label": "Gaitasunak · Plataforma eta azpiegitura",
         "path": "/eu#skills-platform"
       },
       {

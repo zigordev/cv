@@ -102,23 +102,19 @@
       "title": "Gaitasunak",
       "languages": {
         "name": "Lengoaiak",
-        "note": "Lehenik egunerokoak, gero erabilgarri izateko adina menderatzen ditudanak.",
-        "items": "TypeScript, JavaScript, Rust, Java, SQL"
+        "items": "TypeScript, JavaScript, Rust, Java"
       },
-      "frontEnd": {
-        "name": "Produktuaren front-enda",
-        "note": "Irisgarria, azkarra, frameworkekiko fanatismorik gabe.",
-        "items": "React, Next.js, Three.js, Diseinu-sistemak, Irisgarritasuna, Vue, Angular"
+      "frameworks": {
+        "name": "Frameworkak",
+        "items": "NestJS, Spring Boot, Node.js, Next.js, React, Vue, Angular"
       },
-      "backend": {
-        "name": "Backenda eta datuak",
-        "note": "Arkitektura aspergarria, arretaz aukeratua.",
-        "items": "NestJS, Node.js, Spring Boot, PostgreSQL, Kafka"
+      "databases": {
+        "name": "Datu-baseak",
+        "items": "SQL, NoSQL"
       },
       "platform": {
-        "name": "Plataforma eta praktika",
-        "note": "Lana produkziora nola iristen den.",
-        "items": "Docker, Terraform, AWS, GitHub Actions, OpenTelemetry, Hornikuntza-katearen segurtasuna"
+        "name": "Plataforma eta azpiegitura",
+        "items": "Docker, AWS, Kafka, Terraform"
       }
     },
     "education": {

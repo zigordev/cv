@@ -44,7 +44,7 @@ describe('the home page', () => {
       'experience-dehn',
       'experience-dominion',
       'projects-design-system',
-      'skills-front-end',
+      'skills-frameworks',
       'education-computer-science',
     ]) {
       expect(html).toContain(`id="${entry}" tabindex="-1"`);
@@ -77,15 +77,36 @@ describe('the home page', () => {
     expect(html.split('class="ds-timeline" data-variant="rows"').length - 1).toBe(2);
   });
 
-  it('shows each language as the value of its tile, under how well it is spoken', async () => {
+  it('shows the skills as four plain lists', async () => {
+    const cv = await readCv();
+    const html = await home();
+    const skills = html.slice(html.indexOf('id="skills"'), html.indexOf('id="education"'));
+
+    expect(skills).not.toContain('<p');
+    expect(cv.skills.groups.map((group) => [group.name, group.items])).toEqual([
+      ['Languages', ['TypeScript', 'JavaScript', 'Rust', 'Java']],
+      ['Frameworks', ['NestJS', 'Spring Boot', 'Node.js', 'Next.js', 'React', 'Vue', 'Angular']],
+      ['Databases', ['SQL', 'NoSQL']],
+      ['Platform & infra', ['Docker', 'AWS', 'Kafka', 'Terraform']],
+    ]);
+    for (const group of cv.skills.groups) {
+      expect(skills).toContain(`<h3>${asHtml(group.name)}</h3><ul`);
+      for (const item of group.items) expect(skills).toContain(`>${asHtml(item)}</span>`);
+    }
+  });
+
+  it('shows each language over how well it is spoken', async () => {
     const cv = await readCv();
     const html = await home();
     const languages = html.slice(html.indexOf('id="languages"'));
-    for (const spoken of cv.languages.spoken) {
-      expect(languages).toContain(
-        `<dt class="ds-tile__label">${asHtml(spoken.level)}</dt><dd class="ds-tile__value">${asHtml(spoken.name)}</dd>`
+    const titles = languages.match(/<div class="ds-card__title">.*?<\/div>/g) ?? [];
+
+    expect(titles).toHaveLength(cv.languages.spoken.length);
+    cv.languages.spoken.forEach((spoken, index) => {
+      expect(titles[index]).toMatch(
+        new RegExp(`>${spoken.name} <span[^>]*>${spoken.level}</span></div>$`)
       );
-    }
+    });
   });
 
   it('offers the Ask bar in the hero, and none while cv-ask is off', async () => {
@@ -155,7 +176,7 @@ describe('the home page', () => {
       const html = await home();
       expect(html).toContain(asHtml(t('cv.hero.title')));
       expect(html).toContain(asHtml(t('cv.experience.wise.point1')));
-      expect(html).toContain(asHtml(t('cv.skills.backend.note')));
+      expect(html).toContain(asHtml(t('cv.skills.databases.name')));
     }
   });
 

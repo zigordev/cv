@@ -1,12 +1,11 @@
 import {
+  Card,
   EntryItem,
   EntryList,
   Hero,
   IconTile,
   PageSection,
   Pill,
-  Tile,
-  Tiles,
   Timeline,
   TimelineItem,
 } from '@zigordev/ui';
@@ -141,7 +140,6 @@ export default async function Home() {
           {cv.skills.groups.map((group) => (
             <div key={group.id} id={`skills-${group.id}`} tabIndex={-1} className={styles.skill}>
               <h3>{group.name}</h3>
-              <p>{group.note}</p>
               <ul className={styles.tags}>
                 {group.items.map((item) => (
                   <li key={item}>
@@ -168,11 +166,19 @@ export default async function Home() {
         </Timeline>
       </Section>
       <Section id="languages" title={cv.languages.title}>
-        <Tiles>
+        <ul className={styles.spoken}>
           {cv.languages.spoken.map((spoken) => (
-            <Tile key={spoken.id} label={spoken.level} value={spoken.name} />
+            <li key={spoken.id}>
+              <Card
+                title={
+                  <>
+                    {spoken.name} <span className={styles.level}>{spoken.level}</span>
+                  </>
+                }
+              />
+            </li>
           ))}
-        </Tiles>
+        </ul>
       </Section>
     </>
   );

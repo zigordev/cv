@@ -44,7 +44,7 @@ describe('the corpus that Ask answers from', () => {
     expect(english).toContain('/');
     expect(english).toContain('/#experience-dehn');
     expect(english).toContain('/projects/platform');
-    expect(english).toContain('/#skills-backend');
+    expect(english).toContain('/#skills-databases');
     expect(english).toContain('/#education-computer-science');
     expect(english).toContain('/#languages');
     expect(basque).toContain('/eu');

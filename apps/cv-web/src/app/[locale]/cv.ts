@@ -25,7 +25,6 @@ export interface Project {
 export interface SkillGroup {
   readonly id: string;
   readonly name: string;
-  readonly note: string;
   readonly items: readonly string[];
 }
 
@@ -238,25 +237,21 @@ export function cvOf(t: CvTranslator): Cv {
         {
           id: 'languages',
           name: t('skills.languages.name'),
-          note: t('skills.languages.note'),
           items: itemsOf(t('skills.languages.items')),
         },
         {
-          id: 'front-end',
-          name: t('skills.frontEnd.name'),
-          note: t('skills.frontEnd.note'),
-          items: itemsOf(t('skills.frontEnd.items')),
+          id: 'frameworks',
+          name: t('skills.frameworks.name'),
+          items: itemsOf(t('skills.frameworks.items')),
         },
         {
-          id: 'backend',
-          name: t('skills.backend.name'),
-          note: t('skills.backend.note'),
-          items: itemsOf(t('skills.backend.items')),
+          id: 'databases',
+          name: t('skills.databases.name'),
+          items: itemsOf(t('skills.databases.items')),
         },
         {
           id: 'platform',
           name: t('skills.platform.name'),
-          note: t('skills.platform.note'),
           items: itemsOf(t('skills.platform.items')),
         },
       ],
