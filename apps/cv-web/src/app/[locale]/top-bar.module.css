@@ -84,6 +84,10 @@
     padding-inline-start: var(--ds-space-3);
   }
 
+  .ask :global(.ds-search-bar__placeholder) {
+    font-size: var(--ds-font-size-control);
+  }
+
   .ask :global(.ds-search-bar__ask) {
     display: none;
   }
