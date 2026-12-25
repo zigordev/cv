@@ -1,7 +1,3 @@
-:global(:root):has(.bar :focus:not([href*="#"])) {
-  scroll-padding-block-start: auto;
-}
-
 .ask {
   flex: 1 1 0;
   min-inline-size: 0;
