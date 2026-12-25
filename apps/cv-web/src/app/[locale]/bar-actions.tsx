@@ -28,10 +28,10 @@ export function Actions({ cv, pdf }: ActionsProps) {
         {...quiet}
         className={styles.action}
         render={<Link href="/contact" />}
-        aria-label={cv.send}
+        aria-label={cv.contact.title}
         startIcon={<Icon name="mail" />}
       >
-        <span className={styles.label}>{cv.send}</span>
+        <span className={styles.label}>{cv.contact.title}</span>
       </LinkButton>
     </div>
   );
@@ -82,7 +82,7 @@ export function MenuActions({ cv, pdf }: ActionsProps) {
         render={<Link href="/contact" />}
         startIcon={<Icon name="mail" />}
       >
-        {cv.send}
+        {cv.contact.title}
       </LinkButton>
     </>
   );

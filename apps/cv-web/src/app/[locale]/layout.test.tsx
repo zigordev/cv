@@ -116,7 +116,7 @@ describe('the root layout', () => {
     expect(html).not.toContain('role="menu"');
   });
 
-  it('offers the PDF, a message and the profiles at the end of the top bar, before the languages', async () => {
+  it('offers the PDF, the contact page and the profiles at the end of the top bar, before the languages', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const t = textsIn(locale);
@@ -124,7 +124,7 @@ describe('the root layout', () => {
       const end = html.slice(html.indexOf('<div class="ds-top-bar__end">'));
       expect(linksIn(end)).toEqual([
         [pdfPathOf(locale), t('cv.download'), t('cv.download')],
-        [getPathname({ href: '/contact', locale }), t('cv.send'), t('cv.send')],
+        [getPathname({ href: '/contact', locale }), t('cv.contact.title'), t('cv.contact.title')],
         ['https://github.com/zigordev', `GitHub ${t('app.newTab')}`, ''],
         [
           'https://www.linkedin.com/in/zigor-l%C3%B3pez-san-pelayo-728660239',
@@ -139,13 +139,13 @@ describe('the root layout', () => {
     }
   });
 
-  it('offers the PDF and a message before the menu, and the profiles inside it only', async () => {
+  it('offers the PDF and the contact page before the menu, and the profiles inside it only', async () => {
     const t = textsIn('en');
     const html = await layout('page');
     const nav = between(html, '<div class="ds-top-bar__nav">', '<div class="ds-header-nav ');
     expect(linksIn(nav)).toEqual([
       ['/zigor-lopez-cv.pdf', t('cv.download'), t('cv.download')],
-      ['/contact', t('cv.send'), t('cv.send')],
+      ['/contact', t('cv.contact.title'), t('cv.contact.title')],
     ]);
   });
 

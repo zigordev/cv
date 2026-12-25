@@ -14,7 +14,6 @@
   "cv": {
     "name": "Zigor López",
     "download": "Deskargatu CVa",
-    "send": "Bidali mezu bat",
     "nav": {
       "label": "Nagusia",
       "experience": "Esperientzia",
@@ -157,7 +156,7 @@
       }
     },
     "contact": {
-      "title": "Harremana"
+      "title": "Harremanetarako"
     }
   },
   "caseStudy": {
@@ -290,7 +289,7 @@
     }
   },
   "contact": {
-    "metaTitle": "Harremana — Zigor López",
+    "metaTitle": "Harremanetarako — Zigor López",
     "metaDescription": "Bidali mezu bat Zigor Lópezi.",
     "name": "Zure izena",
     "email": "Zure posta elektronikoa",

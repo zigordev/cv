@@ -183,7 +183,7 @@ describe('the journey', () => {
       await page.goto(new URL('/es', site).href);
       await page
         .getByRole('banner')
-        .getByRole('link', { name: es('cv.send') })
+        .getByRole('link', { name: es('cv.contact.title') })
         .click();
       await page.waitForURL(new URL('/es/contact', site).href);
       const trap = await page

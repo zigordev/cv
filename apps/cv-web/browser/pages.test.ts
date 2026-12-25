@@ -379,7 +379,7 @@ describe('the menu on a phone', () => {
           t('cv.nav.projects'),
           t('cv.nav.skills'),
           t('cv.download'),
-          t('cv.send'),
+          t('cv.contact.title'),
           `GitHub ${t('app.newTab')}`,
           `LinkedIn ${t('app.newTab')}`,
         ]);
@@ -404,7 +404,7 @@ describe('the menu on a phone', () => {
     }
   );
 
-  it('closes on "Send a message" on the contact page too, where that link leads nowhere else', async () => {
+  it('closes on "Contact" on the contact page too, where that link leads nowhere else', async () => {
     const t = textsIn('en');
     const context = await watchedContext({ locale: 'en', viewport: { width: 390, height: 844 } });
     const page = await context.newPage();
@@ -412,7 +412,7 @@ describe('the menu on a phone', () => {
       await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
       await page.getByRole('button', { name: t('cv.nav.menu') }).click();
       const sheet = page.getByRole('dialog', { name: t('cv.name') });
-      await sheet.getByRole('link', { name: t('cv.send') }).click();
+      await sheet.getByRole('link', { name: t('cv.contact.title') }).click();
 
       await sheet.waitFor({ state: 'hidden' });
       expect(page.url()).toBe(`${base}/contact`);
@@ -991,13 +991,13 @@ describe('the top bar', () => {
           }
         }
         expect(faults).toEqual([]);
-        const [download, send] = [t('cv.download'), t('cv.send')];
+        const [download, contact] = [t('cv.download'), t('cv.contact.title')];
         const sections = [t('cv.nav.experience'), t('cv.nav.projects'), t('cv.nav.skills')];
         const profiles = ['GitHub', 'LinkedIn'].map((name) => `(${name} ${t('app.newTab')})`);
         expect(linksFrom).toEqual({
-          320: [`(${download})`, `(${send})`],
-          900: [...sections, `(${download})`, `(${send})`, ...profiles],
-          1200: [...sections, download, send, ...profiles],
+          320: [`(${download})`, `(${contact})`],
+          900: [...sections, `(${download})`, `(${contact})`, ...profiles],
+          1200: [...sections, download, contact, ...profiles],
         });
       } finally {
         await context.close();
