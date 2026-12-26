@@ -255,7 +255,7 @@ async function findingsIn(page: Page, part: string): Promise<string[]> {
   );
 }
 
-describe('Ask in the hero', () => {
+describe('Ask in the top bar', () => {
   it.each(locales.flatMap((locale) => schemes.map((scheme) => ({ locale, scheme }))))(
     'in $locale and $scheme offers its questions and shows its answer with no axe finding, and breaks no rule of the policy',
     async ({ locale, scheme }) => {
@@ -279,7 +279,7 @@ describe('Ask in the hero', () => {
                 label: t('cv.projects.notifications.title'),
                 path: `${home}#projects-notifications`,
               },
-              { label: t('cv.nav.projects'), path: addressIn(locale, '/projects/notifications') },
+              { label: t('cv.projects.title'), path: addressIn(locale, '/projects/notifications') },
             ],
           }),
         })
@@ -310,50 +310,74 @@ describe('Ask in the hero', () => {
       }
     }
   );
-});
 
-describe('Ask in the top bar', () => {
-  it.each(
-    schemes.flatMap((scheme) =>
-      [
-        { width: 1280, height: 800 },
-        { width: 390, height: 844 },
-      ].map((viewport) => ({ scheme, viewport, width: viewport.width }))
-    )
-  )(
-    'opens from the contact page at $width px in $scheme, with no axe finding, and Escape goes back',
-    async ({ scheme, viewport }) => {
-      const t = textsIn('en');
-      const context = await watchedContext({
-        locale: 'en',
-        colorScheme: scheme,
-        reducedMotion: 'reduce',
-        viewport,
-      });
-      const page = await context.newPage();
-      try {
-        await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
-        const ask = page.getByRole('button', { name: t('search.ask.button'), exact: true });
-        await ask.click();
-        const sheet = page.getByRole('dialog', { name: t('search.label') });
-        await sheet.getByRole('option', { name: t('search.ask.tryKafka') }).waitFor();
-        await page.waitForFunction(() => document.getAnimations().length === 0);
-        expect(await findingsIn(page, '[role="dialog"]')).toEqual([]);
+  it('keeps the page still while a person types and while the bar has the focus, answers beside the part being read, and its source leads to its own part', async () => {
+    const t = textsIn('en');
+    const answer = 'Kafka carries the emails of the notifications service.';
+    const context = await watchedContext({
+      locale: 'en',
+      reducedMotion: 'reduce',
+      viewport: { width: 1280, height: 800 },
+    });
+    await context.route(`${base}/api/v1/questions`, (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          outcome: 'answered',
+          answer,
+          sources: [{ label: 'Kafka', path: '/#projects-notifications' }],
+        }),
+      })
+    );
+    const page = await context.newPage();
+    const topOf = (part: string) =>
+      page.locator(part).evaluate((element) => element.getBoundingClientRect().top);
+    try {
+      await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+      await page.locator('#skills').evaluate((section) => section.scrollIntoView());
+      const reading = await topOf('#skills');
+      const field = await page
+        .getByRole('combobox', { name: t('search.label') })
+        .evaluate((input) => input.getBoundingClientRect().toJSON() as DOMRect);
+      await page.mouse.click(field.left + field.width / 2, field.top + field.height / 2);
+      await page.getByRole('option', { name: t('search.ask.tryKafka') }).waitFor();
+      await page.keyboard.type('Where has Kafka been used?');
+      expect(await topOf('#skills')).toBe(reading);
+      await page.keyboard.press('Enter');
+      await page.getByText(answer).waitFor();
+      expect(await topOf('#skills')).toBe(reading);
+      const [bar, popup] = await page.evaluate(() =>
+        ['.ds-app-shell__top', '.ds-search-bar__popup'].map(
+          (part) => document.querySelector(part)?.getBoundingClientRect().toJSON() as DOMRect
+        )
+      );
+      expect(bar?.top).toBe(0);
+      expect(popup?.bottom).toBeGreaterThan(bar?.bottom ?? 0);
+      expect(popup?.bottom).toBeLessThanOrEqual(800);
 
-        await page.keyboard.press('Escape');
-        await sheet.waitFor({ state: 'hidden' });
-        expect(await ask.evaluate((button) => button === document.activeElement)).toBe(true);
-        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-      } finally {
-        await context.close();
+      await page.getByRole('link', { name: 'Kafka' }).click();
+      await page.waitForFunction(() => document.activeElement?.id === 'projects-notifications');
+      expect(page.url()).toBe(`${base}/#projects-notifications`);
+      expect(await topOf('#projects-notifications')).toBeGreaterThanOrEqual(bar?.bottom ?? 0);
+
+      const followed = await topOf('#projects-notifications');
+      await page
+        .getByRole('banner')
+        .getByRole('link', { name: 'Zigor López' })
+        .evaluate((name) => (name as HTMLElement).focus({ preventScroll: true }));
+      for (const _ of ['the field', 'its button', 'the PDF', 'the contact page']) {
+        await page.keyboard.press('Tab');
+        expect(await topOf('#projects-notifications')).toBe(followed);
       }
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
     }
-  );
-});
+  });
 
-describe('the menu on a phone', () => {
   it.each(schemes)(
-    'holds the three sections, the actions and the profiles with no axe finding in %s, and closes on the section chosen, under the bar',
+    'opens over the contact page on a phone in %s, with no axe finding, and Escape goes back',
     async (scheme) => {
       const t = textsIn('en');
       const context = await watchedContext({
@@ -364,9 +388,42 @@ describe('the menu on a phone', () => {
       });
       const page = await context.newPage();
       try {
+        await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
+        const field = page.getByRole('button', { name: t('search.ask.shortPlaceholder') });
+        await field.click();
+        const sheet = page.getByRole('dialog', { name: t('search.label') });
+        await sheet.getByRole('option', { name: t('search.ask.tryKafka') }).waitFor();
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        expect(await findingsIn(page, '[role="dialog"]')).toEqual([]);
+
+        await page.keyboard.press('Escape');
+        await sheet.waitFor({ state: 'hidden' });
+        expect(await field.evaluate((button) => button === document.activeElement)).toBe(true);
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
+describe('the menu on a phone', () => {
+  it.each(schemes)(
+    'holds the actions and the profiles with no axe finding in %s, and closes on "Contact", also where that link leads nowhere else',
+    async (scheme) => {
+      const t = textsIn('en');
+      const context = await watchedContext({
+        locale: 'en',
+        colorScheme: scheme,
+        reducedMotion: 'reduce',
+        viewport: { width: 390, height: 844 },
+      });
+      const page = await context.newPage();
+      const menu = page.getByRole('button', { name: t('cv.nav.menu') });
+      const sheet = page.getByRole('dialog', { name: t('cv.name') });
+      try {
         await page.goto(`${base}/`, { waitUntil: 'networkidle' });
-        await page.getByRole('button', { name: t('cv.nav.menu') }).click();
-        const sheet = page.getByRole('dialog', { name: t('cv.name') });
+        await menu.click();
         await sheet.waitFor();
         await page.waitForFunction(() => document.getAnimations().length === 0);
         const links = await sheet
@@ -375,9 +432,6 @@ describe('the menu on a phone', () => {
             found.map((link) => link.getAttribute('aria-label') ?? link.textContent)
           );
         expect(links).toEqual([
-          t('cv.nav.experience'),
-          t('cv.nav.projects'),
-          t('cv.nav.skills'),
           t('cv.download'),
           t('cv.contact.title'),
           `GitHub ${t('app.newTab')}`,
@@ -385,66 +439,39 @@ describe('the menu on a phone', () => {
         ]);
         expect(await findingsIn(page, '[role="dialog"]')).toEqual([]);
 
-        await sheet.getByRole('link', { name: t('cv.nav.skills') }).click();
+        await sheet.getByRole('link', { name: t('cv.contact.title') }).click();
         await sheet.waitFor({ state: 'hidden' });
-        expect(page.url()).toBe(`${base}/#skills`);
-        const [bar, section, title] = await page.evaluate(() =>
-          ['.ds-app-shell__top', '#skills', '#skills h2'].map(
-            (part) => document.querySelector(part)?.getBoundingClientRect().toJSON() as DOMRect
-          )
-        );
-        expect(bar?.top).toBe(0);
-        expect(section?.top).toBeLessThanOrEqual(bar?.bottom ?? 0);
-        expect(title?.top).toBeGreaterThan(bar?.bottom ?? 0);
-        expect(await page.evaluate(() => document.activeElement?.id)).toBe('skills');
+        await page.waitForURL(`${base}/contact`);
+        await menu.click();
+        await sheet.getByRole('link', { name: t('cv.contact.title') }).click();
+        await sheet.waitFor({ state: 'hidden' });
+        expect(page.url()).toBe(`${base}/contact`);
         expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
       } finally {
         await context.close();
       }
     }
   );
-
-  it('closes on "Contact" on the contact page too, where that link leads nowhere else', async () => {
-    const t = textsIn('en');
-    const context = await watchedContext({ locale: 'en', viewport: { width: 390, height: 844 } });
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
-      await page.getByRole('button', { name: t('cv.nav.menu') }).click();
-      const sheet = page.getByRole('dialog', { name: t('cv.name') });
-      await sheet.getByRole('link', { name: t('cv.contact.title') }).click();
-
-      await sheet.waitFor({ state: 'hidden' });
-      expect(page.url()).toBe(`${base}/contact`);
-      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
-    } finally {
-      await context.close();
-    }
-  });
 });
 
-describe('the section mark', () => {
-  it('follows the reader after a change of page, and the name goes back to the top', async () => {
+describe('the name in the top bar', () => {
+  it('leads home from another page, and back to the top on the home page', async () => {
     const t = textsIn('en');
     const context = await watchedContext({
       locale: 'en',
       viewport: { width: 1280, height: 800 },
     });
     const page = await context.newPage();
-    const marked = page.locator('.ds-header-nav__link[aria-current="location"]');
     const name = page.getByRole('link', { name: t('cv.name'), exact: true });
     try {
       await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
-      expect(await marked.count()).toBe(0);
       await name.click();
       await page.waitForURL(`${base}/`);
       await page.locator('#projects').evaluate((section) => section.scrollIntoView());
-      await marked.waitFor();
-      expect(await marked.allTextContents()).toEqual([t('cv.nav.projects')]);
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
-      await name.evaluate((link: HTMLElement) => link.click());
+      await name.click();
       await page.waitForFunction(() => window.scrollY === 0);
-      await marked.waitFor({ state: 'detached' });
       expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
     } finally {
       await context.close();
@@ -699,7 +726,7 @@ describe('the language selector', () => {
     }
   });
 
-  it('sits at the foot of the menu on a phone, with its name, and turns the page English', async () => {
+  it('sits in the menu on a phone, with its name, and turns the page English', async () => {
     const context = await watchedContext({
       locale: 'es',
       colorScheme: 'light',
@@ -866,7 +893,7 @@ describe('the look', () => {
             return colour;
           };
           const product = root.getAttribute('data-product');
-          const button = document.querySelector('#ask-bar .ds-button');
+          const button = document.querySelector('.ds-search-bar__ask');
           const solid = button ? getComputedStyle(button).backgroundColor : '';
           const cv = accent();
           root.removeAttribute('data-product');
@@ -925,7 +952,7 @@ describe('the profile markup', () => {
 
 describe('the top bar', () => {
   it.each(locales.flatMap((locale) => [false, true].map((touch) => ({ locale, touch }))))(
-    'keeps its parts apart and inside its padding, and offers each action once, at every width from 320 to 1440 px, in $locale with touch $touch',
+    'keeps its parts apart and inside its padding, offers no action twice and cuts no word of Ask, at every width from 320 to 1440 px, in $locale with touch $touch',
     async ({ locale, touch }) => {
       const t = textsIn(locale);
       const context = await watchedContext({
@@ -945,7 +972,11 @@ describe('the top bar', () => {
         for (let width = 320; width <= 1440; width += 1) {
           await page.setViewportSize({ width, height: 800 });
           const { links, fault } = await page.evaluate((width) => {
-            const parts = [...document.querySelectorAll('.ds-top-bar a, .ds-top-bar button')]
+            const parts = [
+              ...document.querySelectorAll(
+                '.ds-top-bar :is(a, button:not(.ds-search-bar__ask), .ds-search-bar__input-group)'
+              ),
+            ]
               .map((part) => {
                 const label = part.getAttribute('aria-label') ?? part.textContent?.trim();
                 const words = [...part.querySelectorAll('span')].find(
@@ -980,6 +1011,10 @@ describe('the top bar', () => {
             if (bar !== null && bar.scrollWidth > bar.clientWidth) {
               return { links, fault: 'the bar scrolls sideways' };
             }
+            const words = document.querySelector('.ds-search-bar__placeholder');
+            if (words !== null && words.scrollWidth > words.clientWidth) {
+              return { links, fault: `${words.textContent} is cut` };
+            }
             return { links, fault: '' };
           }, width);
           if (fault !== '') {
@@ -992,12 +1027,11 @@ describe('the top bar', () => {
         }
         expect(faults).toEqual([]);
         const [download, contact] = [t('cv.download'), t('cv.contact.title')];
-        const sections = [t('cv.nav.experience'), t('cv.nav.projects'), t('cv.nav.skills')];
         const profiles = ['GitHub', 'LinkedIn'].map((name) => `(${name} ${t('app.newTab')})`);
         expect(linksFrom).toEqual({
-          320: [`(${download})`, `(${contact})`],
-          900: [...sections, `(${download})`, `(${contact})`, ...profiles],
-          1200: [...sections, download, contact, ...profiles],
+          360: [`(${download})`, `(${contact})`],
+          600: [`(${download})`, `(${contact})`, ...profiles],
+          1200: [download, contact, ...profiles],
         });
       } finally {
         await context.close();

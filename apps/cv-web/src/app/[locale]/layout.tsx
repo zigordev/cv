@@ -8,7 +8,7 @@ import { connection } from 'next/server';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
-import { homeOf, isLocale, timeZone } from '../../i18n/locales.ts';
+import { isLocale, timeZone } from '../../i18n/locales.ts';
 import { environmentOf, getConfig } from '../../lib/config.ts';
 import { isAskOn } from '../../lib/flags.ts';
 import { pdfPathOf } from '../../print/file.ts';
@@ -40,12 +40,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const language = await getTranslations('language');
   const languages = { en: language('en'), es: language('es'), eu: language('eu') };
   const cv = await readCv();
-  const home = homeOf(locale);
-  const links = [
-    { href: `${home}#experience`, label: cv.nav.experience },
-    { href: `${home}#projects`, label: cv.nav.projects },
-    { href: `${home}#skills`, label: cv.nav.skills },
-  ];
   const pdf = pdfPathOf(locale);
   const config = getConfig();
   return (
@@ -66,7 +60,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
               <CvTopBar
                 name={cv.name}
                 nav={cv.nav}
-                links={links}
                 languages={
                   <Languages locale={locale} label={language('label')} names={languages} />
                 }

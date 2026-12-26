@@ -15,10 +15,6 @@
     "name": "Zigor López",
     "download": "Descargar CV",
     "nav": {
-      "label": "Principal",
-      "experience": "Experiencia",
-      "projects": "Proyectos",
-      "skills": "Habilidades",
       "menu": "Menú",
       "close": "Cerrar"
     },

@@ -8,11 +8,9 @@ import { getPathname } from '../../i18n/navigation.ts';
 import { pdfPathOf } from '../../print/file.ts';
 import { generateMetadata } from './layout.tsx';
 
-const route = vi.hoisted(() => ({ pathname: '/' }));
-
 vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
-  usePathname: () => route.pathname,
+  usePathname: () => '/',
   useSearchParams: () => new URLSearchParams(),
   useParams: () => ({ locale: testLocale.current }),
   useRouter: () => ({}),
@@ -27,7 +25,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.resetModules();
-  route.pathname = '/';
 });
 
 async function layout(children: string): Promise<string> {
@@ -89,22 +86,13 @@ describe('the root layout', () => {
     expect(start).toContain(
       '<img alt="" aria-hidden="true" src="/photo" class="ds-avatar__photo"/>'
     );
-    expect(start).toMatch(new RegExp(`<span class="[^"]+">${asHtml(t('cv.name'))}</span></a>$`));
+    expect(start).toMatch(new RegExp(`<span>${asHtml(t('cv.name'))}</span></a>$`));
   });
 
-  it('puts the three parts in the middle of the top bar and the languages at its end', async () => {
+  it('ends the top bar with the languages, and holds no link to a part of the home page', async () => {
     const t = textsIn('en');
     const html = await layout('page');
-    const nav = between(html, '<div class="ds-header-nav ', '</nav>');
-    expect(nav).toContain('data-switch-at="900"');
-    expect(nav).toContain(`<nav aria-label="${asHtml(t('cv.nav.label'))}"`);
-    expect(
-      [...nav.matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((link) => link.slice(1))
-    ).toEqual([
-      ['/#experience', t('cv.nav.experience')],
-      ['/#projects', t('cv.nav.projects')],
-      ['/#skills', t('cv.nav.skills')],
-    ]);
+    expect(html).not.toMatch(/href="[^"]*#(?!main")/);
     const end = html.slice(html.indexOf('<div class="ds-top-bar__end">'));
     expect(end).toMatch(
       /<button type="button"[^>]* aria-haspopup="menu" aria-expanded="false"[^>]* aria-labelledby="(\S+)label \1current" class="ds-language-selector__trigger">/
@@ -139,53 +127,44 @@ describe('the root layout', () => {
     }
   });
 
-  it('offers the PDF and the contact page before the menu, and the profiles inside it only', async () => {
+  it('carries for a phone the PDF, the contact page and then a closed menu, with the profiles inside it only', async () => {
     const t = textsIn('en');
     const html = await layout('page');
-    const nav = between(html, '<div class="ds-top-bar__nav">', '<div class="ds-header-nav ');
+    const nav = between(html, '<div class="ds-top-bar__nav">', '<div class="ds-top-bar__end">');
     expect(linksIn(nav)).toEqual([
       ['/zigor-lopez-cv.pdf', t('cv.download'), t('cv.download')],
       ['/contact', t('cv.contact.title'), t('cv.contact.title')],
     ]);
+    const menu = nav.slice(nav.lastIndexOf('</a>')).match(/<button [^>]*>/)?.[0];
+    expect(menu).toContain(`aria-label="${asHtml(t('cv.nav.menu'))}"`);
+    expect(menu).toContain('aria-haspopup="dialog"');
+    expect(menu).toContain('aria-expanded="false"');
+    expect(html).not.toContain('ds-sheet');
   });
 
-  it('carries a closed menu for a narrow screen, after the links', async () => {
-    const t = textsIn('en');
-    const html = await layout('page');
-    const nav = between(html, '<div class="ds-top-bar__nav">', '<div class="ds-top-bar__end">');
-    expect(nav).toMatch(
-      new RegExp(
-        `</nav><button [^>]*aria-label="${asHtml(t('cv.nav.menu'))}"[^>]*class="ds-button ds-header-nav__menu"`
-      )
-    );
-    expect(nav).toMatch(/aria-expanded="false"[^>]*class="ds-button ds-header-nav__menu"/);
-    expect(html).not.toContain('ds-menu-sheet');
-    expect(html).not.toContain('aria-current');
-  });
+  it('holds one Ask field, first in the middle of the top bar, and none while cv-ask is off', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const t = textsIn(locale);
+      testFlags.askOn = false;
+      expect(await layout('page')).not.toContain('ds-search-bar');
 
-  it('holds Ask before the menu and before the languages, away while the home page opens on its bar', async () => {
-    const label = asHtml(textsIn('en')('search.ask.button'));
-    const asks = (html: string) =>
-      [...html.matchAll(/<button [^>]*aria-haspopup="dialog"[^>]*>(?:(?!<\/button>).)*<\/button>/g)]
-        .map(([button]) => button)
-        .filter((button) => button.includes(`>${label}</span>`));
-    expect(asks(await layout('page'))).toEqual([]);
+      testFlags.askOn = true;
 
-    testFlags.askOn = true;
-
-    const home = await layout('page');
-    expect(asks(home)).toHaveLength(2);
-    expect(asks(home).every((button) => button.includes('data-away=""'))).toBe(true);
-    expect(home.indexOf(asks(home)[0] ?? '')).toBeLessThan(home.indexOf('class="ds-header-nav'));
-    expect(between(home, '<div class="ds-top-bar__end">', `${label}</span></button>`)).toBe(
-      `<div class="ds-top-bar__end">${asks(home)[1]}`
-    );
-
-    route.pathname = '/contact';
-
-    const contact = await layout('page');
-    expect(asks(contact)).toHaveLength(2);
-    expect(contact).not.toContain('data-away');
+      const html = await layout('page');
+      expect(html.split('role="combobox"')).toHaveLength(2);
+      const field = html.slice(html.indexOf('<div class="ds-top-bar__nav">'));
+      expect(field).toMatch(
+        /^<div class="ds-top-bar__nav"><div class="[^"]+"><div class="ds-search-bar" data-size="md">/
+      );
+      expect(field).toContain(`aria-label="${asHtml(t('search.label'))}"`);
+      expect(field).toContain(`placeholder="${asHtml(t('search.ask.placeholder'))}"`);
+      expect(field).toContain(`${asHtml(t('search.ask.button'))}</button>`);
+      expect(field).toContain(
+        `<span class="ds-search-bar__placeholder">${asHtml(t('search.ask.shortPlaceholder'))}</span>`
+      );
+      expect(html).toMatch(new RegExp(`<span class="[^"]+">${asHtml(t('cv.name'))}</span></a>`));
+    }
   });
 
   it('renders the same with browser monitoring on, which starts in the browser only', async () => {
@@ -196,7 +175,7 @@ describe('the root layout', () => {
     );
   });
 
-  it('says it all in Spanish and in Basque, with the parts on that language’s home page', async () => {
+  it('says it all in Spanish and in Basque', async () => {
     for (const locale of ['es', 'eu'] as const) {
       testLocale.current = locale;
       const t = textsIn(locale);
@@ -209,7 +188,6 @@ describe('the root layout', () => {
       );
       expect(html).toContain(`>${asHtml(t('app.skipToContent'))}</a>`);
       expect(html).toMatch(new RegExp(`href="/${locale}"><span `));
-      expect(html).toContain(`<a href="/${locale}#projects" class="ds-header-nav__link">`);
       expect(html).toContain(`aria-label="${asHtml(t('cv.nav.menu'))}"`);
       expect(await generateMetadata()).toEqual({
         title: t('app.title'),

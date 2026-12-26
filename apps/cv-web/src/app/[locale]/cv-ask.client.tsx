@@ -105,20 +105,14 @@ function FollowLink({ href = '', onFollow, onClick, ...props }: FollowLinkProps)
   );
 }
 
-export interface CvAskProps {
-  readonly field?: boolean;
-  readonly open?: boolean;
-  readonly onOpenChange?: (open: boolean) => void;
-}
-
-export function CvAsk({ field = true, open, onOpenChange }: CvAskProps) {
+export function CvAsk() {
   const router = useRouter();
   const language = useLocale();
   const home = homeOf(language);
   const bar = useTranslations('search');
   const t = useTranslations('search.ask');
   const [value, setValue] = useState('');
-  const [ownOpen, setOwnOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const [asked, setAsked] = useState<Asked>();
   const asking = useRef<AbortController | undefined>(undefined);
   const typed = value.trim();
@@ -138,8 +132,7 @@ export function CvAsk({ field = true, open, onOpenChange }: CvAskProps) {
   }
 
   function changeOpen(next: boolean): void {
-    setOwnOpen(next);
-    onOpenChange?.(next);
+    setOpen(next);
     if (!next) {
       forget();
     }
@@ -174,8 +167,8 @@ export function CvAsk({ field = true, open, onOpenChange }: CvAskProps) {
         return;
       }
       window.history.replaceState(window.history.state, '', `#${id}`);
-      target.scrollIntoView({ block: 'start' });
       target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
     });
   }
 
@@ -259,7 +252,7 @@ export function CvAsk({ field = true, open, onOpenChange }: CvAskProps) {
           ? undefined
           : { label: t('row', { question: typed }), description: t('rowText'), badge: t('badge') }
       }
-      askLabel={field ? t('button') : undefined}
+      askLabel={t('button')}
       onAsk={(question) => void ask(question)}
       answer={
         asked === undefined ? undefined : (
@@ -281,10 +274,8 @@ export function CvAsk({ field = true, open, onOpenChange }: CvAskProps) {
           </SearchAnswer>
         )
       }
-      size={field ? 'lg' : 'md'}
-      field={field}
       switchAt={900}
-      open={open ?? ownOpen}
+      open={open}
       onOpenChange={changeOpen}
     />
   );
