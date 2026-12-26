@@ -3,6 +3,7 @@ import { type ApiPlugin, limitEachCaller, problemResponses, problemSchema } from
 import type { Database } from '@zigordev/events';
 import { createCounterAtZero } from '@zigordev/otel';
 import type { FastifyBaseLogger } from 'fastify';
+import { observeBudget } from './budget.ts';
 import { spendingIn } from './repository.ts';
 import { questionAnswer, questionBody } from './schemas.ts';
 import {
@@ -90,16 +91,27 @@ function write(log: FastifyBaseLogger, report: Report, budgetUsd: number): void 
 }
 
 export const questions: ApiPlugin<QuestionsOptions> = async (app, options) => {
+  const spending = spendingIn(options.db);
+  const now = options.now ?? (() => new Date());
   const service = questionsService({
     model: options.model,
     effort: options.effort,
     monthlyBudgetUsd: options.monthlyBudgetUsd,
     claude: options.claude,
     isOn: options.isOn,
-    spending: spendingIn(options.db),
-    now: options.now ?? (() => new Date()),
+    spending,
+    now,
   });
   const meter = metrics.getMeter(options.service);
+  const stopObservingBudget = observeBudget(meter, {
+    spending,
+    monthlyBudgetUsd: options.monthlyBudgetUsd,
+    now,
+  });
+  app.addHook('onClose', (_instance, done) => {
+    stopObservingBudget();
+    done();
+  });
   const asked = createCounterAtZero(
     meter,
     'cv.ask.questions',
