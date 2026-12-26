@@ -436,11 +436,13 @@ That keeps every line that does something inside the tests' reach. A test that s
 
 The limits come from measurements. On 2026-11-23, after 800 requests through the ingress, the template's API held 65 MiB and its web app 110 MiB. On 2026-12-23, on the laptop, the CV's API held 98 MiB, its web app 98 MiB and its PostgreSQL 39 MiB. The owner then cut the template's 384 MiB for the web app and 256 MiB for the database to 256 and 128, so that the limits of everything on the host add up to 3,664 MiB, within its 3,823 MiB. With the template's, they would have come to 3,920 MiB.
 
+The three limits add up to 640 MiB, the CV's `memory` in platform's `infra/products.json`. A new limit changes that number too, because platform's `pnpm check` keeps the sum of all limits within the host's memory, as [its record 0044](https://github.com/zigordev/platform/blob/main/docs/adr/0044-the-memory-limits-of-everything-on-the-host-fit-its-memory.md) says.
+
 The start time of the health check comes from a slow start. On 2026-12-07, on a host that had just booted, a product's API took 64 seconds to answer, past the 50 seconds or so it had then. So each app gets 120 seconds, as [record 0071](https://github.com/zigordev/toolkit/blob/main/docs/adr/0071-apps-get-120-seconds-to-start-before-their-health-check-counts.md) says. A failed check does not count until the app has passed one or the 120 seconds are over. An app that starts well is healthy at once, and one that never answers is unhealthy after about 140 seconds.
 
 ### How the images are built
 
-Both images are built from the root of `toolkit`, not from this folder, because the apps use the packages of this checkout. That is why `compose.local.yaml` names the folder above as the build context. Each `Dockerfile` has its own ignore file beside it, `Dockerfile.dockerignore`, which keeps `.git`, the docs, the tests and every `node_modules` out of the build.
+Both images are built from the root of the repo, because the apps use its lockfile, its settings and its packages. `compose.local.yaml` names that root as the build context. Each `Dockerfile` has its own ignore file beside it, `Dockerfile.dockerignore`, which keeps `.git`, the docs, the tests and every `node_modules` out of the build.
 
 Each `Dockerfile` has two stages on the same Node.js image.
 
