@@ -20,15 +20,6 @@ describe('the case studies', () => {
     expect(live.map((project) => project.id)).toEqual([...caseStudyIds]);
   });
 
-  it('lead each to the next project, and the last back to the first', async () => {
-    const ids = [...caseStudyIds];
-    for (const [index, id] of ids.entries()) {
-      const caseStudy = await readCaseStudy(id);
-      expect(caseStudy?.project.id).toBe(id);
-      expect(caseStudy?.next.id).toBe(ids[(index + 1) % ids.length]);
-    }
-  });
-
   it('take their texts from the language of the page, with three numbers each', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
@@ -40,6 +31,7 @@ describe('the case studies', () => {
       expect(platform?.did.at(-1)).toBe(t('caseStudy.platform.did4'));
       for (const id of caseStudyIds) {
         const caseStudy = await readCaseStudy(id);
+        expect(caseStudy?.project.id).toBe(id);
         expect(caseStudy?.figures).toHaveLength(3);
         expect(caseStudy?.did.length).toBeGreaterThanOrEqual(4);
       }

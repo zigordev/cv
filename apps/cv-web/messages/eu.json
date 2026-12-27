@@ -167,7 +167,6 @@
     "did": "Zer egin nuen",
     "how": "Nola dabilen",
     "outcome": "Emaitza",
-    "next": "Hurrengo proiektua",
     "platform": {
       "role": "Ingeniari bakarra",
       "when": "2026ko azarotik",
@@ -275,7 +274,7 @@
         "label": "Probek estalitako kodea",
         "value": "% 99"
       },
-      "problem": "Nire CV zaharra jada erabiltzen ez ditudan tresnei buruzko orri luze bat zen. Gaurko lana erakutsiko zuen bat nahi nuen, ingelesez, gaztelaniaz eta euskaraz ondo irakurtzen dena, eta berez nik produktuak nola eraikitzen ditudan erakusten duen adibide bat.",
+      "problem": "Nire lana erakutsiko zuen CV bat nahi nuen, ingelesez, gaztelaniaz eta euskaraz ondo irakurtzen dena, eta berez nik produktuak nola eraikitzen ditudan erakusten duen adibide bat.",
       "did1": "Gunea, toolkitaren produktu-txantiloitik egina: Next.js-ko web aplikazio bat eta PostgreSQL gaineko Fastify API bat.",
       "did2": "CV osoa orri bakarrean, hari buruzko galderei Clauderekin, adimen artifizial batekin, erantzuten dien barra batekin, eta kasu-azterketa bat produkzioan dagoen proiektu bakoitzeko.",
       "did3": "PDF bat hizkuntza bakoitzean, eraikitze bakoitzean testu beretatik inprimatua, eta CV-irakurleek behar dituzten arauen arabera egiaztatua.",

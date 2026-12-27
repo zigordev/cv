@@ -23,10 +23,6 @@ async function caseStudyPage(locale: Locale, project: string): Promise<string> {
   );
 }
 
-function prefixOf(locale: Locale): string {
-  return locale === 'en' ? '' : `/${locale}`;
-}
-
 describe('a case study', () => {
   it('opens with the way back to the projects, its label, its title with its status, and its line, in every language', async () => {
     for (const locale of locales) {
@@ -106,23 +102,13 @@ describe('a case study', () => {
     }
   });
 
-  it('ends with the next project, and the last leads back to the first', async () => {
+  it('ends with its own outcome, and leads to no other project', async () => {
     for (const locale of locales) {
-      testLocale.current = locale;
-      const t = textsIn(locale);
-      const ids = [...caseStudyIds];
-      for (const [index, id] of ids.entries()) {
-        const next = ids[(index + 1) % ids.length] ?? '';
-        const nextTitle = (await readCaseStudy(next))?.project.title ?? '';
+      for (const id of caseStudyIds) {
         const html = await caseStudyPage(locale, id);
-        const end = html.slice(html.lastIndexOf(asHtml(t('caseStudy.next'))));
-        expect(end).toContain(
-          `<a href="${prefixOf(locale)}/projects/${next}">${asHtml(nextTitle)}</a>`
-        );
-        expect(end).toContain('lucide-arrow-right');
-        expect(html.indexOf(asHtml(t('caseStudy.outcome')))).toBeLessThan(
-          html.lastIndexOf(asHtml(t('caseStudy.next')))
-        );
+        const outcome = (await readCaseStudy(id))?.outcome ?? '';
+        expect(html.endsWith(`<p>${asHtml(outcome)}</p></div></div>`)).toBe(true);
+        expect(html).not.toContain('/projects/');
       }
     }
   });

@@ -167,7 +167,6 @@
     "did": "What I did",
     "how": "How it works",
     "outcome": "The outcome",
-    "next": "Next project",
     "platform": {
       "role": "Sole engineer",
       "when": "Since November 2026",
@@ -275,7 +274,7 @@
         "label": "Code covered by tests",
         "value": "99%"
       },
-      "problem": "My old CV was one long page about tools I no longer use. I wanted one that shows today’s work, reads well in English, Spanish and Basque, and is itself an example of how I build products.",
+      "problem": "I wanted a CV that shows my work, reads well in English, Spanish and Basque, and is itself an example of how I build products.",
       "did1": "The site, made from the toolkit’s product template: a Next.js web app and a Fastify API on PostgreSQL.",
       "did2": "The whole CV on one page, with a bar that answers questions about it with Claude, an AI, and a case study for each live project.",
       "did3": "A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need.",

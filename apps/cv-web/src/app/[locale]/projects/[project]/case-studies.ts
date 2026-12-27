@@ -34,7 +34,6 @@ export interface CaseStudyTexts {
 export interface CaseStudy extends CaseStudyTexts {
   readonly project: Project;
   readonly code: readonly CodeLink[];
-  readonly next: Project;
   readonly projectsTitle: string;
 }
 
@@ -148,14 +147,11 @@ export function caseStudyOf(
   projects: readonly Project[],
   texts: Record<CaseStudyId, CaseStudyTexts>
 ): CaseStudy | undefined {
-  const written = projects.filter(hasCaseStudy);
-  const index = written.findIndex((project) => project.id === id);
-  const project = written[index];
-  const next = written[(index + 1) % written.length];
-  if (project === undefined || next === undefined) {
+  const project = projects.filter(hasCaseStudy).find((candidate) => candidate.id === id);
+  if (project === undefined) {
     return undefined;
   }
-  return { ...texts[project.id], project, code: codeOf[project.id], next, projectsTitle };
+  return { ...texts[project.id], project, code: codeOf[project.id], projectsTitle };
 }
 
 export async function readCaseStudy(id: string): Promise<CaseStudy | undefined> {
