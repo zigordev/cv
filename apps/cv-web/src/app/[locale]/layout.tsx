@@ -6,9 +6,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
+import { browserMessagesOf } from '../../i18n/browser-messages.ts';
 import { isLocale, timeZone } from '../../i18n/locales.ts';
+import { messagesOf } from '../../i18n/messages.ts';
 import { environmentOf, getConfig } from '../../lib/config.ts';
 import { isAskOn } from '../../lib/flags.ts';
 import { pdfPathOf } from '../../print/file.ts';
@@ -35,7 +37,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound();
   }
   await connection();
-  const messages = await getMessages();
+  const messages = browserMessagesOf(messagesOf(locale));
   const app = await getTranslations('app');
   const language = await getTranslations('language');
   const languages = { en: language('en'), es: language('es'), eu: language('eu') };
