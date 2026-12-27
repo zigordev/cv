@@ -1,6 +1,5 @@
 import {
   Breadcrumbs,
-  Card,
   DescriptionItem,
   DescriptionList,
   Icon,
@@ -15,7 +14,6 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Fragment, type ReactNode } from 'react';
 import { homeOf, isLocale } from '../../../../i18n/locales.ts';
-import { Link } from '../../../../lib/link.ts';
 import styles from '../../layout.module.css';
 import { NewTabLink } from '../../new-tab-link.tsx';
 import { pageMetadata } from '../../page-metadata.ts';
@@ -62,7 +60,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   }
   const t = await getTranslations('caseStudy');
   const app = await getTranslations('app');
-  const { project, next } = caseStudy;
+  const { project } = caseStudy;
   return (
     <div className={styles.narrow}>
       <PageHeader
@@ -116,11 +114,6 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
         <h2>{t('outcome')}</h2>
         <p>{caseStudy.outcome}</p>
       </Prose>
-      <Card
-        label={t('next')}
-        title={<Link href={`/projects/${next.id}`}>{next.title}</Link>}
-        end={<Icon name="arrow-right" />}
-      />
     </div>
   );
 }
