@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { defaultLocale, type Locale, locales, pathIn } from '../i18n/locales.ts';
 import { getConfig } from '../lib/config.ts';
-import { caseStudyIds } from './[locale]/projects/[project]/case-studies.ts';
+import { projectPageIds } from './[locale]/projects/[project]/project-pages.ts';
 
 export const dynamic = 'force-dynamic';
 
 export const sitemapPaths: readonly string[] = [
   '/',
-  ...caseStudyIds.map((id) => `/projects/${id}`),
+  ...projectPageIds.map((id) => `/projects/${id}`),
   '/contact',
   '/privacy',
 ];

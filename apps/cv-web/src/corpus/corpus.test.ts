@@ -54,7 +54,7 @@ describe('the corpus that Ask answers from', () => {
     expect(corpusIn('eu').context).toContain('Language of this CV: Basque.');
   });
 
-  it("holds a job's employer, dates, points and stack, and a project's case study", () => {
+  it("holds a job's employer, dates, points and stack, and how a project works", () => {
     const blocks = corpusIn('en').blocks;
     const dehn = blocks.find((block) => block.path === '/#experience-dehn');
     const platform = blocks.find((block) => block.path === '/projects/platform');
@@ -64,13 +64,20 @@ describe('the corpus that Ask answers from', () => {
     expect(dehn?.text).toContain('IEC\u00a062305');
     expect(dehn?.text).toMatch(/ Stack: TypeScript · NestJS · .+\.$/);
     expect(platform?.label).toBe('Projects · The zigordev platform');
-    expect(platform?.text).toContain('The problem: ');
-    expect(platform?.text).toContain('What I did: ');
-    expect(platform?.text).toContain('The outcome: ');
-    expect(platform?.text.split('\n')).toHaveLength(9);
+    expect(platform?.text).toContain('\nHow it works:\nHow a visit reaches a product. ');
+    expect(platform?.text).toContain(' 3. Tunnel: ');
+    expect(platform?.text).toContain('\nWhat each piece is for:\nCloudflare: ');
+    expect(platform?.text.split('\n')).toHaveLength(5 + 1 + 4 + 1 + 11);
   });
 
-  it('says that a project is in development, and leads to its row, as it has no case study', () => {
+  it('writes a long name whole, without the soft hyphen that breaks it on a small map', () => {
+    const cv = corpusIn('eu').blocks.find((block) => block.path === '/eu/projects/cv');
+
+    expect(cv?.text).toContain(' Jakinarazpenak: ');
+    expect(corpusModule()).not.toContain('\u00ad');
+  });
+
+  it('says that a project is in development, and leads to its row, as it has no page of its own', () => {
     const gpool = corpusIn('en').blocks.find((block) => block.path === '/#projects-gpool');
     const basque = corpusIn('eu').blocks.map((block) => block.path);
 

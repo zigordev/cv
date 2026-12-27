@@ -60,7 +60,7 @@
     },
     "projects": {
       "title": "Projects",
-      "lede": "What I build in my own time: a small platform and the products that run on it. Each live project has a case study.",
+      "lede": "What I build in my own time: a small platform and the products that run on it. Each live project has a page that shows how it works.",
       "platform": {
         "kind": "Platform",
         "title": "The zigordev platform",
@@ -155,18 +155,19 @@
       "title": "Contact"
     }
   },
-  "caseStudy": {
-    "label": "Case study · {kind}",
+  "projectPage": {
     "metaTitle": "{title} — Zigor López",
     "breadcrumbs": "Breadcrumbs",
     "role": "Role",
     "when": "When",
     "stack": "Stack",
     "code": "Code",
-    "problem": "The problem",
-    "did": "What I did",
     "how": "How it works",
-    "outcome": "The outcome",
+    "show": "Show me",
+    "choices": "What each piece is for",
+    "piece": "Piece",
+    "does": "What it does here",
+    "why": "Why this one",
     "platform": {
       "role": "Sole engineer",
       "when": "Since November 2026",
@@ -176,19 +177,128 @@
       },
       "figure2": {
         "label": "Back after the server was rebuilt, 9 December 2026",
-        "value": "7 min 25 s"
+        "value": "7 min 25 s"
       },
       "figure3": {
         "label": "Drills passed on 11 December 2026",
         "value": "4 of 4"
       },
-      "problem": "I wanted to run my own products the way a good company would: changed only through code, watched, backed up, and cheap enough to keep for years. Most hosting is either a black box or a bill that grows with every service.",
-      "did1": "One server at AWS, with no open inbound port. Visitors reach it through a Cloudflare tunnel.",
-      "did2": "Every change to AWS, Cloudflare, GitHub and Grafana is OpenTofu code, and waits for my approval before it applies.",
-      "did3": "Metrics, logs and traces in Grafana Cloud, with alerts that ring my phone.",
-      "did4": "Database dumps every hour to S3, locked for 30 days, with a restore test every month.",
-      "how": "A merge to main builds a product’s images, signs them and deploys them. The new version starts beside the old one, and stays only when its health check and a check from outside both pass. Otherwise the deploy rolls it back by itself. The products talk to each other over Kafka, which runs on the same server.",
-      "outcome": "On 11 December 2026 I ran four drills on the live system: a phone alert, a rollback, a secret rotation and a restore from backup. All four passed. When the server was last rebuilt from nothing, on 9 December 2026, the products were back after 7 minutes 25 seconds. The notifications service runs on it, and so does this CV."
+      "pieces": {
+        "browser": "Browser",
+        "tunnel": "Tunnel",
+        "version": "New version",
+        "products": "Products",
+        "restore": "Restore test",
+        "merge": "Merge",
+        "image": "Image",
+        "outside": "Outside check",
+        "dashboards": "Dashboards",
+        "rules": "Alert rules",
+        "phone": "My phone"
+      },
+      "places": {
+        "visitor": "Visitor",
+        "server": "My server, at AWS",
+        "me": "Me"
+      },
+      "visit": {
+        "label": "A visit",
+        "title": "How a visit reaches a product",
+        "text": "The server has no open port. Visitors only ever meet Cloudflare.",
+        "steps": {
+          "browser": "Opens cv.zigordev.com.",
+          "cloudflare": "Answers for the domain, over HTTPS only.",
+          "tunnel": "Brings the request in. The server opened it from its own side.",
+          "traefik": "Reads the address and picks the right container.",
+          "products": "The product’s web app answers. Behind it are its own API and its own PostgreSQL."
+        },
+        "note": "A port scan of the server finds nothing, and there is no SSH key that could leak."
+      },
+      "deploy": {
+        "label": "A deploy",
+        "title": "How a change goes live",
+        "text": "Every merge goes live by itself. The old version keeps serving until the new one has proved itself.",
+        "steps": {
+          "merge": "A pull request joins main once all its checks are green.",
+          "image": "GitHub Actions builds it, and signs a record of where it came from.",
+          "ssm": "Tells the server to run exactly that image.",
+          "version": "Starts beside the old one, and takes over once it is healthy.",
+          "products": "The pipeline asks the live address which version answers."
+        },
+        "note": "A wrong answer, or none? The old version comes back by itself. In a drill on 11 December 2026 that took 51 seconds, and not one request failed."
+      },
+      "alert": {
+        "label": "An alert",
+        "title": "How I hear that something broke",
+        "text": "Nobody has to watch a screen. An alert reaches my phone, with a link to the page that says what to do.",
+        "steps": {
+          "products": "Write logs, metrics and traces, each under its name and version.",
+          "alloy": "Collects them all on the server, and sends them out.",
+          "dashboards": "Everything is kept for 14 days, and drawn.",
+          "outside": "Asks every product from London and Frankfurt, every 5 minutes.",
+          "rules": "Written as code. Each one links the page that says what to do.",
+          "phone": "Gets a push. The six most serious alerts sound even in silent mode."
+        },
+        "note": "A server that is down can send nothing. That is why the outside check runs somewhere else."
+      },
+      "backup": {
+        "label": "A backup",
+        "title": "How the data survives",
+        "text": "At most one hour of data can be lost, and a new server builds itself from code.",
+        "steps": {
+          "postgres": "Every hour, each product’s database is dumped.",
+          "s3": "Each dump stays for 30 days. Nobody can delete one, not even me.",
+          "restore": "Every month the newest dump is restored, and every row is counted.",
+          "params": "Knows the version of each product, so a new server brings them all back."
+        },
+        "note": "On 9 December 2026 I replaced the whole server. Every product was back after 7 minutes 25 seconds."
+      },
+      "choices": {
+        "cloudflare": {
+          "does": "Holds zigordev.com and its HTTPS, and hands each visit to the server through a tunnel.",
+          "why": "The server needs no open port, and has no certificate to renew."
+        },
+        "traefik": {
+          "does": "Sends each address to its container.",
+          "why": "Each product brings its own route, so nothing central changes when one joins."
+        },
+        "compose": {
+          "does": "Describes each product in one file: its containers, its network and its health checks.",
+          "why": "The same file starts a product on my laptop and on the server."
+        },
+        "postgres": {
+          "does": "Keeps each product’s data, in a database server of its own.",
+          "why": "A product starts, backs up and restores alone. One shared server would need less memory, and share every fault."
+        },
+        "kafka": {
+          "does": "Carries messages between the products and the notifications service.",
+          "why": "A product keeps working while the other side is down. Amazon’s own Kafka would cost about $73 a month."
+        },
+        "actions": {
+          "does": "Checks every change, builds the images and deploys each merge.",
+          "why": "It signs in to AWS with a short-lived token, so no AWS key is stored anywhere."
+        },
+        "ssm": {
+          "does": "Carries each deploy to the server, and is the only way in.",
+          "why": "SSH would need a key to guard, and a port that answers."
+        },
+        "tofu": {
+          "does": "Describes AWS, Cloudflare, GitHub and Grafana as code.",
+          "why": "Each change shows its plan first and waits for my approval. A weekly check finds what differs."
+        },
+        "grafana": {
+          "does": "Keeps the logs, metrics and traces, and alerts my phone.",
+          "why": "It runs outside my server, so it still works when the server does not. Free at this size."
+        },
+        "s3": {
+          "does": "Holds a dump of every database, taken each hour.",
+          "why": "Its lock is absolute: no dump can be deleted for 30 days."
+        },
+        "params": {
+          "does": "Holds the secrets, and the version that each product runs.",
+          "why": "A new server reads it, and brings every product back as it was."
+        }
+      }
     },
     "toolkit": {
       "role": "Sole engineer",
@@ -203,15 +313,130 @@
       },
       "figure3": {
         "label": "From its template to this CV running on my laptop",
-        "value": "14 min 19 s"
+        "value": "14 min 19 s"
       },
-      "problem": "Every product needs the same base before its first feature: sign-in, logs, tests, a pipeline, a way to deploy. Built again each time, the base becomes most of the work, and every copy then ages on its own. One person cannot keep them all in step by hand.",
-      "did1": "14 packages, public on npm as @zigordev/*, each for one job: the base of an API, sign-in, events over Kafka, email, live updates, feature flags, monitoring, the design system and more.",
-      "did2": "A product template with an API, a web app and a phone app that already work together, each with its tests.",
-      "did3": "One pipeline in GitHub Actions that every repository calls. It runs the tests on a real PostgreSQL and a real Kafka, opens the pages in a real browser, walks through the phone app on iOS and Android, and deploys a product once everything passes.",
-      "did4": "A command that checks, in every repository, the rules a machine can check, such as a removal date on each feature flag and each text in every language.",
-      "how": "Each merge that adds or fixes something releases all 14 packages together on npm, with no password stored: npm trusts the pipeline itself. Then a bot opens a pull request with the new version in the platform and in the notifications service, and it merges by itself once its checks pass. So a fix reaches them without anyone copying it.",
-      "outcome": "The notifications service and this CV both started from its template. On 22 December 2026 this CV was running on my laptop 14 minutes 19 seconds after I began. Changes go out in small steps: 141 releases in the month after the first one, on 22 November 2026."
+      "pieces": {
+        "quality": "Quality",
+        "contract": "Contract",
+        "browser": "Browser tests",
+        "phones": "Phone tests",
+        "gate": "Gate",
+        "release": "Release",
+        "template": "Template",
+        "command": "One command",
+        "packages": "Packages",
+        "laptop": "New product",
+        "checks": "Same checks",
+        "live": "Live"
+      },
+      "places": {
+        "toolkit": "toolkit, on GitHub",
+        "renovate": "Bot",
+        "laptop": "Laptop",
+        "product": "Every product"
+      },
+      "change": {
+        "label": "A change",
+        "title": "How a change is checked",
+        "text": "Every repo calls the same pipeline. The jobs run side by side, and one gate waits for them all.",
+        "steps": {
+          "pull": "Opens as a draft, with one concern.",
+          "quality": "Types, style, and more than 2,800 tests, with a real PostgreSQL and a real Kafka.",
+          "contract": "Starts the built images, and checks that they keep the platform’s promises.",
+          "browser": "Chromium opens every component and page, and looks for accessibility problems.",
+          "phones": "An iPhone and an Android phone, both simulated, walk through the app.",
+          "gate": "Green when no job failed. Then the change merges by itself."
+        },
+        "note": "There is no other way into main."
+      },
+      "release": {
+        "label": "A release",
+        "title": "How a version is made",
+        "text": "Nobody picks a number. The title of each change decides.",
+        "steps": {
+          "gate": "The same jobs run again on main. A release starts only when they are green.",
+          "release": "Reads the titles: a fix raises the last number, a feature the middle one. It writes the notes too.",
+          "packages": "All 14 go out in that version. GitHub signs for the pipeline that built them, so no password is stored."
+        },
+        "note": "In its first month it made 141 versions, from 22 November to 22 December 2026."
+      },
+      "update": {
+        "label": "An update",
+        "title": "How an update reaches every product",
+        "text": "A fix is made once. Each product gets it as a pull request, and nobody copies anything.",
+        "steps": {
+          "packages": "Have a new version.",
+          "bot": "Sees it within hours, and opens one pull request in each product.",
+          "update": "Raises every package, and the pipeline itself, together.",
+          "checks": "The product’s own tests say whether it still works.",
+          "live": "Once green it merges by itself on a weekday, and the merge goes live."
+        },
+        "note": "A new major version waits for me."
+      },
+      "product": {
+        "label": "A product",
+        "title": "How a new product starts",
+        "text": "One command makes a working product. It never guesses: a line that it does not know stops it.",
+        "steps": {
+          "template": "A small product that works: an API, a web app and a phone app.",
+          "command": "Copies it under the new name, with its own colours, logo, database and pipeline.",
+          "laptop": "Passes every check, and opens at its own address.",
+          "checks": "The first pull request goes through the same pipeline as all the others.",
+          "live": "One change in the platform gives it a place on the server."
+        },
+        "note": "On 27 December 2026 the copy and all its checks took less than 3 minutes."
+      },
+      "choices": {
+        "actions": {
+          "does": "Runs one shared pipeline, which checks every change of every repo.",
+          "why": "A check is added once, and no repo can miss it. For public repos the minutes are free."
+        },
+        "semanticRelease": {
+          "does": "Picks the version from the titles of the changes, tags it and writes the notes.",
+          "why": "No release waits for a person, and there is no script of my own to maintain."
+        },
+        "npm": {
+          "does": "Hosts the 14 packages.",
+          "why": "It trusts the pipeline that built them, so there is no token that could leak."
+        },
+        "renovate": {
+          "does": "Opens a pull request for each update, and merges it once it is green.",
+          "why": "Without it, versions go stale until somebody remembers to look."
+        },
+        "vitest": {
+          "name": "Vitest and Testcontainers",
+          "does": "Run the tests, with a real PostgreSQL and a real Kafka in containers.",
+          "why": "A stand-in for the database hides the faults that matter most."
+        },
+        "playwright": {
+          "does": "Opens every component and every page in a real browser.",
+          "why": "It can also walk through a sign-in, and measure the speed on the way."
+        },
+        "maestro": {
+          "does": "Walks through the phone app on a simulated iPhone and a simulated Android phone.",
+          "why": "Its flows are short text files. The alternatives need code."
+        },
+        "contract": {
+          "name": "The contract test",
+          "does": "Starts the built images, and checks what the platform expects from every app.",
+          "why": "Reading the code cannot show how an app behaves when it runs."
+        },
+        "command": {
+          "name": "The zigordev command",
+          "does": "Checks the rules that no ready-made tool knows, and makes new products.",
+          "why": "A rule that only lives in a document gets broken sooner or later."
+        },
+        "template": {
+          "name": "The template",
+          "does": "Is a small working product, with Next.js, Fastify and Expo.",
+          "why": "It proves every package before a product uses it."
+        },
+        "handbook": {
+          "name": "The handbook",
+          "does": "Explains each piece on a page of its own, in reading order.",
+          "why": "It is plain files in the repo: no extra tool, and no site to keep."
+        }
+      }
     },
     "notifications": {
       "role": "Sole engineer",
@@ -222,49 +447,256 @@
       },
       "figure2": {
         "label": "To roll back by itself after a failed check",
-        "value": "51 s"
+        "value": "51 s"
       },
       "figure3": {
         "label": "From merge to production, median of 20 deploys",
-        "value": "4 min 26 s"
+        "value": "4 min 26 s"
       },
-      "problem": "Every product needs to send email, and some send push notifications to phones. If each one holds its own mail credentials, retries and limits, the same hard parts get built again and again, and no one place shows every message.",
-      "did1": "One service that delivers the email and the push notifications of every product: email through Amazon SES, push through Firebase Cloud Messaging.",
-      "did2": "Products ask over Kafka, from an outbox written in the same transaction as their own change, so a request is never lost, and a request that arrives twice is sent once.",
-      "did3": "Every request gets an answer, sent or failed, so a product always knows what happened to its message.",
-      "did4": "The text of every email and push is deleted after 30 days. The trail of each attempt stays.",
-      "how": "The service reads each product’s requests as its own Kafka user, and stores the message and its delivery job in PostgreSQL in one transaction. A worker sends it, and tries again after a growing pause when the provider is busy. The outcome is written in the same transaction as the message’s new status. A product may send only from the addresses it is allowed.",
-      "outcome": "It has run in production since November 2026, and this CV’s contact form sends its email through it. In the rollback drill of 11 December 2026, a deploy that failed its outside check rolled itself back in 51 seconds, while a probe that asked the service once a second got an answer every time."
+      "pieces": {
+        "api": "Its API",
+        "requests": "Requests",
+        "answers": "Answers",
+        "reader": "Reader",
+        "worker": "Worker",
+        "rules": "Alert rules",
+        "phone": "My phone"
+      },
+      "places": {
+        "product": "A product",
+        "service": "Service",
+        "me": "Me"
+      },
+      "email": {
+        "label": "An email",
+        "title": "How an email is sent",
+        "text": "A product only asks. The service checks, sends, tries again and answers.",
+        "steps": {
+          "api": "Saves the request in its own database first, so nothing is lost if Kafka is away.",
+          "requests": "Each product has a lane of its own, and only that product may write to it.",
+          "reader": "Checks the sender, and skips a request that it has already seen.",
+          "postgres": "Keeps the email and its delivery job. One never exists without the other.",
+          "worker": "Takes the job, and hands the email over.",
+          "ses": "Brings it to the mailbox."
+        },
+        "note": "The mail password lives here only. No product holds one."
+      },
+      "push": {
+        "label": "A push",
+        "title": "How a push reaches a phone",
+        "text": "The same road as an email, with one request for each phone.",
+        "steps": {
+          "api": "Knows the person’s phones, and asks once for each.",
+          "requests": "Carry the title, the text and the phone’s token.",
+          "reader": "Saves it, or says at once that the product has no key for pushes.",
+          "postgres": "Holds the job in a queue of its own, apart from the emails.",
+          "worker": "Signs in to Google with the product’s own key.",
+          "firebase": "Brings it to the Android phone."
+        },
+        "note": "Proven on a simulated phone on 10 December 2026. No live product sends pushes yet."
+      },
+      "answer": {
+        "label": "The answer",
+        "title": "How the product hears back",
+        "text": "Every request gets an answer: sent, or failed with a reason.",
+        "steps": {
+          "worker": "Hears from Amazon or Google whether they took the message.",
+          "postgres": "Saves the result and the answer together.",
+          "answers": "Carry the number of the request and the result. Never an address.",
+          "api": "Finds its request by that number, and decides what to do."
+        },
+        "note": "“Sent” means that Amazon or Google took the message, not that somebody read it."
+      },
+      "failure": {
+        "label": "A failure",
+        "title": "What happens when a message fails",
+        "text": "A short fault heals by itself. A real one reaches the product, and me.",
+        "steps": {
+          "worker": "Tries five times when the other side is busy, and waits longer each time.",
+          "postgres": "Marks the message as failed, with the reason.",
+          "answers": "Tell the product, which may ask again.",
+          "rules": "Notice it too, and link the page that says what to do.",
+          "phone": "Gets a quiet push. Nobody has to wake up for this one."
+        },
+        "note": "If the mail server itself is away, all email waits, and no try is lost."
+      },
+      "choices": {
+        "kafka": {
+          "does": "Carries the requests one way and the answers back.",
+          "why": "A product keeps working while the service is down, and its requests wait."
+        },
+        "outbox": {
+          "does": "Is a table in the product’s own database, where each request waits until Kafka has it.",
+          "why": "Nothing is lost between saving a change and sending it."
+        },
+        "pgBoss": {
+          "does": "Keeps each job in PostgreSQL, with its tries and its result.",
+          "why": "The email and its job are saved together, so one never exists without the other."
+        },
+        "worker": {
+          "name": "The worker",
+          "does": "Sends the messages, inside the same process as the rest.",
+          "why": "A container of its own would mean twice the deploys, for a handful of emails a day."
+        },
+        "ses": {
+          "does": "Sends the emails.",
+          "why": "The service speaks plain SMTP to it, so my laptop runs the same code against a test mailbox."
+        },
+        "firebase": {
+          "does": "Brings each push to its Android phone.",
+          "why": "The service speaks to it directly. With Expo’s service in between, every push would depend on one more company."
+        },
+        "schemas": {
+          "name": "Shared schemas",
+          "does": "Describe each request and each answer, for both sides.",
+          "why": "A wrong request fails in the product, before anything is saved."
+        },
+        "reactEmail": {
+          "does": "Draws the emails while a product is built.",
+          "why": "Loading it in the running service took about 46 MB of memory."
+        },
+        "cleanUp": {
+          "name": "The clean-up job",
+          "does": "Empties the texts, the reply addresses and the phone tokens 30 days after the end.",
+          "why": "They are the most personal part of a message, and nothing reads them again."
+        },
+        "alerts": {
+          "name": "The alerts in Grafana",
+          "does": "Watch for failed messages, jobs that wait, and a mail server that does not answer.",
+          "why": "An alert is only useful when I hear of it soon."
+        }
+      }
     },
     "designSystem": {
       "role": "Sole engineer",
       "when": "Since November 2026",
       "figure1": {
-        "label": "Components",
-        "value": "69"
+        "label": "Components for the web and for phones, 27 December 2026",
+        "value": "119"
       },
       "figure2": {
-        "label": "Looks each one is tested in",
+        "label": "Looks each web component is tested in",
         "value": "8"
       },
       "figure3": {
         "label": "Browser tests on every change, each checked with axe",
-        "value": "2,720"
+        "value": "3,080"
       },
-      "problem": "Several products and one person. Without one shared set of parts, every product would draw its own buttons, forms and pages, each a little different, and accessibility would be checked once and then forgotten.",
-      "did1": "Colours, type and spacing as design tokens, built with Terrazzo: a colour set for each product, each in light and dark.",
-      "did2": "Components on Base UI, published on npm as @zigordev/ui, which every product and the product template use.",
-      "did3": "A story for every state of every component, run as a test in a real browser in every look, with axe checking accessibility.",
-      "did4": "Parts for whole pages, such as the app shell, the top bar, the Ask bar and the timeline of this CV.",
-      "how": "Each product names itself on the page, and the tokens give it its own colours, in light and in dark. A change to the design system runs every story in Chromium in eight looks: the template’s colours and those of three products, each light and dark. A story that breaks, or that axe finds a fault in, stops the change.",
-      "outcome": "Every page of this CV is built from it. New parts arrive one at a time, each in its own pull request with its stories, and every product gets them with its next update."
+      "pieces": {
+        "seeds": "Two colours",
+        "steps": "Colour steps",
+        "components": "Components",
+        "stories": "Stories",
+        "packages": "Packages",
+        "products": "Its apps",
+        "shape": "Shape",
+        "command": "One command",
+        "files": "Logo files"
+      },
+      "places": {
+        "tokens": "Tokens",
+        "logo": "Logo",
+        "web": "Web",
+        "phone": "Phone",
+        "open": "Open source",
+        "product": "Product"
+      },
+      "colour": {
+        "label": "A colour",
+        "title": "How one colour reaches every screen",
+        "text": "A product picks two colours. Everything else is calculated.",
+        "steps": {
+          "seeds": "A background and an accent, for each product.",
+          "steps": "Twelve shades of each, placed so that text stays readable on them.",
+          "terrazzo": "Turns them into CSS for light, for dark and for each product.",
+          "components": "Ask for a role, such as “main action”, and never for a colour.",
+          "phone": "Gets the same values as code, because it reads no CSS."
+        },
+        "note": "This page gets its colours the same way."
+      },
+      "component": {
+        "label": "A component",
+        "title": "How a component is made and tested",
+        "text": "The behaviour comes from Base UI, the look from my own CSS, and nothing ships without a test.",
+        "steps": {
+          "baseUi": "Brings the keyboard, the focus and the roles that screen readers need. It has no look.",
+          "components": "Add the look, with tokens only. A test refuses a colour or a size written by hand.",
+          "stories": "Show each state, then click, type and check.",
+          "chromium": "Runs them all in eight looks, and fails on any accessibility problem it finds.",
+          "packages": "Each merge makes a new version on npm.",
+          "products": "Get it as a pull request."
+        },
+        "note": "74 components for the web and 45 for phones, counted on 27 December 2026."
+      },
+      "logo": {
+        "label": "A logo",
+        "title": "How one shape becomes a whole logo",
+        "text": "The shape is drawn once. One command makes every file from it.",
+        "steps": {
+          "shape": "In one colour, on a grid of 48 by 48.",
+          "steps": "Give the tile the product’s accent, and the shape a colour that reads on it.",
+          "command": "Measures the shape, refuses one that is too small or too big, and draws it.",
+          "files": "Tab icon, home-screen icon, share picture, app icon and splash screen."
+        },
+        "note": "A check fails when a file is missing, was changed by hand, or is older than its shape."
+      },
+      "choices": {
+        "tokens": {
+          "name": "W3C design tokens",
+          "does": "Hold every colour, size and duration once, as JSON.",
+          "why": "They are an open standard, and one source serves the web and the phone."
+        },
+        "terrazzo": {
+          "does": "Builds the CSS from the tokens.",
+          "why": "It was the only one I found that understands how the standard describes products and modes."
+        },
+        "baseUi": {
+          "does": "Brings the behaviour of each component: keyboard, focus and roles.",
+          "why": "It is accessible, has no look of its own, and comes from the authors of Radix and Floating UI."
+        },
+        "css": {
+          "name": "Plain CSS",
+          "does": "Dresses the components, in one file with layers.",
+          "why": "A page has its look before any script runs, and a product’s own CSS always wins."
+        },
+        "lucide": {
+          "does": "Draws the icons, from one list for the web and the phone.",
+          "why": "The same set exists for React Native."
+        },
+        "storybook": {
+          "does": "Is the showroom and the test in one: every state of a component is a story.",
+          "why": "A component cannot ship without its stories, so it cannot ship untested."
+        },
+        "vitest": {
+          "name": "Vitest and Chromium",
+          "does": "Run each story in a real browser, in eight looks.",
+          "why": "Layout, focus and contrast can only be measured in a real one."
+        },
+        "axe": {
+          "does": "Looks for accessibility problems in every story.",
+          "why": "A finding stops the change, so nothing waits for an audit."
+        },
+        "reactNative": {
+          "name": "Values for React Native",
+          "does": "Give the phone the same tokens, as code.",
+          "why": "React Native reads no CSS variables, and values copied by hand drift apart."
+        },
+        "npm": {
+          "does": "Hosts the packages.",
+          "why": "Anyone installs them without a password."
+        },
+        "sharp": {
+          "does": "Draws the logo files from one shape.",
+          "why": "It already came with Next.js, so nothing new had to be added."
+        }
+      }
     },
     "cv": {
       "role": "Sole engineer",
       "when": "Since December 2026",
       "figure1": {
         "label": "From the template to running on my laptop",
-        "value": "14 min 19 s"
+        "value": "14 min 19 s"
       },
       "figure2": {
         "label": "Languages, each with its own PDF",
@@ -274,13 +706,116 @@
         "label": "Code covered by tests",
         "value": "99%"
       },
-      "problem": "I wanted a CV that shows my work, reads well in English, Spanish and Basque, and is itself an example of how I build products.",
-      "did1": "The site, made from the toolkit’s product template: a Next.js web app and a Fastify API on PostgreSQL.",
-      "did2": "The whole CV on one page, with a bar that answers questions about it with Claude, an AI, and a case study for each live project.",
-      "did3": "A PDF in each language, printed from the same texts on every build and checked against the rules that CV readers need.",
-      "did4": "A contact form whose messages reach me as email through the notifications service, with no table that keeps them.",
-      "how": "The texts live in one file per language, and translators correct them in Fink. Every change opens every page in Chromium, in three languages and both colour schemes, checks each with axe, and walks a visitor’s journey: go to a part of the CV, change the language, read a case study, download the PDF and send a message.",
-      "outcome": "Made from the template in 14 minutes 19 seconds on 22 December 2026, it has been built in small public pull requests since. It has been live at cv.zigordev.com since 23 December 2026."
+      "pieces": {
+        "page": "This page",
+        "web": "Web app",
+        "notifications": "Notifications",
+        "inbox": "My inbox",
+        "texts": "Text files",
+        "check": "Check"
+      },
+      "places": {
+        "visitor": "Your browser",
+        "server": "The CV",
+        "shared": "Shared services",
+        "me": "Me",
+        "editor": "Editor",
+        "build": "Each build"
+      },
+      "question": {
+        "label": "A question",
+        "title": "How a question about me is answered",
+        "text": "The field at the top answers from this CV only, and shows where each part of the answer comes from.",
+        "steps": {
+          "page": "Sends the question and the language. Nothing else.",
+          "api": "Allows each visitor 6 questions an hour, and refuses an answer without a source.",
+          "postgres": "Adds up what the month has cost. At $5 the answers stop until the next one.",
+          "claude": "Gets the whole CV with the question, and names the parts it used."
+        },
+        "note": "I store no question and no answer. The privacy page says what Anthropic keeps."
+      },
+      "message": {
+        "label": "A message",
+        "title": "How a message reaches me",
+        "text": "The form answers at once. The message travels by itself, and waits when a part is down.",
+        "steps": {
+          "page": "Checks the fields. A hidden one catches bots.",
+          "api": "Takes at most 5 messages an hour from one visitor.",
+          "postgres": "Holds the message for about a second, until Kafka has it.",
+          "kafka": "Carries it to the service that sends every email.",
+          "notifications": "Sends it, and tries again when the mail server is busy.",
+          "inbox": "Shows it as a normal email that I can answer."
+        },
+        "note": "The CV itself keeps no list of messages."
+      },
+      "text": {
+        "label": "A text",
+        "title": "How a text changes, in three languages",
+        "text": "Every text lives in git, once for each language. One change moves the page, the PDF and the answers together.",
+        "steps": {
+          "fink": "Shows each text in every language, and saves a correction as a change in git.",
+          "texts": "One for each language: English, Spanish and Basque.",
+          "check": "Fails when a language lacks a text, or when a text is empty.",
+          "web": "Goes live with the new text a few minutes after the merge.",
+          "page": "Shows it, in the language of its address."
+        }
+      },
+      "pdf": {
+        "label": "The PDF",
+        "title": "How the PDF is made",
+        "text": "There is no second document. Each build prints the PDF again, from the texts of the pages.",
+        "steps": {
+          "texts": "The same ones as the pages.",
+          "chromium": "Prints a page made for paper, once for each language.",
+          "reader": "Reads the file back, and stops the build when a rule is broken.",
+          "web": "Offers the PDF in the language of the page."
+        },
+        "note": "The rules are what the software of recruiters needs: real text, standard section names and one date format."
+      },
+      "choices": {
+        "apps": {
+          "name": "Next.js and Fastify",
+          "does": "Serve the pages and the API.",
+          "why": "They come from my own template, so the CV started with tests, a pipeline and a way to go live."
+        },
+        "postgres": {
+          "does": "Keeps the month’s cost of the answers, and each message for about a second.",
+          "why": "It is a database server of its own, so the CV starts, backs up and restores alone."
+        },
+        "claude": {
+          "does": "Answers questions from this CV.",
+          "why": "In a test of 20 questions it was as right as the bigger model, at half the cost and in half the time."
+        },
+        "notifications": {
+          "name": "The notifications service",
+          "does": "Brings each message to my inbox, through Kafka.",
+          "why": "The mail password lives in that one service, and not in every product."
+        },
+        "inlang": {
+          "name": "inlang and Fink",
+          "does": "Keep the texts in git, and say when a language lacks one.",
+          "why": "A translator corrects a text without touching code, and each change is reviewed like code."
+        },
+        "chromium": {
+          "does": "Prints the PDF in every build.",
+          "why": "A PDF kept by hand drifts from the page. Printing on request would put a 300 MB browser on the server."
+        },
+        "playwright": {
+          "name": "Playwright and axe",
+          "does": "Open every page in three languages, in light and in dark.",
+          "why": "They walk the same path as a visitor, and fail a page that is too slow or not accessible."
+        },
+        "flags": {
+          "name": "Feature flags",
+          "does": "Switch the questions on and off.",
+          "why": "Unfinished work ships switched off."
+        },
+        "designSystem": {
+          "name": "The design system",
+          "does": "Draws every part of the page.",
+          "why": "A fix there reaches every product."
+        }
+      }
     }
   },
   "contact": {

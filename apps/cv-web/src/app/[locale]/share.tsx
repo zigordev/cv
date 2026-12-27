@@ -7,7 +7,7 @@ import { getTranslations } from 'next-intl/server';
 import { isLocale, type Locale } from '../../i18n/locales.ts';
 import { getConfig } from '../../lib/config.ts';
 import { type Cv, cvOf } from './cv.ts';
-import { caseStudyOf, caseStudyTextsOf } from './projects/[project]/case-studies.ts';
+import { projectWithPage } from './projects/[project]/project-pages.ts';
 
 export const shareMode: Mode = 'light';
 
@@ -56,17 +56,8 @@ async function titleOf(
     const privacy = await getTranslations({ locale, namespace: 'privacy' });
     return { title: privacy('title') };
   }
-  const t = await getTranslations({ locale, namespace: 'caseStudy' });
-  const caseStudy = caseStudyOf(
-    page.project,
-    cv.projects.title,
-    cv.projects.items,
-    caseStudyTextsOf(t)
-  );
-  if (caseStudy === undefined) {
-    return undefined;
-  }
-  return { label: t('label', { kind: caseStudy.project.kind }), title: caseStudy.project.title };
+  const project = projectWithPage(page.project, cv.projects.items);
+  return project && { label: project.kind, title: project.title };
 }
 
 export async function shareCardOf(locale: string, page: SharePage): Promise<ShareCard | undefined> {

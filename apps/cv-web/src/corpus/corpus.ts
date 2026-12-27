@@ -1,11 +1,12 @@
 import { createTranslator } from 'next-intl';
 import type { Project } from '../app/[locale]/cv.ts';
 import {
-  type CaseStudyProject,
-  type CaseStudyTexts,
-  caseStudyTextsOf,
-  hasCaseStudy,
-} from '../app/[locale]/projects/[project]/case-studies.ts';
+  hasProjectPage,
+  type ProjectMap,
+  type ProjectPageTexts,
+  type ProjectWithPage,
+  projectPageTextsOf,
+} from '../app/[locale]/projects/[project]/project-pages.ts';
 import { homeOf, type Locale, locales, pathIn, timeZone } from '../i18n/locales.ts';
 import { messagesOf } from '../i18n/messages.ts';
 import { cvIn } from '../print/document.ts';
@@ -26,10 +27,8 @@ interface Headings {
   readonly role: string;
   readonly when: string;
   readonly stack: string;
-  readonly problem: string;
-  readonly did: string;
   readonly how: string;
-  readonly outcome: string;
+  readonly choices: string;
 }
 
 const languageNames: Readonly<Record<Locale, string>> = {
@@ -67,11 +66,23 @@ function projectBlock(
   };
 }
 
-function caseStudyBlock(
+function flowsOf(map: ProjectMap): string[] {
+  const names = new Map(map.pieces.map(({ id, name }) => [id, name.replaceAll('\u00ad', '')]));
+  return map.flows.map((flow) =>
+    [
+      sentence(flow.title),
+      flow.text,
+      ...flow.steps.map((step, index) => `${index + 1}. ${names.get(step.piece)}: ${step.text}`),
+      ...(flow.note === undefined ? [] : [flow.note.text]),
+    ].join(' ')
+  );
+}
+
+function projectPageBlock(
   locale: Locale,
   projectsTitle: string,
-  project: CaseStudyProject,
-  texts: CaseStudyTexts,
+  project: ProjectWithPage,
+  texts: ProjectPageTexts,
   headings: Headings
 ): CorpusBlock {
   const figures = texts.figures.map((figure) => `${figure.label}: ${figure.value}`).join('; ');
@@ -81,10 +92,10 @@ function caseStudyBlock(
       `${headings.role}: ${texts.role}`,
       `${headings.when}: ${texts.when}`,
       sentence(figures),
-      `${headings.problem}: ${sentence(texts.problem)}`,
-      `${headings.did}: ${texts.did.map(sentence).join(' ')}`,
-      `${headings.how}: ${sentence(texts.how)}`,
-      `${headings.outcome}: ${sentence(texts.outcome)}`,
+      `${headings.how}:`,
+      ...flowsOf(texts.map),
+      `${headings.choices}:`,
+      ...texts.choices.map((choice) => `${choice.name}: ${choice.does} ${choice.why}`),
     ].join('\n'),
     label: `${projectsTitle} · ${project.title}`,
     path: pathIn(locale, `/projects/${project.id}`),
@@ -97,17 +108,14 @@ export function corpusIn(locale: Locale): Corpus {
     locale,
     messages: messagesOf(locale),
     timeZone,
-    namespace: 'caseStudy',
+    namespace: 'projectPage',
   });
-  const caseStudies = caseStudyTextsOf(t);
   const headings: Headings = {
     role: t('role'),
     when: t('when'),
     stack: t('stack'),
-    problem: t('problem'),
-    did: t('did'),
     how: t('how'),
-    outcome: t('outcome'),
+    choices: t('choices'),
   };
   const start: CorpusBlock = {
     text: `${cv.name}. ${sentence(cv.hero.label)} ${sentence(cv.hero.title)}`,
@@ -125,8 +133,14 @@ export function corpusIn(locale: Locale): Corpus {
     path: anchorIn(locale, `experience-${job.id}`),
   }));
   const projects = cv.projects.items.map((project) =>
-    hasCaseStudy(project)
-      ? caseStudyBlock(locale, cv.projects.title, project, caseStudies[project.id], headings)
+    hasProjectPage(project)
+      ? projectPageBlock(
+          locale,
+          cv.projects.title,
+          project,
+          projectPageTextsOf(project.id, t),
+          headings
+        )
       : projectBlock(locale, cv.projects.title, project, headings)
   );
   const skills = cv.skills.groups.map((group) => ({

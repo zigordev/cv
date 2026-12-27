@@ -11,7 +11,7 @@ import { pdfPathOf } from '../../print/file.ts';
 import { readCv } from './cv.ts';
 import Home, { generateMetadata, jsonLdOf, profileOf } from './page.tsx';
 import { ProductLogo } from './product-logo.tsx';
-import { hasCaseStudy } from './projects/[project]/case-studies.ts';
+import { hasProjectPage } from './projects/[project]/project-pages.ts';
 
 vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -128,7 +128,7 @@ describe('the home page', () => {
     expect(html).not.toContain('ds-search-bar');
   });
 
-  it('links the title of every live project to its case study, in the language of the page', async () => {
+  it('links the title of every live project to its page, in the language of the page', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const cv = await readCv();
@@ -142,7 +142,7 @@ describe('the home page', () => {
     }
   });
 
-  it('names a project in development with no link, because it has no case study yet', async () => {
+  it('names a project in development with no link, because it has no page yet', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const cv = await readCv();
@@ -150,7 +150,7 @@ describe('the home page', () => {
       const coming = cv.projects.items.filter((item) => !item.live);
       expect(coming.map((project) => project.id)).toEqual(['gpool', 'trading-bot']);
       for (const project of coming) {
-        expect(hasCaseStudy(project)).toBe(false);
+        expect(hasProjectPage(project)).toBe(false);
         expect(html).toContain(`<h3 class="ds-entry__title">${asHtml(project.title)}</h3>`);
         expect(html).not.toContain(`/projects/${project.id}"`);
       }

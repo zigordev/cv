@@ -65,12 +65,12 @@ describe('the share card', () => {
     });
   });
 
-  it('names a case study with its kind, as its page does', async () => {
+  it('names a project with its kind, as its page does', async () => {
     const t = textsIn('es');
     const shared = await shareCardOf('es', { project: 'design-system' });
 
     expect(shared?.title).toBe(t('cv.projects.designSystem.title'));
-    expect(shared?.label).toBe(t('caseStudy.label', { kind: t('cv.projects.designSystem.kind') }));
+    expect(shared?.label).toBe(t('cv.projects.designSystem.kind'));
   });
 
   it('has nothing for a language or a project the CV lacks', async () => {
