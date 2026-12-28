@@ -60,7 +60,7 @@
     },
     "projects": {
       "title": "Proyectos",
-      "lede": "Lo que construyo en mi tiempo libre: una pequeña plataforma y los productos que funcionan sobre ella. Cada proyecto en producción tiene su caso de estudio.",
+      "lede": "Lo que construyo en mi tiempo libre: una pequeña plataforma y los productos que funcionan sobre ella. Cada proyecto en producción tiene una página que enseña cómo funciona.",
       "platform": {
         "kind": "Plataforma",
         "title": "La plataforma zigordev",
@@ -155,40 +155,150 @@
       "title": "Contacto"
     }
   },
-  "caseStudy": {
-    "label": "Caso de estudio · {kind}",
+  "projectPage": {
     "metaTitle": "{title} — Zigor López",
     "breadcrumbs": "Migas de pan",
     "role": "Rol",
     "when": "Cuándo",
     "stack": "Stack",
     "code": "Código",
-    "problem": "El problema",
-    "did": "Qué hice",
     "how": "Cómo funciona",
-    "outcome": "El resultado",
+    "show": "Muéstrame",
+    "choices": "Para qué sirve cada pieza",
+    "piece": "Pieza",
+    "does": "Qué hace aquí",
+    "why": "Por qué esta",
     "platform": {
       "role": "Único ingeniero",
       "when": "Desde noviembre de 2026",
       "figure1": {
         "label": "AWS, para todos los productos",
-        "value": "≈ 37 $ al mes"
+        "value": "≈ 37 $ al mes"
       },
       "figure2": {
         "label": "Vuelta tras reconstruir el servidor, 9 de diciembre de 2026",
-        "value": "7 min 25 s"
+        "value": "7 min 25 s"
       },
       "figure3": {
         "label": "Simulacros superados el 11 de diciembre de 2026",
         "value": "4 de 4"
       },
-      "problem": "Quería ejecutar mis propios productos como lo haría una buena empresa: cambiados solo mediante código, vigilados, con copias de seguridad y lo bastante baratos como para mantenerlos durante años. Casi todo el hosting es o una caja negra o una factura que crece con cada servicio.",
-      "did1": "Un servidor en AWS sin ningún puerto de entrada abierto. Las visitas llegan por un túnel de Cloudflare.",
-      "did2": "Cada cambio en AWS, Cloudflare, GitHub y Grafana es código de OpenTofu, y espera mi aprobación antes de aplicarse.",
-      "did3": "Métricas, logs y trazas en Grafana Cloud, con alertas que suenan en mi móvil.",
-      "did4": "Copias de la base de datos cada hora en S3, bloqueadas durante 30 días, con una prueba de restauración cada mes.",
-      "how": "Un merge a main construye las imágenes de un producto, las firma y las despliega. La versión nueva arranca junto a la antigua y solo se queda si pasan su comprobación de salud y una comprobación desde fuera. Si no, el despliegue la revierte por sí solo. Los productos se hablan por Kafka, que corre en el mismo servidor.",
-      "outcome": "El 11 de diciembre de 2026 hice cuatro simulacros en el sistema real: una alerta al móvil, una vuelta atrás, una rotación de secretos y una restauración desde copia. Los cuatro salieron bien. La última vez que el servidor se reconstruyó desde cero, el 9 de diciembre de 2026, los productos volvieron en 7 minutos y 25 segundos. Sobre ella funcionan el servicio de notificaciones y también este CV."
+      "pieces": {
+        "browser": "Navegador",
+        "tunnel": "Túnel",
+        "version": "Versión nueva",
+        "products": "Productos",
+        "restore": "Prueba de copia",
+        "merge": "Merge",
+        "image": "Imagen",
+        "outside": "Control externo",
+        "dashboards": "Paneles",
+        "rules": "Reglas de alerta",
+        "phone": "Mi móvil"
+      },
+      "places": {
+        "visitor": "Visita",
+        "server": "Mi servidor, en AWS",
+        "me": "Yo"
+      },
+      "visit": {
+        "label": "Visita",
+        "title": "Cómo llega una visita a un producto",
+        "text": "El servidor no tiene ningún puerto abierto. Las visitas solo hablan con Cloudflare.",
+        "steps": {
+          "browser": "Abre cv.zigordev.com.",
+          "cloudflare": "Responde por el dominio, solo por HTTPS.",
+          "tunnel": "Trae la petición. El servidor lo abrió desde su lado.",
+          "traefik": "Lee la dirección y elige el contenedor correcto.",
+          "products": "Responde la web del producto. Detrás están su propia API y su propio PostgreSQL."
+        },
+        "note": "Un escaneo de puertos del servidor no encuentra nada, y no hay ninguna clave SSH que pueda filtrarse."
+      },
+      "deploy": {
+        "label": "Despliegue",
+        "title": "Cómo sale un cambio a producción",
+        "text": "Cada merge sale a producción por sí solo. La versión antigua sigue atendiendo hasta que la nueva demuestra que funciona.",
+        "steps": {
+          "merge": "Una pull request entra en main cuando todas sus comprobaciones están en verde.",
+          "image": "GitHub Actions la construye, y firma un registro de su origen.",
+          "ssm": "Le dice al servidor que ejecute exactamente esa imagen.",
+          "version": "Arranca junto a la antigua, y toma el relevo cuando está sana.",
+          "products": "El pipeline pregunta a la dirección real qué versión responde."
+        },
+        "note": "¿Una respuesta equivocada, o ninguna? La versión antigua vuelve por sí sola. En un simulacro del 11 de diciembre de 2026 tardó 51 segundos, y no falló ni una petición."
+      },
+      "alert": {
+        "label": "Alerta",
+        "title": "Cómo me entero de que algo se ha roto",
+        "text": "Nadie tiene que vigilar una pantalla. La alerta llega a mi móvil, con un enlace a la página que dice qué hacer.",
+        "steps": {
+          "products": "Escriben logs, métricas y trazas, cada uno con su nombre y su versión.",
+          "alloy": "Lo recoge todo en el servidor, y lo envía fuera.",
+          "dashboards": "Todo se guarda 14 días, y se dibuja.",
+          "outside": "Pregunta a cada producto desde Londres y Fráncfort, cada 5 minutos.",
+          "rules": "Escritas como código. Cada una enlaza la página que dice qué hacer.",
+          "phone": "Recibe un aviso. Las seis alertas más graves suenan incluso en silencio."
+        },
+        "note": "Un servidor caído no puede enviar nada. Por eso el control externo funciona en otro sitio."
+      },
+      "backup": {
+        "label": "Copia",
+        "title": "Cómo sobreviven los datos",
+        "text": "Como mucho se puede perder una hora de datos, y un servidor nuevo se monta solo a partir del código.",
+        "steps": {
+          "postgres": "Cada hora se copia la base de datos de cada producto.",
+          "s3": "Cada copia se queda 30 días. Nadie puede borrarla, ni siquiera yo.",
+          "restore": "Cada mes se restaura la copia más reciente, y se cuentan todas las filas.",
+          "params": "Sabe qué versión lleva cada producto, así que un servidor nuevo los trae todos de vuelta."
+        },
+        "note": "El 9 de diciembre de 2026 cambié el servidor entero. Todos los productos volvieron en 7 minutos y 25 segundos."
+      },
+      "choices": {
+        "cloudflare": {
+          "does": "Tiene zigordev.com y su HTTPS, y entrega cada visita al servidor por un túnel.",
+          "why": "El servidor no necesita ningún puerto abierto, ni tiene certificados que renovar."
+        },
+        "traefik": {
+          "does": "Envía cada dirección a su contenedor.",
+          "why": "Cada producto trae su propia ruta, así que no cambia nada central cuando llega uno nuevo."
+        },
+        "compose": {
+          "does": "Describe cada producto en un archivo: sus contenedores, su red y sus comprobaciones de salud.",
+          "why": "El mismo archivo arranca un producto en mi portátil y en el servidor."
+        },
+        "postgres": {
+          "does": "Guarda los datos de cada producto, en un servidor de base de datos propio.",
+          "why": "Un producto arranca, se copia y se restaura solo. Un servidor compartido gastaría menos memoria, pero también compartiría cada fallo."
+        },
+        "kafka": {
+          "does": "Lleva los mensajes entre los productos y el servicio de notificaciones.",
+          "why": "Un producto sigue funcionando aunque el otro lado esté caído. El Kafka de Amazon costaría unos 73 $ al mes."
+        },
+        "actions": {
+          "does": "Comprueba cada cambio, construye las imágenes y despliega cada merge.",
+          "why": "Entra en AWS con un token de corta vida, así que no hay ninguna clave de AWS guardada."
+        },
+        "ssm": {
+          "does": "Lleva cada despliegue al servidor, y es la única entrada.",
+          "why": "SSH necesitaría una clave que guardar y un puerto que responde."
+        },
+        "tofu": {
+          "does": "Describe AWS, Cloudflare, GitHub y Grafana como código.",
+          "why": "Cada cambio enseña antes su plan y espera mi aprobación. Una revisión semanal encuentra lo que difiere."
+        },
+        "grafana": {
+          "does": "Guarda los logs, las métricas y las trazas, y avisa a mi móvil.",
+          "why": "Funciona fuera de mi servidor, así que sigue en pie cuando el servidor no. Gratis a este tamaño."
+        },
+        "s3": {
+          "does": "Guarda una copia de cada base de datos, hecha cada hora.",
+          "why": "Su bloqueo es absoluto: ninguna copia se puede borrar durante 30 días."
+        },
+        "params": {
+          "does": "Guarda los secretos, y la versión que ejecuta cada producto.",
+          "why": "Un servidor nuevo lo lee, y trae de vuelta cada producto tal como estaba."
+        }
+      }
     },
     "toolkit": {
       "role": "Único ingeniero",
@@ -203,15 +313,130 @@
       },
       "figure3": {
         "label": "De su plantilla a este CV funcionando en mi portátil",
-        "value": "14 min 19 s"
+        "value": "14 min 19 s"
       },
-      "problem": "Todo producto necesita la misma base antes de su primera funcionalidad: inicio de sesión, logs, pruebas, un pipeline, una forma de desplegar. Si se construye de nuevo cada vez, la base acaba siendo la mayor parte del trabajo, y después cada copia envejece por su cuenta. Una sola persona no puede mantenerlas todas al día a mano.",
-      "did1": "14 paquetes, públicos en npm como @zigordev/*, cada uno para una tarea: la base de una API, el inicio de sesión, los eventos por Kafka, los emails, las actualizaciones en directo, los feature flags, la monitorización, el design system y más.",
-      "did2": "Una plantilla de producto con una API, una web y una app móvil que ya funcionan juntas, cada una con sus pruebas.",
-      "did3": "Un único pipeline en GitHub Actions al que llaman todos los repositorios. Ejecuta las pruebas sobre un PostgreSQL y un Kafka reales, abre las páginas en un navegador real, recorre la app móvil en iOS y en Android, y despliega un producto cuando todo pasa.",
-      "did4": "Un comando que revisa, en cada repositorio, las reglas que una máquina puede comprobar, como una fecha de retirada en cada feature flag y cada texto en todos los idiomas.",
-      "how": "Cada merge que añade o corrige algo publica a la vez los 14 paquetes en npm, sin ninguna contraseña guardada: npm confía en el propio pipeline. Después, un bot abre una pull request con la versión nueva en la plataforma y en el servicio de notificaciones, y se fusiona sola cuando pasa sus comprobaciones. Así, un arreglo les llega sin que nadie lo copie.",
-      "outcome": "El servicio de notificaciones y este CV partieron de su plantilla. El 22 de diciembre de 2026, este CV ya funcionaba en mi portátil 14 minutos y 19 segundos después de empezar. Los cambios salen en pasos pequeños: 141 versiones en el mes que siguió a la primera, del 22 de noviembre de 2026."
+      "pieces": {
+        "quality": "Calidad",
+        "contract": "Contrato",
+        "browser": "Pruebas web",
+        "phones": "Pruebas móviles",
+        "gate": "Puerta",
+        "release": "Versión",
+        "template": "Plantilla",
+        "command": "Un comando",
+        "packages": "Paquetes",
+        "laptop": "Producto nuevo",
+        "checks": "Mismas pruebas",
+        "live": "En producción"
+      },
+      "places": {
+        "toolkit": "toolkit, en GitHub",
+        "renovate": "Bot",
+        "laptop": "Portátil",
+        "product": "Cada producto"
+      },
+      "change": {
+        "label": "Cambio",
+        "title": "Cómo se comprueba un cambio",
+        "text": "Todos los repositorios llaman al mismo pipeline. Los trabajos van en paralelo, y una sola puerta los espera a todos.",
+        "steps": {
+          "pull": "Se abre como borrador, con un solo asunto.",
+          "quality": "Tipos, estilo y más de 2.800 pruebas, con un PostgreSQL y un Kafka reales.",
+          "contract": "Arranca las imágenes construidas, y comprueba que cumplen el contrato de la plataforma.",
+          "browser": "Chromium abre cada componente y cada página, y busca problemas de accesibilidad.",
+          "phones": "Un iPhone y un Android, los dos simulados, recorren la app.",
+          "gate": "En verde si ningún trabajo falló. Entonces el cambio se fusiona solo."
+        },
+        "note": "No hay otra forma de entrar en main."
+      },
+      "release": {
+        "label": "Versión",
+        "title": "Cómo se hace una versión",
+        "text": "Nadie elige un número. Lo decide el título de cada cambio.",
+        "steps": {
+          "gate": "Los mismos trabajos se repiten en main. Solo hay versión si están en verde.",
+          "release": "Lee los títulos: un arreglo sube el último número, y una función nueva, el del medio. También escribe las notas.",
+          "packages": "Los 14 salen con esa versión. GitHub responde por el pipeline que los construyó, así que no hay ninguna contraseña guardada."
+        },
+        "note": "En su primer mes hizo 141 versiones, del 22 de noviembre al 22 de diciembre de 2026."
+      },
+      "update": {
+        "label": "Actualización",
+        "title": "Cómo llega una actualización a cada producto",
+        "text": "Un arreglo se hace una vez. Cada producto lo recibe como pull request, y nadie copia nada.",
+        "steps": {
+          "packages": "Tienen una versión nueva.",
+          "bot": "La ve en unas horas, y abre una pull request en cada producto.",
+          "update": "Sube a la vez todos los paquetes y el propio pipeline.",
+          "checks": "Las pruebas del propio producto dicen si todo sigue funcionando.",
+          "live": "En verde, se fusiona sola en un día laborable, y el merge sale a producción."
+        },
+        "note": "Una nueva versión mayor me espera a mí."
+      },
+      "product": {
+        "label": "Producto",
+        "title": "Cómo empieza un producto nuevo",
+        "text": "Un comando crea un producto que funciona. Nunca adivina: si encuentra una línea que no conoce, se para.",
+        "steps": {
+          "template": "Un producto pequeño que funciona: una API, una web y una app móvil.",
+          "command": "La copia con el nombre nuevo, y con sus propios colores, logo, base de datos y pipeline.",
+          "laptop": "Pasa todas las comprobaciones, y se abre en su propia dirección.",
+          "checks": "La primera pull request pasa por el mismo pipeline que todas las demás.",
+          "live": "Un cambio en la plataforma le da su sitio en el servidor."
+        },
+        "note": "El 27 de diciembre de 2026, la copia y todas sus comprobaciones tardaron menos de 3 minutos."
+      },
+      "choices": {
+        "actions": {
+          "does": "Ejecuta un único pipeline compartido, que comprueba cada cambio de cada repositorio.",
+          "why": "Una comprobación se añade una vez, y ningún repositorio se la salta. En repositorios públicos los minutos son gratis."
+        },
+        "semanticRelease": {
+          "does": "Elige la versión a partir de los títulos de los cambios, la etiqueta y escribe las notas.",
+          "why": "Ninguna versión espera a una persona, y no tengo que mantener un script propio."
+        },
+        "npm": {
+          "does": "Aloja los 14 paquetes.",
+          "why": "Confía en el pipeline que los construyó, así que no hay ningún token que pueda filtrarse."
+        },
+        "renovate": {
+          "does": "Abre una pull request para cada actualización, y la fusiona cuando está en verde.",
+          "why": "Sin él, las versiones envejecen hasta que alguien se acuerda de mirar."
+        },
+        "vitest": {
+          "name": "Vitest y Testcontainers",
+          "does": "Ejecutan las pruebas, con un PostgreSQL y un Kafka reales en contenedores.",
+          "why": "Un sustituto de la base de datos esconde los fallos que más importan."
+        },
+        "playwright": {
+          "does": "Abre cada componente y cada página en un navegador real.",
+          "why": "También sabe recorrer un inicio de sesión, y medir la velocidad por el camino."
+        },
+        "maestro": {
+          "does": "Recorre la app móvil en un iPhone simulado y en un Android simulado.",
+          "why": "Sus recorridos son archivos de texto cortos. Las alternativas necesitan código."
+        },
+        "contract": {
+          "name": "La prueba de contrato",
+          "does": "Arranca las imágenes construidas, y comprueba lo que la plataforma espera de cada app.",
+          "why": "Leer el código no enseña cómo se comporta una app en marcha."
+        },
+        "command": {
+          "name": "El comando zigordev",
+          "does": "Comprueba las reglas que ninguna herramienta conoce, y crea productos nuevos.",
+          "why": "Una regla que solo vive en un documento acaba por romperse."
+        },
+        "template": {
+          "name": "La plantilla",
+          "does": "Es un producto pequeño que funciona, con Next.js, Fastify y Expo.",
+          "why": "Pone a prueba cada paquete antes de que lo use un producto."
+        },
+        "handbook": {
+          "name": "El manual",
+          "does": "Explica cada pieza en una página propia, en orden de lectura.",
+          "why": "Son archivos normales del repositorio: ni herramienta extra, ni sitio que mantener."
+        }
+      }
     },
     "notifications": {
       "role": "Único ingeniero",
@@ -222,49 +447,256 @@
       },
       "figure2": {
         "label": "Para volver atrás por sí solo tras fallar una comprobación",
-        "value": "51 s"
+        "value": "51 s"
       },
       "figure3": {
         "label": "Del merge a producción, mediana de 20 despliegues",
-        "value": "4 min 26 s"
+        "value": "4 min 26 s"
       },
-      "problem": "Todos los productos necesitan enviar emails, y algunos envían notificaciones push a móviles. Si cada uno guarda sus credenciales de correo, sus reintentos y sus límites, las mismas partes difíciles se construyen una y otra vez, y ningún sitio muestra todos los mensajes.",
-      "did1": "Un servicio que entrega los emails y las notificaciones push de todos los productos: el email por Amazon SES y el push por Firebase Cloud Messaging.",
-      "did2": "Los productos piden por Kafka, desde un outbox escrito en la misma transacción que su propio cambio, así que ninguna petición se pierde, y una petición que llega dos veces se envía una sola vez.",
-      "did3": "Cada petición recibe una respuesta, enviado o fallido, así que un producto siempre sabe qué pasó con su mensaje.",
-      "did4": "El texto de cada email y de cada push se borra a los 30 días. El registro de cada intento se queda.",
-      "how": "El servicio lee las peticiones de cada producto con su propio usuario de Kafka, y guarda el mensaje y su tarea de entrega en PostgreSQL en una sola transacción. Un worker lo envía, y lo reintenta tras una pausa cada vez mayor cuando el proveedor está ocupado. El resultado se escribe en la misma transacción que el nuevo estado del mensaje. Un producto solo puede enviar desde las direcciones que tiene permitidas.",
-      "outcome": "Funciona en producción desde noviembre de 2026, y el formulario de contacto de este CV envía su correo a través de él. En el simulacro de vuelta atrás del 11 de diciembre de 2026, un despliegue que falló su comprobación desde fuera se revirtió solo en 51 segundos, mientras una sonda que preguntaba al servicio una vez por segundo recibía respuesta cada vez."
+      "pieces": {
+        "api": "Su API",
+        "requests": "Peticiones",
+        "answers": "Respuestas",
+        "reader": "Lector",
+        "worker": "Worker",
+        "rules": "Reglas de alerta",
+        "phone": "Mi móvil"
+      },
+      "places": {
+        "product": "Un producto",
+        "service": "Servicio",
+        "me": "Yo"
+      },
+      "email": {
+        "label": "Email",
+        "title": "Cómo se envía un email",
+        "text": "El producto solo pide. El servicio comprueba, envía, reintenta y responde.",
+        "steps": {
+          "api": "Guarda primero la petición en su propia base de datos, así que no se pierde nada si Kafka no está.",
+          "requests": "Cada producto tiene su propio carril, y solo él puede escribir ahí.",
+          "reader": "Comprueba el remitente, y se salta una petición que ya ha visto.",
+          "postgres": "Guarda el email y su tarea de entrega. Nunca existe uno sin la otra.",
+          "worker": "Toma la tarea, y entrega el email.",
+          "ses": "Lo lleva al buzón."
+        },
+        "note": "La contraseña del correo vive solo aquí. Ningún producto la tiene."
+      },
+      "push": {
+        "label": "Push",
+        "title": "Cómo llega un push a un móvil",
+        "text": "El mismo camino que un email, con una petición por cada móvil.",
+        "steps": {
+          "api": "Conoce los móviles de la persona, y hace una petición para cada uno.",
+          "requests": "Llevan el título, el texto y el token del móvil.",
+          "reader": "Lo guarda, o dice enseguida que el producto no tiene clave para enviar push.",
+          "postgres": "Guarda la tarea en una cola propia, aparte de los emails.",
+          "worker": "Entra en Google con la clave del propio producto.",
+          "firebase": "Lo lleva al móvil Android."
+        },
+        "note": "Probado en un móvil simulado el 10 de diciembre de 2026. Ningún producto en producción envía push todavía."
+      },
+      "answer": {
+        "label": "Respuesta",
+        "title": "Cómo se entera el producto",
+        "text": "Cada petición recibe una respuesta: enviado, o fallido con su motivo.",
+        "steps": {
+          "worker": "Sabe por Amazon o por Google si han aceptado el mensaje.",
+          "postgres": "Guarda a la vez el resultado y la respuesta.",
+          "answers": "Llevan el número de la petición y el resultado. Nunca una dirección.",
+          "api": "Encuentra su petición por ese número, y decide qué hacer."
+        },
+        "note": "«Enviado» significa que Amazon o Google han aceptado el mensaje, no que alguien lo haya leído."
+      },
+      "failure": {
+        "label": "Fallo",
+        "title": "Qué pasa cuando falla un mensaje",
+        "text": "Un fallo corto se arregla solo. Uno de verdad llega al producto, y a mí.",
+        "steps": {
+          "worker": "Lo intenta cinco veces si el otro lado está ocupado, y cada vez espera más.",
+          "postgres": "Marca el mensaje como fallido, con el motivo.",
+          "answers": "Avisan al producto, que puede volver a pedirlo.",
+          "rules": "También se dan cuenta, y enlazan la página que dice qué hacer.",
+          "phone": "Recibe un aviso silencioso. Nadie tiene que despertarse por esto."
+        },
+        "note": "Si lo que está caído es el servidor de correo, todos los emails esperan y no se gasta ningún intento."
+      },
+      "choices": {
+        "kafka": {
+          "does": "Lleva las peticiones en un sentido y las respuestas en el otro.",
+          "why": "Un producto sigue funcionando aunque el servicio esté caído, y sus peticiones esperan."
+        },
+        "outbox": {
+          "does": "Es una tabla en la base de datos del propio producto, donde cada petición espera hasta que Kafka la tiene.",
+          "why": "No se pierde nada entre guardar un cambio y enviarlo."
+        },
+        "pgBoss": {
+          "does": "Guarda cada tarea en PostgreSQL, con sus intentos y su resultado.",
+          "why": "El email y su tarea se guardan a la vez, así que nunca existe uno sin la otra."
+        },
+        "worker": {
+          "name": "El worker",
+          "does": "Envía los mensajes, dentro del mismo proceso que el resto.",
+          "why": "Un contenedor aparte duplicaría los despliegues, para unos pocos emails al día."
+        },
+        "ses": {
+          "does": "Envía los emails.",
+          "why": "El servicio le habla en SMTP normal, así que mi portátil ejecuta el mismo código contra un buzón de pruebas."
+        },
+        "firebase": {
+          "does": "Lleva cada push a su móvil Android.",
+          "why": "El servicio habla con él directamente. Con el servicio de Expo en medio, cada push dependería de una empresa más."
+        },
+        "schemas": {
+          "name": "Esquemas compartidos",
+          "does": "Describen cada petición y cada respuesta, para los dos lados.",
+          "why": "Una petición mal hecha falla en el producto, antes de guardar nada."
+        },
+        "reactEmail": {
+          "does": "Dibuja los emails mientras se construye un producto.",
+          "why": "Cargarlo en el servicio en marcha costaba unos 46 MB de memoria."
+        },
+        "cleanUp": {
+          "name": "La tarea de limpieza",
+          "does": "Vacía los textos, las direcciones de respuesta y los tokens de los móviles 30 días después del final.",
+          "why": "Son la parte más personal de un mensaje, y nadie vuelve a leerlos."
+        },
+        "alerts": {
+          "name": "Las alertas de Grafana",
+          "does": "Vigilan los mensajes fallidos, las tareas que esperan y un servidor de correo que no responde.",
+          "why": "Una alerta solo sirve si me entero pronto."
+        }
+      }
     },
     "designSystem": {
       "role": "Único ingeniero",
       "when": "Desde noviembre de 2026",
       "figure1": {
-        "label": "Componentes",
-        "value": "69"
+        "label": "Componentes para la web y para móviles, 27 de diciembre de 2026",
+        "value": "119"
       },
       "figure2": {
-        "label": "Aspectos en los que se prueba cada uno",
+        "label": "Aspectos en los que se prueba cada componente web",
         "value": "8"
       },
       "figure3": {
         "label": "Pruebas en el navegador en cada cambio, cada una revisada con axe",
-        "value": "2.720"
+        "value": "3.080"
       },
-      "problem": "Varios productos y una sola persona. Sin un conjunto de piezas compartido, cada producto dibujaría sus propios botones, formularios y páginas, cada uno un poco distinto, y la accesibilidad se revisaría una vez y luego se olvidaría.",
-      "did1": "Colores, tipografía y espaciado como design tokens, generados con Terrazzo: un juego de colores para cada producto, cada uno en claro y en oscuro.",
-      "did2": "Componentes sobre Base UI, publicados en npm como @zigordev/ui, que usan todos los productos y la plantilla de producto.",
-      "did3": "Una story para cada estado de cada componente, ejecutada como prueba en un navegador real en cada aspecto, con axe revisando la accesibilidad.",
-      "did4": "Piezas para páginas enteras, como el marco de la app, la barra superior, la barra para preguntar y la línea de tiempo de este CV.",
-      "how": "Cada producto se nombra en la página, y los tokens le dan sus propios colores, en claro y en oscuro. Un cambio en el design system ejecuta todas las stories en Chromium en ocho aspectos: los colores de la plantilla y los de tres productos, cada uno en claro y en oscuro. Una story que se rompe, o en la que axe encuentra un fallo, para el cambio.",
-      "outcome": "Todas las páginas de este CV están hechas con él. Las piezas nuevas llegan de una en una, cada una en su propia pull request con sus stories, y cada producto las recibe con su siguiente actualización."
+      "pieces": {
+        "seeds": "Dos colores",
+        "steps": "Tonos",
+        "components": "Componentes",
+        "stories": "Stories",
+        "packages": "Paquetes",
+        "products": "Sus apps",
+        "shape": "Forma",
+        "command": "Un comando",
+        "files": "Archivos"
+      },
+      "places": {
+        "tokens": "Tokens",
+        "logo": "Logo",
+        "web": "Web",
+        "phone": "Móvil",
+        "open": "Código abierto",
+        "product": "Producto"
+      },
+      "colour": {
+        "label": "Color",
+        "title": "Cómo llega un color a todas las pantallas",
+        "text": "Un producto elige dos colores. Todo lo demás se calcula.",
+        "steps": {
+          "seeds": "Un fondo y un acento, para cada producto.",
+          "steps": "Doce tonos de cada uno, colocados para que el texto se lea bien encima.",
+          "terrazzo": "Los convierte en CSS para claro, para oscuro y para cada producto.",
+          "components": "Piden un papel, como «acción principal», y nunca un color.",
+          "phone": "Recibe los mismos valores como código, porque no lee CSS."
+        },
+        "note": "Esta página recibe sus colores de la misma forma."
+      },
+      "component": {
+        "label": "Componente",
+        "title": "Cómo se hace y se prueba un componente",
+        "text": "El comportamiento viene de Base UI, el aspecto, de mi propio CSS, y nada sale sin una prueba.",
+        "steps": {
+          "baseUi": "Trae el teclado, el foco y los roles que necesitan los lectores de pantalla. No tiene aspecto propio.",
+          "components": "Añaden el aspecto, solo con tokens. Una prueba rechaza un color o un tamaño escrito a mano.",
+          "stories": "Enseñan cada estado, y después hacen clic, escriben y comprueban.",
+          "chromium": "Las ejecuta todas en ocho aspectos, y falla si encuentra un problema de accesibilidad.",
+          "packages": "Cada merge hace una versión nueva en npm.",
+          "products": "La reciben como pull request."
+        },
+        "note": "74 componentes para la web y 45 para móviles, contados el 27 de diciembre de 2026."
+      },
+      "logo": {
+        "label": "Logo",
+        "title": "Cómo una forma se convierte en un logo entero",
+        "text": "La forma se dibuja una vez. Un comando hace con ella todos los archivos.",
+        "steps": {
+          "shape": "En un solo color, sobre una cuadrícula de 48 por 48.",
+          "steps": "Dan al fondo el acento del producto, y a la forma un color que se lee encima.",
+          "command": "Mide la forma, rechaza una demasiado pequeña o demasiado grande, y la dibuja.",
+          "files": "Icono de la pestaña, icono de inicio, imagen para compartir, icono de la app y pantalla de arranque."
+        },
+        "note": "Una comprobación falla si un archivo falta, se cambió a mano o es más antiguo que su forma."
+      },
+      "choices": {
+        "tokens": {
+          "name": "Design tokens del W3C",
+          "does": "Guardan cada color, tamaño y duración una sola vez, en JSON.",
+          "why": "Son un estándar abierto, y una sola fuente sirve a la web y al móvil."
+        },
+        "terrazzo": {
+          "does": "Genera el CSS a partir de los tokens.",
+          "why": "Fue la única que encontré que entiende cómo describe el estándar los productos y los modos."
+        },
+        "baseUi": {
+          "does": "Trae el comportamiento de cada componente: teclado, foco y roles.",
+          "why": "Es accesible, no tiene aspecto propio y viene de los autores de Radix y Floating UI."
+        },
+        "css": {
+          "name": "CSS normal",
+          "does": "Viste los componentes, en un solo archivo con capas.",
+          "why": "Una página tiene su aspecto antes de que se ejecute ningún script, y el CSS propio de un producto siempre gana."
+        },
+        "lucide": {
+          "does": "Dibuja los iconos, de una sola lista para la web y el móvil.",
+          "why": "El mismo conjunto existe para React Native."
+        },
+        "storybook": {
+          "does": "Es a la vez el escaparate y la prueba: cada estado de un componente es una story.",
+          "why": "Un componente no puede salir sin sus stories, así que no puede salir sin probar."
+        },
+        "vitest": {
+          "name": "Vitest y Chromium",
+          "does": "Ejecutan cada story en un navegador real, en ocho aspectos.",
+          "why": "La disposición, el foco y el contraste solo se pueden medir en uno real."
+        },
+        "axe": {
+          "does": "Busca problemas de accesibilidad en cada story.",
+          "why": "Un hallazgo detiene el cambio, así que nada espera a una auditoría."
+        },
+        "reactNative": {
+          "name": "Valores para React Native",
+          "does": "Dan al móvil los mismos tokens, como código.",
+          "why": "React Native no lee variables de CSS, y los valores copiados a mano acaban por separarse."
+        },
+        "npm": {
+          "does": "Aloja los paquetes.",
+          "why": "Cualquiera los instala sin contraseña."
+        },
+        "sharp": {
+          "does": "Dibuja los archivos del logo a partir de una forma.",
+          "why": "Ya venía con Next.js, así que no hubo que añadir nada nuevo."
+        }
+      }
     },
     "cv": {
       "role": "Único ingeniero",
       "when": "Desde diciembre de 2026",
       "figure1": {
         "label": "De la plantilla a funcionar en mi portátil",
-        "value": "14 min 19 s"
+        "value": "14 min 19 s"
       },
       "figure2": {
         "label": "Idiomas, cada uno con su PDF",
@@ -272,15 +704,118 @@
       },
       "figure3": {
         "label": "Código cubierto por pruebas",
-        "value": "99 %"
+        "value": "99 %"
       },
-      "problem": "Quería un CV que mostrara mi trabajo, se leyera bien en inglés, en español y en euskera, y fuera en sí mismo un ejemplo de cómo construyo productos.",
-      "did1": "El sitio, hecho a partir de la plantilla de producto del toolkit: una web en Next.js y una API en Fastify sobre PostgreSQL.",
-      "did2": "Todo el CV en una página, con una barra que responde preguntas sobre él con Claude, una IA, y un caso de estudio para cada proyecto en producción.",
-      "did3": "Un PDF en cada idioma, impreso con los mismos textos en cada build y revisado con las reglas que necesitan los lectores de CV.",
-      "did4": "Un formulario de contacto cuyos mensajes me llegan como email a través del servicio de notificaciones, sin ninguna tabla que los guarde.",
-      "how": "Los textos viven en un archivo por idioma, y los traductores los corrigen en Fink. Cada cambio abre todas las páginas en Chromium, en tres idiomas y en los dos esquemas de color, las revisa con axe y recorre el camino de una visita: ir a una parte del CV, cambiar de idioma, leer un caso de estudio, descargar el PDF y enviar un mensaje.",
-      "outcome": "Hecho a partir de la plantilla en 14 minutos y 19 segundos el 22 de diciembre de 2026, se ha ido construyendo desde entonces en pull requests pequeñas y públicas. Está en producción en cv.zigordev.com desde el 23 de diciembre de 2026."
+      "pieces": {
+        "page": "Esta página",
+        "web": "Web",
+        "notifications": "Notificaciones",
+        "inbox": "Mi correo",
+        "texts": "Textos",
+        "check": "Control"
+      },
+      "places": {
+        "visitor": "Tu navegador",
+        "server": "El CV",
+        "shared": "Servicios compartidos",
+        "me": "Yo",
+        "editor": "Editor",
+        "build": "Cada build"
+      },
+      "question": {
+        "label": "Pregunta",
+        "title": "Cómo se responde una pregunta sobre mí",
+        "text": "El campo de arriba responde solo con este CV, y enseña de dónde sale cada parte de la respuesta.",
+        "steps": {
+          "page": "Envía la pregunta y el idioma. Nada más.",
+          "api": "Permite a cada visita 6 preguntas por hora, y rechaza una respuesta sin fuente.",
+          "postgres": "Suma lo que ha costado el mes. Al llegar a 5 $, las respuestas paran hasta el siguiente.",
+          "claude": "Recibe el CV entero con la pregunta, y dice qué partes ha usado."
+        },
+        "note": "No guardo ninguna pregunta ni ninguna respuesta. La página de privacidad dice qué guarda Anthropic."
+      },
+      "message": {
+        "label": "Mensaje",
+        "title": "Cómo me llega un mensaje",
+        "text": "El formulario responde al momento. El mensaje viaja solo, y espera cuando una pieza está caída.",
+        "steps": {
+          "page": "Comprueba los campos. Uno oculto atrapa a los bots.",
+          "api": "Acepta como mucho 5 mensajes por hora de una misma visita.",
+          "postgres": "Guarda el mensaje alrededor de un segundo, hasta que Kafka lo tiene.",
+          "kafka": "Lo lleva al servicio que envía todos los emails.",
+          "notifications": "Lo envía, y lo reintenta si el servidor de correo está ocupado.",
+          "inbox": "Lo muestra como un email normal, que puedo contestar."
+        },
+        "note": "El CV no guarda ninguna lista de mensajes."
+      },
+      "text": {
+        "label": "Texto",
+        "title": "Cómo cambia un texto, en tres idiomas",
+        "text": "Cada texto vive en git, una vez por idioma. Un solo cambio mueve a la vez la página, el PDF y las respuestas.",
+        "steps": {
+          "fink": "Muestra cada texto en todos los idiomas, y guarda una corrección como un cambio en git.",
+          "texts": "Uno por idioma: inglés, español y euskera.",
+          "check": "Falla si a un idioma le falta un texto, o si un texto está vacío.",
+          "web": "Sale a producción con el texto nuevo unos minutos después del merge.",
+          "page": "Lo enseña, en el idioma de su dirección."
+        }
+      },
+      "pdf": {
+        "label": "PDF",
+        "title": "Cómo se hace el PDF",
+        "text": "No hay un segundo documento. Cada build imprime de nuevo el PDF, con los textos de las páginas.",
+        "steps": {
+          "texts": "Los mismos que en las páginas.",
+          "chromium": "Imprime una página hecha para el papel, una vez por idioma.",
+          "reader": "Vuelve a leer el archivo, y para el build si se incumple una regla.",
+          "web": "Ofrece el PDF en el idioma de la página."
+        },
+        "note": "Las reglas son lo que necesitan los programas de selección de personal: texto real, nombres de sección habituales y un solo formato de fecha."
+      },
+      "choices": {
+        "apps": {
+          "name": "Next.js y Fastify",
+          "does": "Sirven las páginas y la API.",
+          "why": "Vienen de mi propia plantilla, así que el CV empezó con pruebas, un pipeline y una forma de salir a producción."
+        },
+        "postgres": {
+          "does": "Guarda lo que cuestan las respuestas de cada mes, y cada mensaje alrededor de un segundo.",
+          "why": "Es un servidor de base de datos propio, así que el CV arranca, se copia y se restaura solo."
+        },
+        "claude": {
+          "does": "Responde preguntas a partir de este CV.",
+          "why": "En una prueba de 20 preguntas acertó tanto como el modelo más grande, por la mitad del coste y en la mitad del tiempo."
+        },
+        "notifications": {
+          "name": "El servicio de notificaciones",
+          "does": "Lleva cada mensaje a mi correo, a través de Kafka.",
+          "why": "La contraseña del correo vive en ese único servicio, y no en cada producto."
+        },
+        "inlang": {
+          "name": "inlang y Fink",
+          "does": "Mantienen los textos en git, y avisan si a un idioma le falta uno.",
+          "why": "Quien traduce corrige un texto sin tocar el código, y cada cambio se revisa como el código."
+        },
+        "chromium": {
+          "does": "Imprime el PDF en cada build.",
+          "why": "Un PDF hecho a mano se separa de la página. Imprimirlo a petición pondría un navegador de 300 MB en el servidor."
+        },
+        "playwright": {
+          "name": "Playwright y axe",
+          "does": "Abren todas las páginas en tres idiomas, en claro y en oscuro.",
+          "why": "Hacen el mismo camino que una visita, y suspenden una página demasiado lenta o poco accesible."
+        },
+        "flags": {
+          "name": "Feature flags",
+          "does": "Encienden y apagan las preguntas.",
+          "why": "El trabajo sin terminar sale apagado."
+        },
+        "designSystem": {
+          "name": "El design system",
+          "does": "Dibuja cada parte de la página.",
+          "why": "Un arreglo allí llega a todos los productos."
+        }
+      }
     }
   },
   "contact": {

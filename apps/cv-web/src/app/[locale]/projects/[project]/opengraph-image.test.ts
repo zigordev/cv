@@ -14,10 +14,10 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("a case study's share image", () => {
+describe("a project's share image", () => {
   it('names the project and its kind, in the language of the page', async () => {
     const t = textsIn('eu');
-    const label = t('caseStudy.label', { kind: t('cv.projects.platform.kind') });
+    const label = t('cv.projects.platform.kind');
 
     expect(await generateImageMetadata({ params: { locale: 'eu', project: 'platform' } })).toEqual([
       {

@@ -2,7 +2,7 @@ import { shareCardOf, shareImageMetadataOf, shareImageOf } from '../../share.tsx
 
 export const dynamic = 'force-dynamic';
 
-export interface CaseStudyImageProps {
+export interface ProjectImageProps {
   readonly params: Promise<{ readonly locale: string; readonly project: string }>;
 }
 
@@ -14,7 +14,7 @@ export async function generateImageMetadata({
   return shareImageMetadataOf(await shareCardOf(params.locale, { project: params.project }));
 }
 
-export default async function Image({ params }: CaseStudyImageProps): Promise<Response> {
+export default async function Image({ params }: ProjectImageProps): Promise<Response> {
   const { locale, project } = await params;
   return shareImageOf(locale, { project });
 }

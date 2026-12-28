@@ -208,24 +208,57 @@ describe('the journey', () => {
     }
   });
 
-  it('opens the page of every project from the projects, and leads back to them', async () => {
+  it('opens the page of every project from the projects, shows another flow on its map, and leads back to them', async () => {
     const context = await (browser as Browser).newContext({ locale: 'en' });
     const page = await context.newPage();
-    const studies = [
-      { path: '/projects/platform', title: en('cv.projects.platform.title') },
-      { path: '/projects/toolkit', title: en('cv.projects.toolkit.title') },
-      { path: '/projects/notifications', title: en('cv.projects.notifications.title') },
-      { path: '/projects/design-system', title: en('cv.projects.designSystem.title') },
-      { path: '/projects/cv', title: en('cv.projects.cv.title') },
+    const projects = [
+      {
+        path: '/projects/platform',
+        title: en('cv.projects.platform.title'),
+        flow: en('projectPage.platform.deploy.label'),
+        shows: en('projectPage.platform.deploy.title'),
+      },
+      {
+        path: '/projects/toolkit',
+        title: en('cv.projects.toolkit.title'),
+        flow: en('projectPage.toolkit.release.label'),
+        shows: en('projectPage.toolkit.release.title'),
+      },
+      {
+        path: '/projects/notifications',
+        title: en('cv.projects.notifications.title'),
+        flow: en('projectPage.notifications.failure.label'),
+        shows: en('projectPage.notifications.failure.title'),
+      },
+      {
+        path: '/projects/design-system',
+        title: en('cv.projects.designSystem.title'),
+        flow: en('projectPage.designSystem.component.label'),
+        shows: en('projectPage.designSystem.component.title'),
+      },
+      {
+        path: '/projects/cv',
+        title: en('cv.projects.cv.title'),
+        flow: en('projectPage.cv.pdf.label'),
+        shows: en('projectPage.cv.pdf.title'),
+      },
     ];
     try {
       await page.goto(new URL('/', site).href);
-      for (const study of studies) {
-        await page.getByRole('link', { name: study.title, exact: true }).click();
-        await page.waitForURL(new URL(study.path, site).href);
-        await page.getByRole('heading', { level: 1, name: study.title }).waitFor();
+      for (const project of projects) {
+        await page.getByRole('link', { name: project.title, exact: true }).click();
+        await page.waitForURL(new URL(project.path, site).href);
+        await page.getByRole('heading', { level: 1, name: project.title }).waitFor();
+        const shown = page.getByRole('heading', { level: 3 });
+        expect(await shown.allTextContents()).not.toContain(project.shows);
         await page
-          .getByRole('navigation', { name: en('caseStudy.breadcrumbs') })
+          .getByRole('group', { name: en('projectPage.show') })
+          .getByRole('button', { name: project.flow, exact: true })
+          .click();
+        await page.getByRole('heading', { level: 3, name: project.shows, exact: true }).waitFor();
+        expect(await shown.allTextContents()).toEqual([project.shows]);
+        await page
+          .getByRole('navigation', { name: en('projectPage.breadcrumbs') })
           .getByRole('link', { name: en('cv.projects.title') })
           .click();
         await page.waitForURL(new URL('/#projects', site).href);

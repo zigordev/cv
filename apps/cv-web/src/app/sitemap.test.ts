@@ -11,7 +11,7 @@ afterEach(() => {
 });
 
 describe('the sitemap', () => {
-  it('lists every page in every language: the home page, the case studies, contact and privacy', () => {
+  it('lists every page in every language: the home page, the project pages, contact and privacy', () => {
     expect(sitemapPaths).toEqual([
       '/',
       '/projects/platform',

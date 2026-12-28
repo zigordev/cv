@@ -540,7 +540,7 @@ describe('the policy', () => {
 });
 
 describe('a link to GitHub or LinkedIn', () => {
-  it('opens in a new tab and leaves the CV open, from the top bar and from a case study', async () => {
+  it('opens in a new tab and leaves the CV open, from the top bar and from the page of a project', async () => {
     const t = textsIn('es');
     const context = await watchedContext({ locale: 'es', viewport: { width: 1280, height: 900 } });
     await context.route(/^https:\/\/(?:github|www\.linkedin)\.com\//, (route) =>

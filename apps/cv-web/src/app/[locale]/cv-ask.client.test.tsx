@@ -28,7 +28,7 @@ const answered = {
   answer: 'Kafka carries the emails of the notifications service.',
   sources: [
     { label: 'Notifications service', path: '/#projects-notifications' },
-    { label: 'Notifications case study', path: '/projects/notifications' },
+    { label: 'Projects · Notifications', path: '/projects/notifications' },
   ],
 };
 
@@ -107,7 +107,7 @@ describe('the Ask bar', () => {
     await expect.element(page.getByText(t('search.ask.by'))).toBeVisible();
     await expect.element(page.getByText(t('search.ask.sources'))).toBeVisible();
     await expect
-      .element(page.getByRole('link', { name: 'Notifications case study' }))
+      .element(page.getByRole('link', { name: 'Projects · Notifications' }))
       .toHaveAttribute('href', '/projects/notifications');
     await expect
       .element(page.getByRole('link', { name: linkTextOf(t.raw('search.ask.note')) }))
@@ -136,7 +136,7 @@ describe('the Ask bar', () => {
     expect(calls.push).not.toHaveBeenCalled();
 
     await askAbout('kafka');
-    await userEvent.click(page.getByRole('link', { name: 'Notifications case study' }));
+    await userEvent.click(page.getByRole('link', { name: 'Projects · Notifications' }));
 
     await expect.poll(() => calls.push.mock.calls).toEqual([['/projects/notifications']]);
   });

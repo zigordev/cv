@@ -18,7 +18,7 @@ import { type Cv, readCv } from './cv.ts';
 import styles from './page.module.css';
 import { pageMetadata } from './page-metadata.ts';
 import { ProductLogo } from './product-logo.tsx';
-import { hasCaseStudy } from './projects/[project]/case-studies.ts';
+import { hasProjectPage } from './projects/[project]/project-pages.ts';
 
 export function profileOf(cv: Cv) {
   return {
@@ -135,7 +135,7 @@ export default async function Home() {
                 )
               }
               title={
-                hasCaseStudy(project) ? (
+                hasProjectPage(project) ? (
                   <Link href={`/projects/${project.id}`}>{project.title}</Link>
                 ) : (
                   project.title
