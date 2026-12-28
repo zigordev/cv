@@ -28,34 +28,36 @@
         "role": "Full-stack engineer",
         "dates": "Sep 2022 — Present",
         "summary": "Build DEHNrisk, a web tool that works out a building’s lightning risk by the international standard IEC 62305 and shows the protection it needs.",
-        "point1": "Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product.",
-        "point2": "Own features from the first talk with the business to production: design, services, screens and cloud."
+        "point1": "Build DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools.",
+        "point2": "Build the UI of the DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan.",
+        "point3": "Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product."
       },
       "wise": {
         "role": "Backend engineer",
         "dates": "Dec 2021 — Aug 2022",
         "summary": "Worked on Definitive ID, a digital identity that people hold themselves and prove with verified credentials.",
-        "point1": "Designed the data model and the API that issue and manage the credentials on the Alastria blockchain.",
-        "point2": "Set up nodes of that network, and tested the service under load."
+        "point1": "Developed the backend middleware that interacts with the Alastria blockchain to manage the distributed digital identity."
       },
       "nttData": {
         "role": "Full-stack engineer",
         "dates": "Apr 2021 — Nov 2021",
-        "summary": "Connected BBVA’s open banking with Trusple, Ant Group’s trade platform, so that importers could pay and finance their purchases in one place.",
-        "point1": "Built both the services and the screens, on the bank’s own frameworks."
+        "summary": "Connected BBVA’s open banking with Trusple, Ant Group’s trade platform, so that importers in Spain and Mexico could pay and finance their purchases in one place.",
+        "point1": "Coordinated and supervised the development work for the rollout in Spain.",
+        "point2": "Built both the services and the screens, on the bank’s own frameworks."
       },
       "entelgy": {
-        "role": "Backend engineer",
+        "role": "Full-stack engineer",
         "dates": "Nov 2019 — Mar 2021",
         "summary": "Developed the platform with which IBIL reaches and controls its electric-vehicle charging points.",
-        "point1": "Built the microservices that talk to the chargers."
+        "point1": "Built the platform’s screens and the microservices that talk to the chargers."
       },
       "dominion": {
         "role": "Full-stack engineer",
         "dates": "May 2017 — Oct 2019",
-        "summary": "Developed Alert, a RegTech product for banks and insurers.",
-        "point1": "Built the customer checks (KYC), the risk scores and the reports to the regulator.",
-        "point2": "Worked across the whole product, from the backend to the screens."
+        "summary": "Developed Alert, a RegTech product that banks and insurers use against money laundering and terrorist financing.",
+        "point1": "Built the customer checks (KYC): sanctions lists such as OFAC’s and the UN’s, politically exposed persons, and a risk score for each customer.",
+        "point2": "Developed the monitoring of suspicious transactions, with rules that each bank tunes, and the screen where the compliance team reviews every alert.",
+        "point3": "Created the reports to SEPBLAC, Spain’s financial intelligence unit, and the tax reports for FATCA and CRS."
       }
     },
     "projects": {

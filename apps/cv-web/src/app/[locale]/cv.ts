@@ -110,7 +110,11 @@ export function cvOf(t: CvTranslator): Cv {
           org: 'DEHN',
           dates: t('experience.dehn.dates'),
           summary: t('experience.dehn.summary'),
-          points: [t('experience.dehn.point1'), t('experience.dehn.point2')],
+          points: [
+            t('experience.dehn.point1'),
+            t('experience.dehn.point2'),
+            t('experience.dehn.point3'),
+          ],
           stack: 'TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker',
         },
         {
@@ -119,7 +123,7 @@ export function cvOf(t: CvTranslator): Cv {
           org: 'Wise Security Global',
           dates: t('experience.wise.dates'),
           summary: t('experience.wise.summary'),
-          points: [t('experience.wise.point1'), t('experience.wise.point2')],
+          points: [t('experience.wise.point1')],
           stack: 'Java · Ethereum · Docker · JMeter',
         },
         {
@@ -128,7 +132,7 @@ export function cvOf(t: CvTranslator): Cv {
           org: 'NTT DATA',
           dates: t('experience.nttData.dates'),
           summary: t('experience.nttData.summary'),
-          points: [t('experience.nttData.point1')],
+          points: [t('experience.nttData.point1'), t('experience.nttData.point2')],
           stack: 'Java · Spring · Polymer',
         },
         {
@@ -146,7 +150,11 @@ export function cvOf(t: CvTranslator): Cv {
           org: 'Dominion',
           dates: t('experience.dominion.dates'),
           summary: t('experience.dominion.summary'),
-          points: [t('experience.dominion.point1'), t('experience.dominion.point2')],
+          points: [
+            t('experience.dominion.point1'),
+            t('experience.dominion.point2'),
+            t('experience.dominion.point3'),
+          ],
           stack: 'Java · Spring Boot · React',
         },
       ],
