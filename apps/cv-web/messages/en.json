@@ -158,8 +158,6 @@
   "projectPage": {
     "metaTitle": "{title} — Zigor López",
     "breadcrumbs": "Breadcrumbs",
-    "role": "Role",
-    "when": "When",
     "stack": "Stack",
     "code": "Code",
     "how": "How it works",
@@ -169,20 +167,6 @@
     "does": "What it does here",
     "why": "Why this one",
     "platform": {
-      "role": "Sole engineer",
-      "when": "Since November 2026",
-      "figure1": {
-        "label": "AWS, for every product",
-        "value": "≈ $37 a month"
-      },
-      "figure2": {
-        "label": "Back after the server was rebuilt, 9 December 2026",
-        "value": "7 min 25 s"
-      },
-      "figure3": {
-        "label": "Drills passed on 11 December 2026",
-        "value": "4 of 4"
-      },
       "pieces": {
         "browser": "Browser",
         "tunnel": "Tunnel",
@@ -301,20 +285,6 @@
       }
     },
     "toolkit": {
-      "role": "Sole engineer",
-      "when": "Since November 2026",
-      "figure1": {
-        "label": "Packages, public on npm",
-        "value": "14"
-      },
-      "figure2": {
-        "label": "Releases in its first month",
-        "value": "141"
-      },
-      "figure3": {
-        "label": "From its template to this CV running on my laptop",
-        "value": "14 min 19 s"
-      },
       "pieces": {
         "quality": "Quality",
         "contract": "Contract",
@@ -439,20 +409,6 @@
       }
     },
     "notifications": {
-      "role": "Sole engineer",
-      "when": "Since November 2026",
-      "figure1": {
-        "label": "Answers to a probe during the rollback drill",
-        "value": "1,097 of 1,097"
-      },
-      "figure2": {
-        "label": "To roll back by itself after a failed check",
-        "value": "51 s"
-      },
-      "figure3": {
-        "label": "From merge to production, median of 20 deploys",
-        "value": "4 min 26 s"
-      },
       "pieces": {
         "api": "Its API",
         "requests": "Requests",
@@ -568,20 +524,6 @@
       }
     },
     "designSystem": {
-      "role": "Sole engineer",
-      "when": "Since November 2026",
-      "figure1": {
-        "label": "Components for the web and for phones, 27 December 2026",
-        "value": "119"
-      },
-      "figure2": {
-        "label": "Looks each web component is tested in",
-        "value": "8"
-      },
-      "figure3": {
-        "label": "Browser tests on every change, each checked with axe",
-        "value": "3,080"
-      },
       "pieces": {
         "seeds": "Two colours",
         "steps": "Colour steps",
@@ -692,20 +634,6 @@
       }
     },
     "cv": {
-      "role": "Sole engineer",
-      "when": "Since December 2026",
-      "figure1": {
-        "label": "From the template to running on my laptop",
-        "value": "14 min 19 s"
-      },
-      "figure2": {
-        "label": "Languages, each with its own PDF",
-        "value": "3"
-      },
-      "figure3": {
-        "label": "Code covered by tests",
-        "value": "99%"
-      },
       "pieces": {
         "page": "This page",
         "web": "Web app",

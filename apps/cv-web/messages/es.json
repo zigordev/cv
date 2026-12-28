@@ -158,8 +158,6 @@
   "projectPage": {
     "metaTitle": "{title} — Zigor López",
     "breadcrumbs": "Migas de pan",
-    "role": "Rol",
-    "when": "Cuándo",
     "stack": "Stack",
     "code": "Código",
     "how": "Cómo funciona",
@@ -169,20 +167,6 @@
     "does": "Qué hace aquí",
     "why": "Por qué esta",
     "platform": {
-      "role": "Único ingeniero",
-      "when": "Desde noviembre de 2026",
-      "figure1": {
-        "label": "AWS, para todos los productos",
-        "value": "≈ 37 $ al mes"
-      },
-      "figure2": {
-        "label": "Vuelta tras reconstruir el servidor, 9 de diciembre de 2026",
-        "value": "7 min 25 s"
-      },
-      "figure3": {
-        "label": "Simulacros superados el 11 de diciembre de 2026",
-        "value": "4 de 4"
-      },
       "pieces": {
         "browser": "Navegador",
         "tunnel": "Túnel",
@@ -301,20 +285,6 @@
       }
     },
     "toolkit": {
-      "role": "Único ingeniero",
-      "when": "Desde noviembre de 2026",
-      "figure1": {
-        "label": "Paquetes, públicos en npm",
-        "value": "14"
-      },
-      "figure2": {
-        "label": "Versiones en su primer mes",
-        "value": "141"
-      },
-      "figure3": {
-        "label": "De su plantilla a este CV funcionando en mi portátil",
-        "value": "14 min 19 s"
-      },
       "pieces": {
         "quality": "Calidad",
         "contract": "Contrato",
@@ -439,20 +409,6 @@
       }
     },
     "notifications": {
-      "role": "Único ingeniero",
-      "when": "Desde noviembre de 2026",
-      "figure1": {
-        "label": "Respuestas a una sonda durante el simulacro de vuelta atrás",
-        "value": "1.097 de 1.097"
-      },
-      "figure2": {
-        "label": "Para volver atrás por sí solo tras fallar una comprobación",
-        "value": "51 s"
-      },
-      "figure3": {
-        "label": "Del merge a producción, mediana de 20 despliegues",
-        "value": "4 min 26 s"
-      },
       "pieces": {
         "api": "Su API",
         "requests": "Peticiones",
@@ -568,20 +524,6 @@
       }
     },
     "designSystem": {
-      "role": "Único ingeniero",
-      "when": "Desde noviembre de 2026",
-      "figure1": {
-        "label": "Componentes para la web y para móviles, 27 de diciembre de 2026",
-        "value": "119"
-      },
-      "figure2": {
-        "label": "Aspectos en los que se prueba cada componente web",
-        "value": "8"
-      },
-      "figure3": {
-        "label": "Pruebas en el navegador en cada cambio, cada una revisada con axe",
-        "value": "3.080"
-      },
       "pieces": {
         "seeds": "Dos colores",
         "steps": "Tonos",
@@ -692,20 +634,6 @@
       }
     },
     "cv": {
-      "role": "Único ingeniero",
-      "when": "Desde diciembre de 2026",
-      "figure1": {
-        "label": "De la plantilla a funcionar en mi portátil",
-        "value": "14 min 19 s"
-      },
-      "figure2": {
-        "label": "Idiomas, cada uno con su PDF",
-        "value": "3"
-      },
-      "figure3": {
-        "label": "Código cubierto por pruebas",
-        "value": "99 %"
-      },
       "pieces": {
         "page": "Esta página",
         "web": "Web",

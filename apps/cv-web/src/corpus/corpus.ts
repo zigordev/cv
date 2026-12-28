@@ -24,8 +24,6 @@ export interface Corpus {
 }
 
 interface Headings {
-  readonly role: string;
-  readonly when: string;
   readonly stack: string;
   readonly how: string;
   readonly choices: string;
@@ -85,13 +83,9 @@ function projectPageBlock(
   texts: ProjectPageTexts,
   headings: Headings
 ): CorpusBlock {
-  const figures = texts.figures.map((figure) => `${figure.label}: ${figure.value}`).join('; ');
   return {
     text: [
       ...introductionOf(project, headings),
-      `${headings.role}: ${texts.role}`,
-      `${headings.when}: ${texts.when}`,
-      sentence(figures),
       `${headings.how}:`,
       ...flowsOf(texts.map),
       `${headings.choices}:`,
@@ -111,8 +105,6 @@ export function corpusIn(locale: Locale): Corpus {
     namespace: 'projectPage',
   });
   const headings: Headings = {
-    role: t('role'),
-    when: t('when'),
     stack: t('stack'),
     how: t('how'),
     choices: t('choices'),

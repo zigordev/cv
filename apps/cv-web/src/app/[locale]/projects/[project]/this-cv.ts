@@ -2,13 +2,6 @@ import type { ProjectPageTexts, ProjectPageTranslator } from './project-pages.ts
 
 export function thisCvTexts(t: ProjectPageTranslator): ProjectPageTexts {
   return {
-    role: t('cv.role'),
-    when: t('cv.when'),
-    figures: [
-      { label: t('cv.figure1.label'), value: t('cv.figure1.value') },
-      { label: t('cv.figure2.label'), value: t('cv.figure2.value') },
-      { label: t('cv.figure3.label'), value: t('cv.figure3.value') },
-    ],
     map: {
       pieces: [
         { id: 'page', icon: 'app-window', name: t('cv.pieces.page') },

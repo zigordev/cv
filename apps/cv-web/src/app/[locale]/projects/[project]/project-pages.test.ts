@@ -18,20 +18,17 @@ describe('the project pages', () => {
     expect(live.map((project) => project.id)).toEqual([...projectPageIds]);
   });
 
-  it('take their texts from the language of the page, with three numbers each', async () => {
+  it('take their texts from the language of the page', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const t = textsIn(locale);
       const platform = await readProjectPage('platform');
-      expect(platform?.role).toBe(t('projectPage.platform.role'));
       expect(platform?.projectsTitle).toBe(t('cv.projects.title'));
       expect(platform?.project.title).toBe(t('cv.projects.platform.title'));
       expect(platform?.map.flows[0].title).toBe(t('projectPage.platform.visit.title'));
       expect(platform?.choices.at(-1)?.why).toBe(t('projectPage.platform.choices.params.why'));
       for (const id of projectPageIds) {
-        const page = await readProjectPage(id);
-        expect(page?.project.id).toBe(id);
-        expect(page?.figures).toHaveLength(3);
+        expect((await readProjectPage(id))?.project.id).toBe(id);
       }
     }
   });

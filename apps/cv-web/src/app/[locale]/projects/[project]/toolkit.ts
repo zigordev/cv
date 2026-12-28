@@ -2,13 +2,6 @@ import type { ProjectPageTexts, ProjectPageTranslator } from './project-pages.ts
 
 export function toolkitTexts(t: ProjectPageTranslator): ProjectPageTexts {
   return {
-    role: t('toolkit.role'),
-    when: t('toolkit.when'),
-    figures: [
-      { label: t('toolkit.figure1.label'), value: t('toolkit.figure1.value') },
-      { label: t('toolkit.figure2.label'), value: t('toolkit.figure2.value') },
-      { label: t('toolkit.figure3.label'), value: t('toolkit.figure3.value') },
-    ],
     map: {
       pieces: [
         { id: 'pull', icon: 'git-pull-request', name: 'Pull request' },

@@ -2,13 +2,6 @@ import type { ProjectPageTexts, ProjectPageTranslator } from './project-pages.ts
 
 export function notificationsTexts(t: ProjectPageTranslator): ProjectPageTexts {
   return {
-    role: t('notifications.role'),
-    when: t('notifications.when'),
-    figures: [
-      { label: t('notifications.figure1.label'), value: t('notifications.figure1.value') },
-      { label: t('notifications.figure2.label'), value: t('notifications.figure2.value') },
-      { label: t('notifications.figure3.label'), value: t('notifications.figure3.value') },
-    ],
     map: {
       pieces: [
         { id: 'api', icon: 'app-window', name: t('notifications.pieces.api') },
