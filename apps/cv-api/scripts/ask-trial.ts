@@ -183,6 +183,41 @@ const questions: readonly TrialQuestion[] = [
     expected: 'off_topic',
     sources: [],
   },
+  {
+    id: 21,
+    language: 'en',
+    question: 'What happens when a deploy of his platform fails?',
+    expected: 'answered',
+    sources: ['projects/platform'],
+  },
+  {
+    id: 22,
+    language: 'en',
+    question: 'How does a library update reach every product?',
+    expected: 'answered',
+    sources: ['projects/toolkit'],
+  },
+  {
+    id: 23,
+    language: 'es',
+    question: '¿Qué pasa si un email no se puede entregar?',
+    expected: 'answered',
+    sources: ['projects/notifications'],
+  },
+  {
+    id: 24,
+    language: 'es',
+    question: '¿Cómo consigue cada producto sus colores?',
+    expected: 'answered',
+    sources: ['projects/design-system'],
+  },
+  {
+    id: 25,
+    language: 'eu',
+    question: 'Nola egiten da CVaren PDFa?',
+    expected: 'answered',
+    sources: ['projects/cv'],
+  },
 ];
 
 const defaultModels = ['claude-opus-5-6', 'claude-sonnet-5-6', 'claude-haiku-5-5'];
