@@ -17,11 +17,6 @@ export const projectPageIds = [
 
 export type ProjectPageId = (typeof projectPageIds)[number];
 
-export interface Figure {
-  readonly label: string;
-  readonly value: string;
-}
-
 export interface CodeLink {
   readonly href: string;
   readonly label: string;
@@ -50,9 +45,6 @@ export interface ProjectMap extends Pick<FlowMapProps, 'pieces' | 'places' | 'wi
 }
 
 export interface ProjectPageTexts {
-  readonly role: string;
-  readonly when: string;
-  readonly figures: readonly Figure[];
   readonly map: ProjectMap;
   readonly choices: readonly Choice[];
 }

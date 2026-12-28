@@ -131,8 +131,8 @@ const questions: readonly TrialQuestion[] = [
     id: 13,
     language: 'es',
     question: '¿Cuánto cuesta al mes su plataforma?',
-    expected: 'answered',
-    sources: ['projects/platform'],
+    expected: 'not_in_cv',
+    sources: [],
   },
   {
     id: 14,

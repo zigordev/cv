@@ -80,30 +80,40 @@ describe('the page of a project', () => {
     }
   });
 
-  it('gives the role, the dates, the stack and the code, which breaks only after a slash and keeps its arrow, then its three numbers', async () => {
+  it('gives the stack and the code, which breaks only after a slash and keeps its arrow', async () => {
     for (const locale of locales) {
       const t = textsIn(locale);
       expectInOrder(
         await projectPage(locale, 'platform'),
         [
-          t('projectPage.role'),
-          t('projectPage.platform.role'),
-          t('projectPage.when'),
-          t('projectPage.platform.when'),
           t('projectPage.stack'),
           'TypeScript\u00a0· OpenTofu\u00a0· AWS',
           t('projectPage.code'),
           '<a href="https://github.com/zigordev/platform" target="_blank" rel="noopener">github.com/<wbr/>zigordev/<wbr/><span class=',
           '>platform<svg',
           `</svg></span><span class="ds-visually-hidden"> ${t('app.newTab')}</span></a>`,
-          t('projectPage.platform.figure1.label'),
-          t('projectPage.platform.figure1.value'),
-          t('projectPage.platform.figure2.label'),
-          t('projectPage.platform.figure2.value'),
-          t('projectPage.platform.figure3.label'),
-          t('projectPage.platform.figure3.value'),
         ].map((fact) => (fact.includes('<') ? fact : asHtml(fact)))
       );
+    }
+  });
+
+  it('keeps a name of the stack whole, so that pg-boss never breaks after its hyphen', async () => {
+    for (const locale of locales) {
+      expect(await projectPage(locale, 'notifications')).toContain(
+        'PostgreSQL\u00a0· pg-\u2060boss\u00a0· Amazon SES'
+      );
+    }
+  });
+
+  it('gives nothing else before it shows how it works: no role, no dates and no numbers', async () => {
+    for (const locale of locales) {
+      const t = textsIn(locale);
+      for (const id of projectPageIds) {
+        const html = await projectPage(locale, id);
+        expect(html.match(/<dt\b[^>]*>/g)).toHaveLength(2);
+        expect(html).toMatch(/<\/dl><section\b[^>]*>/);
+        expect(html.split('</dl>')[1]).toContain(asHtml(t('projectPage.how')));
+      }
     }
   });
 

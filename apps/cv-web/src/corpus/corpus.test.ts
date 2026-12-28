@@ -64,10 +64,10 @@ describe('the corpus that Ask answers from', () => {
     expect(dehn?.text).toContain('IEC\u00a062305');
     expect(dehn?.text).toMatch(/ Stack: TypeScript · NestJS · .+\.$/);
     expect(platform?.label).toBe('Projects · Platform');
-    expect(platform?.text).toContain('\nHow it works:\nHow a visit reaches a product. ');
+    expect(platform?.text).toMatch(/\nStack: .+\nHow it works:\nHow a visit reaches a product\. /);
     expect(platform?.text).toContain(' 3. Tunnel: ');
     expect(platform?.text).toContain('\nWhat each piece is for:\nCloudflare: ');
-    expect(platform?.text.split('\n')).toHaveLength(5 + 1 + 4 + 1 + 11);
+    expect(platform?.text.split('\n')).toHaveLength(2 + 1 + 4 + 1 + 11);
   });
 
   it('writes a long name whole, without the soft hyphen that breaks it on a small map', () => {

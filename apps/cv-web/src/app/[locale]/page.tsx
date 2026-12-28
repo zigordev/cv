@@ -19,6 +19,7 @@ import styles from './page.module.css';
 import { pageMetadata } from './page-metadata.ts';
 import { ProductLogo } from './product-logo.tsx';
 import { hasProjectPage } from './projects/[project]/project-pages.ts';
+import { stackLine } from './stack-line.ts';
 
 export function profileOf(cv: Cv) {
   return {
@@ -114,7 +115,7 @@ export default async function Home() {
                   <li key={point}>{point}</li>
                 ))}
               </ul>
-              <p className={styles.stack}>{job.stack.replaceAll(' ·', '\u00a0·')}</p>
+              <p className={styles.stack}>{stackLine(job.stack)}</p>
             </TimelineItem>
           ))}
         </Timeline>
@@ -144,7 +145,7 @@ export default async function Home() {
               end={<Pill tone={project.live ? 'success' : 'info'}>{project.status}</Pill>}
             >
               <p>{project.description}</p>
-              <p className={styles.stack}>{project.stack.replaceAll(' ·', '\u00a0·')}</p>
+              <p className={styles.stack}>{stackLine(project.stack)}</p>
             </EntryItem>
           ))}
         </EntryList>

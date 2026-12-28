@@ -14,8 +14,6 @@ import {
   TableHead,
   TableHeaderCell,
   TableRow,
-  Tile,
-  Tiles,
 } from '@zigordev/ui';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -24,6 +22,7 @@ import { Fragment, type ReactNode } from 'react';
 import { homeOf, isLocale } from '../../../../i18n/locales.ts';
 import { NewTabLink } from '../../new-tab-link.tsx';
 import { pageMetadata } from '../../page-metadata.ts';
+import { stackLine } from '../../stack-line.ts';
 import styles from './project-page.module.css';
 import { readProjectPage } from './project-pages.ts';
 
@@ -85,9 +84,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         size="lg"
       />
       <DescriptionList layout="columns">
-        <DescriptionItem label={t('role')} value={page.role} />
-        <DescriptionItem label={t('when')} value={page.when} />
-        <DescriptionItem label={t('stack')} value={project.stack.replaceAll(' ·', '\u00a0·')} />
+        <DescriptionItem label={t('stack')} value={stackLine(project.stack)} />
         <DescriptionItem
           label={t('code')}
           value={
@@ -105,11 +102,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           }
         />
       </DescriptionList>
-      <Tiles>
-        {page.figures.map((figure) => (
-          <Tile key={figure.label} label={figure.label} value={figure.value} />
-        ))}
-      </Tiles>
       <PageSection className={styles.part} size="lg" title={t('how')}>
         <FlowMap label={t('show')} {...page.map} />
       </PageSection>

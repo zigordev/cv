@@ -2,13 +2,6 @@ import type { ProjectPageTexts, ProjectPageTranslator } from './project-pages.ts
 
 export function designSystemTexts(t: ProjectPageTranslator): ProjectPageTexts {
   return {
-    role: t('designSystem.role'),
-    when: t('designSystem.when'),
-    figures: [
-      { label: t('designSystem.figure1.label'), value: t('designSystem.figure1.value') },
-      { label: t('designSystem.figure2.label'), value: t('designSystem.figure2.value') },
-      { label: t('designSystem.figure3.label'), value: t('designSystem.figure3.value') },
-    ],
     map: {
       pieces: [
         { id: 'seeds', icon: 'palette', name: t('designSystem.pieces.seeds') },

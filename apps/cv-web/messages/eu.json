@@ -158,8 +158,6 @@
   "projectPage": {
     "metaTitle": "{title} — Zigor López",
     "breadcrumbs": "Nabigazio-bidea",
-    "role": "Rola",
-    "when": "Noiz",
     "stack": "Stack",
     "code": "Kodea",
     "how": "Nola dabilen",
@@ -169,20 +167,6 @@
     "does": "Zer egiten duen hemen",
     "why": "Zergatik hau",
     "platform": {
-      "role": "Ingeniari bakarra",
-      "when": "2026ko azarotik",
-      "figure1": {
-        "label": "AWS, produktu guztietarako",
-        "value": "≈ 37 $ hilean"
-      },
-      "figure2": {
-        "label": "Zerbitzaria berreraiki ondoren berriro martxan, 2026ko abenduaren 9an",
-        "value": "7 min 25 s"
-      },
-      "figure3": {
-        "label": "2026ko abenduaren 11n gainditutako simulakroak",
-        "value": "4tik 4"
-      },
       "pieces": {
         "browser": "Bisitaria",
         "tunnel": "Tunela",
@@ -301,20 +285,6 @@
       }
     },
     "toolkit": {
-      "role": "Ingeniari bakarra",
-      "when": "2026ko azarotik",
-      "figure1": {
-        "label": "Paketeak, npm-n publikoak",
-        "value": "14"
-      },
-      "figure2": {
-        "label": "Bertsioak lehen hilabetean",
-        "value": "141"
-      },
-      "figure3": {
-        "label": "Bere txantiloitik CV hau nire ordenagailu eramangarrian martxan egotera",
-        "value": "14 min 19 s"
-      },
       "pieces": {
         "quality": "Kalitatea",
         "contract": "Kontratua",
@@ -333,7 +303,7 @@
         "toolkit": "toolkit, GitHuben",
         "renovate": "Bot",
         "laptop": "Eramangarria",
-        "product": "Produktu bakoitza"
+        "product": "Produktuak"
       },
       "change": {
         "label": "Aldaketa",
@@ -439,20 +409,6 @@
       }
     },
     "notifications": {
-      "role": "Ingeniari bakarra",
-      "when": "2026ko azarotik",
-      "figure1": {
-        "label": "Zunda bati emandako erantzunak atzera egiteko simulakroan",
-        "value": "1.097tik 1.097"
-      },
-      "figure2": {
-        "label": "Egiaztapen batek huts egin ondoren bere kabuz atzera egiteko",
-        "value": "51 s"
-      },
-      "figure3": {
-        "label": "Merge-tik produkziora, 20 hedapenen mediana",
-        "value": "4 min 26 s"
-      },
       "pieces": {
         "api": "Bere APIa",
         "requests": "Eskaerak",
@@ -568,20 +524,6 @@
       }
     },
     "designSystem": {
-      "role": "Ingeniari bakarra",
-      "when": "2026ko azarotik",
-      "figure1": {
-        "label": "Webarako eta telefonoetarako osagaiak, 2026ko abenduaren 27an",
-        "value": "119"
-      },
-      "figure2": {
-        "label": "Web osagai bakoitza probatzen den itxurak",
-        "value": "8"
-      },
-      "figure3": {
-        "label": "Nabigatzaileko probak aldaketa bakoitzean, bakoitza axe-rekin egiaztatua",
-        "value": "3.080"
-      },
       "pieces": {
         "seeds": "Bi kolore",
         "steps": "Tonuak",
@@ -692,20 +634,6 @@
       }
     },
     "cv": {
-      "role": "Ingeniari bakarra",
-      "when": "2026ko abendutik",
-      "figure1": {
-        "label": "Txantiloitik nire ordenagailu eramangarrian martxan egotera",
-        "value": "14 min 19 s"
-      },
-      "figure2": {
-        "label": "Hizkuntzak, bakoitza bere PDFarekin",
-        "value": "3"
-      },
-      "figure3": {
-        "label": "Probek estalitako kodea",
-        "value": "% 99"
-      },
       "pieces": {
         "page": "Orri hau",
         "web": "Weba",

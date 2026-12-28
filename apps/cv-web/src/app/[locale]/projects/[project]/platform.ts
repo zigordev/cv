@@ -2,13 +2,6 @@ import type { ProjectPageTexts, ProjectPageTranslator } from './project-pages.ts
 
 export function platformTexts(t: ProjectPageTranslator): ProjectPageTexts {
   return {
-    role: t('platform.role'),
-    when: t('platform.when'),
-    figures: [
-      { label: t('platform.figure1.label'), value: t('platform.figure1.value') },
-      { label: t('platform.figure2.label'), value: t('platform.figure2.value') },
-      { label: t('platform.figure3.label'), value: t('platform.figure3.value') },
-    ],
     map: {
       pieces: [
         { id: 'browser', icon: 'globe', name: t('platform.pieces.browser') },
