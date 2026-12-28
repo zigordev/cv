@@ -74,6 +74,13 @@ describe('the system prompt', () => {
   it('tells Claude to report the CV and never comment on it', () => {
     expect(systemPrompt).toContain('never comment on it');
   });
+
+  it('asks for whole sentences, the names the CV uses, and no count of years', () => {
+    expect(systemPrompt).toContain('whole sentences of your own');
+    expect(systemPrompt).toContain('a product engineer, never a software engineer');
+    expect(systemPrompt).toContain('never personal or side projects');
+    expect(systemPrompt).toContain('instead of counting the years');
+  });
 });
 
 describe('failureOf', () => {
