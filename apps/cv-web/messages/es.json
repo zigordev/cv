@@ -28,34 +28,36 @@
         "role": "Ingeniero full stack",
         "dates": "Sep 2022 — Actualidad",
         "summary": "Desarrollo DEHNrisk, una herramienta web que calcula el riesgo de rayo de un edificio según la norma internacional IEC 62305 y muestra la protección que necesita.",
-        "point1": "Rehíce una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido.",
-        "point2": "Me encargo de las funcionalidades desde la primera conversación con negocio hasta producción: diseño, servicios, pantallas y nube."
+        "point1": "Desarrollo DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN.",
+        "point2": "Desarrollo la interfaz de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo.",
+        "point3": "Rehíce una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido."
       },
       "wise": {
         "role": "Ingeniero backend",
         "dates": "Dic 2021 — Ago 2022",
         "summary": "Trabajé en Definitive ID, una identidad digital que cada persona controla y demuestra con credenciales verificadas.",
-        "point1": "Diseñé el modelo de datos y la API que emiten y gestionan las credenciales en la blockchain de Alastria.",
-        "point2": "Monté nodos de esa red y probé el servicio bajo carga."
+        "point1": "Desarrollé el middleware que interactúa con la blockchain de Alastria para gestionar la identidad digital distribuida."
       },
       "nttData": {
         "role": "Ingeniero full stack",
         "dates": "Abr 2021 — Nov 2021",
-        "summary": "Conecté el open banking de BBVA con Trusple, la plataforma de comercio de Ant Group, para que los importadores pudieran pagar y financiar sus compras en un solo lugar.",
-        "point1": "Desarrollé tanto los servicios como las pantallas, con los frameworks propios del banco."
+        "summary": "Conecté el open banking de BBVA con Trusple, la plataforma de comercio de Ant Group, para que los importadores de España y México pudieran pagar y financiar sus compras en un solo lugar.",
+        "point1": "Coordiné y supervisé los desarrollos que se iban a implantar en España.",
+        "point2": "Desarrollé tanto los servicios como las pantallas, con los frameworks propios del banco."
       },
       "entelgy": {
-        "role": "Ingeniero backend",
+        "role": "Ingeniero full stack",
         "dates": "Nov 2019 — Mar 2021",
         "summary": "Desarrollé la plataforma con la que IBIL accede a sus puntos de recarga de vehículos eléctricos y los controla.",
-        "point1": "Creé los microservicios que hablan con los cargadores."
+        "point1": "Creé las pantallas de la plataforma y los microservicios que hablan con los cargadores."
       },
       "dominion": {
         "role": "Ingeniero full stack",
         "dates": "May 2017 — Oct 2019",
-        "summary": "Desarrollé Alert, un producto RegTech para bancos y aseguradoras.",
-        "point1": "Creé las comprobaciones de clientes (KYC), las puntuaciones de riesgo y los informes al regulador.",
-        "point2": "Trabajé en todo el producto, del backend a las pantallas."
+        "summary": "Desarrollé Alert, un producto RegTech que bancos y aseguradoras usan contra el blanqueo de capitales y la financiación del terrorismo.",
+        "point1": "Creé las comprobaciones de clientes (KYC): listas de sancionados como las de la OFAC y la ONU, personas expuestas políticamente y una puntuación de riesgo por cliente.",
+        "point2": "Desarrollé la monitorización de operaciones sospechosas, con reglas que cada banco ajusta, y la pantalla donde el equipo de cumplimiento revisa cada alerta.",
+        "point3": "Implementé los informes al SEPBLAC, la unidad de inteligencia financiera, y los informes fiscales de FATCA y CRS."
       }
     },
     "projects": {
