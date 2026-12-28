@@ -60,16 +60,16 @@
     },
     "projects": {
       "title": "Projects",
-      "lede": "What I build in my own time: a small platform and the products that run on it. Each live project has a page that shows how it works.",
+      "lede": "A platform and reusable services as a base for multiple products.",
       "platform": {
-        "kind": "Platform",
-        "title": "The zigordev platform",
+        "kind": "Shared infrastructure",
+        "title": "Platform",
         "status": "Live",
         "description": "One server at AWS runs every product I build, with deploys, backups, monitoring and phone alerts written as code."
       },
       "toolkit": {
         "kind": "Shared base",
-        "title": "The toolkit",
+        "title": "Toolkit",
         "status": "Live",
         "description": "The shared packages, pipeline and product template behind every project here, so a new product starts in minutes."
       },
@@ -80,14 +80,14 @@
         "description": "Sends the email and phone notifications of every product. Products ask over Kafka, and each request gets an answer."
       },
       "designSystem": {
-        "kind": "Design system",
-        "title": "The design system",
+        "kind": "Shared components",
+        "title": "Design system",
         "status": "Live",
         "description": "The components, colours and type that every product shares, tested in the browser in light and dark, in each product’s colours."
       },
       "cv": {
         "kind": "Product",
-        "title": "This CV",
+        "title": "CV",
         "status": "Live",
         "description": "This site, made from the product template: English, Spanish and Basque, light and dark, and a PDF built with every release."
       },
@@ -417,22 +417,22 @@
           "why": "Its flows are short text files. The alternatives need code."
         },
         "contract": {
-          "name": "The contract test",
+          "name": "Contract test",
           "does": "Starts the built images, and checks what the platform expects from every app.",
           "why": "Reading the code cannot show how an app behaves when it runs."
         },
         "command": {
-          "name": "The zigordev command",
+          "name": "zigordev command",
           "does": "Checks the rules that no ready-made tool knows, and makes new products.",
           "why": "A rule that only lives in a document gets broken sooner or later."
         },
         "template": {
-          "name": "The template",
+          "name": "Template",
           "does": "Is a small working product, with Next.js, Fastify and Expo.",
           "why": "It proves every package before a product uses it."
         },
         "handbook": {
-          "name": "The handbook",
+          "name": "Handbook",
           "does": "Explains each piece on a page of its own, in reading order.",
           "why": "It is plain files in the repo: no extra tool, and no site to keep."
         }
@@ -534,7 +534,7 @@
           "why": "The email and its job are saved together, so one never exists without the other."
         },
         "worker": {
-          "name": "The worker",
+          "name": "Worker",
           "does": "Sends the messages, inside the same process as the rest.",
           "why": "A container of its own would mean twice the deploys, for a handful of emails a day."
         },
@@ -556,12 +556,12 @@
           "why": "Loading it in the running service took about 46 MB of memory."
         },
         "cleanUp": {
-          "name": "The clean-up job",
+          "name": "Clean-up job",
           "does": "Empties the texts, the reply addresses and the phone tokens 30 days after the end.",
           "why": "They are the most personal part of a message, and nothing reads them again."
         },
         "alerts": {
-          "name": "The alerts in Grafana",
+          "name": "Alerts in Grafana",
           "does": "Watch for failed messages, jobs that wait, and a mail server that does not answer.",
           "why": "An alert is only useful when I hear of it soon."
         }
@@ -716,7 +716,7 @@
       },
       "places": {
         "visitor": "Your browser",
-        "server": "The CV",
+        "server": "CV",
         "shared": "Shared services",
         "me": "Me",
         "editor": "Editor",
@@ -787,7 +787,7 @@
           "why": "In a test of 20 questions it was as right as the bigger model, at half the cost and in half the time."
         },
         "notifications": {
-          "name": "The notifications service",
+          "name": "Notifications service",
           "does": "Brings each message to my inbox, through Kafka.",
           "why": "The mail password lives in that one service, and not in every product."
         },
@@ -811,7 +811,7 @@
           "why": "Unfinished work ships switched off."
         },
         "designSystem": {
-          "name": "The design system",
+          "name": "Design system",
           "does": "Draws every part of the page.",
           "why": "A fix there reaches every product."
         }

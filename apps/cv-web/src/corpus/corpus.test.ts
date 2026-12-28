@@ -63,7 +63,7 @@ describe('the corpus that Ask answers from', () => {
     expect(dehn?.text).toContain('Full-stack engineer, DEHN, Sep 2022');
     expect(dehn?.text).toContain('IEC\u00a062305');
     expect(dehn?.text).toMatch(/ Stack: TypeScript · NestJS · .+\.$/);
-    expect(platform?.label).toBe('Projects · The zigordev platform');
+    expect(platform?.label).toBe('Projects · Platform');
     expect(platform?.text).toContain('\nHow it works:\nHow a visit reaches a product. ');
     expect(platform?.text).toContain(' 3. Tunnel: ');
     expect(platform?.text).toContain('\nWhat each piece is for:\nCloudflare: ');

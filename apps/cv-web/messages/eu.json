@@ -60,16 +60,16 @@
     },
     "projects": {
       "title": "Proiektuak",
-      "lede": "Nire denbora librean eraikitzen dudana: plataforma txiki bat eta haren gainean dabiltzan produktuak. Produkzioan dagoen proiektu bakoitzak nola dabilen erakusten duen orri bat du.",
+      "lede": "Plataforma bat eta zerbitzu berrerabilgarriak, hainbat produkturen oinarri gisa.",
       "platform": {
-        "kind": "Plataforma",
-        "title": "zigordev plataforma",
+        "kind": "Azpiegitura partekatua",
+        "title": "Plataforma",
         "status": "Produkzioan",
         "description": "AWSko zerbitzari batek nik eraikitzen ditudan produktu guztiak exekutatzen ditu, eta hedapenak, babeskopiak, monitorizazioa eta telefonorako alertak kode gisa idatzita daude."
       },
       "toolkit": {
         "kind": "Oinarri partekatua",
-        "title": "Toolkita",
+        "title": "Toolkit",
         "status": "Produkzioan",
         "description": "Hemengo proiektu guztiek partekatzen dituzten paketeak, pipelinea eta produktu-txantiloia, produktu berri bat minutu gutxitan abia dadin."
       },
@@ -80,14 +80,14 @@
         "description": "Produktu guztien posta elektronikoko eta telefonoko jakinarazpenak bidaltzen ditu. Produktuek Kafka bidez eskatzen dute, eta eskaera bakoitzak erantzun bat jasotzen du."
       },
       "designSystem": {
-        "kind": "Diseinu-sistema",
+        "kind": "Osagai partekatuak",
         "title": "Diseinu-sistema",
         "status": "Produkzioan",
         "description": "Produktu guztiek partekatzen dituzten osagaiak, koloreak eta letrak, nabigatzailean probatuak argian eta ilunean, produktu bakoitzaren koloreekin."
       },
       "cv": {
         "kind": "Produktua",
-        "title": "CV hau",
+        "title": "CV",
         "status": "Produkzioan",
         "description": "Gune hau, produktu-txantiloitik egina: ingelesez, gaztelaniaz eta euskaraz, argian eta ilunean, eta bertsio bakoitzarekin eraikitako PDF bat."
       },
@@ -716,7 +716,7 @@
       },
       "places": {
         "visitor": "Nabigatzailea",
-        "server": "CVa",
+        "server": "CV",
         "shared": "Zerbitzu partekatuak",
         "me": "Ni",
         "editor": "Editorea",

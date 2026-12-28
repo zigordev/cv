@@ -359,23 +359,25 @@ The map works out its own frames and arrows. A layout that cannot be right, such
 
 A project in development, `live: false` in `src/app/[locale]/cv.ts`, has no page, because nothing of it runs yet. Its row says so in its label, names it without a link, and says what it will do. The PDF and Ask's copy of the CV hold the same words, and an answer of Ask that takes from them leads to the row. Gpool and the trading bot joined this way on 2026-12-24, at the owner's word. When one goes live, the same pull request sets `live`, writes its page and adds its id to `projectPageIds`.
 
+A project's name is a word or two, with no article: Platform, Toolkit, Notifications, Design system and CV, as the owner asked on 2026-12-28. The label over it says what kind of thing it is, such as "Shared infrastructure", and never repeats the name. The names in the tables of the project pages take no article either.
+
 A project's row starts with an icon of the design system, or, for a product, with its logo. `src/app/[locale]/product-logo.tsx` holds the shape of each logo and draws it in the ink of the icons, on the same square and at the same size, so every row looks alike in light and in dark. A logo in its own colours stays with its product: here only the tab icon and the pictures of the logo carry the CV's.
 
 The numbers are real and measured, with their date where they can change. A pull request that changes one says where it was measured.
 
-| Project           | Number                                                    | Where it comes from                                                                                     |
-| ----------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Platform          | About $37 a month, and about $73 for Kafka hosted by AWS  | platform's `docs/catalog.md`, with AWS's prices of 2026-11-26, and toolkit's record 0039                |
-| Platform          | Back in 7 min 25 s, 51 s to roll back, and 4 of 4 drills  | The rebuild of 2026-12-09, and the drills of 2026-12-11                                                 |
-| toolkit           | 14 packages, and 141 versions in the first month          | npm on 2026-12-24, and the releases on GitHub from 2026-11-22 to 2026-12-22, both at 19:20 UTC          |
-| toolkit           | More than 2,800 tests                                     | `pnpm check` in toolkit on 2026-12-27, with 2,826                                                       |
-| toolkit           | A copy with all its checks in less than 3 minutes         | The rehearsal of 2026-12-27, in platform's `docs/measures.md`                                           |
-| Notifications     | 1,097 of 1,097 answers, 51 s, and 4 min 26 s to go live   | The rollback drill of 2026-12-11, and the median of 20 deploys up to 2026-12-14                         |
-| Notifications     | About 46 MB for React Email                               | toolkit's record 0047                                                                                   |
-| The design system | 74 components for the web, 45 for phones, and 3,080 tests | What `@zigordev/ui` and `@zigordev/ui-native` export, and toolkit's Browser job, on 2026-12-27          |
-| This CV           | 14 min 19 s from the template                             | The copy of 2026-12-22                                                                                  |
-| This CV           | 99% of the code covered by tests                          | `pnpm check` on 2026-12-27                                                                              |
-| This CV           | 20 questions right, at half the cost and in half the time | [Record 0007](docs/adr/0007-ask-answers-with-claude-sonnet-5-6-and-spends-at-most-5-dollars-a-month.md) |
+| Project       | Number                                                    | Where it comes from                                                                                     |
+| ------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Platform      | About $37 a month, and about $73 for Kafka hosted by AWS  | platform's `docs/catalog.md`, with AWS's prices of 2026-11-26, and toolkit's record 0039                |
+| Platform      | Back in 7 min 25 s, 51 s to roll back, and 4 of 4 drills  | The rebuild of 2026-12-09, and the drills of 2026-12-11                                                 |
+| Toolkit       | 14 packages, and 141 versions in the first month          | npm on 2026-12-24, and the releases on GitHub from 2026-11-22 to 2026-12-22, both at 19:20 UTC          |
+| Toolkit       | More than 2,800 tests                                     | `pnpm check` in toolkit on 2026-12-27, with 2,826                                                       |
+| Toolkit       | A copy with all its checks in less than 3 minutes         | The rehearsal of 2026-12-27, in platform's `docs/measures.md`                                           |
+| Notifications | 1,097 of 1,097 answers, 51 s, and 4 min 26 s to go live   | The rollback drill of 2026-12-11, and the median of 20 deploys up to 2026-12-14                         |
+| Notifications | About 46 MB for React Email                               | toolkit's record 0047                                                                                   |
+| Design system | 74 components for the web, 45 for phones, and 3,080 tests | What `@zigordev/ui` and `@zigordev/ui-native` export, and toolkit's Browser job, on 2026-12-27          |
+| CV            | 14 min 19 s from the template                             | The copy of 2026-12-22                                                                                  |
+| CV            | 99% of the code covered by tests                          | `pnpm check` on 2026-12-27                                                                              |
+| CV            | 20 questions right, at half the cost and in half the time | [Record 0007](docs/adr/0007-ask-answers-with-claude-sonnet-5-6-and-spends-at-most-5-dollars-a-month.md) |
 
 ### Shared links and search engines
 
