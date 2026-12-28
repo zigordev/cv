@@ -28,10 +28,10 @@ catalog:
   "@zigordev/email": 1.116.1
   "@zigordev/events": 1.116.1
   "@zigordev/flags": 1.116.1
-  "@zigordev/notifications-events": 1.6.0
+  "@zigordev/notifications-events": 1.7.1
   "@zigordev/otel": 1.116.1
   "@zigordev/rum": 1.116.1
-  "@zigordev/stack": 1.16.0
+  "@zigordev/stack": 1.21.0
   "@zigordev/test": 1.116.1
   "@zigordev/tokens": 1.116.1
   "@zigordev/ui": 1.116.1
