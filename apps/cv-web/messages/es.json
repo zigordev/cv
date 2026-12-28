@@ -60,16 +60,16 @@
     },
     "projects": {
       "title": "Proyectos",
-      "lede": "Lo que construyo en mi tiempo libre: una pequeña plataforma y los productos que funcionan sobre ella. Cada proyecto en producción tiene una página que enseña cómo funciona.",
+      "lede": "Una plataforma y servicios reutilizables como base para varios productos.",
       "platform": {
-        "kind": "Plataforma",
-        "title": "La plataforma zigordev",
+        "kind": "Infraestructura compartida",
+        "title": "Plataforma",
         "status": "En producción",
         "description": "Un servidor en AWS ejecuta todos los productos que construyo, con despliegues, copias de seguridad, monitorización y alertas al móvil escritos como código."
       },
       "toolkit": {
         "kind": "Base compartida",
-        "title": "El toolkit",
+        "title": "Toolkit",
         "status": "En producción",
         "description": "Los paquetes, el pipeline y la plantilla de producto que comparten todos los proyectos de aquí, para que un producto nuevo arranque en minutos."
       },
@@ -80,14 +80,14 @@
         "description": "Envía los emails y las notificaciones al móvil de todos los productos. Los productos lo piden por Kafka y cada petición recibe respuesta."
       },
       "designSystem": {
-        "kind": "Design system",
-        "title": "El design system",
+        "kind": "Componentes compartidos",
+        "title": "Design system",
         "status": "En producción",
         "description": "Los componentes, colores y tipografía que comparten todos los productos, probados en el navegador en claro y oscuro, con los colores de cada producto."
       },
       "cv": {
         "kind": "Producto",
-        "title": "Este CV",
+        "title": "CV",
         "status": "En producción",
         "description": "Este sitio, hecho con la plantilla de producto: en inglés, en español y en euskera, en claro y oscuro, y con un PDF generado en cada versión."
       },
@@ -417,22 +417,22 @@
           "why": "Sus recorridos son archivos de texto cortos. Las alternativas necesitan código."
         },
         "contract": {
-          "name": "La prueba de contrato",
+          "name": "Prueba de contrato",
           "does": "Arranca las imágenes construidas, y comprueba lo que la plataforma espera de cada app.",
           "why": "Leer el código no enseña cómo se comporta una app en marcha."
         },
         "command": {
-          "name": "El comando zigordev",
+          "name": "Comando zigordev",
           "does": "Comprueba las reglas que ninguna herramienta conoce, y crea productos nuevos.",
           "why": "Una regla que solo vive en un documento acaba por romperse."
         },
         "template": {
-          "name": "La plantilla",
+          "name": "Plantilla",
           "does": "Es un producto pequeño que funciona, con Next.js, Fastify y Expo.",
           "why": "Pone a prueba cada paquete antes de que lo use un producto."
         },
         "handbook": {
-          "name": "El manual",
+          "name": "Manual",
           "does": "Explica cada pieza en una página propia, en orden de lectura.",
           "why": "Son archivos normales del repositorio: ni herramienta extra, ni sitio que mantener."
         }
@@ -534,7 +534,7 @@
           "why": "El email y su tarea se guardan a la vez, así que nunca existe uno sin la otra."
         },
         "worker": {
-          "name": "El worker",
+          "name": "Worker",
           "does": "Envía los mensajes, dentro del mismo proceso que el resto.",
           "why": "Un contenedor aparte duplicaría los despliegues, para unos pocos emails al día."
         },
@@ -556,12 +556,12 @@
           "why": "Cargarlo en el servicio en marcha costaba unos 46 MB de memoria."
         },
         "cleanUp": {
-          "name": "La tarea de limpieza",
+          "name": "Tarea de limpieza",
           "does": "Vacía los textos, las direcciones de respuesta y los tokens de los móviles 30 días después del final.",
           "why": "Son la parte más personal de un mensaje, y nadie vuelve a leerlos."
         },
         "alerts": {
-          "name": "Las alertas de Grafana",
+          "name": "Alertas de Grafana",
           "does": "Vigilan los mensajes fallidos, las tareas que esperan y un servidor de correo que no responde.",
           "why": "Una alerta solo sirve si me entero pronto."
         }
@@ -716,7 +716,7 @@
       },
       "places": {
         "visitor": "Tu navegador",
-        "server": "El CV",
+        "server": "CV",
         "shared": "Servicios compartidos",
         "me": "Yo",
         "editor": "Editor",
@@ -787,7 +787,7 @@
           "why": "En una prueba de 20 preguntas acertó tanto como el modelo más grande, por la mitad del coste y en la mitad del tiempo."
         },
         "notifications": {
-          "name": "El servicio de notificaciones",
+          "name": "Servicio de notificaciones",
           "does": "Lleva cada mensaje a mi correo, a través de Kafka.",
           "why": "La contraseña del correo vive en ese único servicio, y no en cada producto."
         },
@@ -811,7 +811,7 @@
           "why": "El trabajo sin terminar sale apagado."
         },
         "designSystem": {
-          "name": "El design system",
+          "name": "Design system",
           "does": "Dibuja cada parte de la página.",
           "why": "Un arreglo allí llega a todos los productos."
         }
