@@ -12,6 +12,7 @@ import { readCv } from './cv.ts';
 import Home, { generateMetadata, jsonLdOf, profileOf } from './page.tsx';
 import { ProductLogo } from './product-logo.tsx';
 import { hasProjectPage } from './projects/[project]/project-pages.ts';
+import { stackLine } from './stack-line.ts';
 
 vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -54,7 +55,7 @@ describe('the home page', () => {
     }
     expect(html).toContain(asHtml(t('cv.experience.dehn.point2')));
     expect(html).toContain(asHtml(t('cv.projects.cv.description')));
-    expect(html).toContain('Fastify\u00a0· Kafka\u00a0· PostgreSQL\u00a0· pg-boss');
+    expect(html).toContain('Fastify\u00a0· Kafka\u00a0· PostgreSQL\u00a0· pg-\u2060boss');
     expect(html).not.toContain('/photo');
   });
 
@@ -176,7 +177,7 @@ describe('the home page', () => {
       expect(rows[index]).toContain(`id="projects-${project.id}" tabindex="-1"`);
       expect(rows[index]).toContain(`<div class="ds-entry__lead">${mark}</div>`);
       expect(rows[index]).toContain(`<p>${asHtml(project.description)}</p>`);
-      expect(rows[index]).toContain(`>${asHtml(project.stack.replaceAll(' ·', '\u00a0·'))}</p>`);
+      expect(rows[index]).toContain(`>${asHtml(stackLine(project.stack))}</p>`);
       expect(rows[index]).toContain(`>${asHtml(project.status)}</span>`);
     }
   });

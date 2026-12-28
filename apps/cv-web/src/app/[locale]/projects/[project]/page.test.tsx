@@ -97,6 +97,14 @@ describe('the page of a project', () => {
     }
   });
 
+  it('keeps a name of the stack whole, so that pg-boss never breaks after its hyphen', async () => {
+    for (const locale of locales) {
+      expect(await projectPage(locale, 'notifications')).toContain(
+        'PostgreSQL\u00a0· pg-\u2060boss\u00a0· Amazon SES'
+      );
+    }
+  });
+
   it('gives nothing else before it shows how it works: no role, no dates and no numbers', async () => {
     for (const locale of locales) {
       const t = textsIn(locale);

@@ -22,6 +22,7 @@ import { Fragment, type ReactNode } from 'react';
 import { homeOf, isLocale } from '../../../../i18n/locales.ts';
 import { NewTabLink } from '../../new-tab-link.tsx';
 import { pageMetadata } from '../../page-metadata.ts';
+import { stackLine } from '../../stack-line.ts';
 import styles from './project-page.module.css';
 import { readProjectPage } from './project-pages.ts';
 
@@ -83,7 +84,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         size="lg"
       />
       <DescriptionList layout="columns">
-        <DescriptionItem label={t('stack')} value={project.stack.replaceAll(' ·', '\u00a0·')} />
+        <DescriptionItem label={t('stack')} value={stackLine(project.stack)} />
         <DescriptionItem
           label={t('code')}
           value={
