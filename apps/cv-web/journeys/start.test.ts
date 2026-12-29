@@ -80,8 +80,6 @@ afterAll(async () => {
   await browser?.close();
 });
 
-const eu = textsIn('eu');
-
 async function chooseLanguage(
   page: Page,
   t: typeof en,
@@ -98,7 +96,7 @@ async function chooseLanguage(
 }
 
 describe('the journey', () => {
-  it('opens the CV, types in Ask from its projects, turns the page Spanish and Basque, within the speed budget', async () => {
+  it('opens the CV, types in Ask from its projects and turns the page Spanish, within the speed budget', async () => {
     const context = await (browser as Browser).newContext({
       locale: 'en',
       viewport: { width: 1280, height: 800 },
@@ -128,9 +126,6 @@ describe('the journey', () => {
       await chooseLanguage(page, en, en('language.en'), en('language.es'), '/es');
       await page.getByRole('heading', { level: 1, name: es('cv.hero.title') }).waitFor();
       speeds['/es'] = await speedOf(page);
-      await chooseLanguage(page, es, es('language.es'), es('language.eu'), '/eu');
-      await page.getByRole('heading', { level: 1, name: eu('cv.hero.title') }).waitFor();
-      speeds['/eu'] = await speedOf(page);
     } catch (error) {
       process.stdout.write(`${page.url()} showed:\n${await page.locator('body').ariaSnapshot()}\n`);
       throw error;
@@ -145,25 +140,25 @@ describe('the journey', () => {
       expect.soft(speed.cls, `CLS of ${path}`).toBeLessThanOrEqual(budget.cls);
       expect.soft(speed.inp, `INP of ${path} in ms`).toBeLessThanOrEqual(budget.inp);
     }
-    expect(Object.keys(speeds)).toEqual(['/', '/es', '/eu']);
+    expect(Object.keys(speeds)).toEqual(['/', '/es']);
   });
 
-  it('downloads the CV from the top bar in Basque: the PDF the image printed, which keeps every rule', async () => {
-    const context = await (browser as Browser).newContext({ locale: 'eu' });
+  it('downloads the CV from the top bar in Spanish: the PDF the image printed, which keeps every rule', async () => {
+    const context = await (browser as Browser).newContext({ locale: 'es' });
     const page = await context.newPage();
     try {
-      await page.goto(new URL('/eu', site).href);
+      await page.goto(new URL('/es', site).href);
       const [download] = await Promise.all([
         page.waitForEvent('download'),
         page
           .getByRole('banner')
-          .getByRole('link', { name: eu('cv.download') })
+          .getByRole('link', { name: es('cv.download') })
           .click(),
       ]);
       expect(download.suggestedFilename()).toBe(pdfName);
-      expect(download.url()).toBe(new URL('/eu/zigor-lopez-cv.pdf', site).href);
+      expect(download.url()).toBe(new URL('/es/zigor-lopez-cv.pdf', site).href);
       const pdf = await readPdf(await readFile(await download.path()));
-      expect(brokenRules(pdf, cvIn('eu'), 'eu')).toEqual([]);
+      expect(brokenRules(pdf, cvIn('es'), 'es')).toEqual([]);
     } finally {
       await context.close();
     }

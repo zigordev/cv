@@ -1,7 +1,7 @@
 import { mailboxSchema } from '@zigordev/notifications-events';
 import * as z from 'zod';
 
-export const pageLanguages = ['en', 'es', 'eu'] as const;
+export const pageLanguages = ['en', 'es'] as const;
 
 export type PageLanguage = (typeof pageLanguages)[number];
 

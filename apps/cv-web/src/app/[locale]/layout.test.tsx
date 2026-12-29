@@ -175,25 +175,21 @@ describe('the root layout', () => {
     );
   });
 
-  it('says it all in Spanish and in Basque', async () => {
-    for (const locale of ['es', 'eu'] as const) {
-      testLocale.current = locale;
-      const t = textsIn(locale);
-      const html = await layout('página');
-      expect(html).toMatch(
-        new RegExp(`^<html lang="${locale}" data-product="cv" data-mode="system">`)
-      );
-      expect(html).toContain(
-        `class="ds-language-selector__current" lang="${locale}">${asHtml(t(`language.${locale}`))}</span>`
-      );
-      expect(html).toContain(`>${asHtml(t('app.skipToContent'))}</a>`);
-      expect(html).toMatch(new RegExp(`href="/${locale}"><span `));
-      expect(html).toContain(`aria-label="${asHtml(t('cv.nav.menu'))}"`);
-      expect(await generateMetadata()).toEqual({
-        title: t('app.title'),
-        description: t('app.description'),
-      });
-    }
+  it('says it all in Spanish', async () => {
+    testLocale.current = 'es';
+    const t = textsIn('es');
+    const html = await layout('página');
+    expect(html).toMatch(/^<html lang="es" data-product="cv" data-mode="system">/);
+    expect(html).toContain(
+      `class="ds-language-selector__current" lang="es">${asHtml(t('language.es'))}</span>`
+    );
+    expect(html).toContain(`>${asHtml(t('app.skipToContent'))}</a>`);
+    expect(html).toMatch(/href="\/es"><span /);
+    expect(html).toContain(`aria-label="${asHtml(t('cv.nav.menu'))}"`);
+    expect(await generateMetadata()).toEqual({
+      title: t('app.title'),
+      description: t('app.description'),
+    });
   });
 
   it('answers 404 for a language the app does not have', async () => {

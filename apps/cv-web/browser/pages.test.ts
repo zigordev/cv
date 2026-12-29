@@ -55,7 +55,7 @@ const visits: readonly Visit[] = [
   { path: '/projects/no-such-project', status: 404 },
 ];
 
-const locales = ['en', 'es', 'eu'] as const;
+const locales = ['en', 'es'] as const;
 
 function addressIn(locale: (typeof locales)[number], path: string): string {
   if (locale === 'en') {
@@ -219,9 +219,6 @@ describe('every page', () => {
         if (status === 200) {
           expect(response?.headers().link).toContain(
             `<${base}${addressIn('es', path)}>; rel="alternate"; hreflang="es"`
-          );
-          expect(response?.headers().link).toContain(
-            `<${base}${addressIn('eu', path)}>; rel="alternate"; hreflang="eu"`
           );
           expect(response?.headers().link).toContain(
             `<${base}${path}>; rel="alternate"; hreflang="x-default"`
@@ -616,7 +613,7 @@ const shared = visits
   .filter((visit) => visit.status === 200)
   .flatMap((visit) => locales.map((locale) => ({ ...visit, locale })));
 
-const openGraphLocales = { en: 'en_GB', es: 'es_ES', eu: 'eu_ES' } as const;
+const openGraphLocales = { en: 'en_GB', es: 'es_ES' } as const;
 
 describe('the share preview', () => {
   it.each(shared)(
@@ -674,7 +671,7 @@ describe('the sitemap', () => {
       const response = await fetch(address, { redirect: 'manual' });
       expect(`${address} ${response.status}`).toBe(`${address} 200`);
     }
-    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="eu" href="${base}/eu/contact" />`);
+    expect(xml).toContain(`<xhtml:link rel="alternate" hreflang="es" href="${base}/es/contact" />`);
     expect(xml).toContain(
       `<xhtml:link rel="alternate" hreflang="x-default" href="${base}/contact" />`
     );
@@ -779,6 +776,27 @@ describe('the language in the address', () => {
       await context.close();
     }
   });
+
+  it.each([
+    ['/eu', '/'],
+    ['/eu/contact', '/contact'],
+    ['/eu/projects/cv', '/projects/cv'],
+    ['/eu/zigor-lopez-cv.pdf', '/zigor-lopez-cv.pdf'],
+  ])('leads %s, where a Basque page was, to %s for good', async (old, now) => {
+    const response = await fetch(`${base}${old}`, { redirect: 'manual' });
+
+    expect(response.status).toBe(308);
+    expect(response.headers.get('location')).toBe(now);
+  });
+
+  it.each(['/eu/%2Fexample.org', '/eu/%5Cexample.org', '/eu//example.org'])(
+    'keeps a visitor of %s on this site',
+    async (odd) => {
+      const response = await fetch(`${base}${odd}`, { redirect: 'manual' });
+
+      expect(new URL(response.headers.get('location') ?? '', `${base}${odd}`).origin).toBe(base);
+    }
+  );
 });
 
 describe('browser monitoring', () => {

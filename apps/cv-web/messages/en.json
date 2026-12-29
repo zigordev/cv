@@ -8,8 +8,7 @@
   "language": {
     "label": "Language",
     "en": "English",
-    "es": "Español",
-    "eu": "Euskara"
+    "es": "Español"
   },
   "cv": {
     "name": "Zigor López",
@@ -91,7 +90,7 @@
         "kind": "Product",
         "title": "CV",
         "status": "Live",
-        "description": "This site, made from the product template: English, Spanish and Basque, light and dark, and a PDF built with every release."
+        "description": "This site, made from the product template: English and Spanish, light and dark, and a PDF built with every release."
       },
       "gpool": {
         "kind": "Product",
@@ -680,11 +679,11 @@
       },
       "text": {
         "label": "A text",
-        "title": "How a text changes, in three languages",
+        "title": "How a text changes, in two languages",
         "text": "Every text lives in git, once for each language. One change moves the page, the PDF and the answers together.",
         "steps": {
           "fink": "Shows each text in every language, and saves a correction as a change in git.",
-          "texts": "One for each language: English, Spanish and Basque.",
+          "texts": "One for each language: English and Spanish.",
           "check": "Fails when a language lacks a text, or when a text is empty.",
           "web": "Goes live with the new text a few minutes after the merge.",
           "page": "Shows it, in the language of its address."
@@ -732,7 +731,7 @@
         },
         "playwright": {
           "name": "Playwright and axe",
-          "does": "Open every page in three languages, in light and in dark.",
+          "does": "Open every page in both languages, in light and in dark.",
           "why": "They walk the same path as a visitor, and fail a page that is too slow or not accessible."
         },
         "flags": {

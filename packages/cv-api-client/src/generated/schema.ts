@@ -56,7 +56,7 @@ export interface operations {
                     name: string;
                     email: string;
                     message: string;
-                    language: "en" | "es" | "eu";
+                    language: "en" | "es";
                     website?: string;
                 };
             };
@@ -121,7 +121,7 @@ export interface operations {
             content: {
                 "application/json": {
                     question: string;
-                    language: "en" | "es" | "eu";
+                    language: "en" | "es";
                 };
             };
         };

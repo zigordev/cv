@@ -32,7 +32,6 @@ interface Headings {
 const languageNames: Readonly<Record<Locale, string>> = {
   en: 'English',
   es: 'Spanish',
-  eu: 'Basque',
 };
 
 function sentence(text: string): string {
@@ -65,7 +64,7 @@ function projectBlock(
 }
 
 function flowsOf(map: ProjectMap): string[] {
-  const names = new Map(map.pieces.map(({ id, name }) => [id, name.replaceAll('\u00ad', '')]));
+  const names = new Map(map.pieces.map(({ id, name }) => [id, name]));
   return map.flows.map((flow) =>
     [
       sentence(flow.title),

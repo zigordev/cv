@@ -40,7 +40,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const messages = browserMessagesOf(messagesOf(locale));
   const app = await getTranslations('app');
   const language = await getTranslations('language');
-  const languages = { en: language('en'), es: language('es'), eu: language('eu') };
+  const languages = { en: language('en'), es: language('es') };
   const cv = await readCv();
   const pdf = pdfPathOf(locale);
   const config = getConfig();

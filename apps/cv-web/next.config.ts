@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   experimental: { agentUpgrade: false },
   htmlLimitedBots: /.*/,
   logging: { browserToTerminal: false },
+  redirects: () => [
+    { source: '/eu', destination: '/', permanent: true },
+    { source: '/eu/:path+', destination: '/:path+', permanent: true },
+  ],
   transpilePackages: ['cv-api-client'],
 };
 

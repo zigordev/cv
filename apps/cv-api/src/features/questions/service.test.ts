@@ -54,8 +54,8 @@ describe('requestFor', () => {
   });
 
   it('keeps the system prompt and the document the same for every question, so the cache holds', () => {
-    const first = requestFor({ question: 'One?', language: 'eu' }, { model: 'm', effort: 'low' });
-    const second = requestFor({ question: 'Two?', language: 'eu' }, { model: 'm', effort: 'low' });
+    const first = requestFor({ question: 'One?', language: 'es' }, { model: 'm', effort: 'low' });
+    const second = requestFor({ question: 'Two?', language: 'es' }, { model: 'm', effort: 'low' });
 
     expect(first.system).toBe(second.system);
     expect(first.messages[0]?.content?.[0]).toEqual(second.messages[0]?.content?.[0]);

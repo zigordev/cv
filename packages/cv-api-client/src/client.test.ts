@@ -33,7 +33,7 @@ describe('createCvApiClient', () => {
     name: 'Ane Etxeberria',
     email: 'ane@example.org',
     message: 'Kaixo!',
-    language: 'eu',
+    language: 'es',
   } as const;
 
   it('sends a contact message to the address it is given, and reads the answer', async () => {
@@ -81,7 +81,7 @@ describe('createCvApiClient', () => {
     const seen: Request[] = [];
     const client = createCvApiClient({
       baseUrl: 'http://api.test',
-      headers: { 'accept-language': 'eu' },
+      headers: { 'accept-language': 'es' },
       fetch: async (request) => {
         seen.push(request as Request);
         return Response.json(
@@ -93,6 +93,6 @@ describe('createCvApiClient', () => {
 
     await client.POST('/api/v1/contact-messages', { body: message });
 
-    expect(seen[0]?.headers.get('accept-language')).toBe('eu');
+    expect(seen[0]?.headers.get('accept-language')).toBe('es');
   });
 });

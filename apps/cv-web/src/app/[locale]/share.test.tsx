@@ -50,18 +50,17 @@ describe('the share card', () => {
   });
 
   it('names the contact and privacy pages under the hero label', async () => {
-    const es = textsIn('es');
-    const eu = textsIn('eu');
+    const t = textsIn('es');
 
     expect(await shareCardOf('es', 'contact')).toMatchObject({
-      label: es('cv.hero.label'),
-      title: es('cv.contact.title'),
+      label: t('cv.hero.label'),
+      title: t('cv.contact.title'),
       language: 'Español',
     });
-    expect(await shareCardOf('eu', 'privacy')).toMatchObject({
-      label: eu('cv.hero.label'),
-      title: eu('privacy.title'),
-      language: 'Euskara',
+    expect(await shareCardOf('es', 'privacy')).toMatchObject({
+      label: t('cv.hero.label'),
+      title: t('privacy.title'),
+      language: 'Español',
     });
   });
 
@@ -137,7 +136,7 @@ describe('the share image', () => {
   });
 
   it('is drawn for a page the CV has, and missing for one it lacks', async () => {
-    expect((await shareImageOf('eu', 'home')).status).toBe(200);
+    expect((await shareImageOf('es', 'home')).status).toBe(200);
     expect((await shareImageOf('fr', 'home')).status).toBe(404);
     expect((await shareImageOf('en', { project: 'nope' })).status).toBe(404);
   });

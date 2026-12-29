@@ -70,7 +70,6 @@ describe('the proxy', () => {
       [
         '<http://cv.localhost/page>; rel="alternate"; hreflang="en"',
         '<http://cv.localhost/es/page>; rel="alternate"; hreflang="es"',
-        '<http://cv.localhost/eu/page>; rel="alternate"; hreflang="eu"',
         '<http://cv.localhost/page>; rel="alternate"; hreflang="x-default"',
       ].join(', ')
     );
@@ -107,11 +106,11 @@ describe('the proxy', () => {
       '/robots.txt',
       '/en/opengraph-image/share',
       '/es/contact/opengraph-image/share',
-      '/eu/projects/design-system/opengraph-image/share',
+      '/es/projects/design-system/opengraph-image/share',
     ]) {
       expect(covered(machine), machine).toBe(false);
     }
-    for (const page of ['/contact', '/es/privacy', '/eu/projects/cv', '/sitemap']) {
+    for (const page of ['/contact', '/es/privacy', '/es/projects/cv', '/sitemap']) {
       expect(covered(page), page).toBe(true);
     }
   });

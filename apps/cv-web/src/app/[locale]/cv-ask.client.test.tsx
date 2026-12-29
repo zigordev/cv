@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { startingWith, Targets } from '../../../test/ask.tsx';
 import { cleanup, render } from '../../../test/render.tsx';
 import { textsIn } from '../../../test/texts.ts';
+import type { Locale } from '../../i18n/locales.ts';
 import { CvAsk } from './cv-ask.client.tsx';
 
 const calls = vi.hoisted(() => ({ recordInteraction: vi.fn(), push: vi.fn() }));
@@ -57,7 +58,7 @@ function answerLater(body: unknown): () => void {
   return () => release();
 }
 
-async function askAbout(words: string, locale: 'en' | 'es' | 'eu' = 'en'): Promise<void> {
+async function askAbout(words: string, locale: Locale = 'en'): Promise<void> {
   const t = textsIn(locale);
   await userEvent.click(page.getByRole('combobox', { name: t('search.label') }));
   await userEvent.keyboard(words);
@@ -144,14 +145,14 @@ describe('the Ask bar', () => {
   it('goes to the home page for a cited part that this page does not hold', async () => {
     answerWith(200, {
       ...answered,
-      sources: [{ label: 'Notifications service', path: '/eu#projects-notifications' }],
+      sources: [{ label: 'Notifications service', path: '/es#projects-notifications' }],
     });
-    await render(<CvAsk />, 'eu');
+    await render(<CvAsk />, 'es');
 
-    await askAbout('kafka', 'eu');
+    await askAbout('kafka', 'es');
     await userEvent.click(page.getByRole('link', { name: 'Notifications service' }));
 
-    await expect.poll(() => calls.push.mock.calls).toEqual([['/eu#projects-notifications']]);
+    await expect.poll(() => calls.push.mock.calls).toEqual([['/es#projects-notifications']]);
   });
 
   it('only asks: typed words find nothing in the CV, and one row asks them', async () => {
@@ -206,14 +207,14 @@ describe('the Ask bar', () => {
     ['speculation', 'speculation', true],
     ['off_topic', 'offTopic', false],
   ] as const)('says why Claude did not answer: %s', async (refusal, text, contact) => {
-    const t = textsIn('eu');
+    const t = textsIn('es');
     answerWith(200, { outcome: 'refused', refusal });
-    await render(<CvAsk />, 'eu');
+    await render(<CvAsk />, 'es');
 
-    await askAbout('kafka', 'eu');
+    await askAbout('kafka', 'es');
 
     await expect.element(page.getByText(plain(t.raw(`search.ask.${text}`)))).toBeVisible();
-    expect(document.querySelectorAll('a[href="/eu/contact"]')).toHaveLength(contact ? 1 : 0);
+    expect(document.querySelectorAll('a[href="/es/contact"]')).toHaveLength(contact ? 1 : 0);
     expect(calls.recordInteraction).toHaveBeenCalledWith('search.question_asked', {
       outcome: refusal,
     });
@@ -221,7 +222,7 @@ describe('the Ask bar', () => {
       await userEvent.click(
         page.getByRole('link', { name: linkTextOf(t.raw(`search.ask.${text}`)) })
       );
-      await expect.poll(() => calls.push.mock.calls).toEqual([['/eu/contact']]);
+      await expect.poll(() => calls.push.mock.calls).toEqual([['/es/contact']]);
       await expect
         .element(page.getByText(plain(t.raw(`search.ask.${text}`))))
         .not.toBeInTheDocument();

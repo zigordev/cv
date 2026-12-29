@@ -194,15 +194,13 @@ describe('the home page', () => {
     }
   });
 
-  it('says it all in Spanish and in Basque', async () => {
-    for (const locale of ['es', 'eu'] as const) {
-      testLocale.current = locale;
-      const t = textsIn(locale);
-      const html = await home();
-      expect(html).toContain(asHtml(t('cv.hero.title')));
-      expect(html).toContain(asHtml(t('cv.experience.wise.point1')));
-      expect(html).toContain(asHtml(t('cv.skills.databases.name')));
-    }
+  it('says it all in Spanish', async () => {
+    testLocale.current = 'es';
+    const t = textsIn('es');
+    const html = await home();
+    expect(html).toContain(asHtml(t('cv.hero.title')));
+    expect(html).toContain(asHtml(t('cv.experience.wise.point1')));
+    expect(html).toContain(asHtml(t('cv.skills.databases.name')));
   });
 
   it('is shared as a profile, under its title and description, at its own address', async () => {

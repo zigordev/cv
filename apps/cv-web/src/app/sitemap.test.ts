@@ -22,14 +22,13 @@ describe('the sitemap', () => {
       '/contact',
       '/privacy',
     ]);
-    expect(sitemapOf('https://cv.zigordev.com').map((entry) => entry.url)).toHaveLength(24);
+    expect(sitemapOf('https://cv.zigordev.com').map((entry) => entry.url)).toHaveLength(16);
   });
 
-  it('links each page to itself in the other languages, with English as the default', () => {
+  it('links each page to itself in the other language, with English as the default', () => {
     const contact = {
       en: 'https://cv.zigordev.com/contact',
       es: 'https://cv.zigordev.com/es/contact',
-      eu: 'https://cv.zigordev.com/eu/contact',
       'x-default': 'https://cv.zigordev.com/contact',
     };
     const entries = sitemapOf('https://cv.zigordev.com');
@@ -37,12 +36,10 @@ describe('the sitemap', () => {
     expect(entries.filter((entry) => entry.url.endsWith('/contact'))).toEqual([
       { url: contact.en, alternates: { languages: contact } },
       { url: contact.es, alternates: { languages: contact } },
-      { url: contact.eu, alternates: { languages: contact } },
     ]);
-    expect(entries.slice(0, 3).map((entry) => entry.url)).toEqual([
+    expect(entries.slice(0, 2).map((entry) => entry.url)).toEqual([
       'https://cv.zigordev.com/',
       'https://cv.zigordev.com/es',
-      'https://cv.zigordev.com/eu',
     ]);
   });
 

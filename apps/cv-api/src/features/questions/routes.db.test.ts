@@ -187,16 +187,16 @@ describe('POST /api/v1/questions', () => {
   });
 
   it('answers from the CV in the language of the page it was asked on', async () => {
-    reply = () => answer([['Zigorrek DEHNen egiten du lan.', 1]]);
+    reply = () => answer([['Zigor trabaja en DEHN.', 1]]);
 
-    const response = await ask({ question: 'Non egiten du lan Zigorrek?', language: 'eu' });
+    const response = await ask({ question: '¿Dónde trabaja Zigor?', language: 'es' });
 
     expect(response.json()).toMatchObject({
-      sources: [{ path: '/eu#experience-dehn' }],
+      sources: [{ path: '/es#experience-dehn' }],
     });
     expect(sent[0]?.messages[0]?.content).toEqual([
-      expect.objectContaining({ context: expect.stringContaining('Basque') }),
-      { type: 'text', text: 'Non egiten du lan Zigorrek?' },
+      expect.objectContaining({ context: expect.stringContaining('Spanish') }),
+      { type: 'text', text: '¿Dónde trabaja Zigor?' },
     ]);
   });
 

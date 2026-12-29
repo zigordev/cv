@@ -5,7 +5,6 @@ import { type Locale, locales, pathIn } from '../../i18n/locales.ts';
 export const openGraphLocales: Readonly<Record<Locale, string>> = {
   en: 'en_GB',
   es: 'es_ES',
-  eu: 'eu_ES',
 };
 
 export interface PageMetadata {
