@@ -137,12 +137,12 @@ export function LayerStack({
           wasChosen.current = cited === undefined && (pointerType !== 'touch' || id === chosen);
         }}
         onPointerEnter={(event: PointerEvent) => {
-          if (cited === undefined && event.pointerType !== 'touch') {
+          if (!leaving && cited === undefined && event.pointerType !== 'touch') {
             onChoose(id);
           }
         }}
         onFocus={({ currentTarget }) => {
-          if (currentTarget.matches(':focus-visible')) {
+          if (!leaving && currentTarget.matches(':focus-visible')) {
             onChoose(id);
           }
         }}

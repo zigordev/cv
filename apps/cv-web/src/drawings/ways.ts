@@ -2,6 +2,8 @@ export type Point = readonly [x: number, y: number];
 
 export type Way = readonly [Point, Point, ...Point[]];
 
+type Leg = readonly [from: Point, to: Point];
+
 export interface Box {
   readonly x: number;
   readonly y: number;
@@ -31,12 +33,25 @@ export interface Step {
   readonly after?: readonly string[] | undefined;
 }
 
+export interface Flow {
+  readonly id: string;
+  readonly steps: readonly Step[];
+}
+
+export interface Plan {
+  readonly grid: Grid;
+  readonly islands: readonly Island[];
+  readonly routes: ReadonlyMap<string, readonly (readonly Way[])[]>;
+}
+
 const columns = 6;
 const piece = { width: 144, height: 68 } as const;
 const between = { x: 46, y: 64 } as const;
 const room = { side: 14, above: 14, below: 36 } as const;
-const letter = 8.6;
+const letter = 9.1;
 const indent = 16;
+const besideTheMiddle = piece.width / 2 + 8;
+const cornerOfAPiece = 14;
 
 function cellsOf(rows: readonly string[]): (string | undefined)[] {
   return rows.flatMap((row) => {
@@ -122,23 +137,28 @@ function waysBetween(from: Box, to: Box, lanes: Grid['lanes']): Way[] {
   ];
 }
 
-function passes(way: Way, box: Box): boolean {
-  return way.slice(1).some(([x, y], index) => {
-    const [beforeX, beforeY] = way[index] ?? [x, y];
-    return (
-      Math.min(beforeX, x) < box.x + box.width &&
-      Math.max(beforeX, x) > box.x &&
-      Math.min(beforeY, y) < box.y + box.height &&
-      Math.max(beforeY, y) > box.y
-    );
-  });
+function legsOf(way: Way): readonly Leg[] {
+  return way.slice(1).map((to, index): Leg => [way[index] ?? to, to]);
+}
+
+function crosses([[fromX, fromY], [toX, toY]]: Leg, box: Box): boolean {
+  return (
+    Math.min(fromX, toX) < box.x + box.width &&
+    Math.max(fromX, toX) > box.x &&
+    Math.min(fromY, toY) < box.y + box.height &&
+    Math.max(fromY, toY) > box.y
+  );
+}
+
+export function passes(way: Way, box: Box): boolean {
+  return legsOf(way).some((leg) => crosses(leg, box));
 }
 
 function lengthOf(way: Way): number {
-  return way.slice(1).reduce((sum, [x, y], index) => {
-    const [beforeX, beforeY] = way[index] ?? [x, y];
-    return sum + Math.abs(x - beforeX) + Math.abs(y - beforeY);
-  }, 0);
+  return legsOf(way).reduce(
+    (sum, [[fromX, fromY], [toX, toY]]) => sum + Math.abs(toX - fromX) + Math.abs(toY - fromY),
+    0
+  );
 }
 
 export function endOf(way: Way): readonly [before: Point, end: Point] {
@@ -199,6 +219,15 @@ export function waysOf(grid: Grid, places: readonly Place[], steps: readonly Ste
   });
 }
 
+export function nameBoxOf({ name, box, signAt }: Omit<Island, 'pieces'>): Box {
+  return {
+    x: signAt - 6,
+    y: box.y + box.height - 32,
+    width: name.length * letter + 12,
+    height: 26,
+  };
+}
+
 export function islandsOf(
   grid: Grid,
   places: readonly Place[],
@@ -207,19 +236,83 @@ export function islandsOf(
   const across = piece.width + between.x;
   return places.map(({ name, pieces }) => {
     const box = frameOf(grid, pieces);
-    const width = name.length * letter;
     const count = Math.round((box.width + between.x - 2 * room.side) / across);
-    const crossed = (x: number) =>
-      ways.filter((way) =>
-        passes(way, { x: x - 6, y: box.y + box.height - 32, width: width + 12, height: 26 })
-      ).length;
+    const crossed = (signAt: number) =>
+      ways.filter((way) => passes(way, nameBoxOf({ name, box, signAt }))).length;
     const first = box.x + indent;
+    const starts = Array.from({ length: count }, (_, index) => first + index * across);
     const [signAt = first] = [
       first,
-      ...Array.from({ length: count }, (_, index) => first + index * across).filter(
-        (x) => x + width < box.x + box.width - 6
+      ...[...starts, ...starts.map((x) => x + besideTheMiddle)].filter(
+        (x) => x + name.length * letter < box.x + box.width - 6
       ),
-    ].sort((a, b) => crossed(a) - crossed(b) || a - b);
+    ].sort((a, b) => crossed(a) - crossed(b));
     return { name, pieces, box, signAt };
   });
+}
+
+function movedTo(way: Way, leg: Leg, x: number): Way {
+  const [first, second, ...others] = way;
+  const moved = (point: Point): Point => (leg.includes(point) ? [x, point[1]] : point);
+  return [moved(first), moved(second), ...others.map(moved)];
+}
+
+function pieceAtTheEndOf([[x, from], [, to]]: Leg, { boxes }: Grid): Box | undefined {
+  return [...boxes.values()].find(
+    (box) =>
+      x > box.x &&
+      x < box.x + box.width &&
+      [box.y, box.y + box.height].some((edgeY) => edgeY === from || edgeY === to)
+  );
+}
+
+function besideTheNames(way: Way, grid: Grid, islands: readonly Island[]): Way {
+  const names = islands.map(nameBoxOf);
+  return legsOf(way).reduce<Way>((current, leg) => {
+    const [[, from], [, to]] = leg;
+    const name = names.find((box) => crosses(leg, box));
+    const touched = pieceAtTheEndOf(leg, grid);
+    if (name === undefined || touched === undefined) {
+      return current;
+    }
+    const free = [name.x + name.width + 2, name.x - 2].find(
+      (x) =>
+        x >= touched.x + cornerOfAPiece &&
+        x <= touched.x + touched.width - cornerOfAPiece &&
+        !names.some((box) =>
+          crosses(
+            [
+              [x, from],
+              [x, to],
+            ],
+            box
+          )
+        )
+    );
+    return free === undefined ? current : movedTo(current, leg, free);
+  }, way);
+}
+
+export function planOf(
+  rows: readonly string[],
+  places: readonly Place[],
+  flows: readonly Flow[]
+): Plan {
+  const grid = gridOf(rows);
+  const straight = flows.map(({ id, steps }) => ({ id, legs: waysOf(grid, places, steps) }));
+  const islands = islandsOf(
+    grid,
+    places,
+    straight.flatMap(({ legs }) => legs.flat())
+  );
+  return {
+    grid,
+    islands,
+    routes: new Map(
+      straight.map(({ id, legs }) => [
+        id,
+        legs.map((ways) => ways.map((way) => besideTheNames(way, grid, islands))),
+      ])
+    ),
+  };
 }

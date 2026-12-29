@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { boxOf, endOf, gridOf, islandsOf, type Place, type Way, waysOf } from './ways.ts';
+import {
+  boxOf,
+  endOf,
+  gridOf,
+  islandsOf,
+  nameBoxOf,
+  type Place,
+  passes,
+  planOf,
+  type Way,
+  waysOf,
+} from './ways.ts';
 
 const rows = ['. a b c . .', '. d . e . .'];
 
@@ -86,6 +97,42 @@ describe('the plan of an opened layer', () => {
       expect((free?.box.y ?? 0) + (free?.box.height ?? 0)).toBeGreaterThan(box.y + box.height);
     }
     expect(crossed?.signAt).toBeGreaterThan(free?.signAt ?? 0);
+  });
+
+  it('lets an arrow in beside the name of a place, where the name ends before the piece does', () => {
+    const flow = { id: 'up', steps: [{ piece: 'd' }, { piece: 'a' }] };
+    const named = (name: string) => {
+      const plan = planOf(rows, [{ name, pieces: ['a'] }], [flow]);
+      const [, [way] = []] = plan.routes.get('up') ?? [];
+      const [island] = plan.islands;
+      if (way === undefined || island === undefined) {
+        throw new Error('The flow has no arrow, or the place no ground');
+      }
+      const { x, width } = boxOf(plan.grid, 'a');
+      return { crossed: passes(way, nameBoxOf(island)), at: (endOf(way)[1][0] - x) / width };
+    };
+
+    expect(named('Short')).toEqual({ crossed: false, at: 0.5 });
+    expect(named('Longer name').crossed).toBe(false);
+    expect(named('Longer name').at).toBeGreaterThan(0.6);
+    expect(named('Longer name').at).toBeLessThan(0.9);
+    expect(named('A name with no room beside it')).toEqual({ crossed: true, at: 0.5 });
+  });
+
+  it('writes the name of a wide place between two pieces when an arrow leaves each of them', () => {
+    const wide = ['a b c . . .', 'd e f . . .'];
+    const place: Place = { name: 'A long name here', pieces: ['a', 'b', 'c'] };
+    const flows = ['a d', 'b e', 'c f'].map((pair) => ({
+      id: pair,
+      steps: pair.split(' ').map((piece) => ({ piece })),
+    }));
+    const { islands, routes } = planOf(wide, [place], flows);
+    const [island] = islands;
+    const crossed = [...routes.values()]
+      .flat(2)
+      .filter((way) => island === undefined || passes(way, nameBoxOf(island)));
+
+    expect(crossed).toEqual([]);
   });
 
   it('avoids the ground of a place that a flow has nothing to do with', () => {

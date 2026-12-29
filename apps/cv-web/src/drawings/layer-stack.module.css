@@ -41,6 +41,8 @@
 }
 
 .lift {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
   transition: transform var(--ds-duration-slow) var(--ds-easing-standard);
 }
 
@@ -124,6 +126,7 @@
 }
 
 .posts {
+  pointer-events: none;
   transition: opacity var(--ds-duration-base) var(--ds-easing-standard);
   animation: appear var(--ds-duration-slow) calc(2 * var(--ds-duration-base)) backwards;
 }
@@ -146,6 +149,10 @@
 
 .posts[data-raised] .post {
   translate: 0 -24px;
+}
+
+.stack[data-leaving] {
+  pointer-events: none;
 }
 
 .stack[data-leaving] .layer[data-raised] {

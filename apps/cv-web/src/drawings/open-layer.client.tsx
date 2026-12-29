@@ -6,7 +6,7 @@ import { climbingAt, short, sideOf, topOf, widthOf } from './isometry.ts';
 import styles from './open-layer.module.css';
 import { headOf, lineOf, slabOf, thickness } from './plan.ts';
 import { StepPlate } from './step-plate.tsx';
-import { type Box, boxOf, gridOf, islandsOf, waysOf } from './ways.ts';
+import { type Box, boxOf, planOf } from './ways.ts';
 
 const longName = 13;
 
@@ -37,17 +37,10 @@ function depthOf({ x, y }: Box): number {
 }
 
 function Plan({ pieces, places, rows, flows, flow, pointed, onPoint }: PlanProps) {
-  const { grid, islands, routes } = useMemo(() => {
-    const laid = gridOf(rows);
-    const found = new Map(flows.map(({ id, steps }) => [id, waysOf(laid, places, steps)]));
-    return {
-      grid: laid,
-      routes: found,
-      islands: islandsOf(laid, places, [...found.values()].flat(2)).toSorted(
-        (a, b) => depthOf(a.box) - depthOf(b.box)
-      ),
-    };
-  }, [places, rows, flows]);
+  const { grid, islands, routes } = useMemo(
+    () => planOf(rows, places, flows),
+    [rows, places, flows]
+  );
   const across = grid.width;
   const ways = routes.get(flow.id) ?? [];
   const width = widthOf(grid.width, grid.height);
@@ -61,21 +54,23 @@ function Plan({ pieces, places, rows, flows, flow, pointed, onPoint }: PlanProps
       viewBox={`${short(left - 1)} ${-thickness - 6} ${short(width + 2)} ${short(tall + thickness + 19)}`}
       aria-hidden="true"
     >
-      {islands.map(({ name, box, signAt }) => {
-        const slab = slabOf(box, across, 14, 0);
-        return (
-          <g key={name}>
-            <path className={styles.under} d={sideOf(slab, 11)} />
-            <path className={styles.ground} d={topOf(slab)} />
-            <text
-              className={styles.sign}
-              transform={climbingAt(box.y + box.height - 12, across - signAt, 0)}
-            >
-              {name}
-            </text>
-          </g>
-        );
-      })}
+      {islands
+        .toSorted((a, b) => depthOf(a.box) - depthOf(b.box))
+        .map(({ name, box, signAt }) => {
+          const slab = slabOf(box, across, 14, 0);
+          return (
+            <g key={name}>
+              <path className={styles.under} d={sideOf(slab, 11)} />
+              <path className={styles.ground} d={topOf(slab)} />
+              <text
+                className={styles.sign}
+                transform={climbingAt(box.y + box.height - 12, across - signAt, 0)}
+              >
+                {name}
+              </text>
+            </g>
+          );
+        })}
       <g key={flow.id} className={styles.route}>
         {ways.flat().map((way) => (
           <path key={lineOf(way, across)} className={styles.casing} d={lineOf(way, across)} />

@@ -554,6 +554,41 @@ describe('the drawing of the projects', () => {
     }
   });
 
+  it.each(['platform', 'toolkit', 'notifications', 'design-system', 'cv'])(
+    'opens the page of %s where its layer is pressed, with the pointer left where it is',
+    async (id) => {
+      const context = await watchedContext({
+        locale: 'en',
+        reducedMotion: 'no-preference',
+        viewport: { width: 1280, height: 800 },
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        const top = page
+          .locator(`nav[aria-label="Projects"] a[href="/projects/${id}"] path`)
+          .nth(1);
+        const face = await top.boundingBox();
+        const [x, y] = [
+          (face?.x ?? 0) + (face?.width ?? 0) / 2,
+          (face?.y ?? 0) + (face?.height ?? 0) * 0.9,
+        ];
+        await page.mouse.move(x, y, { steps: 3 });
+        await page
+          .locator(`nav[aria-label="Projects"] a[href="/projects/${id}"][aria-current="true"]`)
+          .waitFor();
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        await page.mouse.click(x, y);
+        await page.waitForURL(/\/projects\//);
+
+        expect(page.url()).toBe(`${base}/projects/${id}`);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+
   it('only chooses a layer at the first tap on a phone, and opens it at the second', async () => {
     const context = await watchedContext({
       locale: 'es',

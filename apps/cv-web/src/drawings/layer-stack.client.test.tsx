@@ -38,6 +38,18 @@ function Stage({ cited, leaving }: StageProps) {
   );
 }
 
+function Departure() {
+  const [leaving, leave] = useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => leave(true)}>
+        Leave
+      </button>
+      <Stage leaving={leaving} />
+    </>
+  );
+}
+
 function layer(name: string) {
   return page.getByRole('link', { name: new RegExp(`^${name},`) });
 }
@@ -184,13 +196,26 @@ describe('the stack of layers', () => {
     expect(onOpen).not.toHaveBeenCalled();
   });
 
-  it('moves the chosen layer to the middle, and says when it is there', async () => {
+  it('moves the chosen layer to the middle, where its page draws it, and says when it is there', async () => {
+    await render(<Departure />);
+    await Promise.all(document.getAnimations().map(({ finished }) => finished));
+    await userEvent.click(page.getByRole('button', { name: 'Leave' }));
+    await expect.poll(() => onGone.mock.calls.length).toBe(1);
+
+    const face = document.querySelectorAll('a[data-lit] path')[1]?.getBoundingClientRect();
+    const { left = 0, top = 0, width = 0, height = 0 } = face ?? {};
+    expect(left + width / 2).toBeCloseTo(640, 0);
+    expect(Math.abs(top + height / 2 - 500)).toBeLessThan(8);
+  });
+
+  it('keeps the layer that leaves, whatever comes under the pointer or gets the focus', async () => {
     await render(<Stage leaving />);
 
-    const drawing = document.querySelector('svg');
-    expect(Number.parseFloat(drawing?.style.getPropertyValue('--away-x') ?? '')).toBeGreaterThan(0);
-    expect(drawing?.style.getPropertyValue('--away-y')).toMatch(/^-?[\d.]+px$/);
-    await expect.poll(() => onGone.mock.calls.length).toBe(1);
+    press('Service');
+    await userEvent.tab();
+    await userEvent.tab();
+
+    expect(namesWith('data-lit')).toEqual(['Base, Shared base']);
   });
 
   it('says nothing once it has gone before it got there', async () => {
