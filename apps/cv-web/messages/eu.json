@@ -27,7 +27,7 @@
       "dehn": {
         "role": "Full-stack ingeniaria",
         "dates": "2022ko iraila — gaur egun",
-        "summary": "DEHNrisk garatzen dut, eraikin baten tximista-arriskua IEC 62305 nazioarteko arauaren arabera kalkulatzen duen eta behar duen babesa erakusten duen web-tresna.",
+        "summary": "DEHNrisk garatzen dut, tximistak eraikin bat jotzeko arriskua eta eraikina babesteko neurriak IEC 62305 nazioarteko arauaren arabera zehazten dituen web-tresna.",
         "point1": "DEHNproject garatzen dut, taldeek DEHNen plangintza-tresnetako proiektuak, fitxategiak eta lizentziak leku bakarrean kudeatzeko plataforma.",
         "point2": "DEHNplan Vieweren interfazea garatzen dut, tximisten aurkako babes-proiektuak ireki, neurtu eta iruzkintzeko 3D web-aplikazio arina.",
         "point3": "Ondare-plataforma bat zerbitzu txiki eta interfaze berri gisa berregin nuen: % 60 kode gutxiago eta produktu azkarragoa."

@@ -27,7 +27,7 @@
       "dehn": {
         "role": "Full-stack engineer",
         "dates": "Sep 2022 — Present",
-        "summary": "Build DEHNrisk, a web tool that works out a building’s lightning risk by the international standard IEC 62305 and shows the protection it needs.",
+        "summary": "Build DEHNrisk, a web tool that works out a building’s lightning strike risk and the measures to protect it, by the international standard IEC 62305.",
         "point1": "Build DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools.",
         "point2": "Build the UI of the DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan.",
         "point3": "Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product."

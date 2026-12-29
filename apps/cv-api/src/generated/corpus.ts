@@ -9,7 +9,7 @@ export const corpus = {
         "path": "/"
       },
       {
-        "text": "Full-stack engineer, DEHN, Sep 2022 — Present. Build DEHNrisk, a web tool that works out a building’s lightning risk by the international standard IEC 62305 and shows the protection it needs. Build DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools. Build the UI of the DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan. Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "text": "Full-stack engineer, DEHN, Sep 2022 — Present. Build DEHNrisk, a web tool that works out a building’s lightning strike risk and the measures to protect it, by the international standard IEC 62305. Build DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools. Build the UI of the DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan. Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
         "label": "Experience · DEHN",
         "path": "/#experience-dehn"
       },
@@ -115,7 +115,7 @@ export const corpus = {
         "path": "/es"
       },
       {
-        "text": "Ingeniero full stack, DEHN, Sep 2022 — Actualidad. Desarrollo DEHNrisk, una herramienta web que calcula el riesgo de rayo de un edificio según la norma internacional IEC 62305 y muestra la protección que necesita. Desarrollo DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN. Desarrollo la interfaz de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo. Rehíce una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "text": "Ingeniero full stack, DEHN, Sep 2022 — Actualidad. Desarrollo DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo, según la norma internacional IEC 62305. Desarrollo DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN. Desarrollo la interfaz de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo. Rehíce una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
         "label": "Experiencia · DEHN",
         "path": "/es#experience-dehn"
       },
@@ -221,7 +221,7 @@ export const corpus = {
         "path": "/eu"
       },
       {
-        "text": "Full-stack ingeniaria, DEHN, 2022ko iraila — gaur egun. DEHNrisk garatzen dut, eraikin baten tximista-arriskua IEC 62305 nazioarteko arauaren arabera kalkulatzen duen eta behar duen babesa erakusten duen web-tresna. DEHNproject garatzen dut, taldeek DEHNen plangintza-tresnetako proiektuak, fitxategiak eta lizentziak leku bakarrean kudeatzeko plataforma. DEHNplan Vieweren interfazea garatzen dut, tximisten aurkako babes-proiektuak ireki, neurtu eta iruzkintzeko 3D web-aplikazio arina. Ondare-plataforma bat zerbitzu txiki eta interfaze berri gisa berregin nuen: % 60 kode gutxiago eta produktu azkarragoa. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "text": "Full-stack ingeniaria, DEHN, 2022ko iraila — gaur egun. DEHNrisk garatzen dut, tximistak eraikin bat jotzeko arriskua eta eraikina babesteko neurriak IEC 62305 nazioarteko arauaren arabera zehazten dituen web-tresna. DEHNproject garatzen dut, taldeek DEHNen plangintza-tresnetako proiektuak, fitxategiak eta lizentziak leku bakarrean kudeatzeko plataforma. DEHNplan Vieweren interfazea garatzen dut, tximisten aurkako babes-proiektuak ireki, neurtu eta iruzkintzeko 3D web-aplikazio arina. Ondare-plataforma bat zerbitzu txiki eta interfaze berri gisa berregin nuen: % 60 kode gutxiago eta produktu azkarragoa. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
         "label": "Esperientzia · DEHN",
         "path": "/eu#experience-dehn"
       },
