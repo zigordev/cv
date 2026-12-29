@@ -481,7 +481,7 @@ Inside that copy the build script runs through Node.js itself, with `node --run 
 
 ## How it reaches production
 
-`.github/workflows/ci.yml` runs four jobs. On a pull request, the pipeline and its gate `check`. On a merge to `main`, also Publish, which builds both images for arm64, pushes them as `ghcr.io/zigordev/<app>:<commit>` and attests them, and then Deploy, which verifies the images, asks the host to run the commit, and waits until `https://cv.zigordev.com/health` names it from outside, or rolls back, as [the deploy page](docs/cloud-first-deploy.md) says. [Delivery](https://github.com/zigordev/toolkit/blob/main/docs/handbook/delivery.md) explains each step, and the four things a product needs before its first deploy.
+`.github/workflows/ci.yml` runs four jobs. On a pull request, the pipeline and its gate `check`: once for each push and once for each edit of its title, its description or its labels, in two queues, so that neither run stops the other. On a merge to `main`, also Publish, which builds both images for arm64, pushes them as `ghcr.io/zigordev/<app>:<commit>` and attests them, and then Deploy, which verifies the images, asks the host to run the commit, and waits until `https://cv.zigordev.com/health` names it from outside, or rolls back, as [the deploy page](docs/cloud-first-deploy.md) says. [Delivery](https://github.com/zigordev/toolkit/blob/main/docs/handbook/delivery.md) explains each step, and the four things a product needs before its first deploy.
 
 The three workflows are `toolkit`'s, pinned to one commit of it, and Renovate moves all three together.
 
