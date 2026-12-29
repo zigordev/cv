@@ -64,7 +64,7 @@ describe('the contact form', () => {
   it('sends the message in the language of the page, thanks the visitor and leads back to the CV', async () => {
     const t = textsIn('es');
     const sent = answering(status(202, { requestId: '019b4a7e-0000-8000-8000-000000000000' }));
-    await render(<ContactForm />, 'es');
+    await render(<ContactForm title="Contact" />, 'es');
     await fill('es');
     await send('es');
 
@@ -95,7 +95,7 @@ describe('the contact form', () => {
   it('marks each field that fails, counts them above the form, and sends nothing', async () => {
     const t = textsIn('en');
     const sent = answering(status(202));
-    await render(<ContactForm />);
+    await render(<ContactForm title="Contact" />);
     await send('en');
 
     const summary = page.getByRole('alert');
@@ -116,7 +116,7 @@ describe('the contact form', () => {
   it('keeps the message and says to try again in an hour when the visitor has sent too many', async () => {
     const t = textsIn('es');
     answering(status(429, { code: 'rate_limit.exceeded' }));
-    await render(<ContactForm />, 'es');
+    await render(<ContactForm title="Contact" />, 'es');
     await fill('es');
     await send('es');
 
@@ -128,7 +128,7 @@ describe('the contact form', () => {
   it('keeps the message and says it did not go when the API fails or cannot be reached', async () => {
     const t = textsIn('en');
     const failed = answering(status(500));
-    await render(<ContactForm />);
+    await render(<ContactForm title="Contact" />);
     await fill('en');
     await send('en');
 
@@ -149,7 +149,7 @@ describe('the contact form', () => {
   it('keeps the trap away from people and from the keyboard, and sends what a bot typed in it', async () => {
     const t = textsIn('en');
     const sent = answering(status(202));
-    await render(<ContactForm />);
+    await render(<ContactForm title="Contact" />);
 
     expect(trap().closest('[aria-hidden="true"]')).not.toBeNull();
     expect(trap().tabIndex).toBe(-1);

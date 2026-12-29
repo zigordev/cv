@@ -95,7 +95,6 @@ export function CvTopBar({
           tone="neutral"
         >
           <Avatar name={name} src={photo} />
-          <span className={askable ? styles.nameBesideAsk : undefined}>{name}</span>
         </LinkButton>
       }
       nav={

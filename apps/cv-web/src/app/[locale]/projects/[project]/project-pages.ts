@@ -24,7 +24,6 @@ export interface CodeLink {
 
 export interface Choice {
   readonly id: string;
-  readonly icon: IconName;
   readonly name: string;
   readonly does: string;
   readonly why: string;
@@ -40,7 +39,8 @@ export interface ProjectFlow extends FlowMapFlow {
   readonly note?: { readonly icon: IconName; readonly text: string };
 }
 
-export interface ProjectMap extends Pick<FlowMapProps, 'pieces' | 'places' | 'wide' | 'narrow'> {
+export interface ProjectMap extends Pick<FlowMapProps, 'pieces' | 'places'> {
+  readonly rows: readonly string[];
   readonly flows: readonly [ProjectFlow, ...ProjectFlow[]];
 }
 

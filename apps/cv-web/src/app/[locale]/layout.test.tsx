@@ -76,7 +76,7 @@ describe('the root layout', () => {
     });
   });
 
-  it('starts the top bar with the initials, which a screen reader skips, and the name, going home', async () => {
+  it('starts the top bar with the initials, going home, under the name for a screen reader', async () => {
     const t = textsIn('en');
     const html = await layout('page');
     const start = between(html, '<div class="ds-top-bar__start">', '</a>');
@@ -85,7 +85,7 @@ describe('the root layout', () => {
     );
     expect(start).toMatch(/<span [^>]*aria-hidden="true" class="ds-avatar">/);
     expect(start).toContain('data-initials="ZL"');
-    expect(start).toMatch(new RegExp(`<span>${asHtml(t('cv.name'))}</span></a>$`));
+    expect(textIn(start)).toBe('');
     expect(html).not.toContain('/photo');
     expect(html).not.toContain('<img');
   });
@@ -173,7 +173,6 @@ describe('the root layout', () => {
       expect(field).toContain(
         `<span class="ds-search-bar__placeholder">${asHtml(t('search.ask.shortPlaceholder'))}</span>`
       );
-      expect(html).toMatch(new RegExp(`<span class="[^"]+">${asHtml(t('cv.name'))}</span></a>`));
     }
   });
 

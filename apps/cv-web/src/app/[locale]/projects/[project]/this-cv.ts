@@ -28,18 +28,11 @@ export function thisCvTexts(t: ProjectPageTranslator): ProjectPageTexts {
         { id: 'github', name: 'GitHub', pieces: ['texts', 'check'] },
         { id: 'build', name: t('cv.places.build'), pieces: ['chromium', 'reader'] },
       ],
-      wide: [
+      rows: [
         '. claude . . . .',
         'page api postgres kafka notifications inbox',
         '. web . reader chromium .',
         'fink texts check . . .',
-      ],
-      narrow: [
-        'fink texts check',
-        'reader chromium .',
-        'claude . web',
-        'page api postgres',
-        'inbox notifications kafka',
       ],
       flows: [
         {
@@ -101,63 +94,54 @@ export function thisCvTexts(t: ProjectPageTranslator): ProjectPageTexts {
     choices: [
       {
         id: 'apps',
-        icon: 'app-window',
         name: t('cv.choices.apps.name'),
         does: t('cv.choices.apps.does'),
         why: t('cv.choices.apps.why'),
       },
       {
         id: 'postgres',
-        icon: 'database',
         name: 'PostgreSQL',
         does: t('cv.choices.postgres.does'),
         why: t('cv.choices.postgres.why'),
       },
       {
         id: 'claude',
-        icon: 'sparkles',
         name: 'Claude Sonnet 5.6',
         does: t('cv.choices.claude.does'),
         why: t('cv.choices.claude.why'),
       },
       {
         id: 'notifications',
-        icon: 'send',
         name: t('cv.choices.notifications.name'),
         does: t('cv.choices.notifications.does'),
         why: t('cv.choices.notifications.why'),
       },
       {
         id: 'inlang',
-        icon: 'languages',
         name: t('cv.choices.inlang.name'),
         does: t('cv.choices.inlang.does'),
         why: t('cv.choices.inlang.why'),
       },
       {
         id: 'chromium',
-        icon: 'copy',
         name: 'Chromium',
         does: t('cv.choices.chromium.does'),
         why: t('cv.choices.chromium.why'),
       },
       {
         id: 'playwright',
-        icon: 'list-checks',
         name: t('cv.choices.playwright.name'),
         does: t('cv.choices.playwright.does'),
         why: t('cv.choices.playwright.why'),
       },
       {
         id: 'flags',
-        icon: 'flag',
         name: t('cv.choices.flags.name'),
         does: t('cv.choices.flags.does'),
         why: t('cv.choices.flags.why'),
       },
       {
         id: 'designSystem',
-        icon: 'palette',
         name: t('cv.choices.designSystem.name'),
         does: t('cv.choices.designSystem.does'),
         why: t('cv.choices.designSystem.why'),

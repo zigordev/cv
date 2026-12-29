@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form';
 import { useFieldError } from '../../../lib/field-errors.ts';
 import { contactFields, zodResolver } from '../../../lib/forms.ts';
 import { Link } from '../../../lib/link.ts';
+import { SidePage } from '../side-page.tsx';
 import styles from './contact.module.css';
 
 type Outcome = 'sent' | 'failed' | 'limited';
@@ -20,7 +21,11 @@ const contactClient = createCvApiClient({
   fetch: (request) => globalThis.fetch(request),
 });
 
-export function ContactForm() {
+export interface ContactFormProps {
+  readonly title: string;
+}
+
+export function ContactForm({ title }: ContactFormProps) {
   const t = useTranslations('contact');
   const language = useLocale();
   const fieldError = useFieldError();
@@ -61,68 +66,76 @@ export function ContactForm() {
 
   if (outcome === 'sent') {
     return (
-      <div ref={sent} className={styles.sent} tabIndex={-1}>
-        <Alert tone="success" title={t('sentTitle')}>
-          {t('sentText')}
-        </Alert>
-        <div>
-          <LinkButton
-            render={<Link href="/" />}
-            variant="outline"
-            tone="neutral"
-            startIcon={<Icon name="arrow-left" />}
-          >
-            {t('back')}
-          </LinkButton>
+      <SidePage title={title}>
+        <div ref={sent} className={styles.sent} tabIndex={-1}>
+          <Alert tone="success" title={t('sentTitle')}>
+            {t('sentText')}
+          </Alert>
+          <div>
+            <LinkButton
+              render={<Link href="/" />}
+              variant="outline"
+              tone="neutral"
+              startIcon={<Icon name="arrow-left" />}
+            >
+              {t('back')}
+            </LinkButton>
+          </div>
         </div>
-      </div>
+      </SidePage>
     );
   }
 
   return (
-    <form className={styles.form} onSubmit={send} noValidate>
-      {problems > 0 ? <Alert tone="danger">{t('fix', { count: problems })}</Alert> : null}
-      <TextField
-        label={t('name')}
-        autoComplete="name"
-        error={fieldError(errors.name?.message)}
-        {...register('name')}
-      />
-      <TextField
-        label={t('email')}
-        type="email"
-        autoComplete="email"
-        spellCheck={false}
-        description={t('emailHint')}
-        error={fieldError(errors.email?.message)}
-        {...register('email')}
-      />
-      <TextArea
-        label={t('message')}
-        rows={6}
-        error={fieldError(errors.message?.message)}
-        {...register('message')}
-      />
-      <div className={styles.trap} aria-hidden="true">
-        <label>
-          {t('website')}
-          <input type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
-        </label>
-      </div>
-      <div>
-        <Button type="submit" size="lg" loading={isSubmitting} startIcon={<Icon name="send" />}>
-          {t('send')}
-        </Button>
-      </div>
-      {outcome === 'failed' ? <Alert tone="danger">{t('failed')}</Alert> : null}
-      {outcome === 'limited' ? <Alert tone="warning">{t('limited')}</Alert> : null}
-      <div className={styles.notice}>
-        <p>{t('notice')}</p>
-        <p>{t('object')}</p>
-        <p>
-          <Link href="/privacy">{t('privacy')}</Link>
-        </p>
-      </div>
-    </form>
+    <SidePage
+      title={title}
+      foot={
+        <div className={styles.notice}>
+          <p>{t('notice')}</p>
+          <p>{t('object')}</p>
+          <p>
+            <Link href="/privacy">{t('privacy')}</Link>
+          </p>
+        </div>
+      }
+    >
+      <form className={styles.form} onSubmit={send} noValidate>
+        {problems > 0 ? <Alert tone="danger">{t('fix', { count: problems })}</Alert> : null}
+        <TextField
+          label={t('name')}
+          autoComplete="name"
+          error={fieldError(errors.name?.message)}
+          {...register('name')}
+        />
+        <TextField
+          label={t('email')}
+          type="email"
+          autoComplete="email"
+          spellCheck={false}
+          description={t('emailHint')}
+          error={fieldError(errors.email?.message)}
+          {...register('email')}
+        />
+        <TextArea
+          label={t('message')}
+          rows={7}
+          error={fieldError(errors.message?.message)}
+          {...register('message')}
+        />
+        <div className={styles.trap} aria-hidden="true">
+          <label>
+            {t('website')}
+            <input type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+          </label>
+        </div>
+        <div>
+          <Button type="submit" size="lg" loading={isSubmitting} startIcon={<Icon name="send" />}>
+            {t('send')}
+          </Button>
+        </div>
+        {outcome === 'failed' ? <Alert tone="danger">{t('failed')}</Alert> : null}
+        {outcome === 'limited' ? <Alert tone="warning">{t('limited')}</Alert> : null}
+      </form>
+    </SidePage>
   );
 }

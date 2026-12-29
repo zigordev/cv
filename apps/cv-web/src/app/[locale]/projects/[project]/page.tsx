@@ -1,13 +1,6 @@
 import {
   Breadcrumbs,
-  DescriptionItem,
-  DescriptionList,
-  FlowMap,
   Icon,
-  IconTile,
-  PageHeader,
-  PageSection,
-  Pill,
   Table,
   TableBody,
   TableCell,
@@ -19,9 +12,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Fragment, type ReactNode } from 'react';
-import { homeOf, isLocale } from '../../../../i18n/locales.ts';
+import { OpenLayer } from '../../../../drawings/open-layer.client.tsx';
+import { Link } from '../../../../lib/link.ts';
 import { NewTabLink } from '../../new-tab-link.tsx';
 import { pageMetadata } from '../../page-metadata.ts';
+import { PageTitle } from '../../page-title.tsx';
+import { ProjectStatus } from '../../project-status.tsx';
+import { Section } from '../../section.tsx';
 import { stackLine } from '../../stack-line.ts';
 import styles from './project-page.module.css';
 import { readProjectPage } from './project-pages.ts';
@@ -59,9 +56,9 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
-  const { locale, project: id } = await params;
+  const { project: id } = await params;
   const page = await readProjectPage(id);
-  if (page === undefined || !isLocale(locale)) {
+  if (page === undefined) {
     notFound();
   }
   const t = await getTranslations('projectPage');
@@ -69,44 +66,57 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { project } = page;
   return (
     <div className={styles.page}>
-      <PageHeader
-        breadcrumbs={
-          <Breadcrumbs
-            label={t('breadcrumbs')}
-            links={[{ href: `${homeOf(locale)}#projects`, label: page.projectsTitle }]}
-            current={project.title}
-          />
-        }
-        label={project.kind}
-        title={project.title}
-        status={<Pill tone={project.live ? 'success' : 'info'}>{project.status}</Pill>}
-        description={project.description}
-        size="lg"
-      />
-      <DescriptionList layout="columns">
-        <DescriptionItem label={t('stack')} value={stackLine(project.stack)} />
-        <DescriptionItem
-          label={t('code')}
-          value={
-            <span className={styles.links}>
-              {page.code.map((link) => (
-                <NewTabLink key={link.href} href={link.href} note={app('newTab')}>
-                  {breakingAfterSlashes(link.label.slice(0, link.label.lastIndexOf('/') + 1))}
-                  <span className={styles.last}>
-                    {link.label.slice(link.label.lastIndexOf('/') + 1)}
-                    <Icon name="arrow-up-right" />
-                  </span>
-                </NewTabLink>
-              ))}
-            </span>
-          }
+      <OpenLayer
+        label={t('show')}
+        pieces={page.map.pieces}
+        places={page.map.places}
+        rows={page.map.rows}
+        flows={page.map.flows}
+      >
+        <Breadcrumbs
+          className={styles.crumbs}
+          label={t('breadcrumbs')}
+          links={[{ href: `/#projects-${project.id}`, label: page.projectsTitle }]}
+          renderLink={({ href }) => <Link href={href} />}
+          current={project.title}
         />
-      </DescriptionList>
-      <PageSection className={styles.part} size="lg" title={t('how')}>
-        <FlowMap label={t('show')} {...page.map} />
-      </PageSection>
-      <PageSection className={styles.part} size="lg" title={t('choices')}>
-        <Table caption={t('choices')} layout="stack">
+        <PageTitle
+          title={project.title}
+          label={
+            <>
+              {project.kind} <ProjectStatus live={project.live}>{project.status}</ProjectStatus>
+            </>
+          }
+        >
+          <p className={styles.text}>{project.description}</p>
+        </PageTitle>
+      </OpenLayer>
+      <Section
+        title={t('choices')}
+        end={
+          <dl className={styles.facts}>
+            <div>
+              <dt>{t('stack')}</dt>
+              <dd>{stackLine(project.stack)}</dd>
+            </div>
+            <div>
+              <dt>{t('code')}</dt>
+              {page.code.map((link) => (
+                <dd key={link.href}>
+                  <NewTabLink href={link.href} note={app('newTab')}>
+                    {breakingAfterSlashes(link.label.slice(0, link.label.lastIndexOf('/') + 1))}
+                    <span className={styles.last}>
+                      {link.label.slice(link.label.lastIndexOf('/') + 1)}
+                      <Icon name="arrow-up-right" />
+                    </span>
+                  </NewTabLink>
+                </dd>
+              ))}
+            </div>
+          </dl>
+        }
+      >
+        <Table className={styles.pieces} caption={t('choices')} layout="stack">
           <TableHead>
             <TableRow>
               <TableHeaderCell>{t('piece')}</TableHeaderCell>
@@ -117,12 +127,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <TableBody>
             {page.choices.map((choice) => (
               <TableRow key={choice.id}>
-                <TableCell rowHeader>
-                  <span className={styles.piece}>
-                    <IconTile name={choice.icon} />
-                    {choice.name}
-                  </span>
-                </TableCell>
+                <TableCell rowHeader>{choice.name}</TableCell>
                 <TableCell prose label={t('does')}>
                   {choice.does}
                 </TableCell>
@@ -133,7 +138,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ))}
           </TableBody>
         </Table>
-      </PageSection>
+      </Section>
     </div>
   );
 }

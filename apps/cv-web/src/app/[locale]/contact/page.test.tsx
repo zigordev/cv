@@ -22,10 +22,7 @@ describe('the contact page', () => {
       const t = textsIn(locale);
       const html = await contactPageIn(locale);
 
-      expect(html).toContain(
-        `<h1 class="ds-page-header__title">${asHtml(t('cv.contact.title'))}</h1>`
-      );
-      expect(html).not.toContain('ds-page-header__description');
+      expect(html).toContain(`<h1>${asHtml(t('cv.contact.title'))}</h1></header>`);
       expect(html).toMatch(/<form [^>]*novalidate=""/i);
       expect(html).toContain(asHtml(t('contact.send')));
       expect(html).toContain(asHtml(t('contact.notice')));
@@ -51,7 +48,7 @@ describe('the contact page', () => {
     expect(html).toMatch(/<input [^>]*autocomplete="name"/i);
     expect(html).toMatch(/<input [^>]*type="email"/);
     expect(html).toContain(asHtml(t('contact.emailHint')));
-    expect(html).toMatch(/<textarea [^>]*rows="6"/);
+    expect(html).toMatch(/<textarea [^>]*rows="7"/);
     expect(html).toMatch(
       new RegExp(
         `<div class="[^"]+" aria-hidden="true"><label>${asHtml(t('contact.website'))}<input type="text" tabindex="-1" autoComplete="off" name="website"`,

@@ -1,0 +1,33 @@
+.header > * {
+  margin: 0;
+}
+
+.header h1 {
+  margin-inline-start: -0.05em;
+  font-size: clamp(var(--ds-font-size-display-min), 12.4vw, var(--ds-font-size-display-max));
+  font-weight: var(--ds-font-display-weight);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.header > .label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--ds-space-3);
+  margin-block-start: var(--ds-space-3);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+@media (width >= 60rem) {
+  .header h1 {
+    font-size: clamp(var(--ds-font-size-display-min), 5.6vw, var(--ds-font-size-display-max));
+  }
+
+  .header > .label {
+    margin-block-start: var(--ds-space-5);
+    font-size: var(--ds-font-size-xl);
+  }
+}

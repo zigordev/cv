@@ -1,21 +1,20 @@
-import { nativeTheme } from '@zigordev/tokens/native';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runInAppFolder, stubAppEnv } from '../../../test/env.ts';
 import { pngOf, pngSignature } from '../../../test/png.ts';
 import { textsIn } from '../../../test/texts.ts';
+import { logoOf } from './product-logo.ts';
 import {
   altOf,
   fontFileOf,
-  initialsOf,
   type ShareCard,
   ShareCardView,
   shareCardOf,
   shareImage,
   shareImageMetadataOf,
   shareImageOf,
-  shareMode,
-  statementSizeOf,
+  shareTheme,
+  titleSizeOf,
 } from './share.tsx';
 
 beforeEach(() => {
@@ -29,47 +28,66 @@ afterEach(() => {
 });
 
 const card: ShareCard = {
+  title: 'Zigor López',
   label: 'Product engineer · Bilbao, Spain',
-  title: 'Simplicity leaves room for appreciation',
-  name: 'Zigor López',
+  text: 'Simplicity leaves room for appreciation',
   site: 'cv.localhost',
-  language: 'English',
+  layers: [
+    { id: 'base', name: 'Base', note: 'Shared base', href: '/projects/base' },
+    { id: 'service', name: 'Service', note: 'Shared service', href: '/projects/service' },
+    { id: 'app', name: 'App', note: 'Product', href: '/projects/app', logo: logoOf('cv') },
+    { id: 'idea', name: 'Idea', note: 'Product', logo: logoOf('gpool') },
+  ],
+  chosen: 'base',
 };
 
 describe('the share card', () => {
-  it('shows the hero on the home page, in the language of the page', async () => {
-    const t = textsIn('en');
+  it('opens the home page with the name, the work and the owner’s line, in the language of the page', async () => {
+    const t = textsIn('es');
 
-    expect(await shareCardOf('en', 'home')).toEqual({
+    expect(await shareCardOf('es', 'home')).toMatchObject({
+      title: t('cv.name'),
       label: t('cv.hero.label'),
-      title: t('cv.hero.title'),
-      name: t('cv.name'),
+      text: t('cv.hero.title'),
       site: 'cv.localhost',
-      language: 'English',
+      chosen: 'platform',
     });
   });
 
-  it('names the contact and privacy pages under the hero label', async () => {
+  it('names the contact and privacy pages over the name and the work', async () => {
     const t = textsIn('es');
 
     expect(await shareCardOf('es', 'contact')).toMatchObject({
-      label: t('cv.hero.label'),
       title: t('cv.contact.title'),
-      language: 'Español',
+      label: t('cv.name'),
+      text: t('cv.hero.label'),
     });
     expect(await shareCardOf('es', 'privacy')).toMatchObject({
-      label: t('cv.hero.label'),
       title: t('privacy.title'),
-      language: 'Español',
+      label: t('cv.name'),
+      text: t('cv.hero.label'),
     });
   });
 
-  it('names a project with its kind, as its page does', async () => {
+  it('names a project with its kind, as its page does, and lights its layer', async () => {
     const t = textsIn('es');
     const shared = await shareCardOf('es', { project: 'design-system' });
 
-    expect(shared?.title).toBe(t('cv.projects.designSystem.title'));
-    expect(shared?.label).toBe(t('cv.projects.designSystem.kind'));
+    expect(shared).toMatchObject({
+      title: t('cv.projects.designSystem.title'),
+      label: t('cv.projects.designSystem.kind'),
+      text: t('cv.name'),
+      chosen: 'design-system',
+    });
+    expect(shared?.layers.map(({ id }) => id)).toEqual([
+      'platform',
+      'toolkit',
+      'notifications',
+      'design-system',
+      'cv',
+      'gpool',
+      'trading-bot',
+    ]);
   });
 
   it('has nothing for a language or a project the CV lacks', async () => {
@@ -79,7 +97,7 @@ describe('the share card', () => {
 
   it('describes itself for a reader who cannot see it', () => {
     expect(altOf(card)).toBe(
-      'Simplicity leaves room for appreciation. Product engineer · Bilbao, Spain. Zigor López'
+      'Zigor López. Product engineer · Bilbao, Spain. Simplicity leaves room for appreciation'
     );
     expect(shareImageMetadataOf(card)).toEqual([
       {
@@ -92,25 +110,38 @@ describe('the share card', () => {
     expect(shareImageMetadataOf(undefined)).toEqual([]);
   });
 
-  it('draws the initials, the address, the label, the title, the name and the language', () => {
-    const html = renderToStaticMarkup(
-      <ShareCardView card={card} theme={nativeTheme({ mode: 'light', product: 'cv' })} />
-    );
+  it('draws the title, the two lines, the address and the name of every layer', () => {
+    const html = renderToStaticMarkup(<ShareCardView card={card} />);
 
-    for (const text of ['ZL', card.site, card.label, card.title, card.name, card.language]) {
+    for (const text of [
+      card.title,
+      card.label,
+      card.text,
+      card.site,
+      ...card.layers.map(({ name }) => name),
+      'Shared base',
+      'Shared service',
+    ]) {
       expect(html).toContain(`>${text}</div>`);
     }
+    expect(html).not.toContain('>Product</div>');
   });
 
-  it('takes the initials of the first two names', () => {
-    expect(initialsOf('Zigor López')).toBe('ZL');
-    expect(initialsOf('  ane  ')).toBe('A');
-    expect(initialsOf('Ane María López')).toBe('AM');
+  it('fills the one layer it is about, and tints what a product stands on', () => {
+    const lit = `fill="${shareTheme['color-accent-solid']}"`;
+    const under = `fill="${shareTheme['color-accent-soft']}"`;
+    const about = (chosen: string) =>
+      renderToStaticMarkup(<ShareCardView card={{ ...card, chosen }} />);
+
+    expect(about('service').split(lit)).toHaveLength(2);
+    expect(about('service')).not.toContain(under);
+    expect(about('app').split(lit)).toHaveLength(2);
+    expect(about('app').split(under)).toHaveLength(3);
   });
 
-  it('draws a long title smaller, so it keeps to two lines', () => {
-    expect(statementSizeOf(card.title)).toBe(70);
-    expect(statementSizeOf('La simplicidad deja espacio para la apreciación')).toBe(60);
+  it('draws a long title smaller, so it stays clear of the drawing', () => {
+    expect(titleSizeOf('Zigor López')).toBe(92);
+    expect(titleSizeOf('Notificaciones')).toBe(84);
   });
 
   it('reads the fixed Mona Sans from the app’s own packages', () => {
@@ -121,18 +152,15 @@ describe('the share card', () => {
 });
 
 describe('the share image', () => {
-  it('is a 1200 × 630 PNG under 600 KB, in the light scheme unless told otherwise', async () => {
-    expect(shareMode).toBe('light');
-    for (const mode of ['light', 'dark'] as const) {
-      const response = await shareImage(card, mode);
+  it('is a 1200 × 630 PNG under 600 KB', async () => {
+    const response = await shareImage(card);
 
-      expect(response.headers.get('content-type')).toBe('image/png');
-      expect(response.headers.get('cache-control')).toBe('public, max-age=3600');
-      const png = await pngOf(response);
-      expect(png.signature).toEqual(pngSignature);
-      expect([png.width, png.height]).toEqual([1200, 630]);
-      expect(png.bytes).toBeLessThan(600 * 1024);
-    }
+    expect(response.headers.get('content-type')).toBe('image/png');
+    expect(response.headers.get('cache-control')).toBe('public, max-age=3600');
+    const png = await pngOf(response);
+    expect(png.signature).toEqual(pngSignature);
+    expect([png.width, png.height]).toEqual([1200, 630]);
+    expect(png.bytes).toBeLessThan(600 * 1024);
   });
 
   it('is drawn for a page the CV has, and missing for one it lacks', async () => {

@@ -6,7 +6,6 @@
 
 .action {
   padding-inline: var(--ds-space-2);
-  font-size: var(--ds-font-size-sm);
   font-weight: var(--ds-font-weight-medium);
 }
 
@@ -20,12 +19,18 @@
   }
 }
 
-@media (width < 75rem) {
+@media (width < 60rem) {
+  .label {
+    display: none;
+  }
+}
+
+@media (width >= 60rem) {
   .action {
-    padding-inline: 0;
+    padding-inline: var(--ds-space-3);
   }
 
-  .label {
+  .action :global(.ds-button__icon) {
     display: none;
   }
 }

@@ -1,6 +1,7 @@
 import '@fontsource-variable/mona-sans/wdth.css';
 import '@fontsource-variable/jetbrains-mono';
 import '@zigordev/ui/ui.css';
+import './look.css';
 import { AppShell } from '@zigordev/ui';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -19,6 +20,7 @@ import { readCv } from './cv.ts';
 import { Languages } from './language-selector.client.tsx';
 import styles from './layout.module.css';
 import { Rum } from './rum.client.tsx';
+import { SystemProvider } from './system.client.tsx';
 import { CvTopBar } from './top-bar.client.tsx';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -56,25 +58,27 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
               environment={environmentOf(config.OTEL_RESOURCE_ATTRIBUTES)}
             />
           )}
-          <AppShell
-            skipLinkLabel={app('skipToContent')}
-            topBar={
-              <CvTopBar
-                name={cv.name}
-                photo={config.PHOTO_FILE === undefined ? undefined : '/photo'}
-                nav={cv.nav}
-                languages={
-                  <Languages locale={locale} label={language('label')} names={languages} />
-                }
-                actions={<Actions cv={cv} pdf={pdf} />}
-                menuActions={<MenuActions cv={cv} pdf={pdf} />}
-                profiles={<Profiles profiles={cv.contact.profiles} note={app('newTab')} />}
-                askable={await isAskOn()}
-              />
-            }
-          >
-            <div className={styles.page}>{children}</div>
-          </AppShell>
+          <SystemProvider first={cv.projects.items[0]?.id ?? ''}>
+            <AppShell
+              skipLinkLabel={app('skipToContent')}
+              topBar={
+                <CvTopBar
+                  name={cv.name}
+                  photo={config.PHOTO_FILE === undefined ? undefined : '/photo'}
+                  nav={cv.nav}
+                  languages={
+                    <Languages locale={locale} label={language('label')} names={languages} />
+                  }
+                  actions={<Actions cv={cv} pdf={pdf} />}
+                  menuActions={<MenuActions cv={cv} pdf={pdf} />}
+                  profiles={<Profiles profiles={cv.contact.profiles} note={app('newTab')} />}
+                  askable={await isAskOn()}
+                />
+              }
+            >
+              <div className={styles.page}>{children}</div>
+            </AppShell>
+          </SystemProvider>
         </NextIntlClientProvider>
       </body>
     </html>

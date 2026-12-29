@@ -70,7 +70,6 @@ describe('the project pages', () => {
       live: true,
       description: 'A product with no page.',
       stack: 'Next.js',
-      mark: { icon: 'bell' },
     };
     expect(projectWithPage('other', [other])).toBeUndefined();
     expect(projectWithPage('platform', [])).toBeUndefined();

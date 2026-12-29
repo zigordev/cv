@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { type ComponentPropsWithRef, type ReactNode, useRef, useState } from 'react';
 import { homeOf, type Locale, pathIn } from '../../i18n/locales.ts';
 import styles from './cv-ask.module.css';
+import { layerOf, partOf, useSystem } from './system.client.tsx';
 
 export const longestQuestion = 500;
 
@@ -107,6 +108,7 @@ function FollowLink({ href = '', onFollow, onClick, ...props }: FollowLinkProps)
 
 export function CvAsk() {
   const router = useRouter();
+  const { choose, cite } = useSystem();
   const language = useLocale();
   const home = homeOf(language);
   const bar = useTranslations('search');
@@ -129,6 +131,7 @@ export function CvAsk() {
     asking.current?.abort();
     asking.current = undefined;
     setAsked(undefined);
+    cite(undefined);
   }
 
   function changeOpen(next: boolean): void {
@@ -147,6 +150,7 @@ export function CvAsk() {
     const controller = new AbortController();
     asking.current = controller;
     setAsked({ question });
+    cite(undefined);
     const reply = await askClaude(question, language, controller.signal);
     if (asking.current !== controller) {
       return;
@@ -154,11 +158,18 @@ export function CvAsk() {
     asking.current = undefined;
     recordInteraction('search.question_asked', { outcome: outcomeOf(reply) });
     setAsked({ question, reply });
+    if (reply.kind === 'answered') {
+      cite(reply.sources.flatMap(({ href }) => partOf(href) ?? []));
+    }
   }
 
   function follow(address: string): void {
     close();
     setValue('');
+    const layer = layerOf(partOf(address) ?? '');
+    if (layer !== undefined) {
+      choose(layer);
+    }
     const [path, id] = address.split('#');
     afterTheSheetCloses(() => {
       const target = path === home && id !== undefined ? document.getElementById(id) : null;

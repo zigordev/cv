@@ -1,0 +1,10 @@
+.status {
+  color: var(--ds-color-fg-muted);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-medium);
+  white-space: nowrap;
+}
+
+.status[data-live] {
+  color: var(--ds-color-accent-text);
+}

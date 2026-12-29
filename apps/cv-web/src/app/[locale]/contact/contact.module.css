@@ -2,7 +2,8 @@
 .sent {
   display: flex;
   flex-direction: column;
-  gap: var(--ds-space-4);
+  gap: var(--ds-space-5);
+  max-inline-size: calc(var(--ds-size-overlay-dialog-md) + var(--ds-space-12));
 }
 
 .sent:focus {
@@ -32,4 +33,12 @@
 
 .notice a {
   color: inherit;
+  font-weight: var(--ds-font-weight-medium);
+  text-decoration-color: var(--ds-color-border-default);
+  text-decoration-thickness: var(--ds-font-underline-thickness);
+  text-underline-offset: var(--ds-font-underline-offset);
+}
+
+.notice a:hover {
+  text-decoration-color: currentcolor;
 }
