@@ -27,14 +27,14 @@
         "role": "Full-stack engineer",
         "dates": "Sep 2022 — Present",
         "dehnRisk": {
-          "summary": "Build DEHNrisk, a web tool that works out a building’s lightning strike risk and the measures to protect it, by the international standard IEC 62305.",
+          "summary": "Build DEHNrisk, a web tool that works out a structure’s lightning strike risk and manages the implementation of measures to protect it, by the international standard IEC 62305.",
           "point1": "Rebuilt the platform to simplify a complex architecture, cut the code by 60%, make it scalable and improve its performance."
         },
         "dehnProject": {
           "summary": "Build DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools."
         },
         "dehnPlanViewer": {
-          "summary": "Build DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan."
+          "summary": "Build DEHNplan Viewer, a light 3D modelling web app for designing a structure’s lightning protection."
         }
       },
       "wise": {
@@ -105,7 +105,7 @@
         "kind": "Product",
         "title": "Trading bot",
         "status": "In development",
-        "description": "A bot for Binance’s spot market. It will test strategies on past prices, then run the best ones with simulated money."
+        "description": "A bot for Binance’s spot market. Backtesting and autonomous decision-making for trading."
       }
     },
     "skills": {
