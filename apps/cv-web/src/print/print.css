@@ -63,6 +63,11 @@ h2 {
   break-inside: avoid;
 }
 
+.work + .work,
+.work + .work ~ .stack {
+  margin-block-start: 3px;
+}
+
 .row {
   display: flex;
   justify-content: space-between;

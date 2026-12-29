@@ -96,9 +96,13 @@ export function orderBroken(lines: readonly string[], order: readonly string[]):
   return [];
 }
 
+export function sentencesOf(job: Job): string[] {
+  return job.work.flatMap(({ summary, points }) => [summary, ...points]);
+}
+
 export function wholeTextsOf(cv: Cv, locale: Locale): string[] {
   return [
-    ...cv.experience.jobs.flatMap((job) => [job.summary, ...job.points, job.stack]),
+    ...cv.experience.jobs.flatMap((job) => [...sentencesOf(job), job.stack]),
     ...cv.skills.groups.map((group) => `${group.name}: ${group.items.join(', ')}`),
     ...cv.education.studies.map((study) => `${study.degree}, ${study.school} ${study.dates}`),
     spokenOf(cv, locale),

@@ -2,13 +2,17 @@ import type { CompanyName, IconName } from '@zigordev/ui';
 import { getTranslations } from 'next-intl/server';
 import type { ProductName } from './product-logo.tsx';
 
+export interface Work {
+  readonly summary: string;
+  readonly points: readonly string[];
+}
+
 export interface Job {
   readonly id: string;
   readonly role: string;
   readonly org: string;
   readonly dates: string;
-  readonly summary: string;
-  readonly points: readonly string[];
+  readonly work: readonly Work[];
   readonly stack: string;
 }
 
@@ -109,11 +113,13 @@ export function cvOf(t: CvTranslator): Cv {
           role: t('experience.dehn.role'),
           org: 'DEHN',
           dates: t('experience.dehn.dates'),
-          summary: t('experience.dehn.summary'),
-          points: [
-            t('experience.dehn.point1'),
-            t('experience.dehn.point2'),
-            t('experience.dehn.point3'),
+          work: [
+            {
+              summary: t('experience.dehn.dehnRisk.summary'),
+              points: [t('experience.dehn.dehnRisk.point1')],
+            },
+            { summary: t('experience.dehn.dehnProject.summary'), points: [] },
+            { summary: t('experience.dehn.dehnPlanViewer.summary'), points: [] },
           ],
           stack: 'TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker',
         },
@@ -122,8 +128,7 @@ export function cvOf(t: CvTranslator): Cv {
           role: t('experience.wise.role'),
           org: 'Wise Security Global',
           dates: t('experience.wise.dates'),
-          summary: t('experience.wise.summary'),
-          points: [t('experience.wise.point1')],
+          work: [{ summary: t('experience.wise.summary'), points: [t('experience.wise.point1')] }],
           stack: 'Java · Ethereum · Docker · JMeter',
         },
         {
@@ -131,8 +136,7 @@ export function cvOf(t: CvTranslator): Cv {
           role: t('experience.nttData.role'),
           org: 'NTT DATA',
           dates: t('experience.nttData.dates'),
-          summary: t('experience.nttData.summary'),
-          points: [t('experience.nttData.point1'), t('experience.nttData.point2')],
+          work: [{ summary: t('experience.nttData.summary'), points: [] }],
           stack: 'Java · Spring · Polymer',
         },
         {
@@ -140,8 +144,7 @@ export function cvOf(t: CvTranslator): Cv {
           role: t('experience.entelgy.role'),
           org: 'Entelgy',
           dates: t('experience.entelgy.dates'),
-          summary: t('experience.entelgy.summary'),
-          points: [t('experience.entelgy.point1')],
+          work: [{ summary: t('experience.entelgy.summary'), points: [] }],
           stack: 'Java · Spring',
         },
         {
@@ -149,11 +152,15 @@ export function cvOf(t: CvTranslator): Cv {
           role: t('experience.dominion.role'),
           org: 'Dominion',
           dates: t('experience.dominion.dates'),
-          summary: t('experience.dominion.summary'),
-          points: [
-            t('experience.dominion.point1'),
-            t('experience.dominion.point2'),
-            t('experience.dominion.point3'),
+          work: [
+            {
+              summary: t('experience.dominion.summary'),
+              points: [
+                t('experience.dominion.point1'),
+                t('experience.dominion.point2'),
+                t('experience.dominion.point3'),
+              ],
+            },
           ],
           stack: 'Java · Spring Boot · React',
         },

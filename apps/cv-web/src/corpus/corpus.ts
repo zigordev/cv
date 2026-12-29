@@ -116,10 +116,9 @@ export function corpusIn(locale: Locale): Corpus {
   const jobs = cv.experience.jobs.map((job) => ({
     text: [
       `${job.role}, ${job.org}, ${job.dates}.`,
-      sentence(job.summary),
-      ...job.points.map(sentence),
+      ...job.work.map(({ summary, points }) => [summary, ...points].map(sentence).join(' ')),
       `${headings.stack}: ${job.stack}.`,
-    ].join(' '),
+    ].join('\n'),
     label: `${cv.experience.title} · ${job.org}`,
     path: anchorIn(locale, `experience-${job.id}`),
   }));

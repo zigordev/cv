@@ -9,27 +9,27 @@ export const corpus = {
         "path": "/"
       },
       {
-        "text": "Full-stack engineer, DEHN, Sep 2022 — Present. Build DEHNrisk, a web tool that works out a building’s lightning strike risk and the measures to protect it, by the international standard IEC 62305. Build DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools. Build the UI of the DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan. Rebuilt a legacy platform as small services with new front ends: 60% less code and a faster product. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "text": "Full-stack engineer, DEHN, Sep 2022 — Present.\nBuild DEHNrisk, a web tool that works out a building’s lightning strike risk and the measures to protect it, by the international standard IEC 62305. Rebuilt the platform to simplify a complex architecture, cut the code by 60%, make it scalable and improve its performance.\nBuild DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools.\nBuild DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan.\nStack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
         "label": "Experience · DEHN",
         "path": "/#experience-dehn"
       },
       {
-        "text": "Backend engineer, Wise Security Global, Dec 2021 — Aug 2022. Worked on Definitive ID, a digital identity that people hold themselves and prove with verified credentials. Developed the backend middleware that interacts with the Alastria blockchain to manage the distributed digital identity. Stack: Java · Ethereum · Docker · JMeter.",
+        "text": "Backend engineer, Wise Security Global, Dec 2021 — Aug 2022.\nDeveloped Definitive ID, a product for creating distributed digital identities. The backend middleware that interacts with the Alastria blockchain to manage those identities.\nStack: Java · Ethereum · Docker · JMeter.",
         "label": "Experience · Wise Security Global",
         "path": "/#experience-wise"
       },
       {
-        "text": "Full-stack engineer, NTT DATA, Apr 2021 — Nov 2021. Connected BBVA’s open banking with Trusple, Ant Group’s trade platform, so that importers in Spain and Mexico could pay and finance their purchases in one place. Coordinated and supervised the development work for the rollout in Spain. Built both the services and the screens, on the bank’s own frameworks. Stack: Java · Spring · Polymer.",
+        "text": "Full-stack engineer, NTT DATA, Apr 2021 — Nov 2021.\nDeveloped and integrated open banking tools for BBVA in Spain.\nStack: Java · Spring · Polymer.",
         "label": "Experience · NTT DATA",
         "path": "/#experience-ntt-data"
       },
       {
-        "text": "Full-stack engineer, Entelgy, Nov 2019 — Mar 2021. Developed the platform with which IBIL reaches and controls its electric-vehicle charging points. The platform’s screens and the microservices that talk to the chargers. Stack: Java · Spring.",
+        "text": "Full-stack engineer, Entelgy, Nov 2019 — Mar 2021.\nDeveloped the platform that IBIL uses to interact with its electric-vehicle charging points.\nStack: Java · Spring.",
         "label": "Experience · Entelgy",
         "path": "/#experience-entelgy"
       },
       {
-        "text": "Full-stack engineer, Dominion, May 2017 — Oct 2019. Developed Alert, a RegTech product that banks and insurers use against money laundering and terrorist financing. Customer checks (KYC): sanctions lists such as OFAC’s and the UN’s, politically exposed persons, and a risk score for each customer. Monitoring of suspicious transactions, with rules that each bank tunes, and the screen where the compliance team reviews every alert. Reports to SEPBLAC, Spain’s financial intelligence unit, and the tax reports for FATCA and CRS. Stack: Java · Spring Boot · React.",
+        "text": "Full-stack engineer, Dominion, May 2017 — Oct 2019.\nDeveloped Alert, a RegTech product for banks and insurers to combat money laundering and terrorist financing. Customer checks (KYC): sanctions lists such as OFAC’s and the UN’s, politically exposed persons, and a risk score for each customer. Monitoring of suspicious transactions, with rules that each bank tunes, and the screen where the compliance team reviews every alert. Reports to SEPBLAC, Spain’s financial intelligence unit, and the tax reports for FATCA and CRS.\nStack: Java · Spring Boot · React.",
         "label": "Experience · Dominion",
         "path": "/#experience-dominion"
       },
@@ -115,27 +115,27 @@ export const corpus = {
         "path": "/es"
       },
       {
-        "text": "Ingeniero full stack, DEHN, Sep 2022 — Actualidad. Desarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo, según la norma internacional IEC 62305. Desarrollo de DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN. Desarrollo de la interfaz de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo. Reconstrucción de una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido. Stack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "text": "Ingeniero full stack, DEHN, Sep 2022 — Actualidad.\nDesarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo, según la norma internacional IEC 62305. Reconstrucción de la plataforma para simplificar una arquitectura compleja y reducir el código en un 60 %, hacerla escalable y mejorar su rendimiento.\nDesarrollo de DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN.\nDesarrollo de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo.\nStack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
         "label": "Experiencia · DEHN",
         "path": "/es#experience-dehn"
       },
       {
-        "text": "Ingeniero backend, Wise Security Global, Dic 2021 — Ago 2022. Participación en Definitive ID, una identidad digital que cada persona controla y demuestra con credenciales verificadas. Desarrollo del middleware que interactúa con la blockchain de Alastria para gestionar la identidad digital distribuida. Stack: Java · Ethereum · Docker · JMeter.",
+        "text": "Ingeniero backend, Wise Security Global, Dic 2021 — Ago 2022.\nDesarrollo de Definitive ID, producto para crear identidad digital distribuida. Middleware que interactúa con la blockchain de Alastria para gestionar esa identidad.\nStack: Java · Ethereum · Docker · JMeter.",
         "label": "Experiencia · Wise Security Global",
         "path": "/es#experience-wise"
       },
       {
-        "text": "Ingeniero full stack, NTT DATA, Abr 2021 — Nov 2021. Integración del open banking de BBVA con Trusple, la plataforma de comercio de Ant Group, para que los importadores de España y México pudieran pagar y financiar sus compras en un solo lugar. Coordinación y supervisión de los desarrollos que se iban a implantar en España. Desarrollo tanto de los servicios como de las pantallas, con los frameworks propios del banco. Stack: Java · Spring · Polymer.",
+        "text": "Ingeniero full stack, NTT DATA, Abr 2021 — Nov 2021.\nDesarrollo e integración en España de herramientas relacionadas con open banking para BBVA.\nStack: Java · Spring · Polymer.",
         "label": "Experiencia · NTT DATA",
         "path": "/es#experience-ntt-data"
       },
       {
-        "text": "Ingeniero full stack, Entelgy, Nov 2019 — Mar 2021. Desarrollo de la plataforma con la que IBIL accede a sus puntos de recarga de vehículos eléctricos y los controla. Pantallas de la plataforma y microservicios que hablan con los cargadores. Stack: Java · Spring.",
+        "text": "Ingeniero full stack, Entelgy, Nov 2019 — Mar 2021.\nDesarrollo de la plataforma con la que IBIL interactúa con sus puntos de recarga de vehículos eléctricos.\nStack: Java · Spring.",
         "label": "Experiencia · Entelgy",
         "path": "/es#experience-entelgy"
       },
       {
-        "text": "Ingeniero full stack, Dominion, May 2017 — Oct 2019. Desarrollo de Alert, un producto RegTech que bancos y aseguradoras usan contra el blanqueo de capitales y la financiación del terrorismo. Comprobaciones de clientes (KYC): listas de sancionados como las de la OFAC y la ONU, personas expuestas políticamente y una puntuación de riesgo por cliente. Monitorización de operaciones sospechosas, con reglas que cada banco ajusta, y la pantalla donde el equipo de cumplimiento revisa cada alerta. Informes al SEPBLAC, la unidad de inteligencia financiera, y los informes fiscales de FATCA y CRS. Stack: Java · Spring Boot · React.",
+        "text": "Ingeniero full stack, Dominion, May 2017 — Oct 2019.\nDesarrollo de Alert, un producto RegTech dirigido a bancos y aseguradoras para combatir el blanqueo de capitales y la financiación del terrorismo. Comprobaciones de clientes (KYC): listas de sancionados como las de la OFAC y la ONU, personas expuestas políticamente y una puntuación de riesgo por cliente. Monitorización de operaciones sospechosas, con reglas que cada banco ajusta, y la pantalla donde el equipo de cumplimiento revisa cada alerta. Informes al SEPBLAC, la unidad de inteligencia financiera, y los informes fiscales de FATCA y CRS.\nStack: Java · Spring Boot · React.",
         "label": "Experiencia · Dominion",
         "path": "/es#experience-dominion"
       },

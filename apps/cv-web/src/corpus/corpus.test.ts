@@ -53,7 +53,7 @@ describe('the corpus that Ask answers from', () => {
     expect(corpusIn('es').context).toContain('Language of this CV: Spanish.');
   });
 
-  it("holds a job's employer, dates, points and stack, and how a project works", () => {
+  it("holds a job's employer, dates and stack, a line for each product, and how a project works", () => {
     const blocks = corpusIn('en').blocks;
     const dehn = blocks.find((block) => block.path === '/#experience-dehn');
     const platform = blocks.find((block) => block.path === '/projects/platform');
@@ -61,7 +61,13 @@ describe('the corpus that Ask answers from', () => {
     expect(dehn?.label).toBe('Experience · DEHN');
     expect(dehn?.text).toContain('Full-stack engineer, DEHN, Sep 2022');
     expect(dehn?.text).toContain('IEC\u00a062305');
-    expect(dehn?.text).toMatch(/ Stack: TypeScript · NestJS · .+\.$/);
+    expect(dehn?.text.split('\n')).toEqual([
+      expect.stringMatching(/^Full-stack engineer, DEHN, .+\.$/),
+      expect.stringMatching(/^Build DEHNrisk, .+\. Rebuilt the platform .+\.$/),
+      expect.stringMatching(/^Build DEHNproject, .+\.$/),
+      expect.stringMatching(/^Build DEHNplan Viewer, .+\.$/),
+      expect.stringMatching(/^Stack: TypeScript · NestJS · .+\.$/),
+    ]);
     expect(platform?.label).toBe('Projects · Platform');
     expect(platform?.text).toMatch(/\nStack: .+\nHow it works:\nHow a visit reaches a product\. /);
     expect(platform?.text).toContain(' 3. Tunnel: ');
