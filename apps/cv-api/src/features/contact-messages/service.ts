@@ -23,7 +23,6 @@ export const sendOutcomes: readonly SendOutcome[] = ['queued', 'trapped'];
 const languageNames: Record<PageLanguage, string> = {
   en: 'English',
   es: 'Spanish',
-  eu: 'Basque',
 };
 
 export function contactMessagesService(settings: ContactMessagesSettings) {

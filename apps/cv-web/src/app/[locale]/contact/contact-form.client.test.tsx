@@ -62,11 +62,11 @@ function trap(): HTMLInputElement {
 
 describe('the contact form', () => {
   it('sends the message in the language of the page, thanks the visitor and leads back to the CV', async () => {
-    const t = textsIn('eu');
+    const t = textsIn('es');
     const sent = answering(status(202, { requestId: '019b4a7e-0000-8000-8000-000000000000' }));
-    await render(<ContactForm />, 'eu');
-    await fill('eu');
-    await send('eu');
+    await render(<ContactForm />, 'es');
+    await fill('es');
+    await send('es');
 
     await expect
       .element(page.getByRole('status'))
@@ -80,14 +80,14 @@ describe('the contact form', () => {
           email: 'ane@example.org',
           message: 'Kaixo!',
           website: '',
-          language: 'eu',
+          language: 'es',
         },
       },
     ]);
     expect(document.activeElement?.textContent).toContain(t('contact.sentTitle'));
     await expect
       .element(page.getByRole('link', { name: t('contact.back') }))
-      .toHaveAttribute('href', '/eu');
+      .toHaveAttribute('href', '/es');
     expect(document.querySelector('form')).toBeNull();
     expect(rum.recordInteraction).toHaveBeenCalledExactlyOnceWith('contact.message_sent');
   });

@@ -38,7 +38,7 @@ export interface ShareImageMetadata {
 
 async function languageOf(locale: Locale): Promise<string> {
   const t = await getTranslations({ locale, namespace: 'language' });
-  return { en: t('en'), es: t('es'), eu: t('eu') }[locale];
+  return { en: t('en'), es: t('es') }[locale];
 }
 
 async function titleOf(

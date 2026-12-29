@@ -48,7 +48,7 @@
                   },
                   "language": {
                     "type": "string",
-                    "enum": ["en", "es", "eu"]
+                    "enum": ["en", "es"]
                   },
                   "website": {
                     "type": "string",
@@ -190,7 +190,7 @@
                   },
                   "language": {
                     "type": "string",
-                    "enum": ["en", "es", "eu"]
+                    "enum": ["en", "es"]
                   }
                 },
                 "required": ["question", "language"],

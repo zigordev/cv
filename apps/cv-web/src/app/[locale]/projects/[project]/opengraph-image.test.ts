@@ -16,10 +16,10 @@ afterEach(() => {
 
 describe("a project's share image", () => {
   it('names the project and its kind, in the language of the page', async () => {
-    const t = textsIn('eu');
+    const t = textsIn('es');
     const label = t('cv.projects.platform.kind');
 
-    expect(await generateImageMetadata({ params: { locale: 'eu', project: 'platform' } })).toEqual([
+    expect(await generateImageMetadata({ params: { locale: 'es', project: 'platform' } })).toEqual([
       {
         id: 'share',
         alt: `${t('cv.projects.platform.title')}. ${label}. ${t('cv.name')}`,
@@ -28,7 +28,7 @@ describe("a project's share image", () => {
       },
     ]);
     const png = await pngOf(
-      await Image({ params: Promise.resolve({ locale: 'eu', project: 'platform' }) })
+      await Image({ params: Promise.resolve({ locale: 'es', project: 'platform' }) })
     );
     expect([png.width, png.height]).toEqual([1200, 630]);
   });

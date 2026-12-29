@@ -28,7 +28,7 @@ const words = {
   name: 'Ane Etxeberria',
   email: 'ane@example.org',
   message: 'Kaixo!\nI read your CV, and I would like to talk about a role.',
-  language: 'eu',
+  language: 'es',
 };
 
 let visitors = 0;
@@ -102,7 +102,7 @@ describe('POST /api/v1/contact-messages', () => {
     expect(email?.text).toContain('Ane Etxeberria wrote to you through your CV');
     expect(email?.text).toContain(words.message);
     expect(email?.text).toContain(
-      'Ane Etxeberria wrote from the Basque page. Reply to this email to answer: the reply goes to ane@example.org.'
+      'Ane Etxeberria wrote from the Spanish page. Reply to this email to answer: the reply goes to ane@example.org.'
     );
     expect(email?.html).toContain(
       '<div style="white-space:pre-wrap"><p style="font-size:15px;line-height:1.5;margin:0 0 16px;color:#1f282a;margin-top:0;margin-right:0;margin-bottom:16px;margin-left:0">Kaixo!\nI read your CV'

@@ -19,7 +19,7 @@ describe('the tags of a page', () => {
         description: 'Un mensaje',
         url: '/es/contact',
         locale: 'es_ES',
-        alternateLocale: ['en_GB', 'eu_ES'],
+        alternateLocale: ['en_GB'],
       },
       twitter: { card: 'summary_large_image' },
     });
@@ -38,11 +38,11 @@ describe('the tags of a page', () => {
       type: 'profile',
       url: '/',
       locale: 'en_GB',
-      alternateLocale: ['es_ES', 'eu_ES'],
+      alternateLocale: ['es_ES'],
     });
   });
 
   it('name each language as Open Graph knows it, with English as in Britain', () => {
-    expect(openGraphLocales).toEqual({ en: 'en_GB', es: 'es_ES', eu: 'eu_ES' });
+    expect(openGraphLocales).toEqual({ en: 'en_GB', es: 'es_ES' });
   });
 });

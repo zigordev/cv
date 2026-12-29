@@ -29,7 +29,6 @@ describe('the print page', () => {
       label: 'cv.zigordev.com/es',
       href: 'https://cv.zigordev.com/es',
     });
-    expect(linksOf(cvIn('eu'), 'eu')[0]?.label).toBe('cv.zigordev.com/eu');
   });
 
   it('says each spoken language on one line, with its level in lower case', () => {

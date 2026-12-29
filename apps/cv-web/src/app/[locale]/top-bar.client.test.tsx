@@ -67,7 +67,7 @@ function Site({ askable = true }: SiteProps) {
             <Languages
               locale="en"
               label={t('language.label')}
-              names={{ en: t('language.en'), es: t('language.es'), eu: t('language.eu') }}
+              names={{ en: t('language.en'), es: t('language.es') }}
             />
           }
           actions={<a href="#actions">Actions</a>}
@@ -237,7 +237,7 @@ describe('the menu on a phone', () => {
     await userEvent.click(
       menu().getByRole('button', { name: `${t('language.label')} ${t('language.en')}` })
     );
-    await expect.element(page.getByRole('menuitem', { name: t('language.eu') })).toBeVisible();
+    await expect.element(page.getByRole('menuitem', { name: t('language.es') })).toBeVisible();
     expect(document.querySelectorAll('.ds-sheet:not([data-ending-style])')).toHaveLength(1);
   });
 

@@ -15,7 +15,6 @@ export interface ReadPdf {
 export const standardNames: Readonly<Record<Locale, readonly string[]>> = {
   en: ['Experience', 'Skills', 'Education', 'Languages', 'Projects'],
   es: ['Experiencia', 'Habilidades', 'Formación', 'Idiomas', 'Proyectos'],
-  eu: ['Esperientzia', 'Gaitasunak', 'Prestakuntza', 'Hizkuntzak', 'Proiektuak'],
 };
 
 export function sectionsOf(cv: Cv): string[] {

@@ -43,7 +43,7 @@ describe('the client against the running API', () => {
         name: 'Ane Etxeberria',
         email: 'ane@example.org',
         message: 'Kaixo! Do you have time for a call next week?',
-        language: 'eu',
+        language: 'es',
       },
     });
 
@@ -53,7 +53,7 @@ describe('the client against the running API', () => {
 
   it('gives back the problem of an error, with its code and the fields it names', async () => {
     const refused = await client.POST('/api/v1/contact-messages', {
-      body: { name: '', email: 'not an address', message: 'Hi', language: 'eu' },
+      body: { name: '', email: 'not an address', message: 'Hi', language: 'es' },
     });
 
     expect(refused.response.status).toBe(400);

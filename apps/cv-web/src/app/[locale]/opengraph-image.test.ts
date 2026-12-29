@@ -16,9 +16,9 @@ afterEach(() => {
 
 describe("the home page's share image", () => {
   it('shows the hero in the language of the page', async () => {
-    const t = textsIn('eu');
+    const t = textsIn('es');
 
-    expect(await generateImageMetadata({ params: { locale: 'eu' } })).toEqual([
+    expect(await generateImageMetadata({ params: { locale: 'es' } })).toEqual([
       {
         id: 'share',
         alt: `${t('cv.hero.title')}. ${t('cv.hero.label')}. ${t('cv.name')}`,
@@ -26,7 +26,7 @@ describe("the home page's share image", () => {
         contentType: 'image/png',
       },
     ]);
-    const png = await pngOf(await Image({ params: Promise.resolve({ locale: 'eu' }) }));
+    const png = await pngOf(await Image({ params: Promise.resolve({ locale: 'es' }) }));
     expect([png.width, png.height]).toEqual([1200, 630]);
   });
 

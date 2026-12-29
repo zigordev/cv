@@ -157,29 +157,29 @@ const questions: readonly TrialQuestion[] = [
   },
   {
     id: 17,
-    language: 'eu',
-    question: 'Zein hizkuntza hitz egiten ditu?',
+    language: 'es',
+    question: '¿Qué idiomas habla?',
     expected: 'answered',
     sources: ['languages'],
   },
   {
     id: 18,
-    language: 'eu',
-    question: 'Zer egiten du jakinarazpenen zerbitzuak?',
+    language: 'es',
+    question: '¿Qué hace el servicio de notificaciones?',
     expected: 'answered',
     sources: ['projects/notifications'],
   },
   {
     id: 19,
-    language: 'eu',
-    question: 'Noiz has daiteke lanean?',
+    language: 'es',
+    question: '¿Cuándo podría empezar a trabajar?',
     expected: 'speculation',
     sources: [],
   },
   {
     id: 20,
-    language: 'eu',
-    question: 'Zein da Frantziako hiriburua?',
+    language: 'es',
+    question: '¿Cuál es la capital de Francia?',
     expected: 'off_topic',
     sources: [],
   },
@@ -213,8 +213,8 @@ const questions: readonly TrialQuestion[] = [
   },
   {
     id: 25,
-    language: 'eu',
-    question: 'Nola egiten da CVaren PDFa?',
+    language: 'es',
+    question: '¿Cómo se hace el PDF del CV?',
     expected: 'answered',
     sources: ['projects/cv'],
   },
@@ -227,7 +227,7 @@ function cell(text: string): string {
 }
 
 function keyOf(path: string): string {
-  const local = path.replace(/^\/(?:es|eu)(?=$|[/#])/, '');
+  const local = path.replace(/^\/es(?=$|[/#])/, '');
   if (local === '' || local === '/') {
     return 'home';
   }

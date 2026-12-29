@@ -8,8 +8,7 @@
   "language": {
     "label": "Idioma",
     "en": "English",
-    "es": "Español",
-    "eu": "Euskara"
+    "es": "Español"
   },
   "cv": {
     "name": "Zigor López",
@@ -91,7 +90,7 @@
         "kind": "Producto",
         "title": "CV",
         "status": "En producción",
-        "description": "Este sitio, hecho con la plantilla de producto: en inglés, en español y en euskera, en claro y oscuro, y con un PDF generado en cada versión."
+        "description": "Este sitio, hecho con la plantilla de producto: en inglés y en español, en claro y oscuro, y con un PDF generado en cada versión."
       },
       "gpool": {
         "kind": "Producto",
@@ -680,11 +679,11 @@
       },
       "text": {
         "label": "Texto",
-        "title": "Cómo cambia un texto, en tres idiomas",
+        "title": "Cómo cambia un texto, en dos idiomas",
         "text": "Cada texto vive en git, una vez por idioma. Un solo cambio mueve a la vez la página, el PDF y las respuestas.",
         "steps": {
           "fink": "Muestra cada texto en todos los idiomas, y guarda una corrección como un cambio en git.",
-          "texts": "Uno por idioma: inglés, español y euskera.",
+          "texts": "Uno por idioma: inglés y español.",
           "check": "Falla si a un idioma le falta un texto, o si un texto está vacío.",
           "web": "Sale a producción con el texto nuevo unos minutos después del merge.",
           "page": "Lo enseña, en el idioma de su dirección."
@@ -732,7 +731,7 @@
         },
         "playwright": {
           "name": "Playwright y axe",
-          "does": "Abren todas las páginas en tres idiomas, en claro y en oscuro.",
+          "does": "Abren todas las páginas en los dos idiomas, en claro y en oscuro.",
           "why": "Hacen el mismo camino que una visita, y suspenden una página demasiado lenta o poco accesible."
         },
         "flags": {

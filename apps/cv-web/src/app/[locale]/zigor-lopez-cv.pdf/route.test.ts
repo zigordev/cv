@@ -36,11 +36,7 @@ async function printed(locale: Locale, bytes: number[]): Promise<void> {
 
 describe('the PDF', () => {
   it('lives at one address per language, English without a prefix', () => {
-    expect(locales.map(pdfPathOf)).toEqual([
-      '/zigor-lopez-cv.pdf',
-      '/es/zigor-lopez-cv.pdf',
-      '/eu/zigor-lopez-cv.pdf',
-    ]);
+    expect(locales.map(pdfPathOf)).toEqual(['/zigor-lopez-cv.pdf', '/es/zigor-lopez-cv.pdf']);
     expect(pdfFileOf('/app', 'es')).toBe('/app/pdf/zigor-lopez-cv.es.pdf');
   });
 
