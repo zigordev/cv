@@ -9,7 +9,7 @@ export const corpus = {
         "path": "/"
       },
       {
-        "text": "Full-stack engineer, DEHN, Sep 2022 — Present.\nBuild DEHNrisk, a web tool that works out a building’s lightning strike risk and the measures to protect it, by the international standard IEC 62305. Rebuilt the platform to simplify a complex architecture, cut the code by 60%, make it scalable and improve its performance.\nBuild DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools.\nBuild DEHNplan Viewer, a light 3D web app where planners open, measure and comment on a lightning protection plan.\nStack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "text": "Full-stack engineer, DEHN, Sep 2022 — Present.\nBuild DEHNrisk, a web tool that works out a structure’s lightning strike risk and manages the implementation of measures to protect it, by the international standard IEC 62305. Rebuilt the platform to simplify a complex architecture, cut the code by 60%, make it scalable and improve its performance.\nBuild DEHNproject, the central platform where teams manage their projects, files and licences for DEHN’s planning tools.\nBuild DEHNplan Viewer, a light 3D modelling web app for designing a structure’s lightning protection.\nStack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
         "label": "Experience · DEHN",
         "path": "/#experience-dehn"
       },
@@ -64,7 +64,7 @@ export const corpus = {
         "path": "/#projects-gpool"
       },
       {
-        "text": "Trading bot (Product, In development). A bot for Binance’s spot market. It will test strategies on past prices, then run the best ones with simulated money.\nStack: Rust · Next.js · Fastify · PostgreSQL · DuckDB",
+        "text": "Trading bot (Product, In development). A bot for Binance’s spot market. Backtesting and autonomous decision-making for trading.\nStack: Rust · Next.js · Fastify · PostgreSQL · DuckDB",
         "label": "Projects · Trading bot",
         "path": "/#projects-trading-bot"
       },
@@ -115,7 +115,7 @@ export const corpus = {
         "path": "/es"
       },
       {
-        "text": "Ingeniero full stack, DEHN, Sep 2022 — Actualidad.\nDesarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo, según la norma internacional IEC 62305. Reconstrucción de la plataforma para simplificar una arquitectura compleja y reducir el código en un 60 %, hacerla escalable y mejorar su rendimiento.\nDesarrollo de DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN.\nDesarrollo de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo.\nStack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
+        "text": "Ingeniero full stack, DEHN, Sep 2022 — Actualidad.\nDesarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de un rayo en una estructura y gestiona la implantación de medidas para protegerla, según la norma internacional IEC 62305. Reconstrucción de la plataforma para simplificar una arquitectura compleja y reducir el código en un 60 %, hacerla escalable y mejorar su rendimiento.\nDesarrollo de DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN.\nDesarrollo de DEHNplan Viewer, una aplicación web de modelado 3D ligera para diseñar la protección contra rayos de una estructura.\nStack: TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker.",
         "label": "Experiencia · DEHN",
         "path": "/es#experience-dehn"
       },
@@ -170,7 +170,7 @@ export const corpus = {
         "path": "/es#projects-gpool"
       },
       {
-        "text": "Trading bot (Producto, En desarrollo). Un bot para el mercado spot de Binance. Probará estrategias con precios pasados y después ejecutará las mejores con dinero simulado.\nStack: Rust · Next.js · Fastify · PostgreSQL · DuckDB",
+        "text": "Trading bot (Producto, En desarrollo). Un bot para el mercado spot de Binance. Realización de backtesting y toma de decisión autónoma para operar.\nStack: Rust · Next.js · Fastify · PostgreSQL · DuckDB",
         "label": "Proyectos · Trading bot",
         "path": "/es#projects-trading-bot"
       },

@@ -27,14 +27,14 @@
         "role": "Ingeniero full stack",
         "dates": "Sep 2022 — Actualidad",
         "dehnRisk": {
-          "summary": "Desarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo, según la norma internacional IEC 62305.",
+          "summary": "Desarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de un rayo en una estructura y gestiona la implantación de medidas para protegerla, según la norma internacional IEC 62305.",
           "point1": "Reconstrucción de la plataforma para simplificar una arquitectura compleja y reducir el código en un 60 %, hacerla escalable y mejorar su rendimiento."
         },
         "dehnProject": {
           "summary": "Desarrollo de DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN."
         },
         "dehnPlanViewer": {
-          "summary": "Desarrollo de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo."
+          "summary": "Desarrollo de DEHNplan Viewer, una aplicación web de modelado 3D ligera para diseñar la protección contra rayos de una estructura."
         }
       },
       "wise": {
@@ -105,7 +105,7 @@
         "kind": "Producto",
         "title": "Trading bot",
         "status": "En desarrollo",
-        "description": "Un bot para el mercado spot de Binance. Probará estrategias con precios pasados y después ejecutará las mejores con dinero simulado."
+        "description": "Un bot para el mercado spot de Binance. Realización de backtesting y toma de decisión autónoma para operar."
       }
     },
     "skills": {
