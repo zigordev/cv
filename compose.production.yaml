@@ -9,7 +9,6 @@ services:
   cv-web:
     environment:
       OTEL_RESOURCE_ATTRIBUTES: deployment.environment.name=production
-      PHOTO_FILE: /files/photo.webp
     labels:
       traefik.http.routers.cv-web.rule: Host(`cv.zigordev.com`)
     volumes:

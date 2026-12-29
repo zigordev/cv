@@ -826,25 +826,25 @@ describe('browser monitoring', () => {
   });
 });
 
-describe('the photo', () => {
-  it('sits before the name at 32 px, which a screen reader skips, and the server sends it', async () => {
+describe('the initials', () => {
+  it('sit before the name at 32 px, which a screen reader skips, while no photo is set or asked for', async () => {
     const context = await watchedContext({ locale: 'en', colorScheme: 'dark' });
     const page = await context.newPage();
+    const asked: string[] = [];
+    page.on('request', (request) => asked.push(new URL(request.url()).pathname));
     try {
       await page.goto(`${base}/`, { waitUntil: 'networkidle' });
       const t = textsIn('en');
       const home = page.getByRole('link', { name: t('cv.name'), exact: true });
-      const photo = home.locator('img');
-      expect(
-        await photo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)
-      ).toBe(true);
-      expect(await photo.getAttribute('alt')).toBe('');
-      const box = await home.locator('.ds-avatar').boundingBox();
+      const avatar = home.locator('.ds-avatar');
+      expect(await avatar.getAttribute('aria-hidden')).toBe('true');
+      expect(await avatar.locator('[data-initials]').getAttribute('data-initials')).toBe('ZL');
+      expect(await avatar.locator('img').count()).toBe(0);
+      const box = await avatar.boundingBox();
       expect([box?.width, box?.height]).toEqual([32, 32]);
-      const response = await fetch(`${base}/photo`);
-      expect(`${response.status} ${response.headers.get('content-type')}`).toBe(
-        '200 image/svg+xml'
-      );
+      expect(asked).toContain('/');
+      expect(asked).not.toContain('/photo');
+      expect((await fetch(`${base}/photo`)).status).toBe(404);
       expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
     } finally {
       await context.close();

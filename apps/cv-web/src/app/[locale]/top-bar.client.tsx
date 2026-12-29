@@ -56,6 +56,7 @@ function Menu({ title, nav, children }: MenuProps) {
 
 export interface CvTopBarProps {
   readonly name: string;
+  readonly photo?: string;
   readonly nav: Cv['nav'];
   readonly languages: ReactNode;
   readonly actions: ReactNode;
@@ -66,6 +67,7 @@ export interface CvTopBarProps {
 
 export function CvTopBar({
   name,
+  photo,
   nav,
   languages,
   actions,
@@ -92,7 +94,7 @@ export function CvTopBar({
           variant="ghost"
           tone="neutral"
         >
-          <Avatar name={name} src="/photo" />
+          <Avatar name={name} src={photo} />
           <span className={askable ? styles.nameBesideAsk : undefined}>{name}</span>
         </LinkButton>
       }

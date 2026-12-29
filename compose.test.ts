@@ -443,8 +443,11 @@ describe('cv-web and browser monitoring', () => {
 });
 
 describe("cv-web and the owner's photo", () => {
-  it('reads it in production from the folder files beside the compose files, which the deploy fills, read-only', () => {
-    expect(production.services['cv-web']?.environment?.PHOTO_FILE).toBe('/files/photo.webp');
+  it('names no photo in production until the final one is there, so the initials show', () => {
+    expect(production.services['cv-web']?.environment?.PHOTO_FILE).toBeUndefined();
+  });
+
+  it('can read the folder files beside the compose files in production, which the deploy fills, read-only', () => {
     expect(production.services['cv-web']?.volumes).toEqual([
       expect.objectContaining({
         type: 'bind',
@@ -455,7 +458,7 @@ describe("cv-web and the owner's photo", () => {
     ]);
   });
 
-  it('has no photo and no files folder on the laptop, so the neutral stand-in shows there', () => {
+  it('has no photo and no files folder on the laptop, so the initials show there too', () => {
     expect(laptop.services['cv-web']?.environment?.PHOTO_FILE).toBeUndefined();
     expect(laptop.services['cv-web']?.volumes).toBeUndefined();
     expect(everywhere.services['cv-web']?.volumes).toBeUndefined();

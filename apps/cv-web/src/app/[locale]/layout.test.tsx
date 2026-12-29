@@ -56,7 +56,7 @@ describe('the root layout', () => {
     const t = textsIn('en');
     const html = await layout('page');
     expect(html).toMatch(
-      /^<html lang="en" data-product="cv" data-mode="system"><head><link rel="preload" as="image" href="\/photo"\/><\/head><body><div class="ds-app-shell">/
+      /^<html lang="en" data-product="cv" data-mode="system"><head><\/head><body><div class="ds-app-shell">/
     );
     expect(html).toContain(
       `<a class="ds-skip-link" href="#main">${asHtml(t('app.skipToContent'))}</a>`
@@ -76,17 +76,27 @@ describe('the root layout', () => {
     });
   });
 
-  it('starts the top bar with the photo, which a screen reader skips, and the name, going home', async () => {
+  it('starts the top bar with the initials, which a screen reader skips, and the name, going home', async () => {
     const t = textsIn('en');
-    const start = between(await layout('page'), '<div class="ds-top-bar__start">', '</a>');
+    const html = await layout('page');
+    const start = between(html, '<div class="ds-top-bar__start">', '</a>');
     expect(start).toMatch(
       new RegExp(`<a aria-label="${asHtml(t('cv.name'))}" class="ds-button [^"]+" [^>]*href="/">`)
     );
     expect(start).toMatch(/<span [^>]*aria-hidden="true" class="ds-avatar">/);
-    expect(start).toContain(
+    expect(start).toContain('data-initials="ZL"');
+    expect(start).toMatch(new RegExp(`<span>${asHtml(t('cv.name'))}</span></a>$`));
+    expect(html).not.toContain('/photo');
+    expect(html).not.toContain('<img');
+  });
+
+  it('shows the photo in place of the initials, and fetches it early, where a photo file is set', async () => {
+    vi.stubEnv('PHOTO_FILE', '/files/photo.webp');
+    const html = await layout('page');
+    expect(html).toContain('<head><link rel="preload" as="image" href="/photo"/></head>');
+    expect(between(html, '<div class="ds-top-bar__start">', '</a>')).toContain(
       '<img alt="" aria-hidden="true" src="/photo" class="ds-avatar__photo"/>'
     );
-    expect(start).toMatch(new RegExp(`<span>${asHtml(t('cv.name'))}</span></a>$`));
   });
 
   it('ends the top bar with the languages, and holds no link to a part of the home page', async () => {

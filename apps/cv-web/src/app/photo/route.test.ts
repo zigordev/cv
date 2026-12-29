@@ -29,13 +29,11 @@ async function photo(): Promise<Response> {
 }
 
 describe('the photo', () => {
-  it('is a neutral stand-in where no photo file is set, as on the laptop', async () => {
-    const { standIn } = await import('./route.ts');
+  it('is missing where no photo file is set, and that is no fault', async () => {
     const response = await photo();
-    expect(response.status).toBe(200);
-    expect(response.headers.get('content-type')).toBe('image/svg+xml');
-    expect(await response.text()).toBe(standIn);
-    expect(standIn).toMatch(/^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 192 192">/);
+    expect(response.status).toBe(404);
+    expect(await response.text()).toBe('');
+    expect(logged.warn).not.toHaveBeenCalled();
   });
 
   it('is the file the deploy put on the server, as WebP that browsers keep for an hour', async () => {
@@ -49,10 +47,10 @@ describe('the photo', () => {
     expect(logged.warn).not.toHaveBeenCalled();
   });
 
-  it('falls back to the stand-in and warns when the file is missing', async () => {
+  it('is missing and warns when a photo file is set but not there', async () => {
     vi.stubEnv('PHOTO_FILE', join(folder, 'missing.webp'));
     const response = await photo();
-    expect(response.headers.get('content-type')).toBe('image/svg+xml');
+    expect(response.status).toBe(404);
     expect(logged.warn).toHaveBeenCalledWith({ event: 'photo.unreadable', code: 'ENOENT' });
   });
 });

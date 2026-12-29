@@ -53,15 +53,17 @@ function goTo(pathname: string): void {
 
 interface SiteProps {
   readonly askable?: boolean;
+  readonly photo?: string;
 }
 
-function Site({ askable = true }: SiteProps) {
+function Site({ askable = true, photo }: SiteProps) {
   const t = textsIn('en');
   return (
     <>
       <div style={{ position: 'sticky', insetBlockStart: 0, zIndex: 2, background: 'Canvas' }}>
         <CvTopBar
           name={t('cv.name')}
+          photo={photo}
           nav={{ menu: t('cv.nav.menu'), close: t('cv.nav.close') }}
           languages={
             <Languages
@@ -119,6 +121,22 @@ afterEach(() => {
 });
 
 describe('the name in the top bar', () => {
+  it('starts with the initials, and with the photo once there is one', async () => {
+    const drawn =
+      'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>';
+    const avatar = () => name().element().querySelector('.ds-avatar');
+    await render(<Site />);
+    expect(avatar()?.querySelector('[data-initials]')?.getAttribute('data-initials')).toBe('ZL');
+    expect(avatar()?.querySelector('img')).toBeNull();
+    cleanup();
+
+    await render(<Site photo={drawn} />);
+
+    await expect.poll(() => avatar()?.querySelector('img')?.naturalWidth).toBe(8);
+    const box = avatar()?.getBoundingClientRect();
+    expect([box?.width, box?.height]).toEqual([32, 32]);
+  });
+
   it('goes to the top of the home page, and leaves another page where it is until it changes', async () => {
     await render(<Site />);
     window.scrollTo(0, 900);
