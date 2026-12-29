@@ -27,37 +27,37 @@
       "dehn": {
         "role": "Full-stack ingeniaria",
         "dates": "2022ko iraila — gaur egun",
-        "summary": "DEHNrisk garatzen dut, tximistak eraikin bat jotzeko arriskua eta eraikina babesteko neurriak IEC 62305 nazioarteko arauaren arabera zehazten dituen web-tresna.",
-        "point1": "DEHNproject garatzen dut, taldeek DEHNen plangintza-tresnetako proiektuak, fitxategiak eta lizentziak leku bakarrean kudeatzeko plataforma.",
-        "point2": "DEHNplan Vieweren interfazea garatzen dut, tximisten aurkako babes-proiektuak ireki, neurtu eta iruzkintzeko 3D web-aplikazio arina.",
-        "point3": "Ondare-plataforma bat zerbitzu txiki eta interfaze berri gisa berregin nuen: % 60 kode gutxiago eta produktu azkarragoa."
+        "summary": "DEHNrisk garatzea, tximistak eraikin bat jotzeko arriskua eta eraikina babesteko neurriak IEC 62305 nazioarteko arauaren arabera zehazten dituen web-tresna.",
+        "point1": "DEHNproject garatzea, taldeek DEHNen plangintza-tresnetako proiektuak, fitxategiak eta lizentziak leku bakarrean kudeatzeko plataforma.",
+        "point2": "DEHNplan Vieweren interfazea garatzea, tximisten aurkako babes-proiektuak ireki, neurtu eta iruzkintzeko 3D web-aplikazio arina.",
+        "point3": "Ondare-plataforma bat zerbitzu txiki eta interfaze berri gisa berregitea: % 60 kode gutxiago eta produktu azkarragoa."
       },
       "wise": {
         "role": "Backend ingeniaria",
         "dates": "2021eko abendua — 2022ko abuztua",
-        "summary": "Definitive ID-n lan egin nuen, pertsona bakoitzak berak gordetzen duen eta egiaztatutako kredentzialekin frogatzen duen identitate digitalean.",
-        "point1": "Alastriaren blockchainarekin identitate digital banatua kudeatzen duen backend middlewarea garatu nuen."
+        "summary": "Definitive ID-n parte hartzea, pertsona bakoitzak berak gordetzen duen eta egiaztatutako kredentzialekin frogatzen duen identitate digitalean.",
+        "point1": "Alastriaren blockchainarekin identitate digital banatua kudeatzen duen backend middlewarea garatzea."
       },
       "nttData": {
         "role": "Full-stack ingeniaria",
         "dates": "2021eko apirila — 2021eko azaroa",
-        "summary": "BBVAren open bankinga Trusplerekin, Ant Groupen merkataritza-plataformarekin, konektatu nuen, Espainiako eta Mexikoko inportatzaileek erosketak leku bakarrean ordaindu eta finantzatu ahal izan zitzaten.",
-        "point1": "Espainian ezarri beharreko garapenak koordinatu eta gainbegiratu nituen.",
-        "point2": "Zerbitzuak zein pantailak garatu nituen, bankuaren beraren frameworkekin."
+        "summary": "BBVAren open bankinga Trusplerekin, Ant Groupen merkataritza-plataformarekin, konektatzea, Espainiako eta Mexikoko inportatzaileek erosketak leku bakarrean ordaindu eta finantzatu ahal izateko.",
+        "point1": "Espainian ezarri beharreko garapenak koordinatzea eta gainbegiratzea.",
+        "point2": "Zerbitzuak zein pantailak garatzea, bankuaren beraren frameworkekin."
       },
       "entelgy": {
         "role": "Full-stack ingeniaria",
         "dates": "2019ko azaroa — 2021eko martxoa",
-        "summary": "IBILek ibilgailu elektrikoen karga-puntuetara iristeko eta haiek kontrolatzeko erabiltzen duen plataforma garatu nuen.",
-        "point1": "Plataformaren pantailak eta kargagailuekin hitz egiten duten mikrozerbitzuak eraiki nituen."
+        "summary": "IBILek ibilgailu elektrikoen karga-puntuetara iristeko eta haiek kontrolatzeko erabiltzen duen plataforma garatzea.",
+        "point1": "Plataformaren pantailak eta kargagailuekin hitz egiten duten mikrozerbitzuak."
       },
       "dominion": {
         "role": "Full-stack ingeniaria",
         "dates": "2017ko maiatza — 2019ko urria",
-        "summary": "Alert garatu nuen, banku eta aseguru-etxeek kapital-zuriketaren eta terrorismoaren finantzaketaren aurka erabiltzen duten RegTech produktua.",
-        "point1": "Bezeroen egiaztapenak (KYC) eraiki nituen: zehapen-zerrendak, hala nola OFACenak eta NBErenak, erantzukizun publikoa duten pertsonak, eta bezero bakoitzaren arrisku-puntuazioa.",
-        "point2": "Eragiketa susmagarrien monitorizazioa garatu nuen, banku bakoitzak doitzen dituen arauekin, eta betetze-taldeak alerta bakoitza berrikusteko erabiltzen duen pantaila.",
-        "point3": "SEPBLACentzako (Espainiako finantza-adimeneko unitatea) eta FATCA eta CRSrako txostenak sortu nituen."
+        "summary": "Alert garatzea, banku eta aseguru-etxeek kapital-zuriketaren eta terrorismoaren finantzaketaren aurka erabiltzen duten RegTech produktua.",
+        "point1": "Bezeroen egiaztapenak (KYC): zehapen-zerrendak, hala nola OFACenak eta NBErenak, erantzukizun publikoa duten pertsonak, eta bezero bakoitzaren arrisku-puntuazioa.",
+        "point2": "Eragiketa susmagarrien monitorizazioa, banku bakoitzak doitzen dituen arauekin, eta betetze-taldeak alerta bakoitza berrikusteko erabiltzen duen pantaila.",
+        "point3": "SEPBLACentzako (Espainiako finantza-adimeneko unitatea) eta FATCA eta CRSrako txostenak."
       }
     },
     "projects": {
