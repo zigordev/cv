@@ -55,11 +55,30 @@ describe('the print page', () => {
       expect(html.match(/<div class="job">/g)).toHaveLength(
         cv.experience.jobs.length + cv.projects.items.length
       );
-      expect(html.match(/<ul>/g)).toHaveLength(cv.experience.jobs.length);
-      expect(html.match(/<\/ul><p class="stack">/g)).toHaveLength(cv.experience.jobs.length);
+      const work = cv.experience.jobs.flatMap((job) => job.work);
+      expect(html.match(/<div class="work"><p>/g)).toHaveLength(work.length);
+      expect(html.match(/<ul>/g)).toHaveLength(work.filter(({ points }) => points.length).length);
+      expect(html).not.toContain('<ul></ul>');
+      expect(html.match(/<\/div><p class="stack">/g)).toHaveLength(cv.experience.jobs.length);
       expect(html).not.toMatch(/<script|<img|<header|<footer|@/);
     }
   );
+
+  it('gives each product of a job its own sentence, with its points under it', () => {
+    const cv = cvIn('en');
+    const html = printDocument({ cv, locale: 'en', styles: '' });
+    const [risk, project, viewer] = cv.experience.jobs[0]?.work ?? [];
+    expect(risk?.points).toHaveLength(1);
+    expect(html).toContain(
+      [
+        `<div class="work"><p>${escapeHtml(risk?.summary ?? '')}</p>`,
+        `<ul><li>${escapeHtml(risk?.points[0] ?? '')}</li></ul></div>`,
+        `<div class="work"><p>${escapeHtml(project?.summary ?? '')}</p></div>`,
+        `<div class="work"><p>${escapeHtml(viewer?.summary ?? '')}</p></div>`,
+        '<p class="stack">',
+      ].join('')
+    );
+  });
 
   it('escapes every text it prints', () => {
     const cv = { ...cvIn('en'), name: '<b>Zigor</b>' };

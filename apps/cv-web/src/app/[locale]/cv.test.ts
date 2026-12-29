@@ -29,15 +29,23 @@ describe('the CV', () => {
       role: t('cv.experience.dehn.role'),
       org: 'DEHN',
       dates: t('cv.experience.dehn.dates'),
-      summary: t('cv.experience.dehn.summary'),
-      points: [
-        t('cv.experience.dehn.point1'),
-        t('cv.experience.dehn.point2'),
-        t('cv.experience.dehn.point3'),
+      work: [
+        {
+          summary: t('cv.experience.dehn.dehnRisk.summary'),
+          points: [t('cv.experience.dehn.dehnRisk.point1')],
+        },
+        { summary: t('cv.experience.dehn.dehnProject.summary'), points: [] },
+        { summary: t('cv.experience.dehn.dehnPlanViewer.summary'), points: [] },
       ],
       stack: 'TypeScript · NestJS · Vue · Java · Spring · Angular · AWS · Docker',
     });
-    expect(cv.experience.jobs.map((job) => job.points.length)).toEqual([3, 1, 2, 1, 3]);
+    expect(cv.experience.jobs.map((job) => job.work.map(({ points }) => points.length))).toEqual([
+      [1, 0, 0],
+      [1],
+      [0],
+      [0],
+      [3],
+    ]);
     expect(new Set(cv.experience.jobs.map((job) => job.role)).size).toBe(2);
     expect(cv.projects.items.map((project) => [project.id, project.live])).toEqual([
       ['platform', true],

@@ -53,7 +53,7 @@ describe('the home page', () => {
     ]) {
       expect(html).toContain(`id="${entry}" tabindex="-1"`);
     }
-    expect(html).toContain(asHtml(t('cv.experience.dehn.point2')));
+    expect(html).toContain(asHtml(t('cv.experience.dominion.point2')));
     expect(html).toContain(asHtml(t('cv.projects.cv.description')));
     expect(html).toContain('Fastify\u00a0· Kafka\u00a0· PostgreSQL\u00a0· pg-\u2060boss');
     expect(html).not.toContain('/photo');
@@ -76,9 +76,27 @@ describe('the home page', () => {
     );
     expect(job).not.toContain('ds-timeline__place');
     expect(job).toMatch(
-      /<\/ul><p class="[^"]+">TypeScript\u00a0· NestJS\u00a0· Vue\u00a0· Java\u00a0· Spring\u00a0· Angular\u00a0· AWS\u00a0· Docker<\/p>/
+      /<\/div><p class="[^"]+">TypeScript\u00a0· NestJS\u00a0· Vue\u00a0· Java\u00a0· Spring\u00a0· Angular\u00a0· AWS\u00a0· Docker<\/p>/
     );
     expect(html.split('class="ds-timeline" data-variant="rows"').length - 1).toBe(2);
+  });
+
+  it("puts a job's products on one level, each with its own points inside", async () => {
+    const t = textsIn('en');
+    const html = await home();
+    const job = html.slice(
+      html.indexOf('id="experience-dehn"'),
+      html.indexOf('id="experience-wise"')
+    );
+    const blocks = [...job.matchAll(/<div class="[^"]+"><p class="[^"]+">(.*?)<\/div>/g)].map(
+      ([, block]) => block?.replace(/ class="[^"]+"/g, '')
+    );
+
+    expect(blocks).toEqual([
+      `${asHtml(t('cv.experience.dehn.dehnRisk.summary'))}</p><ul><li>${asHtml(t('cv.experience.dehn.dehnRisk.point1'))}</li></ul>`,
+      `${asHtml(t('cv.experience.dehn.dehnProject.summary'))}</p>`,
+      `${asHtml(t('cv.experience.dehn.dehnPlanViewer.summary'))}</p>`,
+    ]);
   });
 
   it('shows the skills as four plain lists', async () => {

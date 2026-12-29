@@ -1,5 +1,5 @@
 import { createTranslator } from 'next-intl';
-import { type Cv, cvOf, site, writtenOut } from '../app/[locale]/cv.ts';
+import { type Cv, cvOf, site, type Work, writtenOut } from '../app/[locale]/cv.ts';
 import { homeOf, type Locale, timeZone } from '../i18n/locales.ts';
 import { messagesOf } from '../i18n/messages.ts';
 
@@ -56,6 +56,11 @@ function listOf(points: readonly string[]): string {
   return `<ul>${points.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ul>`;
 }
 
+function workOf({ summary, points }: Work): string {
+  const list = points.length > 0 ? listOf(points) : '';
+  return `<div class="work"><p>${escapeHtml(summary)}</p>${list}</div>`;
+}
+
 export function printDocument({ cv, locale, styles }: PrintPage): string {
   const e = escapeHtml;
   const links = linksOf(cv, locale)
@@ -66,8 +71,7 @@ export function printDocument({ cv, locale, styles }: PrintPage): string {
       [
         '<div class="job">',
         row(`<b>${e(job.role)}</b>, ${e(job.org)}`, job.dates),
-        `<p>${e(job.summary)}</p>`,
-        listOf(job.points),
+        ...job.work.map(workOf),
         `<p class="stack">${e(job.stack)}</p>`,
         '</div>',
       ].join('')

@@ -109,12 +109,18 @@ export default async function Home() {
                 </>
               }
             >
-              <p className={styles.summary}>{job.summary}</p>
-              <ul className={styles.points}>
-                {job.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
+              {job.work.map(({ summary, points }) => (
+                <div key={summary} className={styles.work}>
+                  <p className={styles.summary}>{summary}</p>
+                  {points.length > 0 ? (
+                    <ul className={styles.points}>
+                      {points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ))}
               <p className={styles.stack}>{stackLine(job.stack)}</p>
             </TimelineItem>
           ))}

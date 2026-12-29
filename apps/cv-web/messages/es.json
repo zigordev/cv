@@ -26,34 +26,37 @@
       "dehn": {
         "role": "Ingeniero full stack",
         "dates": "Sep 2022 — Actualidad",
-        "summary": "Desarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo, según la norma internacional IEC 62305.",
-        "point1": "Desarrollo de DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN.",
-        "point2": "Desarrollo de la interfaz de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo.",
-        "point3": "Reconstrucción de una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido."
+        "dehnRisk": {
+          "summary": "Desarrollo de DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo, según la norma internacional IEC 62305.",
+          "point1": "Reconstrucción de la plataforma para simplificar una arquitectura compleja y reducir el código en un 60 %, hacerla escalable y mejorar su rendimiento."
+        },
+        "dehnProject": {
+          "summary": "Desarrollo de DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN."
+        },
+        "dehnPlanViewer": {
+          "summary": "Desarrollo de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo."
+        }
       },
       "wise": {
         "role": "Ingeniero backend",
         "dates": "Dic 2021 — Ago 2022",
-        "summary": "Participación en Definitive ID, una identidad digital que cada persona controla y demuestra con credenciales verificadas.",
-        "point1": "Desarrollo del middleware que interactúa con la blockchain de Alastria para gestionar la identidad digital distribuida."
+        "summary": "Desarrollo de Definitive ID, producto para crear identidad digital distribuida.",
+        "point1": "Middleware que interactúa con la blockchain de Alastria para gestionar esa identidad."
       },
       "nttData": {
         "role": "Ingeniero full stack",
         "dates": "Abr 2021 — Nov 2021",
-        "summary": "Integración del open banking de BBVA con Trusple, la plataforma de comercio de Ant Group, para que los importadores de España y México pudieran pagar y financiar sus compras en un solo lugar.",
-        "point1": "Coordinación y supervisión de los desarrollos que se iban a implantar en España.",
-        "point2": "Desarrollo tanto de los servicios como de las pantallas, con los frameworks propios del banco."
+        "summary": "Desarrollo e integración en España de herramientas relacionadas con open banking para BBVA."
       },
       "entelgy": {
         "role": "Ingeniero full stack",
         "dates": "Nov 2019 — Mar 2021",
-        "summary": "Desarrollo de la plataforma con la que IBIL accede a sus puntos de recarga de vehículos eléctricos y los controla.",
-        "point1": "Pantallas de la plataforma y microservicios que hablan con los cargadores."
+        "summary": "Desarrollo de la plataforma con la que IBIL interactúa con sus puntos de recarga de vehículos eléctricos."
       },
       "dominion": {
         "role": "Ingeniero full stack",
         "dates": "May 2017 — Oct 2019",
-        "summary": "Desarrollo de Alert, un producto RegTech que bancos y aseguradoras usan contra el blanqueo de capitales y la financiación del terrorismo.",
+        "summary": "Desarrollo de Alert, un producto RegTech dirigido a bancos y aseguradoras para combatir el blanqueo de capitales y la financiación del terrorismo.",
         "point1": "Comprobaciones de clientes (KYC): listas de sancionados como las de la OFAC y la ONU, personas expuestas políticamente y una puntuación de riesgo por cliente.",
         "point2": "Monitorización de operaciones sospechosas, con reglas que cada banco ajusta, y la pantalla donde el equipo de cumplimiento revisa cada alerta.",
         "point3": "Informes al SEPBLAC, la unidad de inteligencia financiera, y los informes fiscales de FATCA y CRS."

@@ -29,6 +29,11 @@
   font-weight: var(--ds-font-weight-regular);
 }
 
+.work + .work,
+.work + .work ~ .stack {
+  margin-block-start: var(--ds-space-4);
+}
+
 .summary {
   margin: 0;
 }

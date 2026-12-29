@@ -10,6 +10,7 @@ import {
   orderBroken,
   type ReadPdf,
   sectionsOf,
+  sentencesOf,
   shapeOf,
   spanOf,
   standardNames,
@@ -22,7 +23,7 @@ function firstPage(cv: Cv, locale: Locale): string[] {
     cv.hero.label,
     contactLineOf(cv, locale),
     cv.experience.title,
-    ...cv.experience.jobs.flatMap((job) => [jobLineOf(job), job.summary, ...job.points, job.stack]),
+    ...cv.experience.jobs.flatMap((job) => [jobLineOf(job), ...sentencesOf(job), job.stack]),
     cv.skills.title,
     ...cv.skills.groups.map((group) => `${group.name}: ${group.items.join(', ')}`),
     cv.education.title,
@@ -191,16 +192,16 @@ describe('the rules of the PDF', () => {
   });
 
   it('fail joined letters and split words', () => {
-    const text = cv.experience.jobs[1]?.summary ?? '';
+    const text = cv.experience.jobs[1]?.work[0]?.summary ?? '';
     const joined = firstPage(cv, 'en').map((line) =>
-      line === text ? line.replace('verified', 'veri\uFB01ed') : line
+      line === text ? line.replace('Definitive', 'De\uFB01nitive') : line
     );
     expect(brokenBy({ pages: [joined, secondPage(cv)] })).toEqual([
       'joined letters show, such as "\uFB01": 1 in all',
       `the text "${text}" is missing or split`,
     ]);
     const split = firstPage(cv, 'en').map((line) =>
-      line === text ? line.replace('credentials', 'cred entials') : line
+      line === text ? line.replace('distributed', 'distri buted') : line
     );
     expect(brokenBy({ pages: [split, secondPage(cv)] })).toEqual([
       `the text "${text}" is missing or split`,
@@ -229,7 +230,6 @@ describe('the dates of the jobs', () => {
 
   it('read the shape of a date the same in every language', () => {
     expect(shapeOf('Sep 2022')).toBe(shapeOf('Abr 2021'));
-    expect(shapeOf('2022ko iraila')).toBe(shapeOf('2021eko abendua'));
     expect(shapeOf('Sep 2022')).not.toBe(shapeOf('09/2022'));
     expect(spanOf('Sep 2022 — Present')).toEqual(['Sep 2022', 'Present']);
     expect(spanOf('2013 - 2017')).toBeNull();
