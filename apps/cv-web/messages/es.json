@@ -27,7 +27,7 @@
       "dehn": {
         "role": "Ingeniero full stack",
         "dates": "Sep 2022 — Actualidad",
-        "summary": "Desarrollo DEHNrisk, una herramienta web que calcula el riesgo de rayo de un edificio según la norma internacional IEC 62305 y muestra la protección que necesita.",
+        "summary": "Desarrollo DEHNrisk, una herramienta web que determina el riesgo de impacto de rayo en un edificio y las medidas para protegerlo según la norma internacional IEC 62305 y muestra la protección que necesita.",
         "point1": "Desarrollo DEHNproject, la plataforma central donde los equipos gestionan sus proyectos, archivos y licencias de las herramientas de planificación de DEHN.",
         "point2": "Desarrollo la interfaz de DEHNplan Viewer, una aplicación web 3D ligera para abrir, medir y comentar los proyectos de protección contra el rayo.",
         "point3": "Rehíce una plataforma heredada como servicios pequeños con interfaces nuevas: un 60 % menos de código y un producto más rápido."
