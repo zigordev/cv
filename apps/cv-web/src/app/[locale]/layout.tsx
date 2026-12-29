@@ -61,6 +61,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             topBar={
               <CvTopBar
                 name={cv.name}
+                photo={config.PHOTO_FILE === undefined ? undefined : '/photo'}
                 nav={cv.nav}
                 languages={
                   <Languages locale={locale} label={language('label')} names={languages} />
