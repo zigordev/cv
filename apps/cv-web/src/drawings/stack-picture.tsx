@@ -5,8 +5,7 @@ import {
   frameOf,
   type Layer,
   levelOf,
-  logoOn,
-  logoScale,
+  onTile,
   type Point,
   plateAt,
   plateNameOn,
@@ -16,7 +15,6 @@ import {
   stackOf,
   thicknessAt,
   tileAt,
-  tileNameOn,
 } from './stack.ts';
 
 const liftOfAChosenTile = 10;
@@ -47,7 +45,7 @@ interface Words {
 
 export function StackPicture({ layers, chosen, width, theme, style }: StackPictureProps) {
   const stack = stackOf(layers);
-  const { plates, tiles } = stack;
+  const { plates, tiles, floor } = stack;
   const top = plates.length;
   const openAt = levelOf(stack, chosen);
   const frame = frameOf(stack);
@@ -60,7 +58,7 @@ export function StackPicture({ layers, chosen, width, theme, style }: StackPictu
 
   const plateSlabs = plates.map((_, level) => plateAt(level, liftOf(level)));
   const tileSlabs = tiles.map(({ id }, index) =>
-    tileAt(index, top, liftOf(top) + (id === chosen ? liftOfAChosenTile : 0))
+    tileAt(floor, index, top, liftOf(top) + (id === chosen ? liftOfAChosenTile : 0))
   );
 
   const facesOf = ({ id, href }: Layer, slab: Slab, level: number) => {
@@ -114,15 +112,19 @@ export function StackPicture({ layers, chosen, width, theme, style }: StackPictu
         },
       ];
     }),
-    ...tiles.map(
-      ({ id, name }, index): Words => ({
-        text: name,
-        at: tileNameOn(tileSlabs[index] ?? tileAt(index, top)),
-        plane: 'lying',
-        size: 19,
-        weight: 600,
-        color: id === chosen ? onLit : ink,
-      })
+    ...tiles.flatMap(({ id, name }, index): Words[] =>
+      floor.name === undefined
+        ? []
+        : [
+            {
+              text: name,
+              at: onTile(tileSlabs[index] ?? tileAt(floor, index, top), floor.name),
+              plane: 'lying',
+              size: floor.name.size,
+              weight: 600,
+              color: id === chosen ? onLit : ink,
+            },
+          ]
     ),
   ];
 
@@ -152,10 +154,13 @@ export function StackPicture({ layers, chosen, width, theme, style }: StackPictu
         })}
         {tiles
           .map((tile, index) => {
-            const slab = tileSlabs[index] ?? tileAt(index, top);
+            const slab = tileSlabs[index] ?? tileAt(floor, index, top);
             return [
               ...facesOf(tile, slab, top),
-              <g key={`${tile.id}-logo`} transform={lyingAt(...logoOn(slab), logoScale)}>
+              <g
+                key={`${tile.id}-logo`}
+                transform={lyingAt(...onTile(slab, floor.logo), floor.logo.scale)}
+              >
                 <path
                   transform="translate(-4 -4)"
                   d={tile.logo.path}

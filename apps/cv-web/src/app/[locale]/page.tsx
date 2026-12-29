@@ -43,27 +43,6 @@ function toldLayerFor(project: Project): ProjectLayer {
   return { ...layerFor(project), status, live, description, stack: stackLine(stack) };
 }
 
-function ShortList({ title, jobs }: { readonly title: string; readonly jobs: readonly Job[] }) {
-  return (
-    <nav className={styles.short} aria-labelledby="jobs">
-      <p id="jobs" className={styles.label}>
-        {title}
-      </p>
-      <ul>
-        {jobs.map((job) => (
-          <li key={job.id}>
-            <a href={`#experience-${job.id}`}>
-              <span className={styles.org}>{job.org}</span>{' '}
-              <span className={styles.role}>{job.role}</span>{' '}
-              <span className={styles.dates}>{job.dates}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
 function JobEntry({ job }: { readonly job: Job }) {
   const id = `experience-${job.id}`;
   return (
@@ -112,7 +91,6 @@ export default async function Home() {
           <PageTitle title={cv.name} label={cv.hero.label}>
             <p className={styles.motto}>{cv.hero.title}</p>
           </PageTitle>
-          <ShortList title={cv.experience.title} jobs={cv.experience.jobs} />
           <ProjectLayers
             title={cv.projects.title}
             lede={cv.projects.lede}

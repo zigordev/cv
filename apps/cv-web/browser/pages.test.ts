@@ -522,6 +522,50 @@ describe('the drawing of the projects', () => {
     }
   );
 
+  it.each(locales.flatMap((locale) => [1280, 390].map((width) => ({ locale, width }))))(
+    'keeps every name on its own layer, in $locale at $width px',
+    async ({ locale, width }) => {
+      const context = await watchedContext({
+        locale,
+        reducedMotion: 'reduce',
+        viewport: { width, height: 844 },
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}${addressIn(locale, '/')}`, { waitUntil: 'networkidle' });
+        const names = await page.locator('nav > svg[role="presentation"] a').evaluateAll((layers) =>
+          layers.flatMap((layer) => {
+            const face = layer.querySelectorAll('path')[1];
+            return [...layer.querySelectorAll('text')]
+              .filter((text) => text.checkVisibility())
+              .map((text) => {
+                const { left, right, top, bottom } = DOMRect.fromRect(text.getBBox());
+                const toFace = face
+                  ?.getScreenCTM()
+                  ?.inverse()
+                  .multiply(text.getScreenCTM() ?? undefined);
+                const corners = [
+                  [left, top],
+                  [right, top],
+                  [left, bottom],
+                  [right, bottom],
+                ].map(([x, y]) => new DOMPoint(x, y).matrixTransform(toFace));
+                return {
+                  name: text.textContent,
+                  stays: corners.every((corner) => face?.isPointInFill(corner)),
+                };
+              });
+          })
+        );
+
+        expect(names.length).toBeGreaterThanOrEqual(7);
+        expect(names.filter(({ stays }) => !stays)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+
   it('lets the pressed layer travel to the middle, opens its page, and shows it chosen on the way back', async () => {
     const context = await watchedContext({
       locale: 'en',

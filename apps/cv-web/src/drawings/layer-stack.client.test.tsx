@@ -2,10 +2,11 @@ import '@zigordev/ui/ui.css';
 import { type MouseEvent, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { layers } from '../../test/layers.ts';
+import { layers, layersWith } from '../../test/layers.ts';
 import { followed } from '../../test/navigation.tsx';
 import { cleanup, render } from '../../test/render.tsx';
 import { LayerStack } from './layer-stack.client.tsx';
+import type { Layer } from './stack.ts';
 
 vi.mock(
   '../i18n/navigation.ts',
@@ -16,17 +17,18 @@ const onOpen = vi.fn((event: MouseEvent) => event.preventDefault());
 const onGone = vi.fn();
 
 interface StageProps {
+  readonly all?: readonly Layer[];
   readonly cited?: readonly string[];
   readonly leaving?: boolean;
 }
 
-function Stage({ cited, leaving }: StageProps) {
+function Stage({ all = layers, cited, leaving }: StageProps) {
   const [chosen, choose] = useState('base');
   return (
     <div style={{ inlineSize: '560px', marginBlockStart: '80px' }}>
       <LayerStack
         label="Projects"
-        layers={layers}
+        layers={all}
         chosen={chosen}
         cited={cited}
         leaving={leaving}
@@ -125,6 +127,22 @@ describe('the stack of layers', () => {
 
     await expect.poll(() => namesWith('data-lit')).toEqual(['App, Product']);
     expect(namesWith('data-under')).toEqual(['Base, Shared base', 'Service, Shared service']);
+  });
+
+  it('makes room for more products, by name on a computer and by logo alone on a phone', async () => {
+    await render(<Stage all={layersWith(6)} />);
+    const named = () =>
+      [...document.querySelectorAll('a[data-level="2"] text')].filter((text) =>
+        text.checkVisibility()
+      );
+
+    expect(document.querySelectorAll('a[data-level="2"]')).toHaveLength(6);
+    expect(named()).toHaveLength(6);
+
+    await page.viewport(390, 844);
+    expect(named()).toEqual([]);
+    await userEvent.click(layer('Idea 5'));
+    await expect.poll(() => namesWith('data-lit')).toEqual(['Idea 5, Product']);
   });
 
   it('chooses with the keyboard, and opens with Enter', async () => {

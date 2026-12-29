@@ -16,8 +16,8 @@ import {
   frameOf,
   type Layer,
   levelOf,
-  logoOn,
-  logoScale,
+  middleOf,
+  onTile,
   plateAt,
   plateNameOn,
   plateNoteOn,
@@ -25,7 +25,6 @@ import {
   stackOf,
   thicknessAt,
   tileAt,
-  tileNameOn,
 } from './stack.ts';
 
 const landing = 500;
@@ -72,22 +71,25 @@ export function LayerStack({
   const wasChosen = useRef(true);
   const gone = useEffectEvent(onGone);
   const stack = useMemo(() => stackOf(layers), [layers]);
-  const { plates, tiles } = stack;
+  const { plates, tiles, floor } = stack;
   const top = plates.length;
   const openAt = levelOf(stack, chosen);
   const frame = frameOf(stack);
 
   useLayoutEffect(() => {
     const drawing = svg.current;
-    const face = drawing?.querySelector(`[data-lit] .${styles.top}`)?.getBoundingClientRect();
-    if (!leaving || drawing === null || face === undefined) {
+    if (!leaving || drawing === null) {
       return;
     }
-    const scale = drawing.getBoundingClientRect().width / drawing.viewBox.baseVal.width;
-    const right = (window.innerWidth / 2 - face.left - face.width / 2) / scale;
-    const down = (landing - face.top - face.height / 2) / scale;
-    drawing.style.setProperty('--away-x', `${right}px`);
-    drawing.style.setProperty('--away-y', `${down}px`);
+    const { left, top: above, width } = drawing.getBoundingClientRect();
+    const { x, y, width: across } = frameOf(stack);
+    const [middle, height] = middleOf(stack, chosen);
+    const scale = width / across;
+    drawing.style.setProperty(
+      '--away-x',
+      `${(window.innerWidth / 2 - left) / scale + x - middle}px`
+    );
+    drawing.style.setProperty('--away-y', `${(landing - above) / scale + y - height}px`);
     let stopped = false;
     const moves = drawing
       .getAnimations({ subtree: true })
@@ -100,7 +102,7 @@ export function LayerStack({
     return () => {
       stopped = true;
     };
-  }, [leaving]);
+  }, [leaving, chosen, stack]);
 
   function press(event: MouseEvent, { id, href }: Layer): void {
     const known = wasChosen.current;
@@ -160,6 +162,7 @@ export function LayerStack({
         className={styles.stack}
         viewBox={`${frame.x} ${frame.y} ${frame.width} ${frame.height}`}
         role="presentation"
+        data-across={floor.across}
         data-leaving={flag(leaving)}
       >
         {plates.map((plate, level) => {
@@ -193,14 +196,14 @@ export function LayerStack({
         })}
         {tiles
           .map((tile, index) => {
-            const slab = tileAt(index, top);
+            const slab = tileAt(floor, index, top);
             return link(
               tile,
               top,
               `${styles.layer} ${styles.tile}`,
               <>
                 <Faces slab={slab} thickness={thicknessAt(top)} />
-                <g transform={lyingAt(...logoOn(slab), logoScale)}>
+                <g transform={lyingAt(...onTile(slab, floor.logo), floor.logo.scale)}>
                   <path
                     className={styles.logo}
                     transform="translate(-4 -4)"
@@ -208,9 +211,15 @@ export function LayerStack({
                     fillRule={tile.logo.fillRule}
                   />
                 </g>
-                <text className={styles.tileName} transform={lyingAt(...tileNameOn(slab))}>
-                  {tile.name}
-                </text>
+                {floor.name === undefined ? null : (
+                  <text
+                    className={styles.tileName}
+                    fontSize={floor.name.size}
+                    transform={lyingAt(...onTile(slab, floor.name))}
+                  >
+                    {tile.name}
+                  </text>
+                )}
               </>
             );
           })

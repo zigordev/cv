@@ -62,21 +62,18 @@ describe('the home page', () => {
     expect(html).not.toContain('/photo');
   });
 
-  it('lists the jobs before anything else, each leading to its full text further down', async () => {
+  it('names each job once, under its own heading', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
-      const cv = await readCv();
+      const { experience } = await readCv();
       const html = plain(await home());
-      const list = html.slice(html.indexOf('<nav aria-labelledby="jobs">'), html.indexOf('</nav>'));
-      expect(list).toContain(`<p id="jobs">${asHtml(cv.experience.title)}</p>`);
-      expect(cv.experience.jobs).toHaveLength(5);
-      expect([...list.matchAll(/<li>(.*?)<\/li>/g)].map(([, row]) => row)).toEqual(
-        cv.experience.jobs.map(
-          (job) =>
-            `<a href="#experience-${job.id}"><span>${asHtml(job.org)}</span> <span>${asHtml(job.role)}</span> <span>${asHtml(job.dates)}</span></a>`
-        )
-      );
-      expect(html.indexOf('id="jobs"')).toBeLessThan(html.indexOf('id="projects"'));
+
+      expect(experience.jobs).toHaveLength(5);
+      for (const { id, org } of experience.jobs) {
+        expect(html.split(`>${asHtml(org)}<`)).toHaveLength(2);
+        expect(html).not.toContain(`href="#experience-${id}"`);
+      }
+      expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="experience"'));
     }
   });
 

@@ -1,4 +1,4 @@
-import { type Slab, seen } from './isometry.ts';
+import { type Slab, seen, spotAt } from './isometry.ts';
 
 export interface Logo {
   readonly path: string;
@@ -17,26 +17,48 @@ export interface Tile extends Layer {
   readonly logo: Logo;
 }
 
+export interface Floor {
+  readonly across: number;
+  readonly size: number;
+  readonly corner: number;
+  readonly logo: { readonly x: number; readonly y: number; readonly scale: number };
+  readonly name?: { readonly x: number; readonly y: number; readonly size: number };
+}
+
 export interface Stack {
   readonly plates: readonly Layer[];
   readonly tiles: readonly Tile[];
+  readonly floor: Floor;
 }
 
 export type Point = readonly [x: number, y: number, level: number];
 
 const plateSize = 300;
-const tileSize = 144;
 const gap = 72;
 const bottom = 20;
 const sheet = 11;
 const rise = 24;
+const between = 12;
 
-const spots = [
-  [156, 156],
-  [0, 156],
-  [156, 0],
-  [0, 0],
-] as const;
+const floors: readonly Floor[] = [
+  {
+    across: 2,
+    size: 144,
+    corner: 14,
+    logo: { x: 47, y: 32, scale: 50 / 40 },
+    name: { x: 15, y: 127, size: 19 },
+  },
+  {
+    across: 3,
+    size: 92,
+    corner: 11,
+    logo: { x: 28, y: 17, scale: 36 / 40 },
+    name: { x: 10, y: 81, size: 14 },
+  },
+  { across: 4, size: 66, corner: 9, logo: { x: 15, y: 15, scale: 36 / 40 } },
+];
+
+const mostTiles = 16;
 
 const corners = [
   [4, plateSize - 4],
@@ -44,16 +66,15 @@ const corners = [
   [plateSize - 4, plateSize - 4],
 ] as const;
 
-export const logoScale = 50 / 40;
-
 export function stackOf(layers: readonly Layer[]): Stack {
   const tiles = layers.flatMap(({ logo, ...layer }) =>
     logo === undefined ? [] : [{ ...layer, logo }]
   );
-  if (tiles.length > spots.length) {
-    throw new Error(`The stack carries up to ${spots.length} tiles`);
+  const floor = floors.find(({ across }) => tiles.length <= across ** 2);
+  if (floor === undefined) {
+    throw new Error(`The stack carries up to ${mostTiles} tiles`);
   }
-  return { plates: layers.filter(({ logo }) => logo === undefined), tiles };
+  return { plates: layers.filter(({ logo }) => logo === undefined), tiles, floor };
 }
 
 export function levelOf({ plates }: Stack, id: string): number {
@@ -81,9 +102,37 @@ export function plateAt(level: number, lift = 0): Slab {
   };
 }
 
-export function tileAt(index: number, level: number, lift = 0): Slab {
-  const [x, y] = spots[index] ?? spots[0];
-  return { x, y, width: tileSize, depth: tileSize, corner: 14, level: level * gap + lift };
+function fromTheFront({ across }: Floor): readonly (readonly [left: number, right: number])[] {
+  return Array.from({ length: across ** 2 }, (_, cell): readonly [number, number] => [
+    Math.floor(cell / across),
+    cell % across,
+  ]).sort(
+    ([left, right], [otherLeft, otherRight]) =>
+      left + right - (otherLeft + otherRight) ||
+      Math.abs(otherLeft - otherRight) - Math.abs(left - right) ||
+      otherLeft - left
+  );
+}
+
+export function tileAt(floor: Floor, index: number, level: number, lift = 0): Slab {
+  const { across, size, corner } = floor;
+  const [left, right] = fromTheFront(floor)[index] ?? [0, 0];
+  const spot = (steps: number) => (across - 1 - steps) * (size + between);
+  return {
+    x: spot(left),
+    y: spot(right),
+    width: size,
+    depth: size,
+    corner,
+    level: level * gap + lift,
+  };
+}
+
+export function middleOf(stack: Stack, id: string): readonly [x: number, y: number] {
+  const level = levelOf(stack, id);
+  const index = stack.tiles.findIndex((tile) => tile.id === id);
+  const slab = index === -1 ? plateAt(level) : tileAt(stack.floor, index, level);
+  return spotAt(slab.x + slab.width / 2, slab.y + slab.depth / 2, slab.level);
 }
 
 export function postsOn({ level }: Slab, stretch = 0): readonly string[] {
@@ -100,12 +149,11 @@ export function plateNoteOn({ width, depth, level }: Slab): Point {
   return [width - 21, depth - 42, level];
 }
 
-export function tileNameOn({ x, y, depth, level }: Slab): Point {
-  return [x + 15, y + depth - 17, level];
-}
-
-export function logoOn({ x, y, level }: Slab): Point {
-  return [x + 47, y + 32, level];
+export function onTile(
+  { x, y, level }: Slab,
+  spot: { readonly x: number; readonly y: number }
+): Point {
+  return [x + spot.x, y + spot.y, level];
 }
 
 export { rise };

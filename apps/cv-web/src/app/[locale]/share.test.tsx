@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runInAppFolder, stubAppEnv } from '../../../test/env.ts';
+import { layersWith } from '../../../test/layers.ts';
 import { pngOf, pngSignature } from '../../../test/png.ts';
 import { textsIn } from '../../../test/texts.ts';
 import { logoOf } from './product-logo.ts';
@@ -137,6 +138,17 @@ describe('the share card', () => {
     expect(about('service')).not.toContain(under);
     expect(about('app').split(lit)).toHaveLength(2);
     expect(about('app').split(under)).toHaveLength(3);
+  });
+
+  it('has room for more products, and past nine shows their logos alone', () => {
+    const of = (products: number) =>
+      renderToStaticMarkup(<ShareCardView card={{ ...card, layers: layersWith(products) }} />);
+
+    expect(of(9).split('<g ')).toHaveLength(10);
+    expect(of(9)).toContain('>Idea 8</div>');
+    expect(of(10).split('<g ')).toHaveLength(11);
+    expect(of(10)).not.toContain('>Idea');
+    expect(of(10)).toContain('>Service</div>');
   });
 
   it('draws a long title smaller, so it stays clear of the drawing', () => {

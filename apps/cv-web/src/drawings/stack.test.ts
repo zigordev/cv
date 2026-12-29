@@ -4,6 +4,8 @@ import {
   type Layer,
   type Logo,
   levelOf,
+  middleOf,
+  onTile,
   plateAt,
   postsOn,
   rise,
@@ -20,6 +22,15 @@ const layers: readonly Layer[] = [
   { id: 'service', name: 'Service', note: 'Shared service', href: '/projects/service' },
 ];
 
+function products(count: number): readonly Layer[] {
+  return Array.from({ length: count }, (_, index) => ({
+    id: `app-${index}`,
+    name: `App ${index}`,
+    note: 'Product',
+    logo,
+  }));
+}
+
 describe('the stack of layers', () => {
   it('lays what carries a logo as tiles on top of the plates, each group in its order', () => {
     const stack = stackOf(layers);
@@ -31,24 +42,68 @@ describe('the stack of layers', () => {
     expect(levelOf(stack, 'app')).toBe(2);
   });
 
-  it('has room for four tiles, and says so when there are more', () => {
-    const tiles = (count: number) =>
-      Array.from({ length: count }, (_, index) => ({ ...layers[1], id: `app-${index}` }) as Layer);
+  it('makes its tiles smaller as they get more, up to sixteen, and says so when there are too many', () => {
+    const floorFor = (count: number) => stackOf(products(count)).floor;
 
-    expect(stackOf(tiles(4)).tiles).toHaveLength(4);
-    expect(() => stackOf(tiles(5))).toThrow('The stack carries up to 4 tiles');
+    expect([1, 3, 4, 5, 9, 10, 16].map((count) => floorFor(count).across)).toEqual([
+      2, 2, 2, 3, 3, 4, 4,
+    ]);
+    expect(floorFor(5).name?.size).toBeLessThan(floorFor(4).name?.size ?? 0);
+    expect(floorFor(10).name).toBeUndefined();
+    expect(() => stackOf(products(17))).toThrow('The stack carries up to 16 tiles');
   });
 
-  it('puts the tiles beside each other, clear of one another', () => {
-    const spots = [0, 1, 2, 3].map((index) => tileAt(index, 2));
+  it.each([4, 9, 16])('puts %i tiles beside each other on the plate below', (count) => {
+    const { floor, tiles } = stackOf(products(count));
+    const slabs = tiles.map((_, index) => tileAt(floor, index, 2));
 
-    expect(new Set(spots.map(({ x, y }) => `${x} ${y}`)).size).toBe(4);
-    for (const { x, y, width, depth } of spots) {
-      expect([0, 156]).toContain(x);
-      expect([0, 156]).toContain(y);
+    expect(new Set(slabs.map(({ x, y }) => `${x} ${y}`)).size).toBe(count);
+    for (const { x, y, width, depth } of slabs) {
+      expect(x % (width + 12)).toBe(0);
+      expect(y % (depth + 12)).toBe(0);
       expect(x + width).toBeLessThanOrEqual(plateAt(0).width);
       expect(y + depth).toBeLessThanOrEqual(plateAt(0).depth);
     }
+  });
+
+  it('fills the floor from the front, and both sides alike', () => {
+    const { floor } = stackOf(products(6));
+    const spots = Array.from({ length: 6 }, (_, index) => {
+      const { x, y } = tileAt(floor, index, 0);
+      return [x, y];
+    });
+
+    expect(spots).toEqual([
+      [208, 208],
+      [104, 208],
+      [208, 104],
+      [0, 208],
+      [208, 0],
+      [104, 104],
+    ]);
+  });
+
+  it('keeps the logo and the name of a tile on its face', () => {
+    for (const count of [4, 9, 16]) {
+      const { floor } = stackOf(products(count));
+      const slab = tileAt(floor, 0, 1);
+      const drawn = 40 * floor.logo.scale;
+      const [x, y, level] = onTile(slab, floor.logo);
+
+      expect(level).toBe(slab.level);
+      expect(x).toBeGreaterThan(slab.x);
+      expect(x + drawn).toBeLessThan(slab.x + slab.width);
+      expect(y + drawn).toBeLessThan(slab.y + (floor.name?.y ?? slab.depth));
+    }
+  });
+
+  it('knows the middle of a plate and of a tile, wherever they lie', () => {
+    const stack = stackOf(layers);
+    const [plate, tile] = ['base', 'app'].map((id) => middleOf(stack, id));
+
+    expect(plate).toEqual([0, 150]);
+    expect(tile?.[0]).toBeCloseTo(0);
+    expect(tile?.[1]).toBe(228 - plateAt(2).level);
   });
 
   it('keeps room above the plates for the ones that rise', () => {

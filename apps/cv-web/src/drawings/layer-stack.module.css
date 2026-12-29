@@ -106,7 +106,6 @@
 }
 
 .tileName {
-  font-size: 19px;
   font-weight: var(--ds-font-weight-semibold);
   letter-spacing: -0.02em;
 }
@@ -188,6 +187,14 @@
 
   .tileName {
     font-size: 22px;
+  }
+
+  .stack[data-across="3"] .tileName {
+    display: none;
+  }
+
+  .stack[data-across="3"] .logo {
+    transform: translate(-9px, 3px) scale(1.25);
   }
 
   .note {
