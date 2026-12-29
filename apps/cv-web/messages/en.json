@@ -49,15 +49,15 @@
         "role": "Full-stack engineer",
         "dates": "Nov 2019 — Mar 2021",
         "summary": "Developed the platform with which IBIL reaches and controls its electric-vehicle charging points.",
-        "point1": "Built the platform’s screens and the microservices that talk to the chargers."
+        "point1": "The platform’s screens and the microservices that talk to the chargers."
       },
       "dominion": {
         "role": "Full-stack engineer",
         "dates": "May 2017 — Oct 2019",
         "summary": "Developed Alert, a RegTech product that banks and insurers use against money laundering and terrorist financing.",
-        "point1": "Built the customer checks (KYC): sanctions lists such as OFAC’s and the UN’s, politically exposed persons, and a risk score for each customer.",
-        "point2": "Developed the monitoring of suspicious transactions, with rules that each bank tunes, and the screen where the compliance team reviews every alert.",
-        "point3": "Created the reports to SEPBLAC, Spain’s financial intelligence unit, and the tax reports for FATCA and CRS."
+        "point1": "Customer checks (KYC): sanctions lists such as OFAC’s and the UN’s, politically exposed persons, and a risk score for each customer.",
+        "point2": "Monitoring of suspicious transactions, with rules that each bank tunes, and the screen where the compliance team reviews every alert.",
+        "point3": "Reports to SEPBLAC, Spain’s financial intelligence unit, and the tax reports for FATCA and CRS."
       }
     },
     "projects": {
