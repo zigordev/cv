@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Link } from '../../../lib/link.ts';
 import { pageMetadata } from '../page-metadata.ts';
 import { SidePage } from '../side-page.tsx';
+import { WayBack } from '../way-back.tsx';
 
 export const authority = 'https://www.aepd.es';
 
@@ -27,8 +28,14 @@ function toAuthority(chunks: ReactNode) {
 
 export default async function PrivacyPage() {
   const t = await getTranslations('privacy');
+  const app = await getTranslations('app');
+  const title = t('title');
   return (
-    <SidePage title={t('title')} text={t('lede')}>
+    <SidePage
+      title={title}
+      crumbs={<WayBack label={app('breadcrumbs')} home={app('home')} current={title} />}
+      text={t('lede')}
+    >
       <Prose>
         <h2>{t('whoTitle')}</h2>
         <p>{t.rich('whoText', { link: toContact })}</p>

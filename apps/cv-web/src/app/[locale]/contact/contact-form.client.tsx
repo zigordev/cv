@@ -4,7 +4,7 @@ import { recordInteraction } from '@zigordev/rum';
 import { Alert, Button, Icon, LinkButton, TextArea, TextField } from '@zigordev/ui';
 import { createCvApiClient } from 'cv-api-client';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useFieldError } from '../../../lib/field-errors.ts';
 import { contactFields, zodResolver } from '../../../lib/forms.ts';
@@ -23,9 +23,10 @@ const contactClient = createCvApiClient({
 
 export interface ContactFormProps {
   readonly title: string;
+  readonly crumbs: ReactNode;
 }
 
-export function ContactForm({ title }: ContactFormProps) {
+export function ContactForm({ title, crumbs }: ContactFormProps) {
   const t = useTranslations('contact');
   const language = useLocale();
   const fieldError = useFieldError();
@@ -66,7 +67,7 @@ export function ContactForm({ title }: ContactFormProps) {
 
   if (outcome === 'sent') {
     return (
-      <SidePage title={title}>
+      <SidePage title={title} crumbs={crumbs}>
         <div ref={sent} className={styles.sent} tabIndex={-1}>
           <Alert tone="success" title={t('sentTitle')}>
             {t('sentText')}
@@ -89,6 +90,7 @@ export function ContactForm({ title }: ContactFormProps) {
   return (
     <SidePage
       title={title}
+      crumbs={crumbs}
       foot={
         <div className={styles.notice}>
           <p>{t('notice')}</p>

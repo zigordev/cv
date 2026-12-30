@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { testLocale } from '../../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../../test/texts.ts';
-import { locales, pathIn } from '../../../i18n/locales.ts';
+import { homeOf, locales, pathIn } from '../../../i18n/locales.ts';
 import { messagesOf } from '../../../i18n/messages.ts';
 import ContactPage, { generateMetadata } from './page.tsx';
 
@@ -38,6 +38,22 @@ describe('the contact page', () => {
         alternates: { canonical: pathIn(locale, '/contact') },
         openGraph: { type: 'website', url: pathIn(locale, '/contact') },
       });
+    }
+  });
+
+  it('leads back to the CV above its title, in every language', async () => {
+    for (const locale of locales) {
+      const t = textsIn(locale);
+      const html = await contactPageIn(locale);
+
+      expect(html).toContain(`<nav aria-label="${asHtml(t('app.breadcrumbs'))}"`);
+      expect(html).toMatch(
+        new RegExp(
+          `<a class="ds-breadcrumbs__link" href="${homeOf(locale)}">.*${asHtml(t('app.home'))}</span></a>`
+        )
+      );
+      expect(html).toContain(`aria-current="page">${asHtml(t('cv.contact.title'))}</span>`);
+      expect(html.indexOf('</nav>')).toBeLessThan(html.indexOf('<h1>'));
     }
   });
 

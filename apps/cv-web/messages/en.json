@@ -3,7 +3,9 @@
     "title": "Zigor López — Product engineer",
     "description": "Product engineer in Bilbao, Spain: experience, projects and skills.",
     "skipToContent": "Skip to content",
-    "newTab": "(opens in a new tab)"
+    "newTab": "(opens in a new tab)",
+    "breadcrumbs": "Breadcrumbs",
+    "home": "CV"
   },
   "language": {
     "label": "Language",
@@ -161,7 +163,6 @@
   },
   "projectPage": {
     "metaTitle": "{title} — Zigor López",
-    "breadcrumbs": "Breadcrumbs",
     "stack": "Stack",
     "code": "Code",
     "how": "How it works",
