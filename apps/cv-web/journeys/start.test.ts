@@ -261,7 +261,7 @@ describe('the journey', () => {
           .click();
         await shown.waitFor();
         await page
-          .getByRole('navigation', { name: en('projectPage.breadcrumbs') })
+          .getByRole('navigation', { name: en('app.breadcrumbs') })
           .getByRole('link', { name: en('cv.projects.title') })
           .click();
         await page.waitForURL(new URL(`/#projects-${id}`, site).href);

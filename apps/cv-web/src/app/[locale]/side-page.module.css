@@ -4,6 +4,16 @@
   padding-block: var(--ds-space-4) var(--ds-space-20);
 }
 
+.led {
+  padding-block-start: var(--ds-space-2);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-2);
+}
+
 .page .text {
   max-inline-size: var(--ds-size-overlay-dialog-sm);
   margin-block-start: var(--ds-space-3);
@@ -27,6 +37,15 @@
     grid-template-rows: auto 1fr;
     gap: var(--ds-space-6) var(--ds-space-12);
     padding-block-start: var(--ds-space-12);
+  }
+
+  .led {
+    padding-block-start: var(--ds-space-5);
+  }
+
+  .head {
+    align-content: start;
+    gap: var(--ds-space-4);
   }
 
   .page .text {

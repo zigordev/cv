@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       >
         <Breadcrumbs
           className={styles.crumbs}
-          label={t('breadcrumbs')}
+          label={app('breadcrumbs')}
           links={[{ href: `/#projects-${project.id}`, label: page.projectsTitle }]}
           renderLink={({ href }) => <Link href={href} />}
           current={project.title}

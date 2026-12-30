@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { cleanup, render } from '../../../../test/render.tsx';
 import { textsIn } from '../../../../test/texts.ts';
 import type { Locale } from '../../../i18n/locales.ts';
+import { WayBack } from '../way-back.tsx';
 import { ContactForm } from './contact-form.client.tsx';
 
 const rum = vi.hoisted(() => ({ recordInteraction: vi.fn() }));
@@ -38,6 +39,25 @@ afterEach(() => {
   rum.recordInteraction.mockClear();
 });
 
+async function open(locale: Locale): Promise<void> {
+  const t = textsIn(locale);
+  const title = t('cv.contact.title');
+  await render(
+    <ContactForm
+      title={title}
+      crumbs={<WayBack label={t('app.breadcrumbs')} home={t('app.home')} current={title} />}
+    />,
+    locale
+  );
+}
+
+function wayBack(locale: Locale) {
+  const t = textsIn(locale);
+  return page
+    .getByRole('navigation', { name: t('app.breadcrumbs') })
+    .getByRole('link', { name: t('app.home') });
+}
+
 function field(locale: Locale, name: 'name' | 'email' | 'message') {
   return page.getByLabelText(textsIn(locale)(`contact.${name}`), { exact: true });
 }
@@ -64,7 +84,8 @@ describe('the contact form', () => {
   it('sends the message in the language of the page, thanks the visitor and leads back to the CV', async () => {
     const t = textsIn('es');
     const sent = answering(status(202, { requestId: '019b4a7e-0000-8000-8000-000000000000' }));
-    await render(<ContactForm title="Contact" />, 'es');
+    await open('es');
+    await expect.element(wayBack('es')).toHaveAttribute('href', '/es');
     await fill('es');
     await send('es');
 
@@ -88,6 +109,7 @@ describe('the contact form', () => {
     await expect
       .element(page.getByRole('link', { name: t('contact.back') }))
       .toHaveAttribute('href', '/es');
+    await expect.element(wayBack('es')).toHaveAttribute('href', '/es');
     expect(document.querySelector('form')).toBeNull();
     expect(rum.recordInteraction).toHaveBeenCalledExactlyOnceWith('contact.message_sent');
   });
@@ -95,7 +117,7 @@ describe('the contact form', () => {
   it('marks each field that fails, counts them above the form, and sends nothing', async () => {
     const t = textsIn('en');
     const sent = answering(status(202));
-    await render(<ContactForm title="Contact" />);
+    await open('en');
     await send('en');
 
     const summary = page.getByRole('alert');
@@ -116,7 +138,7 @@ describe('the contact form', () => {
   it('keeps the message and says to try again in an hour when the visitor has sent too many', async () => {
     const t = textsIn('es');
     answering(status(429, { code: 'rate_limit.exceeded' }));
-    await render(<ContactForm title="Contact" />, 'es');
+    await open('es');
     await fill('es');
     await send('es');
 
@@ -128,7 +150,7 @@ describe('the contact form', () => {
   it('keeps the message and says it did not go when the API fails or cannot be reached', async () => {
     const t = textsIn('en');
     const failed = answering(status(500));
-    await render(<ContactForm title="Contact" />);
+    await open('en');
     await fill('en');
     await send('en');
 
@@ -149,7 +171,7 @@ describe('the contact form', () => {
   it('keeps the trap away from people and from the keyboard, and sends what a bot typed in it', async () => {
     const t = textsIn('en');
     const sent = answering(status(202));
-    await render(<ContactForm title="Contact" />);
+    await open('en');
 
     expect(trap().closest('[aria-hidden="true"]')).not.toBeNull();
     expect(trap().tabIndex).toBe(-1);
