@@ -1,6 +1,6 @@
 # What a user can do with Cv
 
-This page describes every part of Cv as the people who use it see it, screen by screen and flow by flow. Its users are visitors: the CV holds no accounts, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. Every page exists in English and Spanish, and follows the device's light or dark setting, in the CV's own colours: ink on a plain page, and one accent, cobalt, which marks what is chosen. Its tab icon sits on a tile of dark ink.
+This page describes every part of Cv as the people who use it see it, screen by screen and flow by flow. Its users are visitors: the CV holds no accounts, as [record 0002](adr/0002-the-cv-holds-no-accounts-and-none-of-the-templates-examples.md) says. Every page exists in English and Spanish, and follows the device's light or dark setting, in the CV's own colours: ink on a plain page, and one accent, cobalt, which marks what is chosen. Its tab icon sits on a cobalt tile.
 
 The home page holds the whole CV, offers it as a PDF in the same language, and leads to the contact page, where a visitor writes to the owner. The privacy page says what the site does with a visitor's data. Each live project has a page of its own, which shows how it works.
 

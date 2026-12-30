@@ -493,13 +493,17 @@ describe('the drawing of the projects', () => {
             probe.remove();
             return color;
           };
+          const colorsOf = (layer: Element, part: string) => [
+            ...new Set(
+              [...layer.querySelectorAll(part)].map((drawn) => getComputedStyle(drawn).fill)
+            ),
+          ];
           return {
             layers: [...document.querySelectorAll('nav[aria-label="Projects"] a')].map((layer) => ({
               name: layer.getAttribute('aria-label') ?? '',
               chosen: layer.getAttribute('aria-current') === 'true',
-              fills: [...layer.querySelectorAll('path, text')]
-                .slice(1)
-                .map((part) => getComputedStyle(part).fill),
+              face: colorsOf(layer, '.ds-layer-stack__top'),
+              drawn: colorsOf(layer, ':is(.ds-layer-stack__name, .ds-layer-stack__logo)'),
             })),
             accent: colorOf('color-accent-solid'),
             onAccent: colorOf('color-accent-on'),
@@ -512,8 +516,10 @@ describe('the drawing of the projects', () => {
         expect(layers.filter(({ chosen }) => chosen).map(({ name }) => name)).toEqual([
           'Platform, Shared infrastructure',
         ]);
-        for (const { name, chosen, fills } of layers) {
-          expect(fills.slice(0, 2), name).toEqual(chosen ? [accent, onAccent] : [ground, ink]);
+        for (const { name, chosen, face, drawn } of layers) {
+          expect({ face, drawn }, name).toEqual(
+            chosen ? { face: [accent], drawn: [onAccent] } : { face: [ground], drawn: [ink] }
+          );
         }
         expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
       } finally {
@@ -658,6 +664,58 @@ describe('the drawing of the projects', () => {
       await tap();
       await page.waitForURL(`${base}/es/projects/toolkit`);
       expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
+describe('the drawing of a project', () => {
+  it.each(
+    locales.flatMap((locale) =>
+      ['platform', 'toolkit', 'notifications', 'design-system', 'cv'].map((id) => ({ locale, id }))
+    )
+  )('runs no arrow through the name of a place, for $id in $locale', async ({ locale, id }) => {
+    const context = await watchedContext({
+      locale,
+      reducedMotion: 'reduce',
+      viewport: { width: 1280, height: 900 },
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${base}${addressIn(locale, `/projects/${id}`)}`, {
+        waitUntil: 'networkidle',
+      });
+      const flows = page.locator('main fieldset button');
+      for (const flow of await flows.all()) {
+        await flow.click();
+        const { arrows, crossed } = await page
+          .locator('main .ds-open-layer__drawing')
+          .evaluate((drawing) => {
+            const names = [...drawing.querySelectorAll<SVGTextElement>('.ds-open-layer__sign')];
+            const lines = [...drawing.querySelectorAll<SVGPathElement>('.ds-open-layer__line')];
+            const runsThrough = (line: SVGPathElement, name: SVGTextElement) => {
+              const { left, right, top, bottom } = DOMRect.fromRect(name.getBBox());
+              const toName = name
+                .getScreenCTM()
+                ?.inverse()
+                .multiply(line.getScreenCTM() ?? undefined);
+              const steps = Math.ceil(line.getTotalLength() / 2);
+              return Array.from({ length: steps + 1 }, (_, step) =>
+                line.getPointAtLength(step * 2).matrixTransform(toName)
+              ).some(({ x, y }) => x > left && x < right && y > top && y < bottom);
+            };
+            return {
+              arrows: lines.length,
+              crossed: lines.flatMap((line) =>
+                names.filter((name) => runsThrough(line, name)).map((name) => name.textContent)
+              ),
+            };
+          });
+
+        expect(arrows).toBeGreaterThan(0);
+        expect(crossed, (await flow.textContent()) ?? '').toEqual([]);
+      }
     } finally {
       await context.close();
     }

@@ -15,8 +15,8 @@ vi.mock(
 
 const told: readonly ProjectLayer[] = layers.map((layer) => ({
   ...layer,
-  live: layer.href !== undefined,
-  status: layer.href === undefined ? 'Planned' : 'Live',
+  live: !layer.planned,
+  status: layer.planned ? 'Planned' : 'Live',
   description: `What ${layer.name} does.`,
   stack: 'TypeScript',
 }));

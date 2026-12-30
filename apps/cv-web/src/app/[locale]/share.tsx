@@ -1,13 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { type NativeTokens, nativeTheme } from '@zigordev/tokens/native';
+import { nativeTheme } from '@zigordev/tokens/native';
+import { type LayerStackLayer, LayerStackPicture } from '@zigordev/ui';
 import { ImageResponse } from 'next/og';
 import { getTranslations } from 'next-intl/server';
-import type { Layer } from '../../drawings/stack.ts';
-import { StackPicture } from '../../drawings/stack-picture.tsx';
 import { isLocale, type Locale } from '../../i18n/locales.ts';
 import { getConfig } from '../../lib/config.ts';
-import { cobalt } from './cobalt.ts';
 import { type Cv, cvOf } from './cv.ts';
 import { layerFor } from './layers.ts';
 import { projectWithPage } from './projects/[project]/project-pages.ts';
@@ -27,7 +25,7 @@ export interface ShareCard {
   readonly label: string;
   readonly text: string;
   readonly site: string;
-  readonly layers: readonly Layer[];
+  readonly layers: readonly LayerStackLayer[];
   readonly chosen: string;
 }
 
@@ -88,10 +86,7 @@ export function titleSizeOf(title: string): number {
   return title.length > 12 ? 84 : 92;
 }
 
-export const shareTheme: NativeTokens = {
-  ...nativeTheme({ mode: 'light', product: 'cv' }),
-  ...cobalt,
-};
+export const shareTheme = nativeTheme({ mode: 'light', product: 'cv' });
 
 export function ShareCardView({ card }: { readonly card: ShareCard }) {
   const titleSize = titleSizeOf(card.title);
@@ -137,7 +132,7 @@ export function ShareCardView({ card }: { readonly card: ShareCard }) {
         {card.text}
       </div>
       <div style={{ ...line, marginTop: 'auto', fontSize: 24, fontWeight: 500 }}>{card.site}</div>
-      <StackPicture
+      <LayerStackPicture
         layers={card.layers}
         chosen={card.chosen}
         width={464}

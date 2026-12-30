@@ -2,6 +2,10 @@
   padding-block: var(--ds-space-2) var(--ds-space-20);
 }
 
+.layer {
+  margin-block-end: var(--ds-space-10);
+}
+
 .crumbs {
   margin-block-end: var(--ds-space-2);
 }
@@ -107,6 +111,10 @@
 @media (width >= 60rem) {
   .page {
     padding-block-start: var(--ds-space-5);
+  }
+
+  .layer {
+    margin-block-end: var(--ds-space-12);
   }
 
   .crumbs {

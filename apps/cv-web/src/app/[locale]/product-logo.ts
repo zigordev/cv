@@ -1,4 +1,4 @@
-import type { Logo } from '../../drawings/stack.ts';
+import type { LayerStackLogo } from '@zigordev/ui';
 
 const shapes = {
   cv: {
@@ -17,6 +17,6 @@ const shapes = {
 
 export type ProductName = keyof typeof shapes;
 
-export function logoOf(name: ProductName): Logo {
+export function logoOf(name: ProductName): LayerStackLogo {
   return shapes[name];
 }

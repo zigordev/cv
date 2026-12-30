@@ -37,7 +37,14 @@ const card: ShareCard = {
     { id: 'base', name: 'Base', note: 'Shared base', href: '/projects/base' },
     { id: 'service', name: 'Service', note: 'Shared service', href: '/projects/service' },
     { id: 'app', name: 'App', note: 'Product', href: '/projects/app', logo: logoOf('cv') },
-    { id: 'idea', name: 'Idea', note: 'Product', logo: logoOf('gpool') },
+    {
+      id: 'idea',
+      name: 'Idea',
+      note: 'Product',
+      href: '#projects-idea',
+      planned: true,
+      logo: logoOf('gpool'),
+    },
   ],
   chosen: 'base',
 };

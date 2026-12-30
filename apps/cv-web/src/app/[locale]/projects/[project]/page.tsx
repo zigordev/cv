@@ -1,6 +1,7 @@
 import {
   Breadcrumbs,
   Icon,
+  OpenLayer,
   Table,
   TableBody,
   TableCell,
@@ -12,7 +13,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Fragment, type ReactNode } from 'react';
-import { OpenLayer } from '../../../../drawings/open-layer.client.tsx';
 import { Link } from '../../../../lib/link.ts';
 import { NewTabLink } from '../../new-tab-link.tsx';
 import { pageMetadata } from '../../page-metadata.ts';
@@ -67,6 +67,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <div className={styles.page}>
       <OpenLayer
+        className={styles.layer}
         label={t('show')}
         pieces={page.map.pieces}
         places={page.map.places}

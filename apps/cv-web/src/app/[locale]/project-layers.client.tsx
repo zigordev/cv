@@ -1,9 +1,7 @@
 'use client';
 
-import { Icon } from '@zigordev/ui';
+import { Icon, LayerStack, type LayerStackLayer } from '@zigordev/ui';
 import { type MouseEvent, useEffect } from 'react';
-import { LayerStack } from '../../drawings/layer-stack.client.tsx';
-import type { Layer } from '../../drawings/stack.ts';
 import { Link, useRouter } from '../../i18n/navigation.ts';
 import type { Project } from './cv.ts';
 import styles from './project-layers.module.css';
@@ -13,7 +11,7 @@ import { layerOf, useSystem } from './system.client.tsx';
 const roomToFly = '(width >= 60rem) and (prefers-reduced-motion: no-preference)';
 
 export interface ProjectLayer
-  extends Layer,
+  extends LayerStackLayer,
     Pick<Project, 'status' | 'live' | 'description' | 'stack'> {}
 
 export interface ProjectLayersProps {
@@ -74,11 +72,12 @@ export function ProjectLayers({ title, lede, how, layers }: ProjectLayersProps) 
           label={title}
           layers={layers}
           chosen={chosen}
-          cited={cited?.flatMap((part) => layerOf(part) ?? [])}
+          marked={cited?.flatMap((part) => layerOf(part) ?? [])}
           leaving={leaving}
           onChoose={choose}
           onOpen={open}
           onGone={go}
+          renderLink={({ href }) => <Link href={href} prefetch={false} />}
         />
       </div>
       <div className={styles.details} aria-live="polite" data-leaving={flag(leaving)}>
@@ -96,7 +95,7 @@ export function ProjectLayers({ title, lede, how, layers }: ProjectLayersProps) 
             <p className={styles.kind}>{layer.note}</p>
             <p>{layer.description}</p>
             <p className={styles.stack}>{layer.stack}</p>
-            {layer.href === undefined ? null : (
+            {layer.planned ? null : (
               <Link
                 href={layer.href}
                 prefetch={false}
