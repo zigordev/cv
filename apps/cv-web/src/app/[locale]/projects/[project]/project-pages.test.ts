@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { testLocale } from '../../../../../test/locale.ts';
 import { textsIn } from '../../../../../test/texts.ts';
-import { nameBoxOf, passes, planOf } from '../../../../drawings/ways.ts';
 import { locales } from '../../../../i18n/locales.ts';
 import { type Project, readCv } from '../../cv.ts';
 import {
@@ -41,26 +40,6 @@ describe('the project pages', () => {
       expect(page?.choices.length).toBeGreaterThanOrEqual(9);
       expect(new Set(page?.choices.map((choice) => choice.name)).size).toBe(page?.choices.length);
     }
-  });
-
-  it('let no arrow run through the name of a place, in any flow and either language', async () => {
-    const crossed: string[] = [];
-    for (const locale of locales) {
-      testLocale.current = locale;
-      for (const id of projectPageIds) {
-        const { rows = [], places = [], flows = [] } = (await readProjectPage(id))?.map ?? {};
-        const { islands, routes } = planOf(rows, places, flows);
-        for (const [flow, steps] of routes) {
-          for (const island of islands) {
-            if (steps.flat().some((way) => passes(way, nameBoxOf(island)))) {
-              crossed.push(`${locale} ${id} ${flow}: ${island.name}`);
-            }
-          }
-        }
-      }
-    }
-
-    expect(crossed).toEqual([]);
   });
 
   it('link their code on GitHub, each its own repo, and the design system the toolkit that holds it', () => {

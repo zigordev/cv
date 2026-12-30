@@ -112,7 +112,7 @@ describe('the page of a project', () => {
     for (const locale of locales) {
       const t = textsIn(locale);
       for (const id of projectPageIds) {
-        const html = await projectPage(locale, id);
+        const html = (await projectPage(locale, id)).replace(/ class="[^"]*"/g, '');
         const map = (await readProjectPage(id))?.map;
         const flows = map?.flows ?? [];
         expect(
@@ -122,12 +122,9 @@ describe('the page of a project', () => {
           `aria-label="${asHtml(t('projectPage.show'))}"`,
           ...flows.map((flow) => `>${asHtml(flow.label)}</button>`),
           ...flows.flatMap((flow) => [
-            `<h2>${asHtml(flow.title)}</h2>`,
-            `<p>${asHtml(flow.text)}</p>`,
-          ]),
-          ...flows.flatMap((flow) => [
             `aria-label="${asHtml(flow.title)}"`,
-            ...flow.steps.map((step) => `<p>${asHtml(step.text)}</p>`),
+            `<h2>${asHtml(flow.title)}</h2><div>${asHtml(flow.text)}</div>`,
+            ...flow.steps.map((step) => `<div>${asHtml(step.text)}</div>`),
           ]),
         ]);
         expect(html.match(/<section [^>]*hidden="">/g)).toHaveLength(flows.length - 1);

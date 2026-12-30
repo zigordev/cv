@@ -2,13 +2,13 @@
   "maker": 1,
   "mark": "37273f127c6cc22b2fa5d17b26aca90850abea6e9d8ef5698227d6ffe18a9fdc",
   "product": "cv",
-  "tile": "#262e3d",
+  "tile": "#104aee",
   "ink": "#fdfdfd",
   "files": {
-    "apps/cv-web/src/app/icon.svg": "af14efc42f2027cd087f2415f74d26dd0c779b1ad87a7afa53323ad07512fe96",
-    "apps/cv-web/src/app/favicon.ico": "07fbf3708579bc7e3e398be9e0314ba9a1fa5f0733f8f5575f4eaa8b934acc21",
-    "apps/cv-web/src/app/apple-icon.png": "4426224ef76790fbd6448021f186d91c5e94b5aa173e3d727aaa288fab6ba7fa",
-    "apps/cv-web/src/app/opengraph-image.png": "8f2ca1e02bc2d3d08d0addc1af2b5deef9517bf78693c962cf199d68c97b6be7",
-    "apps/cv-web/public/logo/email.png": "2ba09b342f10c9e1344f9204b7aa267dd9d4401992984fca69f412a9b756ba60"
+    "apps/cv-web/src/app/icon.svg": "93312eb9a25a1612441f1108e2bfe5948f1412f863aabd8cdb0ff5626c911886",
+    "apps/cv-web/src/app/favicon.ico": "797dbc59649134f0f7351a071fd7ea988fca11601d7f36dffb12646273260c25",
+    "apps/cv-web/src/app/apple-icon.png": "856a4d11d0ca4b8349fafd83fd00a3f79bf48589938cbb6f55f63b30f277b73f",
+    "apps/cv-web/src/app/opengraph-image.png": "5c868747ece10ef6633a3c04b40b39f60dffe867fffbeb73964cba3d047512c7",
+    "apps/cv-web/public/logo/email.png": "c2fd25099eb8d6099d628991725e75c16444b8a7b88ec14cf4fea963e887aba6"
   }
 }
