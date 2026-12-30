@@ -4,7 +4,7 @@ import { recordInteraction } from '@zigordev/rum';
 import { Alert, Button, Icon, LinkButton, TextArea, TextField } from '@zigordev/ui';
 import { createCvApiClient } from 'cv-api-client';
 import { useLocale, useTranslations } from 'next-intl';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useFieldError } from '../../../lib/field-errors.ts';
 import { contactFields, zodResolver } from '../../../lib/forms.ts';
@@ -31,9 +31,11 @@ export function ContactForm({ title, crumbs }: ContactFormProps) {
   const language = useLocale();
   const fieldError = useFieldError();
   const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [early, setEarly] = useState<FormData | null>(null);
   const sent = useRef<HTMLDivElement>(null);
   const {
     register,
+    setValue,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm({
@@ -64,6 +66,19 @@ export function ContactForm({ title, crumbs }: ContactFormProps) {
       setOutcome('failed');
     }
   });
+
+  const sendEarly = useEffectEvent((typed: FormData) => {
+    for (const name of contactFields.keyof().options) {
+      setValue(name, String(typed.get(name) ?? ''));
+    }
+    void send();
+  });
+
+  useEffect(() => {
+    if (early !== null) {
+      sendEarly(early);
+    }
+  }, [early]);
 
   if (outcome === 'sent') {
     return (
@@ -101,7 +116,7 @@ export function ContactForm({ title, crumbs }: ContactFormProps) {
         </div>
       }
     >
-      <form className={styles.form} onSubmit={send} noValidate>
+      <form className={styles.form} action={setEarly} onSubmit={send} noValidate>
         {problems > 0 ? <Alert tone="danger">{t('fix', { count: problems })}</Alert> : null}
         <TextField
           label={t('name')}

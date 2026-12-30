@@ -810,6 +810,72 @@ describe('a printed page', () => {
   });
 });
 
+describe('the contact form before the scripts of its page have arrived', () => {
+  const typed = {
+    name: 'Ane Etxeberria',
+    email: 'ane@example.org',
+    message: 'I pressed before the page was ready.',
+  };
+
+  async function pressEarly(page: Page, status: number) {
+    const t = textsIn('en');
+    const sent: unknown[] = [];
+    const scripts = Promise.withResolvers<void>();
+    await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+      await scripts.promise;
+      await route.continue();
+    });
+    await page.route(`${base}/api/v1/contact-messages`, async (route) => {
+      sent.push(route.request().postDataJSON());
+      await route.fulfill({ status, contentType: 'application/json', body: '{}' });
+    });
+    await page.goto(`${base}/contact`, { waitUntil: 'commit' });
+    for (const name of ['name', 'email', 'message'] as const) {
+      await page.getByLabel(t(`contact.${name}`), { exact: true }).fill(typed[name]);
+    }
+    const button = page.getByRole('button', { name: t('contact.send') });
+    await button.click();
+    await button.click();
+    expect(sent).toEqual([]);
+    scripts.resolve();
+    return sent;
+  }
+
+  it('sends the message once when they arrive, however often the visitor pressed, and puts nothing in the address', async () => {
+    const t = textsIn('en');
+    const context = await watchedContext({ locale: 'en' });
+    const page = await context.newPage();
+    try {
+      const sent = await pressEarly(page, 202);
+      await page.getByRole('status').getByText(t('contact.sentTitle')).waitFor();
+      expect(sent).toEqual([{ ...typed, website: '', language: 'en' }]);
+      expect(page.url()).toBe(`${base}/contact`);
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  it('keeps what the visitor typed when that message cannot go', async () => {
+    const t = textsIn('en');
+    const context = await watchedContext({ locale: 'en' });
+    const page = await context.newPage();
+    try {
+      const sent = await pressEarly(page, 500);
+      await page.getByRole('alert').getByText(t('contact.failed')).waitFor();
+      expect(sent).toHaveLength(1);
+      for (const name of ['name', 'email', 'message'] as const) {
+        expect(await page.getByLabel(t(`contact.${name}`), { exact: true }).inputValue()).toBe(
+          typed[name]
+        );
+      }
+      expect(page.url()).toBe(`${base}/contact`);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
 describe('the policy', () => {
   it('refuses a script that carries no nonce, and reports it', async () => {
     const context = await watchedContext();
