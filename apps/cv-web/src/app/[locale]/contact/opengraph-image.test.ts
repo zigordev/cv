@@ -21,7 +21,7 @@ describe("the contact page's share image", () => {
     expect(await generateImageMetadata({ params: { locale: 'es' } })).toEqual([
       {
         id: 'share',
-        alt: `${t('cv.contact.title')}. ${t('cv.hero.label')}. ${t('cv.name')}`,
+        alt: `${t('cv.contact.title')}. ${t('cv.name')}. ${t('cv.hero.label')}`,
         size: { width: 1200, height: 630 },
         contentType: 'image/png',
       },

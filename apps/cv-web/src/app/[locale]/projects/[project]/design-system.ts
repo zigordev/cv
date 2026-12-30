@@ -32,17 +32,10 @@ export function designSystemTexts(t: ProjectPageTranslator): ProjectPageTexts {
         { id: 'npm', name: 'npm', pieces: ['packages'] },
         { id: 'product', name: t('designSystem.places.product'), pieces: ['products'] },
       ],
-      wide: [
+      rows: [
         'seeds steps terrazzo . . phone',
         'baseUi . components stories chromium packages',
         'shape command files . products .',
-      ],
-      narrow: [
-        'seeds steps terrazzo',
-        'phone baseUi components',
-        '. . stories',
-        'products packages chromium',
-        'shape command files',
       ],
       flows: [
         {
@@ -96,77 +89,66 @@ export function designSystemTexts(t: ProjectPageTranslator): ProjectPageTexts {
     choices: [
       {
         id: 'tokens',
-        icon: 'file-code',
         name: t('designSystem.choices.tokens.name'),
         does: t('designSystem.choices.tokens.does'),
         why: t('designSystem.choices.tokens.why'),
       },
       {
         id: 'terrazzo',
-        icon: 'layers',
         name: 'Terrazzo',
         does: t('designSystem.choices.terrazzo.does'),
         why: t('designSystem.choices.terrazzo.why'),
       },
       {
         id: 'baseUi',
-        icon: 'toolbox',
         name: 'Base UI',
         does: t('designSystem.choices.baseUi.does'),
         why: t('designSystem.choices.baseUi.why'),
       },
       {
         id: 'css',
-        icon: 'palette',
         name: t('designSystem.choices.css.name'),
         does: t('designSystem.choices.css.does'),
         why: t('designSystem.choices.css.why'),
       },
       {
         id: 'lucide',
-        icon: 'heart',
         name: 'Lucide',
         does: t('designSystem.choices.lucide.does'),
         why: t('designSystem.choices.lucide.why'),
       },
       {
         id: 'storybook',
-        icon: 'circle-play',
         name: 'Storybook',
         does: t('designSystem.choices.storybook.does'),
         why: t('designSystem.choices.storybook.why'),
       },
       {
         id: 'vitest',
-        icon: 'globe',
         name: t('designSystem.choices.vitest.name'),
         does: t('designSystem.choices.vitest.does'),
         why: t('designSystem.choices.vitest.why'),
       },
       {
         id: 'axe',
-        icon: 'circle-check',
         name: 'axe',
         does: t('designSystem.choices.axe.does'),
         why: t('designSystem.choices.axe.why'),
       },
       {
         id: 'reactNative',
-        icon: 'smartphone',
         name: t('designSystem.choices.reactNative.name'),
         does: t('designSystem.choices.reactNative.does'),
         why: t('designSystem.choices.reactNative.why'),
       },
       {
         id: 'npm',
-        icon: 'package',
         name: 'npm',
         does: t('designSystem.choices.npm.does'),
         why: t('designSystem.choices.npm.why'),
       },
       {
         id: 'sharp',
-        icon: 'pencil',
         name: 'sharp',
         does: t('designSystem.choices.sharp.does'),
         why: t('designSystem.choices.sharp.why'),

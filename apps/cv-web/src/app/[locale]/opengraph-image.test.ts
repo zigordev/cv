@@ -15,13 +15,13 @@ afterEach(() => {
 });
 
 describe("the home page's share image", () => {
-  it('shows the hero in the language of the page', async () => {
+  it('shows the name and the work in the language of the page', async () => {
     const t = textsIn('es');
 
     expect(await generateImageMetadata({ params: { locale: 'es' } })).toEqual([
       {
         id: 'share',
-        alt: `${t('cv.hero.title')}. ${t('cv.hero.label')}. ${t('cv.name')}`,
+        alt: `${t('cv.name')}. ${t('cv.hero.label')}. ${t('cv.hero.title')}`,
         size: { width: 1200, height: 630 },
         contentType: 'image/png',
       },

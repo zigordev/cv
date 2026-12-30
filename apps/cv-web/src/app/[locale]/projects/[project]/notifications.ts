@@ -28,17 +28,10 @@ export function notificationsTexts(t: ProjectPageTranslator): ProjectPageTexts {
         { id: 'grafana', name: 'Grafana', pieces: ['rules'] },
         { id: 'me', name: t('notifications.places.me'), pieces: ['phone'] },
       ],
-      wide: [
+      rows: [
         'api requests reader . ses .',
         '. answers postgres worker . rules',
         '. . . . firebase phone',
-      ],
-      narrow: [
-        'api . .',
-        '. answers requests',
-        'worker postgres reader',
-        'ses firebase rules',
-        '. . phone',
       ],
       flows: [
         {
@@ -103,70 +96,60 @@ export function notificationsTexts(t: ProjectPageTranslator): ProjectPageTexts {
     choices: [
       {
         id: 'kafka',
-        icon: 'arrow-left-right',
         name: 'Kafka',
         does: t('notifications.choices.kafka.does'),
         why: t('notifications.choices.kafka.why'),
       },
       {
         id: 'outbox',
-        icon: 'download',
         name: 'Outbox',
         does: t('notifications.choices.outbox.does'),
         why: t('notifications.choices.outbox.why'),
       },
       {
         id: 'pgBoss',
-        icon: 'database',
         name: 'pg-boss',
         does: t('notifications.choices.pgBoss.does'),
         why: t('notifications.choices.pgBoss.why'),
       },
       {
         id: 'worker',
-        icon: 'send',
         name: t('notifications.choices.worker.name'),
         does: t('notifications.choices.worker.does'),
         why: t('notifications.choices.worker.why'),
       },
       {
         id: 'ses',
-        icon: 'mail',
         name: 'Amazon SES',
         does: t('notifications.choices.ses.does'),
         why: t('notifications.choices.ses.why'),
       },
       {
         id: 'firebase',
-        icon: 'bell-ring',
         name: 'Firebase Cloud Messaging',
         does: t('notifications.choices.firebase.does'),
         why: t('notifications.choices.firebase.why'),
       },
       {
         id: 'schemas',
-        icon: 'file-code',
         name: t('notifications.choices.schemas.name'),
         does: t('notifications.choices.schemas.does'),
         why: t('notifications.choices.schemas.why'),
       },
       {
         id: 'reactEmail',
-        icon: 'palette',
         name: 'React Email',
         does: t('notifications.choices.reactEmail.does'),
         why: t('notifications.choices.reactEmail.why'),
       },
       {
         id: 'cleanUp',
-        icon: 'trash',
         name: t('notifications.choices.cleanUp.name'),
         does: t('notifications.choices.cleanUp.does'),
         why: t('notifications.choices.cleanUp.why'),
       },
       {
         id: 'alerts',
-        icon: 'bell',
         name: t('notifications.choices.alerts.name'),
         does: t('notifications.choices.alerts.does'),
         why: t('notifications.choices.alerts.why'),

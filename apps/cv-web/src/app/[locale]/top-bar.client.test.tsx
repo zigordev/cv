@@ -6,6 +6,7 @@ import { cleanup, render } from '../../../test/render.tsx';
 import { textsIn } from '../../../test/texts.ts';
 import { homeOf, type Locale } from '../../i18n/locales.ts';
 import { Languages } from './language-selector.client.tsx';
+import { SystemProvider } from './system.client.tsx';
 import { CvTopBar } from './top-bar.client.tsx';
 
 const calls = vi.hoisted(() => ({ recordInteraction: vi.fn(), push: vi.fn() }));
@@ -59,7 +60,7 @@ interface SiteProps {
 function Site({ askable = true, photo }: SiteProps) {
   const t = textsIn('en');
   return (
-    <>
+    <SystemProvider first="platform">
       <div style={{ position: 'sticky', insetBlockStart: 0, zIndex: 2, background: 'Canvas' }}>
         <CvTopBar
           name={t('cv.name')}
@@ -79,16 +80,12 @@ function Site({ askable = true, photo }: SiteProps) {
         />
       </div>
       <div style={{ blockSize: '3000px' }} />
-    </>
+    </SystemProvider>
   );
 }
 
 function name() {
   return page.getByRole('link', { name: textsIn('en')('cv.name'), exact: true });
-}
-
-function nameInWords() {
-  return page.getByText(textsIn('en')('cv.name'), { exact: true });
 }
 
 function askField() {
@@ -148,19 +145,6 @@ describe('the name in the top bar', () => {
     window.scrollTo(0, 900);
     await userEvent.click(name());
     expect(window.scrollY).toBe(900);
-  });
-
-  it('gives its room on a phone to Ask, keeps its words for a screen reader, and shows them without Ask', async () => {
-    await render(<Site />);
-    await expect.element(nameInWords()).toBeVisible();
-    await page.viewport(599, 800);
-    await expect.element(nameInWords()).not.toBeVisible();
-    await expect.element(name()).toBeVisible();
-    cleanup();
-
-    await render(<Site askable={false} />);
-
-    await expect.element(nameInWords()).toBeVisible();
   });
 });
 

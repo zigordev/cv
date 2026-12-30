@@ -1,10 +1,10 @@
-import { PageHeader, Prose } from '@zigordev/ui';
+import { Prose } from '@zigordev/ui';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { Link } from '../../../lib/link.ts';
-import styles from '../layout.module.css';
 import { pageMetadata } from '../page-metadata.ts';
+import { SidePage } from '../side-page.tsx';
 
 export const authority = 'https://www.aepd.es';
 
@@ -28,8 +28,7 @@ function toAuthority(chunks: ReactNode) {
 export default async function PrivacyPage() {
   const t = await getTranslations('privacy');
   return (
-    <div className={styles.narrow}>
-      <PageHeader title={t('title')} description={t('lede')} />
+    <SidePage title={t('title')} text={t('lede')}>
       <Prose>
         <h2>{t('whoTitle')}</h2>
         <p>{t.rich('whoText', { link: toContact })}</p>
@@ -82,6 +81,6 @@ export default async function PrivacyPage() {
         <p>{t('noDecisionsText')}</p>
         <p>{t('updated')}</p>
       </Prose>
-    </div>
+    </SidePage>
   );
 }

@@ -1,4 +1,3 @@
-import { IconTile } from '@zigordev/ui';
 import { NextIntlClientProvider } from 'next-intl';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -10,9 +9,9 @@ import { messagesOf } from '../../i18n/messages.ts';
 import { pdfPathOf } from '../../print/file.ts';
 import { readCv } from './cv.ts';
 import Home, { generateMetadata, jsonLdOf, profileOf } from './page.tsx';
-import { ProductLogo } from './product-logo.tsx';
 import { hasProjectPage } from './projects/[project]/project-pages.ts';
 import { stackLine } from './stack-line.ts';
+import { SystemProvider } from './system.client.tsx';
 
 vi.mock('next/navigation', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
@@ -23,28 +22,34 @@ async function home(): Promise<string> {
   const locale = testLocale.current;
   return renderToStaticMarkup(
     <NextIntlClientProvider locale={locale} messages={messagesOf(locale)} timeZone="UTC">
-      {await Home()}
+      <SystemProvider first="platform">{await Home()}</SystemProvider>
     </NextIntlClientProvider>
   );
 }
 
+function partOf(html: string, id: string, next: string): string {
+  return html.slice(html.indexOf(`id="${id}"`), html.indexOf(`id="${next}"`));
+}
+
+function plain(html: string): string {
+  return html.replace(/ class="[^"]*"/g, '');
+}
+
 describe('the home page', () => {
-  it('opens with the hero, then every section of the CV with an address to jump to', async () => {
+  it('opens with the name, the work and the owner’s line, then every part of the CV with an address', async () => {
     const t = textsIn('en');
-    const html = await home();
-    expect(html).toContain(`<p class="ds-hero__label">${asHtml(t('cv.hero.label'))}</p>`);
-    expect(html).toContain(`<h1 class="ds-hero__title">${asHtml(t('cv.hero.title'))}</h1>`);
-    expect(
-      [...html.matchAll(/<section id="([^"]+)" tabindex="-1" class="[^"]+" ([^>]+)>/g)].map(
-        (section) => section.slice(1)
-      )
-    ).toEqual(
-      ['experience', 'projects', 'skills', 'education', 'languages'].map((id) => [
-        id,
-        'data-variant="label" data-layout="aside"',
-      ])
+    const html = plain(await home());
+    expect(html).toContain(
+      `<header><h1>${asHtml(t('cv.name'))}</h1><p>${asHtml(t('cv.hero.label'))}</p><p>${asHtml(t('cv.hero.title'))}</p></header>`
     );
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(
+      [...html.matchAll(/<section id="([^"]+)" tabindex="-1" [^>]*data-layout="aside">/g)].map(
+        ([, id]) => id
+      )
+    ).toEqual(['experience', 'skills', 'education', 'languages']);
     for (const entry of [
+      'projects',
       'experience-dehn',
       'experience-dominion',
       'projects-design-system',
@@ -54,43 +59,39 @@ describe('the home page', () => {
       expect(html).toContain(`id="${entry}" tabindex="-1"`);
     }
     expect(html).toContain(asHtml(t('cv.experience.dominion.point2')));
-    expect(html).toContain(asHtml(t('cv.projects.cv.description')));
-    expect(html).toContain('Fastify\u00a0· Kafka\u00a0· PostgreSQL\u00a0· pg-\u2060boss');
     expect(html).not.toContain('/photo');
   });
 
-  it('leads a job with the kind of work, then says the company and the dates, and ends with its stack', async () => {
+  it('names each job once, under its own heading', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const { experience } = await readCv();
+      const html = plain(await home());
+
+      expect(experience.jobs).toHaveLength(5);
+      for (const { id, org } of experience.jobs) {
+        expect(html.split(`>${asHtml(org)}<`)).toHaveLength(2);
+        expect(html).not.toContain(`href="#experience-${id}"`);
+      }
+      expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="experience"'));
+    }
+  });
+
+  it('names the company, the work and the dates of a job, and ends it with its stack', async () => {
     const t = textsIn('en');
-    const html = await home();
-    const job = html.slice(
-      html.indexOf('id="experience-dehn"'),
-      html.indexOf('id="experience-wise"')
+    const job = plain(partOf(await home(), 'experience-dehn', 'experience-wise'));
+    expect(job).toContain(
+      `<header><h3><span>DEHN</span></h3><p>${asHtml(t('cv.experience.dehn.role'))}</p><p>${asHtml(t('cv.experience.dehn.dates'))}</p></header>`
     );
     expect(job).toContain(
-      `<p class="ds-timeline__dates">${asHtml(t('cv.experience.dehn.dates'))}</p>`
+      '<p>TypeScript\u00a0· NestJS\u00a0· Vue\u00a0· Java\u00a0· Spring\u00a0· Angular\u00a0· AWS\u00a0· Docker</p></div></article>'
     );
-    expect(job).toMatch(
-      new RegExp(
-        `<h3 class="ds-timeline__title">${asHtml(t('cv.experience.dehn.role'))} <span class="[^"]+">· DEHN</span></h3>`
-      )
-    );
-    expect(job).not.toContain('ds-timeline__place');
-    expect(job).toMatch(
-      /<\/div><p class="[^"]+">TypeScript\u00a0· NestJS\u00a0· Vue\u00a0· Java\u00a0· Spring\u00a0· Angular\u00a0· AWS\u00a0· Docker<\/p>/
-    );
-    expect(html.split('class="ds-timeline" data-variant="rows"').length - 1).toBe(2);
   });
 
   it("puts a job's products on one level, each with its own points inside", async () => {
     const t = textsIn('en');
-    const html = await home();
-    const job = html.slice(
-      html.indexOf('id="experience-dehn"'),
-      html.indexOf('id="experience-wise"')
-    );
-    const blocks = [...job.matchAll(/<div class="[^"]+"><p class="[^"]+">(.*?)<\/div>/g)].map(
-      ([, block]) => block?.replace(/ class="[^"]+"/g, '')
-    );
+    const job = plain(partOf(await home(), 'experience-dehn', 'experience-wise'));
+    const blocks = [...job.matchAll(/<div><p>(.*?)<\/div>/g)].map(([, block]) => block);
 
     expect(blocks).toEqual([
       `${asHtml(t('cv.experience.dehn.dehnRisk.summary'))}</p><ul><li>${asHtml(t('cv.experience.dehn.dehnRisk.point1'))}</li></ul>`,
@@ -99,12 +100,10 @@ describe('the home page', () => {
     ]);
   });
 
-  it('shows the skills as four plain lists', async () => {
+  it('shows the skills as four plain lines', async () => {
     const cv = await readCv();
-    const html = await home();
-    const skills = html.slice(html.indexOf('id="skills"'), html.indexOf('id="education"'));
+    const skills = plain(partOf(await home(), 'skills', 'education'));
 
-    expect(skills).not.toContain('<p');
     expect(cv.skills.groups.map((group) => [group.name, group.items])).toEqual([
       ['Languages', ['TypeScript', 'JavaScript', 'Rust', 'Java']],
       ['Frameworks', ['NestJS', 'Spring Boot', 'Node.js', 'Next.js', 'React', 'Vue', 'Angular']],
@@ -112,91 +111,89 @@ describe('the home page', () => {
       ['Platform & infra', ['Docker', 'AWS', 'Kafka', 'Terraform']],
     ]);
     for (const group of cv.skills.groups) {
-      expect(skills).toContain(`<h3>${asHtml(group.name)}</h3><ul`);
-      for (const item of group.items) expect(skills).toContain(`>${asHtml(item)}</span>`);
+      expect(skills).toContain(
+        `<div id="skills-${group.id}" tabindex="-1"><h3><span>${asHtml(group.name)}</span></h3><p>${asHtml(group.items.join(', '))}</p></div>`
+      );
     }
   });
 
   it('shows each language over how well it is spoken', async () => {
     const cv = await readCv();
-    const html = await home();
-    const languages = html.slice(html.indexOf('id="languages"'));
-    const titles = languages.match(/<div class="ds-card__title">.*?<\/div>/g) ?? [];
+    const html = plain(await home());
 
-    expect(titles).toHaveLength(cv.languages.spoken.length);
-    cv.languages.spoken.forEach((spoken, index) => {
-      expect(titles[index]).toMatch(
-        new RegExp(`>${spoken.name} <span[^>]*>${spoken.level}</span></div>$`)
-      );
-    });
+    expect(cv.languages.spoken).toHaveLength(3);
+    expect(html.slice(html.indexOf('id="languages"'))).toContain(
+      cv.languages.spoken
+        .map(({ name, level }) => `<div><h3>${asHtml(name)}</h3><p>${asHtml(level)}</p></div>`)
+        .join('')
+    );
   });
 
-  it('starts the hero with the name while Ask takes its room in the top bar of a phone, and holds no Ask of its own', async () => {
-    const t = textsIn('en');
-    const label = /<p class="ds-hero__label">(.*?)<\/p>/;
-    expect((await home()).match(label)?.[1]).toBe(asHtml(t('cv.hero.label')));
-
+  it('holds no Ask of its own, with cv-ask on', async () => {
     testFlags.askOn = true;
 
-    const html = await home();
-    expect(html.match(label)?.[1]).toMatch(
-      new RegExp(
-        `^<span class="[^"]+">${asHtml(t('cv.name'))}</span> ${asHtml(t('cv.hero.label'))}$`
-      )
-    );
-    expect(html).not.toContain('ds-search-bar');
+    expect(await home()).not.toContain('ds-search-bar');
   });
 
-  it('links the title of every live project to its page, in the language of the page', async () => {
+  it('draws every project as a layer that leads to its page, and one in development to its text here', async () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const cv = await readCv();
-      const html = await home();
+      const html = plain(await home());
+      const drawing = html.slice(
+        html.indexOf(`<nav aria-label="${asHtml(cv.projects.title)}">`),
+        html.indexOf('</svg></nav>')
+      );
       const prefix = locale === 'en' ? '' : `/${locale}`;
-      for (const project of cv.projects.items.filter((item) => item.live)) {
-        expect(html).toContain(
-          `<a href="${prefix}/projects/${project.id}">${asHtml(project.title)}</a></h3>`
-        );
-      }
-    }
-  });
+      const links = [...drawing.matchAll(/<a ([^>]*)>/g)].map(([, attributes = '']) => ({
+        name: attributes.match(/aria-label="([^"]*)"/)?.[1],
+        href: attributes.match(/href="([^"]*)"/)?.[1],
+        chosen: attributes.includes('aria-current="true"'),
+        planned: attributes.includes('data-planned'),
+      }));
+      const planned = cv.projects.items.filter((project) => !project.live);
 
-  it('names a project in development with no link, because it has no page yet', async () => {
-    for (const locale of locales) {
-      testLocale.current = locale;
-      const cv = await readCv();
-      const html = await home();
-      const coming = cv.projects.items.filter((item) => !item.live);
-      expect(coming.map((project) => project.id)).toEqual(['gpool', 'trading-bot']);
-      for (const project of coming) {
-        expect(hasProjectPage(project)).toBe(false);
-        expect(html).toContain(`<h3 class="ds-entry__title">${asHtml(project.title)}</h3>`);
-        expect(html).not.toContain(`/projects/${project.id}"`);
-      }
-    }
-  });
-
-  it('lists the projects a row each, with an icon, and a product with its own logo', async () => {
-    const cv = await readCv();
-    const html = await home();
-    const rows = html
-      .slice(html.indexOf('id="projects"'), html.indexOf('id="skills"'))
-      .split('<li ')
-      .slice(1);
-    expect(rows).toHaveLength(cv.projects.items.length);
-    for (const [index, project] of cv.projects.items.entries()) {
-      const mark = renderToStaticMarkup(
-        'logo' in project.mark ? (
-          <ProductLogo name={project.mark.logo} />
-        ) : (
-          <IconTile name={project.mark.icon} />
+      expect(planned.map((project) => project.id)).toEqual(['gpool', 'trading-bot']);
+      expect(planned.some(hasProjectPage)).toBe(false);
+      expect(links).toHaveLength(cv.projects.items.length);
+      expect(links).toEqual(
+        expect.arrayContaining(
+          cv.projects.items.map((project) => ({
+            name: asHtml(`${project.title}, ${project.kind}`),
+            href: project.live ? `${prefix}/projects/${project.id}` : `#projects-${project.id}`,
+            chosen: project.id === 'platform',
+            planned: !project.live,
+          }))
         )
       );
-      expect(rows[index]).toContain(`id="projects-${project.id}" tabindex="-1"`);
-      expect(rows[index]).toContain(`<div class="ds-entry__lead">${mark}</div>`);
-      expect(rows[index]).toContain(`<p>${asHtml(project.description)}</p>`);
-      expect(rows[index]).toContain(`>${asHtml(stackLine(project.stack))}</p>`);
-      expect(rows[index]).toContain(`>${asHtml(project.status)}</span>`);
+    }
+  });
+
+  it('says of every project what it is, its status, its stack and where to see how it works', async () => {
+    for (const locale of locales) {
+      testLocale.current = locale;
+      const t = textsIn(locale);
+      const cv = await readCv();
+      const html = plain(await home());
+      const prefix = locale === 'en' ? '' : `/${locale}`;
+      expect(html).toContain(
+        `<h2>${asHtml(cv.projects.title)}</h2><p>${asHtml(cv.projects.lede)}</p>`
+      );
+      for (const project of cv.projects.items) {
+        const from = html.indexOf(`<article id="projects-${project.id}" tabindex="-1"`);
+        const text = html.slice(from, html.indexOf('</article>', from));
+        expect(text.includes('data-chosen')).toBe(project.id === 'platform');
+        expect(text).toContain(
+          `<h3>${asHtml(project.title)} <span${project.live ? ' data-live=""' : ''}>${asHtml(project.status)}</span></h3><p>${asHtml(project.kind)}</p><p>${asHtml(project.description)}</p><p>${asHtml(stackLine(project.stack))}</p>`
+        );
+        if (project.live) {
+          expect(text).toContain(
+            `<a aria-label="${asHtml(`${t('projectPage.how')}: ${project.title}`)}" href="${prefix}/projects/${project.id}">${asHtml(t('projectPage.how'))}<svg`
+          );
+        } else {
+          expect(text).not.toContain('<a ');
+        }
+      }
     }
   });
 
@@ -204,7 +201,7 @@ describe('the home page', () => {
     for (const locale of locales) {
       testLocale.current = locale;
       const html = (await home()).split('</script>').at(-1);
-      expect(html).toContain(asHtml(textsIn(locale)('cv.hero.title')));
+      expect(html).toContain(asHtml(textsIn(locale)('cv.name')));
       expect(html).not.toContain(pdfPathOf(locale));
       expect(html).not.toContain('/contact"');
       expect(html).not.toContain('https://');

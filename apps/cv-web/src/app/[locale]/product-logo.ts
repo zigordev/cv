@@ -1,4 +1,4 @@
-import styles from './product-logo.module.css';
+import type { Logo } from '../../drawings/stack.ts';
 
 const shapes = {
   cv: {
@@ -17,17 +17,6 @@ const shapes = {
 
 export type ProductName = keyof typeof shapes;
 
-export interface ProductLogoProps {
-  readonly name: ProductName;
-}
-
-export function ProductLogo({ name }: ProductLogoProps) {
-  const { fillRule, path } = shapes[name];
-  return (
-    <span className={styles.tile} data-logo={name} aria-hidden="true">
-      <svg className={styles.shape} viewBox="4 4 40 40" aria-hidden="true">
-        <path d={path} fillRule={fillRule} />
-      </svg>
-    </span>
-  );
+export function logoOf(name: ProductName): Logo {
+  return shapes[name];
 }

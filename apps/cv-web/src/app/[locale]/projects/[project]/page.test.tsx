@@ -51,31 +51,21 @@ function expectInOrder(html: string, parts: readonly string[]): void {
 }
 
 describe('the page of a project', () => {
-  it('opens with the way back to the projects, its kind, its title with its status, and its line, in every language', async () => {
+  it('opens with the way back to its layer, its title, its kind with its status, and its line, in every language', async () => {
     for (const locale of locales) {
       const t = textsIn(locale);
       for (const id of projectPageIds) {
         const html = await projectPage(locale, id);
         const project = (await readProjectPage(id))?.project;
         expect(html).toContain(`<nav aria-label="${asHtml(t('projectPage.breadcrumbs'))}"`);
-        expect(html).toContain(`href="${homeOf(locale)}#projects" class="ds-breadcrumbs__link">`);
+        expect(html).toContain(
+          `<a class="ds-breadcrumbs__link" href="${homeOf(locale)}#projects-${id}">`
+        );
         expect(html).toContain(asHtml(t('cv.projects.title')));
         expect(html).toContain(`aria-current="page">${asHtml(project?.title ?? '')}</span>`);
-        expect(html).toContain(`__label">${asHtml(project?.kind ?? '')}</p>`);
-        expect(html).toContain(`>${asHtml(project?.title ?? '')}</h1>`);
-        expect(html).toContain(asHtml(project?.status ?? ''));
-        expect(html).toContain(asHtml(project?.description ?? ''));
-      }
-    }
-  });
-
-  it('marks every project as live, this CV too, in every language', async () => {
-    for (const locale of locales) {
-      for (const id of projectPageIds) {
-        const html = await projectPage(locale, id);
-        const status = (await readProjectPage(id))?.project.status ?? '';
-        expect(status).toBe(textsIn(locale)('cv.projects.platform.status'));
-        expect(html).toMatch(new RegExp(`data-tone="success"[^>]*>${asHtml(status)}<`));
+        expect(html.replace(/ class="[^"]*"/g, '')).toContain(
+          `<header><h1>${asHtml(project?.title ?? '')}</h1><p>${asHtml(project?.kind ?? '')} <span data-live="">${asHtml(project?.status ?? '')}</span></p><p>${asHtml(project?.description ?? '')}</p></header>`
+        );
       }
     }
   });
@@ -105,35 +95,43 @@ describe('the page of a project', () => {
     }
   });
 
-  it('gives nothing else before it shows how it works: no role, no dates and no numbers', async () => {
+  it('gives no other fact: no role, no dates and no numbers', async () => {
     for (const locale of locales) {
       const t = textsIn(locale);
       for (const id of projectPageIds) {
         const html = await projectPage(locale, id);
-        expect(html.match(/<dt\b[^>]*>/g)).toHaveLength(2);
-        expect(html).toMatch(/<\/dl><section\b[^>]*>/);
-        expect(html.split('</dl>')[1]).toContain(asHtml(t('projectPage.how')));
+        expect([...html.matchAll(/<dt\b[^>]*>([^<]*)<\/dt>/g)].map(([, fact]) => fact)).toEqual([
+          asHtml(t('projectPage.stack')),
+          asHtml(t('projectPage.code')),
+        ]);
       }
     }
   });
 
-  it('shows how it works on one map, a flow at a time, and every step of each flow in its order', async () => {
+  it('draws its pieces on one plan, and shows a flow at a time with every step in its order', async () => {
     for (const locale of locales) {
       const t = textsIn(locale);
       for (const id of projectPageIds) {
         const html = await projectPage(locale, id);
-        const flows = (await readProjectPage(id))?.map.flows ?? [];
+        const map = (await readProjectPage(id))?.map;
+        const flows = map?.flows ?? [];
+        expect(
+          new Set([...html.matchAll(/data-piece="([^"]+)"/g)].map(([, piece]) => piece))
+        ).toEqual(new Set(map?.pieces.map((piece) => piece.id)));
         expectInOrder(html, [
-          `<h2 class="ds-page-section__title">${asHtml(t('projectPage.how'))}</h2>`,
           `aria-label="${asHtml(t('projectPage.show'))}"`,
           ...flows.map((flow) => `>${asHtml(flow.label)}</button>`),
           ...flows.flatMap((flow) => [
-            `>${asHtml(flow.title)}</h3>`,
-            `>${asHtml(flow.text)}</div>`,
-            ...flow.steps.map((step) => `>${asHtml(step.text)}</div>`),
+            `<h2>${asHtml(flow.title)}</h2>`,
+            `<p>${asHtml(flow.text)}</p>`,
+          ]),
+          ...flows.flatMap((flow) => [
+            `aria-label="${asHtml(flow.title)}"`,
+            ...flow.steps.map((step) => `<p>${asHtml(step.text)}</p>`),
           ]),
         ]);
-        expect(html.match(/class="ds-flow-map__flow" hidden=""/g)).toHaveLength(flows.length - 1);
+        expect(html.match(/<section [^>]*hidden="">/g)).toHaveLength(flows.length - 1);
+        expect(html.match(/aria-pressed="true"/g)).toHaveLength(1);
       }
     }
   });
@@ -150,12 +148,12 @@ describe('the page of a project', () => {
           `>${asHtml(t('projectPage.does'))}</th>`,
           `>${asHtml(t('projectPage.why'))}</th>`,
           ...choices.flatMap(({ name, does, why }) => [
-            `</span>${asHtml(name)}</span></span></th>`,
+            `>${asHtml(name)}</span></th>`,
             asHtml(does),
             asHtml(why),
           ]),
         ]);
-        expect(html.endsWith('</table></section></section></div>')).toBe(true);
+        expect(html.endsWith('</table></section></div></section></div>')).toBe(true);
         expect(html).not.toContain('/projects/');
       }
     }
@@ -186,9 +184,8 @@ describe('the page of a project', () => {
     }
   });
 
-  it('is not found for an address that names no project, or no language', async () => {
+  it('is not found for an address that names no project', async () => {
     await expect(ProjectPage(propsOf('en', 'no-such-project'))).rejects.toThrow(notFound);
     await expect(generateMetadata(propsOf('en', 'no-such-project'))).rejects.toThrow(notFound);
-    await expect(ProjectPage(propsOf('fr', 'platform'))).rejects.toThrow(notFound);
   });
 });

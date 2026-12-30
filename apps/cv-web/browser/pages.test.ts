@@ -464,7 +464,7 @@ describe('the name in the top bar', () => {
       await page.goto(`${base}/contact`, { waitUntil: 'networkidle' });
       await name.click();
       await page.waitForURL(`${base}/`);
-      await page.locator('#projects').evaluate((section) => section.scrollIntoView());
+      await page.locator('#skills').evaluate((section) => section.scrollIntoView());
       expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
       await name.click();
@@ -476,37 +476,241 @@ describe('the name in the top bar', () => {
   });
 });
 
-describe('the logos of the projects', () => {
-  it.each(schemes)('look like the icons beside them, in %s', async (colorScheme) => {
-    const context = await watchedContext({ locale: 'en', colorScheme });
+describe('the drawing of the projects', () => {
+  it.each(schemes)(
+    'fills the chosen layer, and keeps every other one and its logo in ink, in %s',
+    async (colorScheme) => {
+      const context = await watchedContext({ locale: 'en', colorScheme, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+        const { layers, accent, onAccent, ink, ground } = await page.evaluate(() => {
+          const colorOf = (token: string) => {
+            const probe = document.createElement('span');
+            probe.style.setProperty('color', `var(--ds-${token})`);
+            document.body.append(probe);
+            const color = getComputedStyle(probe).color;
+            probe.remove();
+            return color;
+          };
+          return {
+            layers: [...document.querySelectorAll('nav[aria-label="Projects"] a')].map((layer) => ({
+              name: layer.getAttribute('aria-label') ?? '',
+              chosen: layer.getAttribute('aria-current') === 'true',
+              fills: [...layer.querySelectorAll('path, text')]
+                .slice(1)
+                .map((part) => getComputedStyle(part).fill),
+            })),
+            accent: colorOf('color-accent-solid'),
+            onAccent: colorOf('color-accent-on'),
+            ink: colorOf('color-fg-default'),
+            ground: colorOf('color-bg-page'),
+          };
+        });
+
+        expect(layers).toHaveLength(7);
+        expect(layers.filter(({ chosen }) => chosen).map(({ name }) => name)).toEqual([
+          'Platform, Shared infrastructure',
+        ]);
+        for (const { name, chosen, fills } of layers) {
+          expect(fills.slice(0, 2), name).toEqual(chosen ? [accent, onAccent] : [ground, ink]);
+        }
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+
+  it.each(locales.flatMap((locale) => [1280, 390].map((width) => ({ locale, width }))))(
+    'keeps every name on its own layer, in $locale at $width px',
+    async ({ locale, width }) => {
+      const context = await watchedContext({
+        locale,
+        reducedMotion: 'reduce',
+        viewport: { width, height: 844 },
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}${addressIn(locale, '/')}`, { waitUntil: 'networkidle' });
+        const names = await page.locator('nav > svg[role="presentation"] a').evaluateAll((layers) =>
+          layers.flatMap((layer) => {
+            const face = layer.querySelectorAll('path')[1];
+            return [...layer.querySelectorAll('text')]
+              .filter((text) => text.checkVisibility())
+              .map((text) => {
+                const { left, right, top, bottom } = DOMRect.fromRect(text.getBBox());
+                const toFace = face
+                  ?.getScreenCTM()
+                  ?.inverse()
+                  .multiply(text.getScreenCTM() ?? undefined);
+                const corners = [
+                  [left, top],
+                  [right, top],
+                  [left, bottom],
+                  [right, bottom],
+                ].map(([x, y]) => new DOMPoint(x, y).matrixTransform(toFace));
+                return {
+                  name: text.textContent,
+                  stays: corners.every((corner) => face?.isPointInFill(corner)),
+                };
+              });
+          })
+        );
+
+        expect(names.length).toBeGreaterThanOrEqual(7);
+        expect(names.filter(({ stays }) => !stays)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+
+  it('lets the pressed layer travel to the middle, opens its page, and shows it chosen on the way back', async () => {
+    const context = await watchedContext({
+      locale: 'en',
+      reducedMotion: 'no-preference',
+      viewport: { width: 1280, height: 800 },
+    });
     const page = await context.newPage();
     try {
       await page.goto(`${base}/`, { waitUntil: 'networkidle' });
-      const squares = await page.locator('#projects .ds-entry__lead > *').evaluateAll((all) =>
-        all.map((square) => {
-          const box = square.getBoundingClientRect();
-          const drawing = square.querySelector('svg');
-          const style = getComputedStyle(square);
-          return {
-            logo: square.getAttribute('data-logo'),
-            size: [box.width, box.height, drawing?.getBoundingClientRect().width],
-            background: style.backgroundColor,
-            radius: style.borderRadius,
-            ink: drawing === null ? null : getComputedStyle(drawing).color,
-          };
-        })
+      const name = page.locator('nav[aria-label="Projects"] text', { hasText: /^Notifications$/ });
+      const words = await name.boundingBox();
+      await page.mouse.click(
+        (words?.x ?? 0) + (words?.width ?? 0) / 2,
+        (words?.y ?? 0) + (words?.height ?? 0) / 2
       );
-      expect(squares.map(({ logo }) => logo)).toEqual([
-        null,
-        null,
-        null,
-        null,
-        'cv',
-        'gpool',
-        'trading-bot',
-      ]);
-      expect(new Set(squares.map(({ logo, ...look }) => JSON.stringify(look))).size).toBe(1);
+      await page.locator('nav[aria-label="Projects"] svg[data-leaving]').waitFor();
+      await page.waitForURL(`${base}/projects/notifications`);
+      await page.getByRole('heading', { level: 1, name: 'Notifications' }).waitFor();
+
+      await page.goBack();
+      await page
+        .getByRole('link', { name: 'Notifications, Shared service' })
+        .and(page.locator('[aria-current="true"]'))
+        .waitFor();
+      await page.getByRole('link', { name: 'How it works: Notifications' }).waitFor();
+      expect(await page.locator('[data-leaving]').count()).toBe(0);
       expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  it.each(['platform', 'toolkit', 'notifications', 'design-system', 'cv'])(
+    'opens the page of %s where its layer is pressed, with the pointer left where it is',
+    async (id) => {
+      const context = await watchedContext({
+        locale: 'en',
+        reducedMotion: 'no-preference',
+        viewport: { width: 1280, height: 800 },
+      });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        const top = page
+          .locator(`nav[aria-label="Projects"] a[href="/projects/${id}"] path`)
+          .nth(1);
+        const face = await top.boundingBox();
+        const [x, y] = [
+          (face?.x ?? 0) + (face?.width ?? 0) / 2,
+          (face?.y ?? 0) + (face?.height ?? 0) * 0.9,
+        ];
+        await page.mouse.move(x, y, { steps: 3 });
+        await page
+          .locator(`nav[aria-label="Projects"] a[href="/projects/${id}"][aria-current="true"]`)
+          .waitFor();
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        await page.mouse.click(x, y);
+        await page.waitForURL(/\/projects\//);
+
+        expect(page.url()).toBe(`${base}/projects/${id}`);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+
+  it('only chooses a layer at the first tap on a phone, and opens it at the second', async () => {
+    const context = await watchedContext({
+      locale: 'es',
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${base}/es`, { waitUntil: 'networkidle' });
+      const drawing = page.getByRole('navigation', { name: 'Proyectos' });
+      await drawing.scrollIntoViewIfNeeded();
+      const words = await drawing.locator('text', { hasText: /^Toolkit$/ }).boundingBox();
+      const tap = () =>
+        page.touchscreen.tap(
+          (words?.x ?? 0) + (words?.width ?? 0) / 2,
+          (words?.y ?? 0) + (words?.height ?? 0) / 2
+        );
+      await tap();
+      await drawing.locator('a[aria-current="true"][aria-label^="Toolkit,"]').waitFor();
+      expect(page.url()).toBe(`${base}/es`);
+
+      await tap();
+      await page.waitForURL(`${base}/es/projects/toolkit`);
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
+describe('a printed page', () => {
+  it('shows every flow of a project, one after the other, each with its steps', async () => {
+    const context = await watchedContext({ locale: 'es', reducedMotion: 'no-preference' });
+    const page = await context.newPage();
+    const t = textsIn('es');
+    try {
+      await page.goto(`${base}/es/projects/design-system`, { waitUntil: 'networkidle' });
+      await page.emulateMedia({ media: 'print' });
+
+      const headings = await page.locator('main :is(h2, h3)').evaluateAll((all) =>
+        all
+          .map((heading) => ({
+            words: heading.textContent ?? '',
+            isTitle: heading.tagName === 'H2',
+            box: heading.getBoundingClientRect(),
+          }))
+          .filter(({ box }) => box.height > 0)
+          .toSorted((a, b) => a.box.top - b.box.top)
+          .map(({ words, isTitle }) => (isTitle ? words : words.replace(/^(\d+).*/, '$1')))
+      );
+
+      expect(headings).toEqual([
+        t('projectPage.designSystem.colour.title'),
+        ...['1', '2', '3', '4', '5'],
+        t('projectPage.designSystem.component.title'),
+        ...['1', '2', '3', '4', '5', '6'],
+        t('projectPage.designSystem.logo.title'),
+        ...['1', '2', '3', '4'],
+        t('projectPage.choices'),
+      ]);
+      expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+
+  it('shows the words of every project, not only of the chosen one', async () => {
+    const context = await watchedContext({ locale: 'en' });
+    const page = await context.newPage();
+    try {
+      await page.goto(`${base}/`, { waitUntil: 'networkidle' });
+      const words = page.locator('main article[id^="projects-"]').filter({ visible: true });
+      expect(await words.count()).toBe(1);
+
+      await page.emulateMedia({ media: 'print' });
+
+      expect(await words.count()).toBe(7);
     } finally {
       await context.close();
     }
@@ -827,7 +1031,7 @@ describe('browser monitoring', () => {
 });
 
 describe('the initials', () => {
-  it('sit before the name at 32 px, which a screen reader skips, while no photo is set or asked for', async () => {
+  it('stand for the name at 32 px, which a screen reader skips, while no photo is set or asked for', async () => {
     const context = await watchedContext({ locale: 'en', colorScheme: 'dark' });
     const page = await context.newPage();
     const asked: string[] = [];
@@ -911,8 +1115,8 @@ describe('the look', () => {
             return colour;
           };
           const product = root.getAttribute('data-product');
-          const button = document.querySelector('.ds-search-bar__ask');
-          const solid = button ? getComputedStyle(button).backgroundColor : '';
+          const [, top] = document.querySelectorAll('a[aria-current="true"] path');
+          const solid = top === undefined ? '' : getComputedStyle(top).fill;
           const cv = accent();
           root.removeAttribute('data-product');
           const template = accent();
@@ -970,7 +1174,7 @@ describe('the profile markup', () => {
 
 describe('the top bar', () => {
   it.each(locales.flatMap((locale) => [false, true].map((touch) => ({ locale, touch }))))(
-    'keeps its parts apart and inside its padding, offers no action twice and cuts no word of Ask, at every width from 320 to 1440 px, in $locale with touch $touch',
+    'keeps its parts apart and on the screen, its initials on the edge of the page, offers no action twice and cuts no word of Ask, at every width from 320 to 1440 px, in $locale with touch $touch',
     async ({ locale, touch }) => {
       const t = textsIn(locale);
       const context = await watchedContext({
@@ -1011,7 +1215,7 @@ describe('the top bar', () => {
               .filter(({ box }) => box.width > 0 && box.height > 0);
             const links = parts.filter(({ isLink }) => isLink).map(({ name }) => name);
             for (const [index, { name, box }] of parts.entries()) {
-              if (box.left < 15.5 || box.right > width - 15.5) {
+              if (box.left < 3.5 || box.right > width - 3.5) {
                 return { links, fault: `${name} leaves the bar` };
               }
               for (const other of parts.slice(index + 1)) {
@@ -1025,13 +1229,27 @@ describe('the top bar', () => {
                 }
               }
             }
+            const [initials = 0, edge = 0] = ['.ds-avatar', '#projects h2'].map(
+              (part) => document.querySelector(part)?.getBoundingClientRect().left
+            );
+            if (Math.abs(initials - edge) > 0.5) {
+              return { links, fault: 'the initials leave the edge of the page' };
+            }
             const bar = document.querySelector('.ds-top-bar');
             if (bar !== null && bar.scrollWidth > bar.clientWidth) {
               return { links, fault: 'the bar scrolls sideways' };
             }
-            const words = document.querySelector('.ds-search-bar__placeholder');
-            if (words !== null && words.scrollWidth > words.clientWidth) {
-              return { links, fault: `${words.textContent} is cut` };
+            const button = document.querySelector('.ds-search-bar__ask');
+            if (button !== null && button.scrollWidth > button.clientWidth) {
+              return { links, fault: `${button.textContent} is cut` };
+            }
+            const field = document.querySelector<HTMLInputElement>('.ds-search-bar__input');
+            const pen = document.createElement('canvas').getContext('2d');
+            if (field !== null && field.clientWidth > 0 && pen !== null) {
+              pen.font = getComputedStyle(field).font;
+              if (pen.measureText(field.placeholder).width > field.clientWidth) {
+                return { links, fault: `${field.placeholder} is cut` };
+              }
             }
             return { links, fault: '' };
           }, width);
@@ -1049,7 +1267,7 @@ describe('the top bar', () => {
         expect(linksFrom).toEqual({
           360: [`(${download})`, `(${contact})`],
           600: [`(${download})`, `(${contact})`, ...profiles],
-          1200: [download, contact, ...profiles],
+          960: [download, contact, ...profiles],
         });
       } finally {
         await context.close();

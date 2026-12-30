@@ -1,15 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { Mode } from '@zigordev/tokens';
 import { type NativeTokens, nativeTheme } from '@zigordev/tokens/native';
 import { ImageResponse } from 'next/og';
 import { getTranslations } from 'next-intl/server';
+import type { Layer } from '../../drawings/stack.ts';
+import { StackPicture } from '../../drawings/stack-picture.tsx';
 import { isLocale, type Locale } from '../../i18n/locales.ts';
 import { getConfig } from '../../lib/config.ts';
+import { cobalt } from './cobalt.ts';
 import { type Cv, cvOf } from './cv.ts';
+import { layerFor } from './layers.ts';
 import { projectWithPage } from './projects/[project]/project-pages.ts';
-
-export const shareMode: Mode = 'light';
 
 export const shareId = 'share';
 
@@ -17,16 +18,17 @@ export const shareSize = { width: 1200, height: 630 } as const;
 
 export const shareType = 'image/png';
 
-export const shareWeights = [500, 600, 700] as const;
+export const shareWeights = [400, 500, 600, 700] as const;
 
 export type SharePage = 'home' | 'contact' | 'privacy' | { readonly project: string };
 
 export interface ShareCard {
-  readonly label: string;
   readonly title: string;
-  readonly name: string;
+  readonly label: string;
+  readonly text: string;
   readonly site: string;
-  readonly language: string;
+  readonly layers: readonly Layer[];
+  readonly chosen: string;
 }
 
 export interface ShareImageMetadata {
@@ -36,28 +38,21 @@ export interface ShareImageMetadata {
   readonly contentType: string;
 }
 
-async function languageOf(locale: Locale): Promise<string> {
-  const t = await getTranslations({ locale, namespace: 'language' });
-  return { en: t('en'), es: t('es') }[locale];
-}
+type Words = Pick<ShareCard, 'title' | 'label' | 'text'>;
 
-async function titleOf(
-  locale: Locale,
-  page: SharePage,
-  cv: Cv
-): Promise<{ readonly label?: string; readonly title: string } | undefined> {
+async function wordsOf(locale: Locale, page: SharePage, cv: Cv): Promise<Words | undefined> {
   if (page === 'home') {
-    return { title: cv.hero.title };
+    return { title: cv.name, label: cv.hero.label, text: cv.hero.title };
   }
   if (page === 'contact') {
-    return { title: cv.contact.title };
+    return { title: cv.contact.title, label: cv.name, text: cv.hero.label };
   }
   if (page === 'privacy') {
     const privacy = await getTranslations({ locale, namespace: 'privacy' });
-    return { title: privacy('title') };
+    return { title: privacy('title'), label: cv.name, text: cv.hero.label };
   }
   const project = projectWithPage(page.project, cv.projects.items);
-  return project && { label: project.kind, title: project.title };
+  return project && { title: project.title, label: project.kind, text: cv.name };
 }
 
 export async function shareCardOf(locale: string, page: SharePage): Promise<ShareCard | undefined> {
@@ -65,21 +60,21 @@ export async function shareCardOf(locale: string, page: SharePage): Promise<Shar
     return undefined;
   }
   const cv = cvOf(await getTranslations({ locale, namespace: 'cv' }));
-  const own = await titleOf(locale, page, cv);
-  if (own === undefined) {
+  const words = await wordsOf(locale, page, cv);
+  if (words === undefined) {
     return undefined;
   }
+  const layers = cv.projects.items.map(layerFor);
   return {
-    label: own.label ?? cv.hero.label,
-    title: own.title,
-    name: cv.name,
+    ...words,
     site: new URL(getConfig().APP_URL).host,
-    language: await languageOf(locale),
+    layers,
+    chosen: typeof page === 'string' ? (layers[0]?.id ?? '') : page.project,
   };
 }
 
 export function altOf(card: ShareCard): string {
-  return `${card.title}. ${card.label}. ${card.name}`;
+  return `${card.title}. ${card.label}. ${card.text}`;
 }
 
 export function shareImageMetadataOf(card: ShareCard | undefined): ShareImageMetadata[] {
@@ -89,116 +84,66 @@ export function shareImageMetadataOf(card: ShareCard | undefined): ShareImageMet
   return [{ id: shareId, alt: altOf(card), size: shareSize, contentType: shareType }];
 }
 
-export function initialsOf(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter((part) => part !== '')
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join('');
+export function titleSizeOf(title: string): number {
+  return title.length > 12 ? 84 : 92;
 }
 
-export function statementSizeOf(title: string): number {
-  return title.length > 44 ? 60 : 70;
-}
+export const shareTheme: NativeTokens = {
+  ...nativeTheme({ mode: 'light', product: 'cv' }),
+  ...cobalt,
+};
 
-export function ShareCardView({
-  card,
-  theme,
-}: {
-  readonly card: ShareCard;
-  readonly theme: NativeTokens;
-}) {
-  const muted = theme['color-fg-muted'];
-  const statementSize = statementSizeOf(card.title);
+export function ShareCardView({ card }: { readonly card: ShareCard }) {
+  const titleSize = titleSizeOf(card.title);
+  const line = { display: 'flex', fontSize: 28, lineHeight: 1.45 } as const;
   return (
     <div
       style={{
+        position: 'relative',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
         width: '100%',
         height: '100%',
-        padding: '64px 72px',
-        backgroundColor: theme['color-bg-page'],
-        color: theme['color-fg-default'],
+        padding: '56px 68px 52px',
+        backgroundColor: shareTheme['color-bg-page'],
+        color: shareTheme['color-fg-default'],
         fontFamily: 'Mona Sans',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 72,
-            height: 72,
-            borderRadius: 36,
-            backgroundColor: theme['color-accent-solid'],
-            color: theme['color-accent-on'],
-            fontSize: 28,
-            fontWeight: Number(theme['font-weight-bold']),
-          }}
-        >
-          {initialsOf(card.name)}
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            color: muted,
-            fontSize: 26,
-            fontWeight: Number(theme['font-weight-medium']),
-          }}
-        >
-          {card.site}
-        </div>
+      <div
+        style={{
+          display: 'flex',
+          marginBottom: 24,
+          marginLeft: -0.05 * titleSize,
+          fontSize: titleSize,
+          fontWeight: 700,
+          letterSpacing: -0.045 * titleSize,
+          lineHeight: 1,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {card.title}
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div
-          style={{
-            display: 'flex',
-            marginBottom: 16,
-            color: muted,
-            fontSize: 30,
-            fontWeight: Number(theme['font-weight-medium']),
-          }}
-        >
-          {card.label}
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            maxWidth: 860,
-            fontSize: statementSize,
-            fontWeight: Number(theme['font-display-weight']),
-            lineHeight: theme['font-line-height-tight'],
-            letterSpacing: theme['font-tracking-tight'] * statementSize,
-          }}
-        >
-          {card.title}
-        </div>
+      <div style={{ ...line, fontWeight: 500 }}>{card.label}</div>
+      <div
+        style={{
+          ...line,
+          maxWidth: 560,
+          color: shareTheme['color-fg-muted'],
+          fontWeight: 400,
+          textWrap: 'balance',
+        }}
+      >
+        {card.text}
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div
-          style={{
-            display: 'flex',
-            fontSize: 30,
-            fontWeight: Number(theme['font-weight-semibold']),
-          }}
-        >
-          {card.name}
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            color: muted,
-            fontSize: 26,
-            fontWeight: Number(theme['font-weight-medium']),
-          }}
-        >
-          {card.language}
-        </div>
-      </div>
+      <div style={{ ...line, marginTop: 'auto', fontSize: 24, fontWeight: 500 }}>{card.site}</div>
+      <StackPicture
+        layers={card.layers}
+        chosen={card.chosen}
+        width={464}
+        theme={shareTheme}
+        style={{ position: 'absolute', top: 34, right: 68 }}
+      />
     </div>
   );
 }
@@ -214,7 +159,7 @@ export function fontFileOf(folder: string, weight: (typeof shareWeights)[number]
   );
 }
 
-export async function shareImage(card: ShareCard, mode: Mode = shareMode): Promise<ImageResponse> {
+export async function shareImage(card: ShareCard): Promise<ImageResponse> {
   const fonts = await Promise.all(
     shareWeights.map(async (weight) => ({
       name: 'Mona Sans',
@@ -223,10 +168,11 @@ export async function shareImage(card: ShareCard, mode: Mode = shareMode): Promi
       style: 'normal' as const,
     }))
   );
-  return new ImageResponse(
-    <ShareCardView card={card} theme={nativeTheme({ mode, product: 'cv' })} />,
-    { ...shareSize, fonts, headers: { 'cache-control': 'public, max-age=3600' } }
-  );
+  return new ImageResponse(<ShareCardView card={card} />, {
+    ...shareSize,
+    fonts,
+    headers: { 'cache-control': 'public, max-age=3600' },
+  });
 }
 
 export async function shareImageOf(locale: string, page: SharePage): Promise<Response> {

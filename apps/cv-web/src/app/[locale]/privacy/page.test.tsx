@@ -67,9 +67,8 @@ describe('the privacy page', () => {
         </NextIntlClientProvider>
       );
 
-      expect(html).toContain(
-        `<h1 class="ds-page-header__title">${asHtml(t('privacy.title'))}</h1>`
-      );
+      expect(html).toContain(`<h1>${asHtml(t('privacy.title'))}</h1>`);
+      expect(html).toContain(`>${asHtml(t('privacy.metaDescription'))}</p></header>`);
       for (const title of titles) {
         expect(html).toContain(`<h2>${asHtml(t(`privacy.${title}`))}</h2>`);
       }

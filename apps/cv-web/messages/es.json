@@ -824,7 +824,7 @@
     "close": "Cerrar",
     "ask": {
       "placeholder": "Pregunta sobre mi trabajo",
-      "shortPlaceholder": "Tu pregunta",
+      "shortPlaceholder": "Preguntar sobre mi CV",
       "button": "Preguntar",
       "row": "Preguntar a Claude: «{question}»",
       "rowText": "Una respuesta escrita a partir de este CV, con sus fuentes",

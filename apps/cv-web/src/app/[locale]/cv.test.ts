@@ -56,14 +56,12 @@ describe('the CV', () => {
       ['gpool', false],
       ['trading-bot', false],
     ]);
-    expect(cv.projects.items.map((project) => project.mark)).toEqual([
-      { icon: 'server' },
-      { icon: 'toolbox' },
-      { icon: 'bell' },
-      { icon: 'palette' },
-      { logo: 'cv' },
-      { logo: 'gpool' },
-      { logo: 'trading-bot' },
+    expect(
+      cv.projects.items.flatMap(({ id, logo }) => (logo === undefined ? [] : [[id, logo]]))
+    ).toEqual([
+      ['cv', 'cv'],
+      ['gpool', 'gpool'],
+      ['trading-bot', 'trading-bot'],
     ]);
     expect(cv.skills.groups[3]?.items).toEqual(itemsOf(t('cv.skills.platform.items')));
     expect(cv.education.studies.map((study) => study.school)).toEqual([

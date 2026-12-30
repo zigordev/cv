@@ -1,16 +1,37 @@
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { startingWith, Targets } from '../../../test/ask.tsx';
-import { cleanup, render } from '../../../test/render.tsx';
+import { cleanup, render as renderAlone } from '../../../test/render.tsx';
 import { textsIn } from '../../../test/texts.ts';
 import type { Locale } from '../../i18n/locales.ts';
 import { CvAsk } from './cv-ask.client.tsx';
+import { SystemProvider, useSystem } from './system.client.tsx';
 
 const calls = vi.hoisted(() => ({ recordInteraction: vi.fn(), push: vi.fn() }));
 
 vi.mock('@zigordev/rum', () => ({ recordInteraction: calls.recordInteraction }));
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: calls.push }) }));
+
+function Marks() {
+  const { chosen, cited } = useSystem();
+  return <output data-testid="marks">{`${chosen} ${cited?.join(' ') ?? 'none'}`}</output>;
+}
+
+function render(node: ReactNode, locale: Locale = 'en'): Promise<HTMLElement> {
+  return renderAlone(
+    <SystemProvider first="platform">
+      {node}
+      <Marks />
+    </SystemProvider>,
+    locale
+  );
+}
+
+function marks() {
+  return page.getByTestId('marks');
+}
 
 beforeEach(async () => {
   await page.viewport(1280, 800);
@@ -139,6 +160,34 @@ describe('the Ask bar', () => {
     await askAbout('kafka');
     await userEvent.click(page.getByRole('link', { name: 'Projects · Notifications' }));
 
+    await expect.poll(() => calls.push.mock.calls).toEqual([['/projects/notifications']]);
+  });
+
+  it('marks what an answer used while it shows, and chooses the layer that a source names', async () => {
+    const t = textsIn('en');
+    answerWith(200, {
+      ...answered,
+      sources: [
+        { label: 'Projects · Notifications', path: '/projects/notifications' },
+        { label: 'Experience · Entelgy', path: '/#experience-entelgy' },
+        { label: 'Contact', path: '/contact' },
+      ],
+    });
+    await render(<CvAsk />);
+    await expect.element(marks()).toHaveTextContent('platform none');
+
+    await askAbout('kafka');
+    await expect
+      .element(marks())
+      .toHaveTextContent('platform projects-notifications experience-entelgy');
+    await userEvent.click(page.getByRole('button', { name: t('search.ask.newQuestion') }));
+    await expect.element(marks()).toHaveTextContent('platform none');
+
+    await askAbout('kafka');
+    await expect.element(page.getByText(answered.answer)).toBeVisible();
+    await userEvent.click(page.getByRole('link', { name: 'Projects · Notifications' }));
+
+    await expect.element(marks()).toHaveTextContent('notifications none');
     await expect.poll(() => calls.push.mock.calls).toEqual([['/projects/notifications']]);
   });
 
