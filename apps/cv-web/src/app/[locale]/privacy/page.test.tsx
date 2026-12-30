@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { testLocale } from '../../../../test/locale.ts';
 import { asHtml, textsIn } from '../../../../test/texts.ts';
-import { locales, pathIn } from '../../../i18n/locales.ts';
+import { homeOf, type Locale, locales, pathIn } from '../../../i18n/locales.ts';
 import { messagesOf } from '../../../i18n/messages.ts';
 import PrivacyPage, { authority, generateMetadata } from './page.tsx';
 
@@ -55,17 +55,20 @@ const items = [
   'keepMeasure',
 ] as const;
 
+async function privacyPageIn(locale: Locale): Promise<string> {
+  testLocale.current = locale;
+  return renderToStaticMarkup(
+    <NextIntlClientProvider locale={locale} messages={messagesOf(locale)} timeZone="UTC">
+      {await PrivacyPage()}
+    </NextIntlClientProvider>
+  );
+}
+
 describe('the privacy page', () => {
   it('says who handles which data, why, with whom, where, for how long, and what a visitor may ask', async () => {
     for (const locale of locales) {
-      testLocale.current = locale;
       const t = textsIn(locale);
-
-      const html = renderToStaticMarkup(
-        <NextIntlClientProvider locale={locale} messages={messagesOf(locale)} timeZone="UTC">
-          {await PrivacyPage()}
-        </NextIntlClientProvider>
-      );
+      const html = await privacyPageIn(locale);
 
       expect(html).toContain(`<h1>${asHtml(t('privacy.title'))}</h1>`);
       expect(html).toContain(`>${asHtml(t('privacy.metaDescription'))}</p></header>`);
@@ -89,6 +92,22 @@ describe('the privacy page', () => {
         alternates: { canonical: pathIn(locale, '/privacy') },
         openGraph: { type: 'website', url: pathIn(locale, '/privacy') },
       });
+    }
+  });
+
+  it('leads back to the CV above its title, in every language', async () => {
+    for (const locale of locales) {
+      const t = textsIn(locale);
+      const html = await privacyPageIn(locale);
+
+      expect(html).toContain(`<nav aria-label="${asHtml(t('app.breadcrumbs'))}"`);
+      expect(html).toMatch(
+        new RegExp(
+          `<a class="ds-breadcrumbs__link" href="${homeOf(locale)}">.*${asHtml(t('app.home'))}</span></a>`
+        )
+      );
+      expect(html).toContain(`aria-current="page">${asHtml(t('privacy.title'))}</span>`);
+      expect(html.indexOf('</nav>')).toBeLessThan(html.indexOf('<h1>'));
     }
   });
 });

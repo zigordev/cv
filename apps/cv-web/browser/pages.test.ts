@@ -476,6 +476,41 @@ describe('the name in the top bar', () => {
   });
 });
 
+describe('the way back above the title', () => {
+  it.each([
+    { path: '/contact', locale: 'en', width: 1280 },
+    { path: '/contact', locale: 'es', width: 390 },
+    { path: '/privacy', locale: 'es', width: 1280 },
+    { path: '/privacy', locale: 'en', width: 390 },
+  ] as const)(
+    'leads from $path in $locale to the CV at $width px, from the place where the page of a project has its own',
+    async ({ path, locale, width }) => {
+      const t = textsIn(locale);
+      const context = await watchedContext({ locale, viewport: { width, height: 800 } });
+      const page = await context.newPage();
+      const crumbs = page.getByRole('navigation', { name: t('app.breadcrumbs') });
+      try {
+        await page.goto(`${base}${addressIn(locale, '/projects/platform')}`, {
+          waitUntil: 'networkidle',
+        });
+        const place = await crumbs.boundingBox();
+        await page.goto(`${base}${addressIn(locale, path)}`, { waitUntil: 'networkidle' });
+        const own = await crumbs.boundingBox();
+        const title = await page.getByRole('heading', { level: 1 }).boundingBox();
+        expect([own?.x, own?.y]).toEqual([place?.x, place?.y]);
+        expect((own?.y ?? 0) + (own?.height ?? 0)).toBeLessThan(title?.y ?? 0);
+
+        await crumbs.getByRole('link', { name: t('app.home') }).click();
+        await page.waitForURL(`${base}${addressIn(locale, '/')}`);
+        await page.getByRole('heading', { level: 1, name: t('cv.name') }).waitFor();
+        expect(await page.evaluate(() => window.blockedByPolicy)).toEqual([]);
+      } finally {
+        await context.close();
+      }
+    }
+  );
+});
+
 describe('the drawing of the projects', () => {
   it.each(schemes)(
     'fills the chosen layer, and keeps every other one and its logo in ink, in %s',

@@ -57,7 +57,7 @@ describe('the page of a project', () => {
       for (const id of projectPageIds) {
         const html = await projectPage(locale, id);
         const project = (await readProjectPage(id))?.project;
-        expect(html).toContain(`<nav aria-label="${asHtml(t('projectPage.breadcrumbs'))}"`);
+        expect(html).toContain(`<nav aria-label="${asHtml(t('app.breadcrumbs'))}"`);
         expect(html).toContain(
           `<a class="ds-breadcrumbs__link" href="${homeOf(locale)}#projects-${id}">`
         );

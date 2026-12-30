@@ -187,6 +187,7 @@ The contact page, `apps/cv-web/src/app/[locale]/contact/`, holds the form and a 
 - A 202 replaces the form with "Message sent" and moves the focus there, and the page records the interaction `contact.message_sent`. A 429 says to try again in an hour, and any other answer, or none, says that the message did not go. Both keep what the visitor typed.
 - The hidden field `website` sits in a box of one pixel that screen readers skip, `aria-hidden`, out of the tab order, and with `autocomplete="off"`. The form sends whatever is in it, so the API can tell a bot.
 - The notice says how the message is used and kept, says apart that the visitor may object, as article 21(4) of the GDPR asks, and links to the privacy page.
+- Breadcrumbs above the title lead back to the CV, before and after the message is sent, as [record 0017](docs/adr/0017-the-contact-form-keeps-a-page-of-its-own-which-leads-back-to-the-cv.md) says. The privacy page has the same ones, from `src/app/[locale]/way-back.tsx`.
 
 The privacy page, `apps/cv-web/src/app/[locale]/privacy/`, is the long form of that notice: who is responsible, what the form and a visit collect and why, the processors and where they keep data, the transfers out of the EU, how long each copy stays, the visitor's rights, and the complaint to the AEPD. A change to what the CV collects, keeps or shares changes its texts in the same pull request.
 
