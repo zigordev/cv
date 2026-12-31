@@ -65,7 +65,7 @@ catalogMode: strict
 
 overrides:
   "@esbuild-kit/core-utils>esbuild": 0.28.2
-  "@joshwooding/vite-plugin-react-docgen-typescript>glob": 14.0.9
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": 15.0.14
   archiver-utils>glob: 14.0.9
   htmlparser2>domutils: 4.1.2
   katex: 0.19.4
