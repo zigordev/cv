@@ -65,6 +65,7 @@ catalogMode: strict
 
 overrides:
   "@esbuild-kit/core-utils>esbuild": 0.28.2
+  "@fastify/static>glob": 15.0.20
   "@joshwooding/vite-plugin-react-docgen-typescript>glob": 14.0.9
   archiver-utils>glob: 14.0.9
   htmlparser2>domutils: 4.1.2
