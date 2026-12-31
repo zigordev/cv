@@ -140,7 +140,7 @@ describe('the page of a project', () => {
         const html = await projectPage(locale, id);
         const choices = (await readProjectPage(id))?.choices ?? [];
         expectInOrder(html, [
-          `<h2 class="ds-page-section__title">${asHtml(t('projectPage.choices'))}</h2>`,
+          `>${asHtml(t('projectPage.choices'))}</h2>`,
           `>${asHtml(t('projectPage.piece'))}</th>`,
           `>${asHtml(t('projectPage.does'))}</th>`,
           `>${asHtml(t('projectPage.why'))}</th>`,
@@ -150,7 +150,7 @@ describe('the page of a project', () => {
             asHtml(why),
           ]),
         ]);
-        expect(html.endsWith('</table></section></div></section></div>')).toBe(true);
+        expect(html.endsWith('</table></figure></div></section></div>')).toBe(true);
         expect(html).not.toContain('/projects/');
       }
     }

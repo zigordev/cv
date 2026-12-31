@@ -92,8 +92,14 @@
   transition: text-decoration-color var(--ds-duration-fast) var(--ds-easing-standard);
 }
 
-.how:hover {
+.how:active {
   text-decoration-color: currentcolor;
+}
+
+@media (hover: hover) {
+  .how:hover {
+    text-decoration-color: currentcolor;
+  }
 }
 
 .how :global(.ds-icon) {

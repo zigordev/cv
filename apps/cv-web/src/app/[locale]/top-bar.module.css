@@ -97,8 +97,14 @@
     background-color: transparent;
   }
 
-  .ask :global(.ds-search-bar__button):hover {
+  .ask :global(.ds-search-bar__button):active {
     background-color: var(--ds-color-bg-hover);
+  }
+
+  @media (hover: hover) {
+    .ask :global(.ds-search-bar__button):hover {
+      background-color: var(--ds-color-bg-hover);
+    }
   }
 
   .ask :global(.ds-search-bar__button) :global(.ds-search-bar__icon) {
@@ -152,8 +158,14 @@
     font-size: var(--ds-font-size-sm);
   }
 
-  .ask :global(.ds-search-bar__ask):hover {
+  .ask :global(.ds-search-bar__ask):active {
     background-color: var(--ds-color-neutral-soft-hover);
+  }
+
+  @media (hover: hover) {
+    .ask :global(.ds-search-bar__ask):hover {
+      background-color: var(--ds-color-neutral-soft-hover);
+    }
   }
 }
 
