@@ -420,7 +420,10 @@ It writes `apps/cv-web/pdf/zigor-lopez-cv.<language>.pdf`, which git ignores, an
 | Every job as its title and company, then its dates, in one format                            | One line per job, one shape of date, one word for now               |
 | Nothing in a page header or footer                                                           | The name once, and no page number                                   |
 | Fixed fonts, never Type 3, and whole letters                                                 | The fonts in the file, no joined "fi" or "fl", every text whole     |
+| One ink for the text, and the accent for the headings                                        | The colours of the texts in the file                                |
 | Tagged, with bookmarks, titled "Zigor López, CV", in its language                            | The file's tags, bookmarks, title and language                      |
+
+The text has one ink on purpose, with no grey for the dates, the addresses and the technologies. When Chromium prints, it turns a text that is too light for white paper nearly black, and leaves one that is a shade darker as it is. The design system's small grey crossed that limit with version 1.122.0, so a shade that nobody notices on the screen would have changed the look of the PDF.
 
 `src/print/rules.test.ts` breaks each rule once on purpose and sees it fail. `pnpm test:browser` prints the files before its tests, and the page check reads them back. The journey downloads the Spanish file from the container, and the image's build prints both again.
 

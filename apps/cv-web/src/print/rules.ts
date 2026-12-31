@@ -8,6 +8,7 @@ export interface ReadPdf {
   readonly tagged: boolean;
   readonly fonts: number;
   readonly type3Fonts: number;
+  readonly colors: readonly string[];
   readonly outline: readonly string[];
   readonly pages: readonly (readonly string[])[];
 }
@@ -121,6 +122,11 @@ function fileBroken(pdf: ReadPdf, cv: Cv, locale: Locale): string[] {
   }
   if (pdf.type3Fonts > 0) {
     broken.push(`Type 3 fonts show, whose letters are drawn as shapes: ${pdf.type3Fonts} in all`);
+  }
+  if (pdf.colors.length !== 2) {
+    broken.push(
+      `the text shows in ${pdf.colors.length} colours, not in one ink with the accent for the headings: ${pdf.colors.join(', ')}`
+    );
   }
   if (pdf.title !== titleOf(cv)) {
     broken.push(`the title is "${pdf.title}", not "${titleOf(cv)}"`);
