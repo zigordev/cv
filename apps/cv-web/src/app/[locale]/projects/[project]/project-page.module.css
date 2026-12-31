@@ -37,8 +37,14 @@
   text-underline-offset: var(--ds-font-underline-offset);
 }
 
-.facts a:hover {
+.facts a:active {
   text-decoration-color: currentcolor;
+}
+
+@media (hover: hover) {
+  .facts a:hover {
+    text-decoration-color: currentcolor;
+  }
 }
 
 .facts a :global(.ds-icon) {

@@ -1,5 +1,5 @@
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
-import type { TextItem } from 'pdfjs-dist/types/src/display/api.js';
+import { getDocument, OPS } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import type { PDFOperatorList, TextItem } from 'pdfjs-dist/types/src/display/api.js';
 import { type ReadPdf, squeeze } from '../src/print/rules.ts';
 
 interface Piece {
@@ -63,6 +63,24 @@ export function fontsIn(bytes: Uint8Array): { fonts: number; type3Fonts: number 
   };
 }
 
+export function textColorsIn({ fnArray, argsArray }: PDFOperatorList): string[] {
+  const colors = new Set<string>();
+  const saved: string[] = [];
+  let fill = '#000000';
+  fnArray.forEach((operator, index) => {
+    if (operator === OPS.save) {
+      saved.push(fill);
+    } else if (operator === OPS.restore) {
+      fill = saved.pop() ?? fill;
+    } else if (operator === OPS.setFillRGBColor) {
+      fill = String(argsArray[index]?.[0]);
+    } else if (operator === OPS.showText) {
+      colors.add(fill);
+    }
+  });
+  return [...colors];
+}
+
 export async function readPdf(bytes: Uint8Array): Promise<ReadPdf> {
   const loading = getDocument({ data: new Uint8Array(bytes), verbosity: 0 });
   try {
@@ -72,6 +90,7 @@ export async function readPdf(bytes: Uint8Array): Promise<ReadPdf> {
     const marks = await document.getMarkInfo();
     const outline = (await document.getOutline()) ?? [];
     const pages: string[][] = [];
+    const colors = new Set<string>();
     let structured = true;
     for (let number = 1; number <= document.numPages; number += 1) {
       const page = await document.getPage(number);
@@ -79,12 +98,16 @@ export async function readPdf(bytes: Uint8Array): Promise<ReadPdf> {
       const items = content.items.filter((item): item is TextItem => 'str' in item);
       pages.push(linesOf(items.map(pieceOf)));
       structured &&= (await page.getStructTree()) !== null;
+      for (const color of textColorsIn(await page.getOperatorList())) {
+        colors.add(color);
+      }
     }
     return {
       title: info.Title ?? '',
       language: info.Language ?? '',
       tagged: markedIn(marks) && structured,
       ...fontsIn(bytes),
+      colors: [...colors],
       outline: titlesOf(outline),
       pages,
     };

@@ -39,6 +39,12 @@
   text-underline-offset: var(--ds-font-underline-offset);
 }
 
-.notice a:hover {
+.notice a:active {
   text-decoration-color: currentcolor;
+}
+
+@media (hover: hover) {
+  .notice a:hover {
+    text-decoration-color: currentcolor;
+  }
 }

@@ -51,6 +51,7 @@ function cleanPdf(cv: Cv, locale: Locale): ReadPdf {
     tagged: true,
     fonts: 6,
     type3Fonts: 0,
+    colors: ['#25262a', '#255ced'],
     outline: [cv.name, ...sectionsOf(cv)],
     pages: [firstPage(cv, locale), secondPage(cv)],
   };
@@ -90,6 +91,12 @@ describe('the rules of the PDF', () => {
     ]);
     expect(brokenBy({ fonts: 0 })).toEqual([
       'the check finds no font in the file, so it cannot see what kind each one is',
+    ]);
+  });
+
+  it('fail a text in a third colour, such as a grey', () => {
+    expect(brokenBy({ colors: ['#25262a', '#66696f', '#255ced'] })).toEqual([
+      'the text shows in 3 colours, not in one ink with the accent for the headings: #25262a, #66696f, #255ced',
     ]);
   });
 

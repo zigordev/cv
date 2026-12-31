@@ -42,7 +42,6 @@ h1 {
 
 .links {
   margin-block-start: 3px;
-  color: var(--ds-color-fg-muted);
 }
 
 section {
@@ -72,11 +71,6 @@ h2 {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-}
-
-.date,
-.stack {
-  color: var(--ds-color-fg-muted);
 }
 
 .date {

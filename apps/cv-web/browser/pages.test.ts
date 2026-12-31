@@ -1293,6 +1293,58 @@ describe('the look', () => {
   );
 });
 
+function looksThatOutliveATap(): string[] {
+  const forAMouse = '(hover: hover)';
+  const looks: { selector: string; style: string; when: string }[] = [];
+  const read = (rules: CSSRuleList, when: string) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule) {
+        for (const selector of rule.selectorText.split(/, (?![^(]*\))/)) {
+          looks.push({ selector, style: rule.style.cssText, when });
+        }
+      } else if (rule instanceof CSSGroupingRule) {
+        read(rule.cssRules, rule instanceof CSSMediaRule ? `${when} ${rule.conditionText}` : when);
+      }
+    }
+  };
+  for (const { cssRules } of document.styleSheets) {
+    read(cssRules, '');
+  }
+  return looks
+    .filter(({ selector }) => selector.includes(':hover'))
+    .filter(
+      ({ selector, style, when }) =>
+        !(
+          when.includes(forAMouse) &&
+          looks.some(
+            (pressed) =>
+              pressed.selector === selector.replaceAll(':hover', ':active') &&
+              pressed.style === style &&
+              pressed.when === when.replace(` ${forAMouse}`, '')
+          )
+        )
+    )
+    .map(({ selector }) => selector);
+}
+
+describe('the look of a part under a mouse', () => {
+  it('shows under a finger too while it presses, and goes away after the tap, on every page', async () => {
+    const context = await watchedContext({ locale: 'en' });
+    try {
+      const found = await Promise.all(
+        visits.map(async ({ path }) => {
+          const page = await context.newPage();
+          await page.goto(`${base}${path}`, { waitUntil: 'networkidle' });
+          return page.evaluate(looksThatOutliveATap);
+        })
+      );
+      expect([...new Set(found.flat())]).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+});
+
 describe('the profile markup', () => {
   it.each(locales)(
     'names the person and the work in %s, with no photo and no contact detail',
