@@ -15,7 +15,7 @@ concurrency:
 jobs:
   pipeline:
     name: Pipeline
-    uses: zigordev/toolkit/.github/workflows/check.yml@564be7314eac4261eb2f7c25c07a46988346afff # v1.124.0
+    uses: zigordev/toolkit/.github/workflows/check.yml@dae45abd61f85c39a9aaf2c08484a91918bf528f # v1.126.0
     with:
       product-folder: .
       browser: true
@@ -43,7 +43,7 @@ jobs:
     name: Publish
     needs: [check]
     if: github.event_name == 'push'
-    uses: zigordev/toolkit/.github/workflows/publish.yml@564be7314eac4261eb2f7c25c07a46988346afff # v1.124.0
+    uses: zigordev/toolkit/.github/workflows/publish.yml@dae45abd61f85c39a9aaf2c08484a91918bf528f # v1.126.0
     permissions:
       contents: read
       packages: write
@@ -54,7 +54,7 @@ jobs:
     name: Deploy
     needs: [publish]
     if: github.event_name == 'push'
-    uses: zigordev/toolkit/.github/workflows/deploy.yml@564be7314eac4261eb2f7c25c07a46988346afff # v1.124.0
+    uses: zigordev/toolkit/.github/workflows/deploy.yml@dae45abd61f85c39a9aaf2c08484a91918bf528f # v1.126.0
     with:
       target: cv
       health-url: https://cv.zigordev.com/health
