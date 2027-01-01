@@ -114,6 +114,13 @@
   }
 }
 
+@container (inline-size >= 55rem) {
+  .page .layer h1 {
+    font-size: clamp(var(--ds-font-size-display-min), 5.6vw, var(--ds-font-size-display-max));
+    white-space: nowrap;
+  }
+}
+
 @media (width >= 60rem) {
   .page {
     padding-block-start: var(--ds-space-5);
@@ -125,10 +132,6 @@
 
   .crumbs {
     margin-block-end: var(--ds-space-4);
-  }
-
-  .page h1 {
-    white-space: nowrap;
   }
 
   .page .text {
