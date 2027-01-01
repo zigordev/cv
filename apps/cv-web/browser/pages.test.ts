@@ -56,6 +56,7 @@ const visits: readonly Visit[] = [
 ];
 
 const locales = ['en', 'es'] as const;
+const projects = ['platform', 'toolkit', 'notifications', 'design-system', 'cv'] as const;
 
 function addressIn(locale: (typeof locales)[number], path: string): string {
   if (locale === 'en') {
@@ -639,7 +640,7 @@ describe('the drawing of the projects', () => {
     }
   });
 
-  it.each(['platform', 'toolkit', 'notifications', 'design-system', 'cv'])(
+  it.each(projects)(
     'opens the page of %s where its layer is pressed, with the pointer left where it is',
     async (id) => {
       const context = await watchedContext({
@@ -706,55 +707,109 @@ describe('the drawing of the projects', () => {
 });
 
 describe('the drawing of a project', () => {
-  it.each(
-    locales.flatMap((locale) =>
-      ['platform', 'toolkit', 'notifications', 'design-system', 'cv'].map((id) => ({ locale, id }))
-    )
-  )('runs no arrow through the name of a place, for $id in $locale', async ({ locale, id }) => {
-    const context = await watchedContext({
-      locale,
-      reducedMotion: 'reduce',
-      viewport: { width: 1280, height: 900 },
-    });
-    const page = await context.newPage();
-    try {
-      await page.goto(`${base}${addressIn(locale, `/projects/${id}`)}`, {
-        waitUntil: 'networkidle',
+  it.each(locales.flatMap((locale) => projects.map((id) => ({ locale, id }))))(
+    'holds each name to its tile or its place, and runs no arrow through the name of a place, for $id in $locale',
+    async ({ locale, id }) => {
+      const context = await watchedContext({
+        locale,
+        reducedMotion: 'reduce',
+        viewport: { width: 1280, height: 900 },
       });
-      const flows = page.locator('main fieldset button');
-      for (const flow of await flows.all()) {
-        await flow.click();
-        const { arrows, crossed } = await page
-          .locator('main .ds-open-layer__drawing')
-          .evaluate((drawing) => {
-            const names = [...drawing.querySelectorAll<SVGTextElement>('.ds-open-layer__sign')];
-            const lines = [...drawing.querySelectorAll<SVGPathElement>('.ds-open-layer__line')];
-            const runsThrough = (line: SVGPathElement, name: SVGTextElement) => {
-              const { left, right, top, bottom } = DOMRect.fromRect(name.getBBox());
-              const toName = name
-                .getScreenCTM()
-                ?.inverse()
-                .multiply(line.getScreenCTM() ?? undefined);
-              const steps = Math.ceil(line.getTotalLength() / 2);
-              return Array.from({ length: steps + 1 }, (_, step) =>
-                line.getPointAtLength(step * 2).matrixTransform(toName)
-              ).some(({ x, y }) => x > left && x < right && y > top && y < bottom);
-            };
-            return {
-              arrows: lines.length,
-              crossed: lines.flatMap((line) =>
-                names.filter((name) => runsThrough(line, name)).map((name) => name.textContent)
-              ),
-            };
-          });
+      const page = await context.newPage();
+      try {
+        await page.goto(`${base}${addressIn(locale, `/projects/${id}`)}`, {
+          waitUntil: 'networkidle',
+        });
+        const flows = page.locator('main fieldset button');
+        for (const flow of await flows.all()) {
+          await flow.click();
+          const { arrows, crossed, outside } = await page
+            .locator('main .ds-open-layer__drawing')
+            .evaluate((drawing) => {
+              const places = [...drawing.querySelectorAll<SVGTextElement>('.ds-open-layer__sign')];
+              const grounds = [...drawing.querySelectorAll('.ds-open-layer__ground')];
+              const pieces = [...drawing.querySelectorAll('.ds-open-layer__name')];
+              const tiles = [...drawing.querySelectorAll('.ds-open-layer__piece-top')];
+              const lines = [...drawing.querySelectorAll<SVGPathElement>('.ds-open-layer__line')];
+              const leaves = (name: Element, room: Element | undefined) => {
+                const words = name.getBoundingClientRect();
+                const around = room?.getBoundingClientRect() ?? new DOMRect();
+                return (
+                  words.left < around.left ||
+                  words.right > around.right ||
+                  words.top < around.top ||
+                  words.bottom > around.bottom
+                );
+              };
+              const runsThrough = (line: SVGPathElement, name: SVGTextElement) => {
+                const { left, right, top, bottom } = DOMRect.fromRect(name.getBBox());
+                const toName = name
+                  .getScreenCTM()
+                  ?.inverse()
+                  .multiply(line.getScreenCTM() ?? undefined);
+                const steps = Math.ceil(line.getTotalLength() / 2);
+                return Array.from({ length: steps + 1 }, (_, step) =>
+                  line.getPointAtLength(step * 2).matrixTransform(toName)
+                ).some(({ x, y }) => x > left && x < right && y > top && y < bottom);
+              };
+              return {
+                arrows: lines.length,
+                crossed: lines.flatMap((line) =>
+                  places.filter((name) => runsThrough(line, name)).map((name) => name.textContent)
+                ),
+                outside: [
+                  ...pieces.filter((name, index) => leaves(name, tiles[index])),
+                  ...places.filter((name, index) => leaves(name, grounds[index])),
+                ].map((name) => name.textContent),
+              };
+            });
 
-        expect(arrows).toBeGreaterThan(0);
-        expect(crossed, (await flow.textContent()) ?? '').toEqual([]);
+          const words = (await flow.textContent()) ?? '';
+          expect(arrows).toBeGreaterThan(0);
+          expect(crossed, words).toEqual([]);
+          expect(outside, words).toEqual([]);
+        }
+      } finally {
+        await context.close();
       }
-    } finally {
-      await context.close();
     }
-  });
+  );
+
+  it.each(locales)(
+    'keeps the title clear of the buttons, from the first width at which the drawing shows, in %s',
+    async (locale) => {
+      const context = await watchedContext({ locale, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      try {
+        for (const id of projects) {
+          await page.goto(`${base}${addressIn(locale, `/projects/${id}`)}`, {
+            waitUntil: 'networkidle',
+          });
+          for (const width of [957, 960, 1280]) {
+            await page.setViewportSize({ width, height: 900 });
+            expect(await page.locator('main .ds-open-layer__drawing').isVisible()).toBe(true);
+            const meets = await page.locator('main .ds-open-layer').evaluate((layer) => {
+              const words = document.createRange();
+              words.selectNodeContents(layer.querySelector('h1') ?? layer);
+              const title = words.getBoundingClientRect();
+              const buttons = layer.querySelector('fieldset')?.getBoundingClientRect();
+              return (
+                buttons === undefined ||
+                (title.right > buttons.left &&
+                  title.left < buttons.right &&
+                  title.bottom > buttons.top &&
+                  title.top < buttons.bottom)
+              );
+            });
+
+            expect(meets, `${id} at ${width} px`).toBe(false);
+          }
+        }
+      } finally {
+        await context.close();
+      }
+    }
+  );
 });
 
 describe('a printed page', () => {
